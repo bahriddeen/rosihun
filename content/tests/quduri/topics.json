@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "quduri-k01",
+    "order": 1,
+    "questionCount": 90,
+    "sections": [
+      {
+        "id": "quduri-k01-s01",
+        "titles": {
+          "ar": "فَرَائِضُ الطَّهَارَةِ وَسُنَنُهَا وَمُسْتَحَبَّاتُهَا",
+          "tr": "Abdestin Farzları, Sünnetleri ve Müstehapları",
+          "uz": "Tahoratning farzlari, sunnatlari va mustahablari"
+        }
+      },
+      {
+        "id": "quduri-k01-s02",
+        "titles": {
+          "ar": "النَّوَاقِضُ",
+          "tr": "Abdesti Bozan Şeyler",
+          "uz": "Tahoratni buzuvçi narsalar"
+        }
+      },
+      {
+        "id": "quduri-k01-s03",
+        "titles": {
+          "ar": "الْغُسْلُ",
+          "tr": "Gusül",
+          "uz": "Ğusl"
+        }
+      },
+      {
+        "id": "quduri-k01-s04",
+        "titles": {
+          "ar": "الْمِيَاهُ",
+          "tr": "Sular",
+          "uz": "Suvlar"
+        }
+      },
+      {
+        "id": "quduri-k01-s05",
+        "titles": {
+          "ar": "الْآبَارُ",
+          "tr": "Kuyular",
+          "uz": "Quduqlar"
+        }
+      },
+      {
+        "id": "quduri-k01-s06",
+        "titles": {
+          "ar": "الْأَسْآرُ",
+          "tr": "Artık Sular (Su'rlar)",
+          "uz": "Sarqitlar"
+        }
+      },
+      {
+        "id": "quduri-k01-s07",
+        "titles": {
+          "ar": "بَابُ التَّيَمُّمِ",
+          "tr": "Teyemmüm Bâbı",
+          "uz": "Tayammum bobi"
+        }
+      },
+      {
+        "id": "quduri-k01-s08",
+        "titles": {
+          "ar": "بَابُ الْمَسْحِ عَلَى الْخُفَّيْنِ",
+          "tr": "Mestler Üzerine Mesh Bâbı",
+          "uz": "Mahsilarga maş tortiş bobi"
+        }
+      },
+      {
+        "id": "quduri-k01-s09",
+        "titles": {
+          "ar": "بَابُ الْحَيْضِ",
+          "tr": "Hayız Bâbı",
+          "uz": "Hayz bobi"
+        }
+      },
+      {
+        "id": "quduri-k01-s10",
+        "titles": {
+          "ar": "بَابُ الْأَنْجَاسِ",
+          "tr": "Necasetler Bâbı",
+          "uz": "Najosatlar bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الطَّهَارَةِ",
+      "tr": "Kitâbü't-Tahâre",
+      "uz": "Tahorat kitobi"
+    },
+    "volume": 1
+  },
+  {
+    "id": "quduri-k02",
+    "order": 2,
+    "questionCount": 110,
+    "sections": [
+      {
+        "id": "quduri-k02-s01",
+        "titles": {
+          "ar": "بَابُ الْمَوَاقِيتِ",
+          "tr": "Namaz Vakitleri Bâbı",
+          "uz": "Vaqtlar bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s02",
+        "titles": {
+          "ar": "بَابُ الْأَذَانِ",
+          "tr": "Ezan Bâbı",
+          "uz": "Azon bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s03",
+        "titles": {
+          "ar": "بَابُ شُرُوطِ الصَّلَاةِ الَّتِي تَتَقَدَّمُهَا",
+          "tr": "Namazdan Önce Gelen Şartları Bâbı",
+          "uz": "Namozdan oldin keladigan şartlari bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s04",
+        "titles": {
+          "ar": "بَابُ صِفَةِ الصَّلَاةِ",
+          "tr": "Namazın Kılınışı Bâbı",
+          "uz": "Namozning sifati bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s05",
+        "titles": {
+          "ar": "بَابُ قَضَاءِ الْفَوَائِتِ",
+          "tr": "Kaza Namazları Bâbı",
+          "uz": "Qazo namozlarni öqiş bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s06",
+        "titles": {
+          "ar": "بَابُ الْأَوْقَاتِ الَّتِي تُكْرَهُ فِيهَا الصَّلَاةُ",
+          "tr": "Namazın Mekruh Olduğu Vakitler Bâbı",
+          "uz": "Namoz öqiş makruh bölgan vaqtlar bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s07",
+        "titles": {
+          "ar": "بَابُ النَّوَافِلِ",
+          "tr": "Nafile Namazlar Bâbı",
+          "uz": "Nafl namozlar bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s08",
+        "titles": {
+          "ar": "بَابُ سُجُودِ السَّهْوِ",
+          "tr": "Sehiv Secdesi Bâbı",
+          "uz": "Sajdai sahv bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s09",
+        "titles": {
+          "ar": "بَابُ صَلَاةِ الْمَرِيضِ",
+          "tr": "Hastanın Namazı Bâbı",
+          "uz": "Bemorning namozi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s10",
+        "titles": {
+          "ar": "بَابُ سُجُودِ التِّلَاوَةِ",
+          "tr": "Tilâvet Secdesi Bâbı",
+          "uz": "Tilovat sajdasi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s11",
+        "titles": {
+          "ar": "بَابُ صَلَاةِ الْمُسَافِرِ",
+          "tr": "Yolcu Namazı Bâbı",
+          "uz": "Musofirning namozi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s12",
+        "titles": {
+          "ar": "بَابُ صَلَاةِ الْجُمُعَةِ",
+          "tr": "Cuma Namazı Bâbı",
+          "uz": "Juma namozi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s13",
+        "titles": {
+          "ar": "بَابُ صَلَاةِ الْعِيدَيْنِ",
+          "tr": "Bayram Namazları Bâbı",
+          "uz": "Ikki hayit namozi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s14",
+        "titles": {
+          "ar": "بَابُ صَلَاةِ الْكُسُوفِ",
+          "tr": "Küsûf Namazı Bâbı",
+          "uz": "Kusuf namozi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s15",
+        "titles": {
+          "ar": "بَابُ الِاسْتِسْقَاءِ",
+          "tr": "İstiskâ (Yağmur Duası) Bâbı",
+          "uz": "Istisqo (yomğir tilaş) bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s16",
+        "titles": {
+          "ar": "بَابُ قِيَامِ شَهْرِ رَمَضَانَ",
+          "tr": "Ramazan Kıyamı (Teravih) Bâbı",
+          "uz": "Ramazon oyi qiyomi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s17",
+        "titles": {
+          "ar": "بَابُ صَلَاةِ الْخَوْفِ",
+          "tr": "Korku Namazı Bâbı",
+          "uz": "Xavf namozi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s18",
+        "titles": {
+          "ar": "بَابُ صَلَاةِ الْجَنَائِزِ",
+          "tr": "Cenaze Namazı Bâbı",
+          "uz": "Janoza namozi bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s19",
+        "titles": {
+          "ar": "بَابُ الشَّهِيدِ",
+          "tr": "Şehit Bâbı",
+          "uz": "Şahid bobi"
+        }
+      },
+      {
+        "id": "quduri-k02-s20",
+        "titles": {
+          "ar": "بَابُ الصَّلَاةِ فِي الْكَعْبَةِ وَحَوْلَهَا",
+          "tr": "Kâbe'de ve Etrafında Namaz Bâbı",
+          "uz": "Kaʼba içida va uning atrofida namoz öqiş bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الصَّلَاةِ",
+      "tr": "Kitâbü's-Salât (Namaz)",
+      "uz": "Namoz kitobi"
+    },
+    "volume": 1
+  },
+  {
+    "id": "quduri-k03",
+    "order": 3,
+    "questionCount": 34,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الزَّكَاةِ",
+      "tr": "Kitâbü'z-Zekât (Zekât)",
+      "uz": "Zakot kitobi"
+    },
+    "volume": 1
+  },
+  {
+    "id": "quduri-k04",
+    "order": 4,
+    "questionCount": 22,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الصَّوْمِ",
+      "tr": "Kitâbü's-Savm (Oruç)",
+      "uz": "Röza kitobi"
+    },
+    "volume": 1
+  },
+  {
+    "id": "quduri-k05",
+    "order": 5,
+    "questionCount": 36,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْحَجِّ",
+      "tr": "Kitâbü'l-Hac (Hac)",
+      "uz": "Haj kitobi"
+    },
+    "volume": 1
+  },
+  {
+    "id": "quduri-k06",
+    "order": 6,
+    "questionCount": 64,
+    "sections": [
+      {
+        "id": "quduri-k06-s01",
+        "titles": {
+          "ar": "بَابُ خِيَارِ الشَّرْطِ",
+          "tr": "Şart Muhayyerliği Bâbı",
+          "uz": "Xiyori şart bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s02",
+        "titles": {
+          "ar": "بَابُ خِيَارِ الرُّؤْيَةِ",
+          "tr": "Görme Muhayyerliği Bâbı",
+          "uz": "Xiyori ruʼyat (köriş xiyori) bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s03",
+        "titles": {
+          "ar": "بَابُ خِيَارِ الْعَيْبِ",
+          "tr": "Ayıp Muhayyerliği Bâbı",
+          "uz": "Xiyori ayb bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s04",
+        "titles": {
+          "ar": "بَابُ الْبَيْعِ الْفَاسِدِ",
+          "tr": "Fâsit Satış Bâbı",
+          "uz": "Fosid savdo bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s05",
+        "titles": {
+          "ar": "بَابُ الْإِقَالَةِ",
+          "tr": "İkale Bâbı",
+          "uz": "Iqola (savdoni bekor qiliş) bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s06",
+        "titles": {
+          "ar": "بَابُ الْمُرَابَحَةِ وَالتَّوْلِيَةِ",
+          "tr": "Murâbaha ve Tevliye Bâbı",
+          "uz": "Murobaha va tavliya bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s07",
+        "titles": {
+          "ar": "بَابُ الرِّبَا",
+          "tr": "Ribâ Bâbı",
+          "uz": "Ribo bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s08",
+        "titles": {
+          "ar": "بَابُ السَّلَمِ",
+          "tr": "Selem Bâbı",
+          "uz": "Salam bobi"
+        }
+      },
+      {
+        "id": "quduri-k06-s09",
+        "titles": {
+          "ar": "بَابُ الصَّرْفِ",
+          "tr": "Sarf Bâbı",
+          "uz": "Sarf (pul ayirboşlaş) bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الْبُيُوعِ",
+      "tr": "Kitâbü'l-Büyû' (Alım Satım)",
+      "uz": "Savdo kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k07",
+    "order": 7,
+    "questionCount": 20,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الرَّهْنِ",
+      "tr": "Kitâbü'r-Rehn (Rehin)",
+      "uz": "Garov kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k08",
+    "order": 8,
+    "questionCount": 14,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْحَجْرِ",
+      "tr": "Kitâbü'l-Hacr (Kısıtlama)",
+      "uz": "Hajr kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k09",
+    "order": 9,
+    "questionCount": 21,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْإِقْرَارِ",
+      "tr": "Kitâbü'l-İkrâr (İkrar)",
+      "uz": "Iqror kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k10",
+    "order": 10,
+    "questionCount": 25,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْإِجَارَةِ",
+      "tr": "Kitâbü'l-İcâre (Kira)",
+      "uz": "Ijara kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k11",
+    "order": 11,
+    "questionCount": 20,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الشُّفْعَةِ",
+      "tr": "Kitâbü'ş-Şuf'a (Şuf'a)",
+      "uz": "Şufʼa kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k12",
+    "order": 12,
+    "questionCount": 19,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الشَّرِكَةِ",
+      "tr": "Kitâbü'ş-Şirke (Ortaklık)",
+      "uz": "Şirkat kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k13",
+    "order": 13,
+    "questionCount": 13,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْمُضَارَبَةِ",
+      "tr": "Kitâbü'l-Mudârebe (Mudârebe)",
+      "uz": "Muzoraba kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k14",
+    "order": 14,
+    "questionCount": 19,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْوَكَالَةِ",
+      "tr": "Kitâbü'l-Vekâle (Vekâlet)",
+      "uz": "Vakolat kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k15",
+    "order": 15,
+    "questionCount": 13,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْكَفَالَةِ",
+      "tr": "Kitâbü'l-Kefâle (Kefalet)",
+      "uz": "Kafolat kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k16",
+    "order": 16,
+    "questionCount": 4,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْحَوَالَةِ",
+      "tr": "Kitâbü'l-Havâle (Havale)",
+      "uz": "Havola kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k17",
+    "order": 17,
+    "questionCount": 13,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الصُّلْحِ",
+      "tr": "Kitâbü's-Sulh (Sulh)",
+      "uz": "Sulh kitobi"
+    },
+    "volume": 2
+  },
+  {
+    "id": "quduri-k18",
+    "order": 18,
+    "questionCount": 14,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْهِبَةِ",
+      "tr": "Kitâbü'l-Hibe (Hibe)",
+      "uz": "Hiba kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k19",
+    "order": 19,
+    "questionCount": 10,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْوَقْفِ",
+      "tr": "Kitâbü'l-Vakf (Vakıf)",
+      "uz": "Vaqf kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k20",
+    "order": 20,
+    "questionCount": 13,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْغَصْبِ",
+      "tr": "Kitâbü'l-Gasb (Gasp)",
+      "uz": "Ğasb kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k21",
+    "order": 21,
+    "questionCount": 7,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْوَدِيعَةِ",
+      "tr": "Kitâbü'l-Vedîa (Emanet)",
+      "uz": "Vadiʼa (omonat) kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k22",
+    "order": 22,
+    "questionCount": 6,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْعَارِيَةِ",
+      "tr": "Kitâbü'l-Âriye (Âriyet)",
+      "uz": "Ariyat kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k23",
+    "order": 23,
+    "questionCount": 11,
+    "sections": [
+      {
+        "id": "quduri-k23-s01",
+        "titles": {
+          "ar": "بَابُ اللُّقَطَةِ",
+          "tr": "Lukata (Buluntu Mal) Bâbı",
+          "uz": "Luqta (topib olingan narsa) bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ اللَّقِيطِ",
+      "tr": "Kitâbü'l-Lakît (Buluntu Çocuk)",
+      "uz": "Laqit kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k24",
+    "order": 24,
+    "questionCount": 5,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْخُنْثَى",
+      "tr": "Kitâbü'l-Hunsâ (Hünsâ)",
+      "uz": "Xunso kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k25",
+    "order": 25,
+    "questionCount": 3,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْمَفْقُودِ",
+      "tr": "Kitâbü'l-Mefkûd (Kayıp Kişi)",
+      "uz": "Mafqud kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k26",
+    "order": 26,
+    "questionCount": 3,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْإِبَاقِ",
+      "tr": "Kitâbü'l-İbâk (Kaçak Köle)",
+      "uz": "Iboq kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k27",
+    "order": 27,
+    "questionCount": 6,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ إِحْيَاءِ الْمَوَاتِ",
+      "tr": "Kitâbü İhyâi'l-Mevât (Ölü Araziyi İhya)",
+      "uz": "Ölik yerlarni tiriltiriş kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k28",
+    "order": 28,
+    "questionCount": 7,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْمَأْذُونِ",
+      "tr": "Kitâbü'l-Me'zûn (İzinli Köle)",
+      "uz": "Maʼzun kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k29",
+    "order": 29,
+    "questionCount": 9,
+    "sections": [
+      {
+        "id": "quduri-k29-s01",
+        "titles": {
+          "ar": "بَابُ الْمُسَاقَاةِ",
+          "tr": "Müsâkât Bâbı",
+          "uz": "Musoqot bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الْمُزَارَعَةِ",
+      "tr": "Kitâbü'l-Müzâraa (Ortakçılık)",
+      "uz": "Muzoraa kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k30",
+    "order": 30,
+    "questionCount": 44,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ النِّكَاحِ",
+      "tr": "Kitâbü'n-Nikâh (Nikâh)",
+      "uz": "Nikoh kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k31",
+    "order": 31,
+    "questionCount": 11,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الرَّضَاعِ",
+      "tr": "Kitâbü'r-Radâ' (Süt Emzirme)",
+      "uz": "Rizoʼ (emiziş) kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k32",
+    "order": 32,
+    "questionCount": 38,
+    "sections": [
+      {
+        "id": "quduri-k32-s01",
+        "titles": {
+          "ar": "بَابُ الرَّجْعَةِ",
+          "tr": "Ric'at Bâbı",
+          "uz": "Rajʼat (ruju) bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الطَّلَاقِ",
+      "tr": "Kitâbü't-Talâk (Boşama)",
+      "uz": "Taloq kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k33",
+    "order": 33,
+    "questionCount": 13,
+    "sections": [
+      {
+        "id": "quduri-k33-s01",
+        "titles": {
+          "ar": "بَابُ الْخُلْعِ",
+          "tr": "Hul' Bâbı",
+          "uz": "Xulʼ bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الْإِيلَاءِ",
+      "tr": "Kitâbü'l-Îlâ (Îlâ)",
+      "uz": "Iylo kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k34",
+    "order": 34,
+    "questionCount": 35,
+    "sections": [
+      {
+        "id": "quduri-k34-s01",
+        "titles": {
+          "ar": "بَابُ اللِّعَانِ",
+          "tr": "Liân Bâbı",
+          "uz": "Liʼon bobi"
+        }
+      },
+      {
+        "id": "quduri-k34-s02",
+        "titles": {
+          "ar": "بَابُ الْعِدَّةِ",
+          "tr": "İddet Bâbı",
+          "uz": "Idda bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الظِّهَارِ",
+      "tr": "Kitâbü'z-Zıhâr (Zıhâr)",
+      "uz": "Zihor kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k35",
+    "order": 35,
+    "questionCount": 21,
+    "sections": [
+      {
+        "id": "quduri-k35-s01",
+        "titles": {
+          "ar": "بَابُ الْحَضَانَةِ",
+          "tr": "Hidâne (Çocuk Bakımı) Bâbı",
+          "uz": "Hazona (bola tarbiyasi) bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ النَّفَقَاتِ",
+      "tr": "Kitâbü'n-Nafakât (Nafakalar)",
+      "uz": "Nafaqalar kitobi"
+    },
+    "volume": 3
+  },
+  {
+    "id": "quduri-k36",
+    "order": 36,
+    "questionCount": 22,
+    "sections": [
+      {
+        "id": "quduri-k36-s01",
+        "titles": {
+          "ar": "بَابُ التَّدْبِيرِ",
+          "tr": "Tedbîr Bâbı",
+          "uz": "Tadbir bobi"
+        }
+      },
+      {
+        "id": "quduri-k36-s02",
+        "titles": {
+          "ar": "بَابُ الِاسْتِيلَادِ",
+          "tr": "İstîlâd Bâbı",
+          "uz": "Istilod bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الْعَتَاقِ",
+      "tr": "Kitâbü'l-Itâk (Âzat)",
+      "uz": "Itq kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k37",
+    "order": 37,
+    "questionCount": 12,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْمُكَاتَبِ",
+      "tr": "Kitâbü'l-Mükâteb (Mükâteb)",
+      "uz": "Mukotab kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k38",
+    "order": 38,
+    "questionCount": 7,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْوَلَاءِ",
+      "tr": "Kitâbü'l-Velâ (Velâ)",
+      "uz": "Valoʼ kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k39",
+    "order": 39,
+    "questionCount": 17,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْجِنَايَاتِ",
+      "tr": "Kitâbü'l-Cinâyât (Cinayetler)",
+      "uz": "Jinoyatlar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k40",
+    "order": 40,
+    "questionCount": 37,
+    "sections": [
+      {
+        "id": "quduri-k40-s01",
+        "titles": {
+          "ar": "بَابُ الْقَسَامَةِ",
+          "tr": "Kasâme Bâbı",
+          "uz": "Qasoma bobi"
+        }
+      },
+      {
+        "id": "quduri-k40-s02",
+        "titles": {
+          "ar": "بَابُ الْمَعَاقِلِ",
+          "tr": "Meâkıl (Âkile) Bâbı",
+          "uz": "Maʼoqil (oqila) bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الدِّيَاتِ",
+      "tr": "Kitâbü'd-Diyât (Diyetler)",
+      "uz": "Diyatlar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k41",
+    "order": 41,
+    "questionCount": 26,
+    "sections": [
+      {
+        "id": "quduri-k41-s01",
+        "titles": {
+          "ar": "بَابُ حَدِّ الشُّرْبِ",
+          "tr": "İçki Haddi Bâbı",
+          "uz": "Içkilik haddi bobi"
+        }
+      },
+      {
+        "id": "quduri-k41-s02",
+        "titles": {
+          "ar": "بَابُ حَدِّ الْقَذْفِ",
+          "tr": "Kazf Haddi Bâbı",
+          "uz": "Qazf haddi bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الْحُدُودِ",
+      "tr": "Kitâbü'l-Hudûd (Hadler)",
+      "uz": "Hadlar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k42",
+    "order": 42,
+    "questionCount": 16,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ السَّرِقَةِ",
+      "tr": "Kitâbü's-Sirka (Hırsızlık)",
+      "uz": "Öğirlik kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k43",
+    "order": 43,
+    "questionCount": 4,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْأَشْرِبَةِ",
+      "tr": "Kitâbü'l-Eşribe (İçecekler)",
+      "uz": "Içimliklar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k44",
+    "order": 44,
+    "questionCount": 17,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الصَّيْدِ وَالذَّبَائِحِ",
+      "tr": "Kitâbü's-Sayd ve'z-Zebâih (Av ve Kesimler)",
+      "uz": "Ov va söyiladigan hayvonlar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k45",
+    "order": 45,
+    "questionCount": 7,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْأُضْحِيَّةِ",
+      "tr": "Kitâbü'l-Udhiyye (Kurban)",
+      "uz": "Qurbonlik kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k46",
+    "order": 46,
+    "questionCount": 25,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْأَيْمَانِ",
+      "tr": "Kitâbü'l-Eymân (Yeminler)",
+      "uz": "Qasamlar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k47",
+    "order": 47,
+    "questionCount": 24,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الدَّعْوَى",
+      "tr": "Kitâbü'd-Da'vâ (Dava)",
+      "uz": "Daʼvo kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k48",
+    "order": 48,
+    "questionCount": 21,
+    "sections": [
+      {
+        "id": "quduri-k48-s01",
+        "titles": {
+          "ar": "بَابُ الرُّجُوعِ عَنِ الشَّهَادَةِ",
+          "tr": "Şahitlikten Dönme Bâbı",
+          "uz": "Guvohlikdan qaytiş bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الشَّهَادَاتِ",
+      "tr": "Kitâbü'ş-Şehâdât (Şahitlikler)",
+      "uz": "Guvohliklar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k49",
+    "order": 49,
+    "questionCount": 9,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ أَدَبِ الْقَاضِي",
+      "tr": "Kitâbü Edebi'l-Kâdî (Kadılık Âdabı)",
+      "uz": "Qozi odobi kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k50",
+    "order": 50,
+    "questionCount": 6,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْقِسْمَةِ",
+      "tr": "Kitâbü'l-Kısme (Taksim)",
+      "uz": "Taqsim kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k51",
+    "order": 51,
+    "questionCount": 8,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْإِكْرَاهِ",
+      "tr": "Kitâbü'l-İkrâh (Zorlama)",
+      "uz": "Ikroh (majburlaş) kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k52",
+    "order": 52,
+    "questionCount": 38,
+    "sections": [
+      {
+        "id": "quduri-k52-s01",
+        "titles": {
+          "ar": "إِحْيَاءُ الْمَوَاتِ",
+          "tr": "İhyâü'l-Mevât (Ölü Araziyi İhya)",
+          "uz": "Ölik yerlarni tiriltiriş"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ السِّيَرِ",
+      "tr": "Kitâbü's-Siyer (Siyer)",
+      "uz": "Siyar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k53",
+    "order": 53,
+    "questionCount": 4,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْبُغَاةِ",
+      "tr": "Kitâbü'l-Buğât (İsyancılar)",
+      "uz": "Bağiylar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k54",
+    "order": 54,
+    "questionCount": 15,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْحَظْرِ وَالْإِبَاحَةِ",
+      "tr": "Kitâbü'l-Hazr ve'l-İbâha (Yasak ve Mubahlar)",
+      "uz": "Man qilingan va muboh narsalar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k55",
+    "order": 55,
+    "questionCount": 28,
+    "sections": [],
+    "titles": {
+      "ar": "كِتَابُ الْوَصَايَا",
+      "tr": "Kitâbü'l-Vesâyâ (Vasiyetler)",
+      "uz": "Vasiyatlar kitobi"
+    },
+    "volume": 4
+  },
+  {
+    "id": "quduri-k56",
+    "order": 56,
+    "questionCount": 35,
+    "sections": [
+      {
+        "id": "quduri-k56-s01",
+        "titles": {
+          "ar": "بَابُ أَقْرَبِ الْعَصَبَاتِ",
+          "tr": "Asabelerin En Yakını Bâbı",
+          "uz": "Asabalarning eng yaqini bobi"
+        }
+      },
+      {
+        "id": "quduri-k56-s02",
+        "titles": {
+          "ar": "بَابُ الْحَجْبِ",
+          "tr": "Hacb Bâbı",
+          "uz": "Hajb (tösiş) bobi"
+        }
+      },
+      {
+        "id": "quduri-k56-s03",
+        "titles": {
+          "ar": "بَابُ الرَّدِّ",
+          "tr": "Redd Bâbı",
+          "uz": "Radd (qaytariş) bobi"
+        }
+      },
+      {
+        "id": "quduri-k56-s04",
+        "titles": {
+          "ar": "بَابُ ذَوِي الْأَرْحَامِ",
+          "tr": "Zevi'l-Erhâm Bâbı",
+          "uz": "Zavil-arhom bobi"
+        }
+      },
+      {
+        "id": "quduri-k56-s05",
+        "titles": {
+          "ar": "بَابُ حِسَابِ الْفَرَائِضِ",
+          "tr": "Ferâiz Hesabı Bâbı",
+          "uz": "Faroiz hisobi bobi"
+        }
+      }
+    ],
+    "titles": {
+      "ar": "كِتَابُ الْفَرَائِضِ",
+      "tr": "Kitâbü'l-Ferâiz (Miras)",
+      "uz": "Faroiz (meros) kitobi"
+    },
+    "volume": 4
+  }
+]
