@@ -84,6 +84,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           dark: { backgroundColor: '#111514', image: './assets/splash-icon.png' },
         },
       ],
+      // Crash reporting. Org and project come from SENTRY_ORG / SENTRY_PROJECT at build time;
+      // source maps upload only once SENTRY_AUTH_TOKEN is set as an EAS secret.
+      ['@sentry/react-native', { disableAutoUpload: !process.env.SENTRY_AUTH_TOKEN }],
     ],
   };
 };

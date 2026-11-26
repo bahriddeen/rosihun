@@ -20,5 +20,9 @@
     "uz": "Özbekça",
     "tr": "Türkçe",
     "ar": "العربية"
+  },
+  "debug": {
+    "sentryTest": "Sentry'ye test hatası gönder",
+    "sentrySent": "Test hatası gönderildi"
   }
 }

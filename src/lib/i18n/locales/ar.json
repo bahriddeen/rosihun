@@ -20,5 +20,9 @@
     "uz": "Özbekça",
     "tr": "Türkçe",
     "ar": "العربية"
+  },
+  "debug": {
+    "sentryTest": "إرسال خطأ تجريبي إلى Sentry",
+    "sentrySent": "تم إرسال الخطأ التجريبي"
   }
 }

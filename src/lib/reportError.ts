@@ -1,7 +1,12 @@
+import * as Sentry from '@sentry/react-native';
+
 /**
  * The one place errors are reported. Never swallow an error silently: call this instead.
- * Task 7 (Sentry) forwards these to Sentry; until then they go to the console.
+ * Sends the error to Sentry (a no-op when Sentry has no DSN) and logs it in development.
  */
 export function reportError(error: unknown, context?: string): void {
-  console.error(context ? `[${context}]` : '[error]', error);
+  if (__DEV__) {
+    console.error(context ? `[${context}]` : '[error]', error);
+  }
+  Sentry.captureException(error, context ? { tags: { context } } : undefined);
 }

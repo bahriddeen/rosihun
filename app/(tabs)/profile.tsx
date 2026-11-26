@@ -1,3 +1,5 @@
+import * as Sentry from '@sentry/react-native';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -6,6 +8,7 @@ import { PlaceholderScreen } from '@/components/PlaceholderScreen';
 import { LANGUAGES, type Language } from '@/lib/i18n/languages';
 import { switchLanguage } from '@/lib/i18n/switchLanguage';
 import { reportError } from '@/lib/reportError';
+import { isProductionBuild } from '@/lib/sentry';
 import { useSettings } from '@/stores/settings';
 import type { ThemePreference } from '@/theme/tokens';
 
@@ -24,6 +27,12 @@ export default function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const theme = useSettings((state) => state.theme);
   const setTheme = useSettings((state) => state.setTheme);
+  const [sentryTestSent, setSentryTestSent] = useState(false);
+
+  const sendSentryTest = () => {
+    Sentry.captureException(new Error('Rosihun: Sentry test error (Phase 0)'));
+    setSentryTestSent(true);
+  };
 
   const pickLanguage = (language: Language) => {
     switchLanguage(language).catch((error: unknown) => reportError(error, 'language'));
@@ -58,6 +67,19 @@ export default function ProfileScreen() {
           />
         ))}
       </View>
+
+      {/* Development and preview builds only: proves crash reporting reaches Sentry. */}
+      {isProductionBuild() ? null : (
+        <Pressable
+          onPress={sendSentryTest}
+          accessibilityRole="button"
+          className="mt-8 min-h-11 items-center justify-center rounded-lg border border-line px-3"
+        >
+          <AppText className="text-ink2">
+            {sentryTestSent ? t('debug.sentrySent') : t('debug.sentryTest')}
+          </AppText>
+        </Pressable>
+      )}
     </PlaceholderScreen>
   );
 }

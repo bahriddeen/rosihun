@@ -1,5 +1,6 @@
 import '../global.css';
 
+import * as Sentry from '@sentry/react-native';
 import { useFonts } from 'expo-font';
 import { Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -10,9 +11,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { bootstrap } from '@/lib/bootstrap';
 import { reportError } from '@/lib/reportError';
+import { initSentry } from '@/lib/sentry';
 import { fontAssets } from '@/theme/fonts';
 import { navigationThemeFor } from '@/theme/navigationTheme';
 import { themeVariables, type ColorScheme } from '@/theme/tokens';
+
+// Error reporting starts first, so problems during startup are captured too.
+initSentry();
 
 // Keep the splash screen up until the fonts are ready.
 SplashScreen.preventAutoHideAsync().catch((error: unknown) => reportError(error, 'splash'));
@@ -20,7 +25,7 @@ SplashScreen.preventAutoHideAsync().catch((error: unknown) => reportError(error,
 // Language, saved app theme and layout direction are set before the first render.
 bootstrap();
 
-export default function RootLayout() {
+function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
 
   // Follows the app-theme setting (System / Light / Dark), applied in bootstrap().
@@ -54,6 +59,9 @@ export default function RootLayout() {
     </ThemeProvider>
   );
 }
+
+// Sentry.wrap catches render errors and adds touch breadcrumbs.
+export default Sentry.wrap(RootLayout);
 
 const styles = StyleSheet.create({
   root: { flex: 1 },

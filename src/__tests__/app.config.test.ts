@@ -98,6 +98,24 @@ describe('app config shared settings', () => {
     });
   });
 
+  test('Sentry skips source-map upload until an auth token is configured', () => {
+    const findSentry = (config: ExpoConfig) =>
+      (config.plugins ?? []).find(
+        (plugin): plugin is [string, { disableAutoUpload?: boolean }] =>
+          Array.isArray(plugin) && plugin[0] === '@sentry/react-native',
+      );
+
+    delete process.env.SENTRY_AUTH_TOKEN;
+    expect(findSentry(configFor('production'))?.[1].disableAutoUpload).toBe(true);
+
+    process.env.SENTRY_AUTH_TOKEN = 'token-from-eas-secret';
+    try {
+      expect(findSentry(configFor('production'))?.[1].disableAutoUpload).toBe(false);
+    } finally {
+      delete process.env.SENTRY_AUTH_TOKEN;
+    }
+  });
+
   test('supports tablets, rotation and dark mode', () => {
     const config = configFor('production');
     expect(config.ios?.supportsTablet).toBe(true);
