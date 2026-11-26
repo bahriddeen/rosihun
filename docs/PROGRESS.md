@@ -69,6 +69,8 @@ Expected for now:
 
 ## Phase 1 — Content pipeline (started 26 Nov 2026, branch `phase-1-content`)
 
+**✅ Approved by the owner on 26 Nov 2026.**
+
 Task plan: `docs/plans/2026-11-26-phase-1-content.md`. One command, `npm run content:build`, turns the client's files into checked content, the app's database and proofreading pages.
 
 ### What exists now
