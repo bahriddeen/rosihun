@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { AppText } from './AppText';
 
 type PlaceholderScreenProps = {
   title: string;
@@ -12,7 +14,9 @@ export function PlaceholderScreen({ title, children }: PlaceholderScreenProps) {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <View className="flex-1 items-center justify-center bg-bg px-5">
-        <Text className="text-2xl font-semibold text-ink">{title}</Text>
+        <AppText weight="semibold" className="text-2xl text-ink">
+          {title}
+        </AppText>
         {children ? <View className="mt-6 self-stretch">{children}</View> : null}
       </View>
     </SafeAreaView>

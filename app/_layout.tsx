@@ -1,19 +1,28 @@
 import '../global.css';
 
+import { useFonts } from 'expo-font';
 import { Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useColorScheme, vars } from 'nativewind';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { bootstrap } from '@/lib/bootstrap';
+import { reportError } from '@/lib/reportError';
+import { fontAssets } from '@/theme/fonts';
 import { navigationThemeFor } from '@/theme/navigationTheme';
 import { themeVariables, type ColorScheme } from '@/theme/tokens';
+
+// Keep the splash screen up until the fonts are ready.
+SplashScreen.preventAutoHideAsync().catch((error: unknown) => reportError(error, 'splash'));
 
 // Language, saved app theme and layout direction are set before the first render.
 bootstrap();
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+
   // Follows the app-theme setting (System / Light / Dark), applied in bootstrap().
   const { colorScheme } = useColorScheme();
   const scheme: ColorScheme = colorScheme === 'dark' ? 'dark' : 'light';
@@ -21,6 +30,20 @@ export default function RootLayout() {
   // The CSS variables behind every colour class (`bg-surface`, `text-ink`, …) for the active scheme.
   const themeStyle = useMemo(() => vars(themeVariables(scheme)), [scheme]);
   const navigationTheme = useMemo(() => navigationThemeFor(scheme), [scheme]);
+
+  useEffect(() => {
+    if (fontError) {
+      // The app still works with system fonts; report and carry on.
+      reportError(fontError, 'fonts');
+    }
+    if (fontsLoaded || fontError) {
+      SplashScreen.hide();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
 
   return (
     <ThemeProvider value={navigationTheme}>

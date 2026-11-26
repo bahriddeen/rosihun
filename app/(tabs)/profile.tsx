@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
+import { AppText } from '@/components/AppText';
 import { PlaceholderScreen } from '@/components/PlaceholderScreen';
 import { LANGUAGES, type Language } from '@/lib/i18n/languages';
 import { switchLanguage } from '@/lib/i18n/switchLanguage';
@@ -30,7 +31,9 @@ export default function ProfileScreen() {
 
   return (
     <PlaceholderScreen title={t('tabs.profile')}>
-      <Text className="mb-2 text-sm font-semibold text-ink2">{t('settings.language')}</Text>
+      <AppText weight="semibold" className="mb-2 text-sm text-ink2">
+        {t('settings.language')}
+      </AppText>
       <View className="mb-6 flex-row gap-2" accessibilityRole="radiogroup">
         {LANGUAGES.map((language) => (
           <Choice
@@ -42,7 +45,9 @@ export default function ProfileScreen() {
         ))}
       </View>
 
-      <Text className="mb-2 text-sm font-semibold text-ink2">{t('settings.theme')}</Text>
+      <AppText weight="semibold" className="mb-2 text-sm text-ink2">
+        {t('settings.theme')}
+      </AppText>
       <View className="flex-row gap-2" accessibilityRole="radiogroup">
         {THEMES.map(({ value, labelKey }) => (
           <Choice
@@ -76,7 +81,12 @@ function Choice({
         selected ? 'border-primary bg-primary-tint' : 'border-line bg-surface'
       }`}
     >
-      <Text className={selected ? 'font-semibold text-primary' : 'text-ink'}>{label}</Text>
+      <AppText
+        weight={selected ? 'semibold' : 'regular'}
+        className={selected ? 'text-primary' : 'text-ink'}
+      >
+        {label}
+      </AppText>
     </Pressable>
   );
 }

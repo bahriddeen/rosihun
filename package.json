@@ -16,11 +16,18 @@
     "content:check": "node scripts/content-check.mjs"
   },
   "dependencies": {
+    "@expo-google-fonts/amiri": "^0.4.1",
+    "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
+    "@expo-google-fonts/inter": "^0.4.2",
+    "@expo-google-fonts/noto-naskh-arabic": "^0.4.5",
+    "@expo-google-fonts/noto-serif": "^0.4.2",
     "expo": "~58.0.26",
     "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
     "expo-linking": "~58.0.17",
     "expo-localization": "~58.0.5",
     "expo-router": "~58.0.32",
+    "expo-splash-screen": "~58.0.14",
     "expo-status-bar": "~58.0.5",
     "expo-updates": "~58.0.22",
     "i18next": "^27.2.9",

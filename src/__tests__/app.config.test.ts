@@ -86,6 +86,18 @@ describe('app config shared settings', () => {
     ]);
   });
 
+  test('splash screen uses the design background in light and dark mode', () => {
+    const plugins = configFor('production').plugins ?? [];
+    const splash = plugins.find(
+      (plugin): plugin is [string, Record<string, unknown>] =>
+        Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
+    );
+    expect(splash?.[1]).toMatchObject({
+      backgroundColor: '#FAF7F0',
+      dark: { backgroundColor: '#111514' },
+    });
+  });
+
   test('supports tablets, rotation and dark mode', () => {
     const config = configFor('production');
     expect(config.ios?.supportsTablet).toBe(true);
