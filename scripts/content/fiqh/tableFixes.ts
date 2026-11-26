@@ -40,8 +40,8 @@ export const TABLE_FIXES: readonly TableFix[] = [
     chapter: 'zakat',
     lang: 'ar',
     table: 3,
-    // The same words as the app's Arabic camel table header.
-    header: ['العدد', 'الواجب'],
+    // «العدد» as in the app's Arabic camel table; «الواجب إخراجه» chosen by the owner (26 Nov 2026).
+    header: ['العدد', 'الواجب إخراجه'],
     confirmed: 'the owner on 26 Nov 2026',
     why: 'the Arabic sheep table has no header row (Turkish: "Adet | Verilecek")',
   },

@@ -89,9 +89,9 @@ Task plan: `docs/plans/2026-11-26-phase-1-content.md`. One command, `npm run con
 
 ### Decided after the first proofreading (owner, 26 Nov 2026)
 
-- The five table header rows the build added (Zakat cows AR; Zakat sheep UZ + AR; Fasting excuse holders UZ + AR) are confirmed.
+- The five table header rows the build added (the Arabic sheep table's "due" column reads «الواجب إخراجه», the owner's wording) (Zakat cows AR; Zakat sheep UZ + AR; Fasting excuse holders UZ + AR) are confirmed.
 - The money is named söm in Uzbek, TL in Turkish and dirham in Arabic (replacing Q11); the amounts stay as written.
-- The 15 Quduri passages and 38 commentary excerpts that are not found in the book files are the teachers' own wording: the app will show a yellow "!" instead of "Read in book" (Phase 4).
+- The 15 Quduri passages and 38 commentary excerpts that are not found in the book files are the teachers' own wording and are all approved: the app will show a yellow "!" instead of "Read in book" (Phase 4).
 - Uzbek: *mash* (wiping) and its forms keep their spelling; the 15 words with ʼ after o or g stay as written.
 - New for Phase 4: a "Report a problem" button on every question screen that opens the phone's email app with the question's details (admin address to be confirmed).
 - Still open for Phase 2: 82 emoji are used in the fiqh chapters; a few recent ones (such as 🫏) show as boxes on older Android phones and get icons.

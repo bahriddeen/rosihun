@@ -27,7 +27,7 @@ const DECIDED = [
   'Money in the fiqh problems is named söm in Uzbek, TL in Turkish and dirham (درهم) in Arabic; the amounts stay as written.',
   'Uzbek words with ʼ after o or g (Arabic loanwords such as ijmoʼ) stay as they are.',
   'The Uzbek word mash (wiping, مسح) and its forms (Mash, Mashga) keep their spelling.',
-  'Passages that are not found in the book files are the teachers\' own wording: the app marks them with a yellow “!” instead of a “Read in book” link.',
+  'Passages that are not found in the book files are the teachers\' own wording, all approved by the owner: the app marks them with a yellow “!” instead of a “Read in book” link.',
 ];
 
 const dirOf = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
