@@ -91,13 +91,13 @@
 **Files:** Create `scripts/content/lib/ids.ts`, `src/content/schema/idsLock.ts`. Test `scripts/content/lib/__tests__/ids.test.ts`.
 
 **Interfaces — produces:**
-- `IdsLockSchema`: `{ version: 1, scopes: Record<scope, { next: number, entries: Record<id, { fp: string, sample: string, removed?: true }> }> }`. `fp` = first 16 hex of sha256 of `normalizeArabic`/lower-cased text; `sample` = first 60 characters of the cleaned text.
-- `assignIds(lock: IdsLock, scope: string, makeId: (n: number) => string, items: readonly string[]): { ids: string[]; report: IdReport }`, mutating `lock`. `IdReport = { scope, added: string[], changed: string[], removed: string[], unclear: { index: number, candidates: string[] }[] }`.
+- `IdsLockSchema`: `{ version: 1, scopes: Record<scope, { next: number, entries: Record<id, { fp: string, sample: string, end: string, removed?: true }> }> }`. `fp` = first 16 hex of sha256 of `normalizeArabic`/lower-cased text; `sample` = first 60 and `end` = last 40 characters of the cleaned text.
+- `assignIds(lock: IdsLock, scope: string, makeId: (n: number) => string, items: readonly string[]): { ids: string[]; report: IdReport }`, mutating `lock`. `IdReport = { scope, added: string[], changed: string[], removed: string[], unclear: { index: number, sample: string, candidates: string[] }[] }`. An unclear item gets `''`; each build step calls `finishIds` before writing output. `emptyLock()` gives a new lock.
 - `class UnclearIdsError extends Error` thrown by `finishIds(reports)` when any report has `unclear` entries; message lists scope, item index and sample.
 
 Matching, in this order:
 1. Exact `fp` match with an unused, non-removed entry → reuse (equal `fp`s are taken in lock order, so duplicates keep their order).
-2. For each remaining item, similarity (Dice coefficient over character bigrams of the normalized text) with every unused entry: best ≥ 0.80 and second best ≤ best − 0.10 → reuse and list in `changed` (update `fp`, `sample`); best ≥ 0.80 but not clear → `unclear`.
+2. For each remaining item, similarity with every unused entry = average of the Dice coefficients (character bigrams, normalized text) of its start vs `sample` and its end vs `end`: best ≥ 0.80 and second best ≤ best − 0.10 → reuse and list in `changed` (update `fp`, `sample`); best ≥ 0.80 but not clear → `unclear`.
 3. Otherwise a new ID `makeId(next++)` → `added`. Entries still unused at the end → `removed: true`, listed in `removed`.
 
 - [ ] **Step 1: Failing tests:** first run assigns `x-1..x-3`; re-run unchanged → same IDs, empty report; "insertion keeps neighbours' IDs" (insert at index 1 → old IDs kept, new item `x-4`); "typo fix keeps ID" (one letter changed → same ID, in `changed`); "duplicates keep order" (`['a','b','a']` twice → identical IDs); removed item → `removed: true` and entry still present; two near-equal candidates → `unclear` and `finishIds` throws `UnclearIdsError`.
