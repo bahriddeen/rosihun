@@ -66,3 +66,31 @@ Expected for now:
 
 - Metro: "expo-router contains an invalid package.json configuration" comes from Sentry's resolver wrapper. Bundles build fine.
 - `npm audit`: moderate advisories in Expo/React Native toolchain dependencies. They are transitive; not force-fixed, because that would break SDK version pinning.
+
+## Phase 1 — Content pipeline (started 26 Nov 2026, branch `phase-1-content`)
+
+Task plan: `docs/plans/2026-11-26-phase-1-content.md`. One command, `npm run content:build`, turns the client's files into checked content, the app's database and proofreading pages.
+
+### What exists now
+
+| Part | Result |
+|---|---|
+| Libraries | Build only: tsx, mammoth, exceljs, markdown-it + footnote. In the app: expo-sqlite, expo-file-system, zod. markdown-it-attrs was installed and then removed (it lost paragraph IDs) |
+| Books | Quduri: 56 kitabs, 2,375 paragraphs. al-Jawhara: 65 kitabs, 10,585 paragraphs. al-Lubab: 65 kitabs + introduction, 3,413 paragraphs, all 129 footnotes. 232 reading parts of at most 60,000 characters |
+| Questions | 1,171 (292 / 245 / 256 / 378), each in Uzbek, Turkish and Arabic. 56 topics (= the Quduri kitabs), 59 sections. "Read in book": 98.7% of passages linked to their Quduri paragraphs, 96.8% of commentary excerpts to al-Jawhara |
+| Fiqh | Zakat and Najasat from the spreadsheets (questions, problems, matching, sorting, true/false, flashcards). Fasting from its quiz app. 12 reference tables. The client's question engines are copied unchanged (your decision) and proven to make the same questions as the quiz pages (17 kinds × 3 languages × 100 seeds) |
+| Uzbek | All content in the new letters ö ğ ş ç (every changed word is listed for proofreading); web addresses and the tutuq belgisi ʼ are left alone |
+| Permanent IDs | Every paragraph, question and exercise has an ID that survives the client's edits (`content/ids.lock.json`, append-only) |
+| `content.db` | 22.7 MB (5.4 MB compressed): books, questions, fiqh, About pages and a full-text search index; byte-identical on every build |
+| In the app | Opens `content.db` from the cache folder under a versioned file name; typed, checked queries; an error screen with "Try again"; the splash screen waits for the content |
+| `content:check` | Schemas, IDs, lock file, links, counts, Uzbek letters, edits after the build, and a font for every character. Runs in CI |
+| Proofreading pages | `content/_review/index.html` (open with `npm run content:build`, then the file, or the "review-pages" preview) |
+| CI | Rebuilds the content from the client's files and fails if it differs from what is committed; builds `content.db` before bundling |
+
+### For the client (also listed on the proofreading pages)
+
+- Five table header rows were missing in Uzbek or Arabic and were filled in from the apps' own wording: please confirm them (Zakat cows AR; Zakat sheep UZ + AR; Fasting excuse holders UZ + AR).
+- 15 Quduri passages and 38 commentary excerpts in the question books are worded differently from the book files, so they have no "Read in book" link.
+- The Arabic Zakat money problems say «ليرة» where Turkish and Uzbek say "TL"; kept as written (Q11).
+- 82 emoji are used in the fiqh chapters; a few recent ones (such as 🫏) show as boxes on older Android phones and get icons in Phase 2.
+- 15 Uzbek words with ʼ after o or g (Arabic loanwords such as ijmoʼ) were left as written.
