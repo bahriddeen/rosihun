@@ -105,6 +105,14 @@ describe('app config shared settings', () => {
     });
   });
 
+  test('Sentry plugin knows the organization and project', () => {
+    const sentry = (configFor('production').plugins ?? []).find(
+      (plugin): plugin is [string, Record<string, unknown>] =>
+        Array.isArray(plugin) && plugin[0] === '@sentry/react-native',
+    );
+    expect(sentry?.[1]).toMatchObject({ organization: 'neco-uz', project: 'rosihun' });
+  });
+
   test('Sentry skips source-map upload until an auth token is configured', () => {
     const findSentry = (config: ExpoConfig) =>
       (config.plugins ?? []).find(
