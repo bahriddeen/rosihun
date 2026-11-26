@@ -1,0 +1,1010 @@
+[
+  {
+    "back": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "front": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "id": "zakat-flashcard-001",
+    "number": 1,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "من لا شيء له",
+      "tr": "Hiçbir şeyi olmayan",
+      "uz": "Heç narsasi yöq kişi"
+    },
+    "explanation": {
+      "ar": "المسكين من لا شيء له.",
+      "tr": "Miskîn hiçbir şeyi olmayandır.",
+      "uz": "Miskin – heç narsasi yöq kişi."
+    },
+    "front": {
+      "ar": "من هو المسكين؟",
+      "tr": "المسكين (miskîn) kimdir?",
+      "uz": "المسكين (miskin) kim?"
+    },
+    "id": "zakat-flashcard-002",
+    "number": 2,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "ساقط؛ كان في أول الإسلام ثم سقط",
+      "tr": "Sâkıttır; ilk dönemde caizdi, sonra kaldırıldı",
+      "uz": "Soqit bölgan; dastlab joiz edi, keyin bekor qilindi"
+    },
+    "explanation": {
+      "ar": "كان سهم المؤلفة قلوبهم في أول الإسلام ثم سقط.",
+      "tr": "Müellefe-i kulûba zekât İslâm'ın ilk dönemlerinde verilmiş, sonra bu sınıf sâkıt olmuştur.",
+      "uz": "Muallafatul qulubga zakot Islomning ilk davrida berilgan, keyin bu toifa soqit bölgan."
+    },
+    "front": {
+      "ar": "ما حكم سهم المؤلفة قلوبهم اليوم؟",
+      "tr": "المؤلفة قلوبهم (müellefe-i kulûb) sınıfının bugünkü hükmü nedir?",
+      "uz": "المؤلفة قلوبهم (muallafatul qulub) toifasining bugungi hukmi qanday?"
+    },
+    "id": "zakat-flashcard-003",
+    "number": 3,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "يعطيه الإمام بقدر عمله",
+      "tr": "İmam, yaptığı iş kadarını verir",
+      "uz": "Imom unga qilgan işi miqdorida beradi"
+    },
+    "explanation": {
+      "ar": "العامل الذي يجمع أموال الزكاة ويحسبها يعطيه الإمام بقدر عمله.",
+      "tr": "Zekâtı toplamak ve hesaplamakla görevli kimseye imam, yaptığı iş kadar verir.",
+      "uz": "Zakotni yiğiş va hisoblaşga mas’ul kişiga imom qilgan işi miqdorida beradi."
+    },
+    "front": {
+      "ar": "كم يُعطى العامل على الزكاة؟",
+      "tr": "العامل عليها (zekât memuru) kendisine ne kadar verilir?",
+      "uz": "العامل عليها (zakot yiğuvçi omil)ga qança beriladi?"
+    },
+    "id": "zakat-flashcard-004",
+    "number": 4,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "إعانة المكاتبين في فكّ رقابهم",
+      "tr": "Mükâteb kölelerin hürriyetlerini kazanmalarına yardım",
+      "uz": "Mukotab qullarga ozodlikka erişişlarida yordam"
+    },
+    "explanation": {
+      "ar": "المقصود إعانة المكاتبين في فك رقابهم، أما شراء رقبة تُعتق فمن المصارف غير الجائزة.",
+      "tr": "Fi'r-rikâb, mükâteb kölelere hürriyetlerini kazanmaları için yardımdır. Azat etmek için köle satın almak ise caiz olmayan masraflardandır.",
+      "uz": "Fir-riqob – mukotab qullarga ozodlikka erişişlari uçun yordam. Ozod qiliş uçun qul sotib oliş esa joiz bölmagan sarflardandir."
+    },
+    "front": {
+      "ar": "ما المقصود بـ«في الرقاب»؟",
+      "tr": "في الرقاب ile kastedilen nedir?",
+      "uz": "في الرقاب (fir-riqob) deganda nima nazarda tutiladi?"
+    },
+    "id": "zakat-flashcard-005",
+    "number": 5,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "من لزمه دين ولا يقدر على أدائه",
+      "tr": "Üzerine borç yüklenmiş ve ödemeye imkânı olmayan",
+      "uz": "Zimmasiga qarz tuşgan va tölaşga imkoni yöq kişi"
+    },
+    "explanation": {
+      "ar": "الغارم من لزمه دين.",
+      "tr": "Gârim, borçlu olup borcunu ödeme imkânı olmayan kimsedir.",
+      "uz": "Ğorim – qarzdor bölib, qarzini tölaşga imkoni yöq kişi."
+    },
+    "front": {
+      "ar": "من هو الغارم؟",
+      "tr": "الغارم (gârim) kimdir?",
+      "uz": "الغارم (ğorim) kim?"
+    },
+    "id": "zakat-flashcard-006",
+    "number": 6,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "منقطع الغزاة (الذين عجزوا عن الجهاد لفقرهم)",
+      "tr": "Fakirlik sebebiyle cihattan geri kalan gaziler (munkatıu'l-guzât)",
+      "uz": "Faqirligi sababli jihoddan qolgan ğozilar"
+    },
+    "explanation": {
+      "ar": "المراد عندهما منقطع الغزاة.",
+      "tr": "Ebû Yûsuf ve Muhammed'e göre fî sebîlillâh, fakirliği yüzünden cihattan geri kalmış gazilerdir.",
+      "uz": "Abu Yusuf va Imom Muhammadga köra fi sabilillah – faqirligi tufayli jihoddan qolgan ğozilar."
+    },
+    "front": {
+      "ar": "من المراد بـ«في سبيل الله» عند أبي يوسف ومحمد؟",
+      "tr": "İmameyn'e göre في سبيل الله kimdir?",
+      "uz": "Imomaynga köra في سبيل الله kim?"
+    },
+    "id": "zakat-flashcard-007",
+    "number": 7,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "من له مال في وطنه ولا شيء له في موضعه",
+      "tr": "Memleketinde malı olup bulunduğu yerde hiçbir şeyi olmayan",
+      "uz": "Öz yurtida moli bor, ammo turgan joyida heç narsasi yöq kişi"
+    },
+    "explanation": {
+      "ar": "ابن السبيل من له مال في وطنه ولا شيء معه في الموضع الذي هو فيه.",
+      "tr": "İbnü's-sebîl; kendi memleketinde malı olan, fakat soyulma vb. sebeplerle bulunduğu yerde bir şeyi olmayan kimsedir.",
+      "uz": "Ibn sabil – öz yurtida moli bor, lekin talonçilik va hokazo sabablar bilan turgan joyida heç narsasi qolmagan kişi."
+    },
+    "front": {
+      "ar": "من هو ابن السبيل؟",
+      "tr": "ابن السبيل kimdir?",
+      "uz": "ابن السبيل (ibn sabil) kim?"
+    },
+    "id": "zakat-flashcard-008",
+    "number": 8,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "نعم، يجوز الاقتصار على صنف واحد",
+      "tr": "Evet, tek sınıfa vermek caizdir",
+      "uz": "Ha, bitta toifaga beriş joiz"
+    },
+    "explanation": {
+      "ar": "يجوز الدفع إلى كل الأصناف، ويجوز الاقتصار على صنف واحد.",
+      "tr": "Zekâtı sayılan bütün sınıflara vermek caiz olduğu gibi, bir sınıfla yetinmek de caizdir.",
+      "uz": "Zakotni sanalgan barça toifalarga beriş joiz bölgani kabi, bitta toifa bilan çeklaniş ham joiz."
+    },
+    "front": {
+      "ar": "هل يجوز الاقتصار على صنف واحد من الأصناف؟",
+      "tr": "Zekâtı yalnızca bir sınıfa (mesela sadece fakirlere) vermek caiz midir?",
+      "uz": "Zakotni faqat bitta toifaga (masalan, faqat faqirlarga) beriş joizmi?"
+    },
+    "id": "zakat-flashcard-009",
+    "number": 9,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا يجوز",
+      "tr": "Caiz değildir",
+      "uz": "Joiz emas"
+    },
+    "explanation": {
+      "ar": "لا يجوز الدفع إلى كافر ولو كان ذميًّا.",
+      "tr": "Zimmî bile olsa kâfire zekât verilmez.",
+      "uz": "Zimmiy bölsa ham kofirga zakot berilmaydi."
+    },
+    "front": {
+      "ar": "هل يجوز دفع الزكاة إلى فقير ذمّي؟",
+      "tr": "Zimmî (gayrimüslim vatandaş) bir fakire zekât vermek caiz midir?",
+      "uz": "Zimmiy (ğayrimusl fuqaro) faqirga zakot beriş joizmi?"
+    },
+    "id": "zakat-flashcard-010",
+    "number": 10,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "بناء مسجد",
+      "tr": "Mescid inşası",
+      "uz": "Masjid quriş"
+    },
+    "explanation": {
+      "ar": "بناء المسجد وتكفين الميت وشراء رقبة تُعتق مصارف غير جائزة.",
+      "tr": "Mescid inşası, ölünün kefenlenmesi ve azat için köle satın alınması caiz olmayan sarf yerleridir.",
+      "uz": "Masjid quriş, mayyitni kafanlaş va ozod qiliş uçun qul sotib oliş joiz bölmagan sarf joylaridir."
+    },
+    "front": {
+      "ar": "أيٌّ مما يأتي من المصارف غير الجائزة؟",
+      "tr": "Aşağıdakilerden hangisi zekâtın caiz olmayan sarf yerlerindendir?",
+      "uz": "Quyidagilardan qaysi biri zakotning joiz bölmagan sarf joylaridan?"
+    },
+    "id": "zakat-flashcard-011",
+    "number": 11,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا تُدفع (الأصول)",
+      "tr": "Verilmez (usûl)",
+      "uz": "Berilmaydi (usul)"
+    },
+    "explanation": {
+      "ar": "لا يجوز الدفع إلى الأصول: الأب والجد وإن علا.",
+      "tr": "Usûle (baba, dede ve yukarısı) zekât verilmez.",
+      "uz": "Usulga (ota, bobo va undan yuqori) zakot berilmaydi."
+    },
+    "front": {
+      "ar": "هل تُدفع الزكاة إلى الأب أو الجد الفقير؟",
+      "tr": "Fakir olan babaya veya dedeye zekât verilir mi?",
+      "uz": "Faqir ota yoki bobosiga zakot beriladimi?"
+    },
+    "id": "zakat-flashcard-012",
+    "number": 12,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا تُدفع (الفروع)",
+      "tr": "Verilmez (fürû)",
+      "uz": "Berilmaydi (furu’)"
+    },
+    "explanation": {
+      "ar": "لا يجوز الدفع إلى الفروع: الولد وولد الولد وإن سفل.",
+      "tr": "Fürûa (çocuk, torun ve aşağısı) zekât verilmez.",
+      "uz": "Furu’ga (farzand, nevara va undan quyi) zakot berilmaydi."
+    },
+    "front": {
+      "ar": "هل تُدفع الزكاة إلى الولد أو ولد الولد الفقير؟",
+      "tr": "Fakir olan oğula veya toruna zekât verilir mi?",
+      "uz": "Faqir öğil yoki nevaraga zakot beriladimi?"
+    },
+    "id": "zakat-flashcard-013",
+    "number": 13,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا تدفع عند أبي حنيفة، وتدفع عند الصاحبين",
+      "tr": "Ebû Hanîfe'ye göre veremez; İmameyn'e göre verebilir",
+      "uz": "Abu Hanifaga köra bera olmaydi; Imomaynga köra bera oladi"
+    },
+    "explanation": {
+      "ar": "لا تدفع المرأة إلى زوجها عند أبي حنيفة، وتدفع إليه عند أبي يوسف ومحمد. والزوج لا يدفع إلى زوجته.",
+      "tr": "Ebû Hanîfe'ye göre kadın zekâtını kocasına veremez; Ebû Yûsuf ve Muhammed'e göre verebilir. Koca ise hanımına zekât veremez.",
+      "uz": "Abu Hanifaga köra ayol zakotini eriga bera olmaydi; Abu Yusuf va Imom Muhammadga köra bera oladi. Er esa xotiniga zakot bera olmaydi."
+    },
+    "front": {
+      "ar": "هل تدفع المرأة زكاتها إلى زوجها الفقير؟",
+      "tr": "Kadın, fakir olan kocasına zekâtını verebilir mi?",
+      "uz": "Ayol zakotini faqir eriga bera oladimi?"
+    },
+    "id": "zakat-flashcard-014",
+    "number": 14,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "explanation": {
+      "ar": "لا يجوز الدفع إلى مملوك غني ولا إلى ولد غني صغير.",
+      "tr": "Zenginin küçük çocuğu ve zenginin kölesi, zengin hükmündedir; zekât verilmez.",
+      "uz": "Boyning yoş bolasi va boyning quli boy hukmida; zakot berilmaydi."
+    },
+    "front": {
+      "ar": "هل تُدفع الزكاة إلى ولد الغني الصغير؟",
+      "tr": "Zengin bir kimsenin küçük çocuğuna zekât verilir mi?",
+      "uz": "Boy kişining yoş bolasiga zakot beriladimi?"
+    },
+    "id": "zakat-flashcard-015",
+    "number": 15,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "آل علي وآل عباس وآل جعفر وآل عقيل وآل الحارث بن عبد المطلب ومواليهم",
+      "tr": "Âl-i Ali, Âl-i Abbas, Âl-i Ca'fer, Âl-i Akîl, Âl-i Hâris b. Abdülmuttalib ve azatlıları",
+      "uz": "Ali, Abbos, Ja’far, Aqil, Horis ibn Abdulmuttalib oilalari va ularning ozod qilinganlari"
+    },
+    "explanation": {
+      "ar": "لا تُدفع الزكاة إلى بني هاشم ولا إلى مواليهم.",
+      "tr": "Bunlara ve azatlılarına (mevâlî) zekât verilmez.",
+      "uz": "Ularga va ularning mavlolariga zakot berilmaydi."
+    },
+    "front": {
+      "ar": "من هم بنو هاشم الذين لا تُدفع إليهم الزكاة؟",
+      "tr": "Hâşimoğullarından olup zekât verilmeyenler hangileridir?",
+      "uz": "Hoşimiylardan kimlarga zakot berilmaydi?"
+    },
+    "id": "zakat-flashcard-016",
+    "number": 16,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا إعادة عليه",
+      "tr": "Zekâtı yeniden vermesi gerekmez",
+      "uz": "Zakotni qayta beriş lozim emas"
+    },
+    "explanation": {
+      "ar": "لا إعادة عند أبي حنيفة ومحمد، وتجب الإعادة عند أبي يوسف.",
+      "tr": "Ebû Hanîfe ve Muhammed'e göre içtihatta hata hâlinde iade gerekmez; Ebû Yûsuf'a göre ise tekrar vermesi gerekir.",
+      "uz": "Abu Hanifa va Imom Muhammadga köra ijtihoddagi xatoda qayta beriş lozim emas; Abu Yusufga köra esa qayta beradi."
+    },
+    "front": {
+      "ar": "إذا تحرّى فدفع ثم بان المدفوع إليه غنيًّا أو هاشميًّا أو كافرًا، فما الحكم عند أبي حنيفة ومحمد؟",
+      "tr": "Araştırıp zekât verdiği kişinin sonradan zengin, Hâşimî veya kâfir çıktığı anlaşılırsa Ebû Hanîfe ve Muhammed'e göre hüküm nedir?",
+      "uz": "Tekşirib zakot bergan kişisi keyin boy, hoşimiy yoki kofir ekani ma’lum bölsa, Abu Hanifa va Imom Muhammadga köra hukm qanday?"
+    },
+    "id": "zakat-flashcard-017",
+    "number": 17,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "تجب الإعادة",
+      "tr": "Zekât yeniden verilir",
+      "uz": "Zakot qayta beriladi"
+    },
+    "explanation": {
+      "ar": "الخطأ في الاجتهاد عند أبي يوسف تجب فيه الإعادة.",
+      "tr": "Ebû Yûsuf'a göre içtihatta hata hâlinde zekâtın yeniden verilmesi gerekir.",
+      "uz": "Abu Yusufga köra ijtihoddagi xatoda zakotni qayta beriş lozim."
+    },
+    "front": {
+      "ar": "ما الحكم عند أبي يوسف إذا بان المدفوع إليه غنيًّا؟",
+      "tr": "Ebû Yûsuf'a göre, zekât verilen kişinin sonradan zengin çıkması hâlinde ne yapılır?",
+      "uz": "Abu Yusufga köra zakot berilgan kişi keyin boy ekani ma’lum bölsa nima qilinadi?"
+    },
+    "id": "zakat-flashcard-018",
+    "number": 18,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا يجوز باتفاق",
+      "tr": "İttifakla caiz olmaz",
+      "uz": "Ittifoq bilan joiz emas"
+    },
+    "explanation": {
+      "ar": "لا يجوز باتفاق الجميع إن بان المدفوع إليه مكاتبه أو مملوكه.",
+      "tr": "Kendi mükâtebi veya kölesine verilen zekât ittifakla geçerli değildir.",
+      "uz": "Öz mukotabi yoki quliga berilgan zakot ittifoq bilan ötmaydi."
+    },
+    "front": {
+      "ar": "إذا بان المدفوع إليه مكاتَبه أو مملوكه؟",
+      "tr": "Verilen kişinin kendi mükâtebi veya kölesi olduğu ortaya çıkarsa?",
+      "uz": "Zakot berilgan kişi özining mukotabi yoki quli ekani ma’lum bölsa-çi?"
+    },
+    "id": "zakat-flashcard-019",
+    "number": 19,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "نعم، يجوز",
+      "tr": "Evet, verilebilir",
+      "uz": "Ha, mumkin"
+    },
+    "explanation": {
+      "ar": "يجوز الدفع لمن يملك أقل من النصاب ولو كان صحيحًا مكتسبًا.",
+      "tr": "Nisaptan azına sahip olana, sağlıklı ve kazanç sahibi olsa bile zekât vermek caizdir.",
+      "uz": "Nisobdan kam molga ega kişiga, soğlom va kasbkor bölsa ham, zakot beriş joiz."
+    },
+    "front": {
+      "ar": "هل يجوز الدفع إلى من يملك أقل من النصاب وهو صحيح مكتسب؟",
+      "tr": "Nisaptan az malı olan, sağlıklı ve kazanabilen birine zekât verilebilir mi?",
+      "uz": "Nisobdan kam moli bor, soğlom va kasb qila oladigan kişiga zakot beriş mumkinmi?"
+    },
+    "id": "zakat-flashcard-020",
+    "number": 20,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "يُكره، إلا إلى القرابة أو إلى قوم هم أحوج",
+      "tr": "Mekruhtur; akrabaya veya daha muhtaç bir topluluğa nakil müstesnadır",
+      "uz": "Makruh; qarindoşlarga yoki muhtojroq qavmga köçiriş mustasno"
+    },
+    "explanation": {
+      "ar": "يُكره نقلها لأن الأصل تفرق صدقة كل قوم فيهم، ويجوز نقلها إلى القرابة أو إلى قوم هم أحوج.",
+      "tr": "Asıl olan her toplumun sadakasının kendi içinde dağıtılmasıdır; ancak akrabaya veya daha muhtaç olanlara nakletmek caizdir.",
+      "uz": "Asl qoida – har qavmning sadaqasi öz içida taqsimlanadi; lekin qarindoşlarga yoki muhtojroqlarga köçiriş joiz."
+    },
+    "front": {
+      "ar": "ما حكم نقل الزكاة من بلد إلى بلد؟",
+      "tr": "Zekâtı başka bir beldeye nakletmenin hükmü nedir?",
+      "uz": "Zakotni boşqa şaharga köçirişning hukmi qanday?"
+    },
+    "id": "zakat-flashcard-021",
+    "number": 21,
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "back": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "front": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "id": "zakat-flashcard-022",
+    "number": 22,
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا فرق، هما سواء",
+      "tr": "Fark yoktur, ikisi aynıdır",
+      "uz": "Farq yöq, ikkalasi bir xil"
+    },
+    "explanation": {
+      "ar": "البخت والعراب سواء، لا فرق بين أنواع الإبل.",
+      "tr": "Deve cinsleri arasında zekât bakımından fark yoktur.",
+      "uz": "Tuya turlari orasida zakot jihatidan farq yöq."
+    },
+    "front": {
+      "ar": "هل يُفرَّق بين البُخت والعِراب في الزكاة؟",
+      "tr": "Buht ve irâb develeri arasında zekât bakımından fark var mıdır?",
+      "uz": "Buxt va irob tuyalari orasida zakot jihatidan farq bormi?"
+    },
+    "id": "zakat-flashcard-023",
+    "number": 23,
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "back": {
+      "ar": "ناقة طعنت في الثالثة (أتمّت سنتين)",
+      "tr": "2 yaşını doldurmuş dişi deve",
+      "uz": "2 yoşga tölgan urğoçi tuya"
+    },
+    "explanation": {
+      "ar": "بنت مخاض ما أتمّت سنة، وبنت لبون سنتين، والحقة ثلاثًا، والجذعة أربعًا.",
+      "tr": "Bint-i Mahâd 1, Bint-i Lebûn 2, Hıkka 3, Ceza‘a 4 yaşını doldurmuş devedir.",
+      "uz": "Bint maxoz 1, Bint labun 2, Hiqqa 3, Jaza’a 4 yoşga tölgan tuya."
+    },
+    "front": {
+      "ar": "ما بنت لبون؟",
+      "tr": "بنت لبون (Bint-i Lebûn) ne demektir?",
+      "uz": "بنت لبون (Bint labun) nima?"
+    },
+    "id": "zakat-flashcard-024",
+    "number": 24,
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "back": {
+      "ar": "من ٦١ إلى ٧٥",
+      "tr": "61–75 deveye",
+      "uz": "61–75 ta tuyaga"
+    },
+    "explanation": {
+      "ar": "في إحدى وستين إلى خمس وسبعين جذعة.",
+      "tr": "61–75 deveye 4 yaşını doldurmuş bir Ceza‘a verilir.",
+      "uz": "61–75 ta tuyaga 4 yoşga tölgan bitta Jaza’a beriladi."
+    },
+    "front": {
+      "ar": "في كم من الإبل تجب الجذعة؟",
+      "tr": "جذعة (Ceza‘a) kaç deveye verilir?",
+      "uz": "جذعة (Jaza’a) neçta tuyaga beriladi?"
+    },
+    "id": "zakat-flashcard-025",
+    "number": 25,
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "back": {
+      "ar": "نعم، سواء",
+      "tr": "Evet, aynıdır",
+      "uz": "Ha, bir xil"
+    },
+    "explanation": {
+      "ar": "الجواميس والبقر سواء في الحكم.",
+      "tr": "Câmûs (manda) ile bakar (inek) aynı hükümdedir.",
+      "uz": "Qötos va sigir bir hukmda."
+    },
+    "front": {
+      "ar": "هل الجواميس والبقر سواء في حكم الزكاة؟",
+      "tr": "Manda ile inek zekât bakımından aynı hükümde midir?",
+      "uz": "Qötos (buyvol) bilan sigir zakot jihatidan bir hukmdami?"
+    },
+    "id": "zakat-flashcard-026",
+    "number": 26,
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "back": {
+      "ar": "التبيع ما له سنة، والمسنة ما لها سنتان",
+      "tr": "Tebî‘ 1 yaşlı, Müsinne 2 yaşlı sığırdır",
+      "uz": "Tabi’ – 1 yoşli, Musinna – 2 yoşli qoramol"
+    },
+    "explanation": {
+      "ar": "في ثلاثين تبيع أو تبيعة، وفي أربعين مسنة أو مسن.",
+      "tr": "30 ineğe 1 yaşlı Tebî‘ (veya Tebîa), 40 ineğe 2 yaşlı Müsinne (veya Müsin) verilir.",
+      "uz": "30 ta sigirga 1 yoşli Tabi’ (yoki Tabi’a), 40 ta sigirga 2 yoşli Musinna (yoki Musin) beriladi."
+    },
+    "front": {
+      "ar": "ما التبيع وما المسنة؟",
+      "tr": "تبيع ve مسنة nedir?",
+      "uz": "تبيع va مسنة nima?"
+    },
+    "id": "zakat-flashcard-027",
+    "number": 27,
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "back": {
+      "ar": "نعم، سواء في الحكم",
+      "tr": "Evet, aynı hükümdedir",
+      "uz": "Ha, bir hukmda"
+    },
+    "explanation": {
+      "ar": "الضأن والمعز سواء في الحكم.",
+      "tr": "Da'n (koyun) ve ma'z (keçi) hüküm bakımından eşittir.",
+      "uz": "Qöy (za’n) va eçki (ma’z) hukmda teng."
+    },
+    "front": {
+      "ar": "هل الضأن والمعز سواء في الزكاة؟",
+      "tr": "Koyun ile keçi (da'n ve ma'z) zekât bakımından aynı mıdır?",
+      "uz": "Qöy va eçki zakot jihatidan bir xilmi?"
+    },
+    "id": "zakat-flashcard-028",
+    "number": 28,
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "back": {
+      "ar": "الحطب والقصب والحشيش",
+      "tr": "Odun, kamış ve ot",
+      "uz": "Ötin, qamiş va öt"
+    },
+    "explanation": {
+      "ar": "عند أبي حنيفة في قليل ما أخرجته الأرض وكثيره العشر إلا الحطب والقصب والحشيش.",
+      "tr": "Ebû Hanîfe'ye göre topraktan çıkan her üründe az-çok öşür vardır; ancak odun, kamış ve ot hariçtir.",
+      "uz": "Abu Hanifaga köra yerdan çiqqan har bir mahsulotda ozmi-köpmi uşr bor; faqat ötin, qamiş va öt mustasno."
+    },
+    "front": {
+      "ar": "ما الذي يُستثنى من وجوب العشر عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre topraktan çıkan ürünlerden hangileri öşürden müstesnadır?",
+      "uz": "Abu Hanifaga köra yerdan çiqadigan mahsulotlardan qaysilari uşrdan mustasno?"
+    },
+    "id": "zakat-flashcard-029",
+    "number": 29,
+    "topic": {
+      "ar": "الزروع والعسل",
+      "tr": "Ekin / Bal",
+      "uz": "Ekin / Asal"
+    }
+  },
+  {
+    "back": {
+      "ar": "ستون صاعًا",
+      "tr": "60 sa'",
+      "uz": "60 sö"
+    },
+    "explanation": {
+      "ar": "الوسق ستون صاعًا بصاع النبي ﷺ، والنصاب خمسة أوسق.",
+      "tr": "1 vesk = Hz. Peygamber'in sa'ı ile 60 sa'dır; nisap 5 vesktir.",
+      "uz": "1 vasq = Payğambar ﷺ söi bilan 60 sö; nisob 5 vasq."
+    },
+    "front": {
+      "ar": "كم صاعًا في الوسق؟",
+      "tr": "1 vesk kaç sa'dır?",
+      "uz": "1 vasq neça sö?"
+    },
+    "id": "zakat-flashcard-030",
+    "number": 30,
+    "topic": {
+      "ar": "الزروع والعسل",
+      "tr": "Ekin / Bal",
+      "uz": "Ekin / Asal"
+    }
+  },
+  {
+    "back": {
+      "ar": "خمسة أمناء (≈ ٤٫٠٨ كغ)",
+      "tr": "5 menn (≈ 4,08 kg)",
+      "uz": "5 mann (≈ 4,08 kg)"
+    },
+    "explanation": {
+      "ar": "عند محمد يُعتبر خمسة أمثال أعلى ما يُقدَّر به: الزعفران خمسة أمناء (المنّ رطلان) ≈ ٤٫٠٨ كغ، والقطن خمسة أحمال.",
+      "tr": "Muhammed'e göre ürün normalde neyle ölçülüyorsa onun 5 misli esas alınır: safran 5 menn (1 menn = 2 rıtl) ≈ 4,08 kg; pamuk 5 yük.",
+      "uz": "Imom Muhammadga köra mahsulot odatda nima bilan ölçansa, öşaning 5 baravari olinadi: za’faron 5 mann (1 mann = 2 ratl) ≈ 4,08 kg; paxta 5 yuk."
+    },
+    "front": {
+      "ar": "ما نصاب الزعفران عند محمد؟",
+      "tr": "İmam Muhammed'e göre safranın nisabı nedir?",
+      "uz": "Imom Muhammadga köra za’faron nisobi qança?"
+    },
+    "id": "zakat-flashcard-031",
+    "number": 31,
+    "topic": {
+      "ar": "الزروع والعسل",
+      "tr": "Ekin / Bal",
+      "uz": "Ekin / Asal"
+    }
+  },
+  {
+    "back": {
+      "ar": "خمسة أحمال",
+      "tr": "5 yük (hıml)",
+      "uz": "5 yuk (himl)"
+    },
+    "explanation": {
+      "ar": "القطن يُقدَّر بالحمل، فنصابه خمسة أحمال.",
+      "tr": "Pamuk normalde yük ile ölçüldüğü için nisabı 5 yüktür.",
+      "uz": "Paxta odatda yuk bilan ölçangani uçun nisobi 5 yuk."
+    },
+    "front": {
+      "ar": "ما نصاب القطن عند محمد؟",
+      "tr": "İmam Muhammed'e göre pamukun nisabı nedir?",
+      "uz": "Imom Muhammadga köra paxta nisobi qança?"
+    },
+    "id": "zakat-flashcard-032",
+    "number": 32,
+    "topic": {
+      "ar": "الزروع والعسل",
+      "tr": "Ekin / Bal",
+      "uz": "Ekin / Asal"
+    }
+  },
+  {
+    "back": {
+      "ar": "إذا بلغت قيمته قيمة خمسة أوسق من أدنى ما يُوسق",
+      "tr": "Değeri, vesk ile ölçülen en düşük değerli ürünün 5 vesk değerine ulaşırsa",
+      "uz": "Qiymati vasq bilan ölçanadigan eng arzon mahsulotning 5 vasq qiymatiga yetsa"
+    },
+    "explanation": {
+      "ar": "أبو يوسف يعتبر القيمة، ومحمد يعتبر خمسة أمثال أعلى ما يُقدَّر به.",
+      "tr": "Ebû Yûsuf değeri esas alır; Muhammed ise ürünün kendi ölçü biriminin 5 mislini.",
+      "uz": "Abu Yusuf qiymatni asos qiladi; Imom Muhammad esa mahsulotning öz ölçov birligining 5 baravarini."
+    },
+    "front": {
+      "ar": "متى يجب العشر عند أبي يوسف فيما لا يُوسق (كالقطن والزعفران)؟",
+      "tr": "Ebû Yûsuf'a göre vesk ile ölçülmeyen ürünlerde (pamuk, safran) zekât ne zaman gerekir?",
+      "uz": "Abu Yusufga köra vasq bilan ölçanmaydigan mahsulotlarda (paxta, za’faron) zakot qaçon lozim?"
+    },
+    "id": "zakat-flashcard-033",
+    "number": 33,
+    "topic": {
+      "ar": "الزروع والعسل",
+      "tr": "Ekin / Bal",
+      "uz": "Ekin / Asal"
+    }
+  },
+  {
+    "back": {
+      "ar": "عشرة أزقاق",
+      "tr": "10 tulum (عشرة أزقاق)",
+      "uz": "10 meşkob (عشرة أزقاق)"
+    },
+    "explanation": {
+      "ar": "أبو حنيفة: قليله وكثيره سواء؛ أبو يوسف: عشرة أزقاق؛ محمد: خمسة أفراق.",
+      "tr": "Ebû Hanîfe: az-çok fark etmez; Ebû Yûsuf: 10 tulum; Muhammed: 5 fark (≈ 73,44 kg).",
+      "uz": "Abu Hanifa: ozmi-köpmi farqi yöq; Abu Yusuf: 10 meşkob; Imom Muhammad: 5 farq (≈ 73,44 kg)."
+    },
+    "front": {
+      "ar": "ما نصاب العسل عند أبي يوسف؟",
+      "tr": "Ebû Yûsuf'a göre baldaki nisap nedir?",
+      "uz": "Abu Yusufga köra asal nisobi qança?"
+    },
+    "id": "zakat-flashcard-034",
+    "number": 34,
+    "topic": {
+      "ar": "الزروع والعسل",
+      "tr": "Ekin / Bal",
+      "uz": "Ekin / Asal"
+    }
+  },
+  {
+    "back": {
+      "ar": "≈ ٦٥٠ كغ (الصاع ٢٫١٧ كغ)",
+      "tr": "≈ 650 kg (1 sa' = 2,17 kg)",
+      "uz": "≈ 650 kg (1 sö = 2,17 kg)"
+    },
+    "explanation": {
+      "ar": "عند الحجازيين الصاع ≈ ٢٫١٧ كغ، والوسق ≈ ١٣٠ كغ، وخمسة أوسق ≈ ٦٥٠ كغ.",
+      "tr": "Hicazlılara göre 1 sa' = 2,17 kg, 1 vesk ≈ 130 kg, 5 vesk ≈ 650 kg.",
+      "uz": "Hijozliklarga köra 1 sö = 2,17 kg, 1 vasq ≈ 130 kg, 5 vasq ≈ 650 kg."
+    },
+    "front": {
+      "ar": "كم كيلوغرامًا خمسة أوسق عند الحجازيين؟",
+      "tr": "Hicazlıların ölçüsüne göre 5 vesk kaç kg eder?",
+      "uz": "Hijozliklar ölçoviga köra 5 vasq neça kg?"
+    },
+    "id": "zakat-flashcard-035",
+    "number": 35,
+    "topic": {
+      "ar": "الزروع والعسل",
+      "tr": "Ekin / Bal",
+      "uz": "Ekin / Asal"
+    }
+  },
+  {
+    "back": {
+      "ar": "بطلوع الفجر الصادق يوم الفطر",
+      "tr": "Fıtır (bayram) günü fecr-i sâdık ile",
+      "uz": "Ramazon hayiti kuni subhi sodiq bilan"
+    },
+    "explanation": {
+      "ar": "تجب بطلوع الفجر يوم الفطر، واستحب بعض العلماء تقديمها.",
+      "tr": "Fitre fıtır günü fecr-i sâdıkın doğuşuyla vâcip olur; önceden verilmesini bazı âlimler müstehap görmüştür.",
+      "uz": "Fitr sadaqasi hayit kuni subhi sodiq çiqişi bilan vojib böladi; ba’zi ulamolar oldinroq berişni mustahab sanagan."
+    },
+    "front": {
+      "ar": "متى تجب صدقة الفطر؟",
+      "tr": "Fitre ne zaman vâcip olur?",
+      "uz": "Fitr sadaqasi qaçon vojib böladi?"
+    },
+    "id": "zakat-flashcard-036",
+    "number": 36,
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا تجب",
+      "tr": "Vâcip olmaz",
+      "uz": "Vojib bölmaydi"
+    },
+    "explanation": {
+      "ar": "من مات قبل الفجر، أو وُلد أو أسلم بعده، لا تجب عليه.",
+      "tr": "Fecirden önce ölen, fecirden sonra doğan veya Müslüman olan kimseye fitre vâcip değildir.",
+      "uz": "Subhdan oldin vafot etgan, subhdan keyin tuğilgan yoki musulmon bölgan kişiga fitr vojib emas."
+    },
+    "front": {
+      "ar": "من مات قبل طلوع الفجر يوم الفطر، هل تجب عليه صدقة الفطر؟",
+      "tr": "Bayram günü fecirden önce ölen kimseye fitre vâcip olur mu?",
+      "uz": "Hayit kuni subhdan oldin vafot etgan kişiga fitr sadaqasi vojib böladimi?"
+    },
+    "id": "zakat-flashcard-037",
+    "number": 37,
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "back": {
+      "ar": "عبد التجارة",
+      "tr": "Ticaret için alınmış köle",
+      "uz": "Savdo uçun olingan qul"
+    },
+    "explanation": {
+      "ar": "لا تُخرج عن المكاتب ولا عن عبد التجارة ولا عن العبد المشترك، لأن فيها الزكاة.",
+      "tr": "Mükâteb köle, ticaret kölesi ve ortak köle için fitre verilmez; çünkü bunlar için zekât verilir.",
+      "uz": "Mukotab qul, savdo quli va şerikçilikdagi qul uçun fitr berilmaydi, çunki ular uçun zakot beriladi."
+    },
+    "front": {
+      "ar": "عن أيٍّ مما يأتي لا يُخرج صدقة الفطر (لأن فيه الزكاة)؟",
+      "tr": "Aşağıdakilerden hangisi için kişi fitre veremez (onlar için zekât verilir)?",
+      "uz": "Quyidagilardan qaysi biri uçun kişi fitr sadaqasi bera olmaydi (ular uçun zakot beriladi)?"
+    },
+    "id": "zakat-flashcard-038",
+    "number": 38,
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "back": {
+      "ar": "ثمانية أرطال (≈ ٣٫٢٦٤ كغ)",
+      "tr": "8 rıtl (≈ 3,264 kg)",
+      "uz": "8 ratl (≈ 3,264 kg)"
+    },
+    "explanation": {
+      "ar": "الصاع عند أبي حنيفة ثمانية أرطال عراقية، وعند أبي يوسف خمسة أرطال.",
+      "tr": "Ebû Hanîfe'ye göre sa' 8 Irak rıtlı ≈ 3 kg 264 g; Ebû Yûsuf'a göre 5 rıtl ≈ 2 kg 176 g.",
+      "uz": "Abu Hanifaga köra sö 8 Iroq ratli ≈ 3 kg 264 g; Abu Yusufga köra 5 ratl ≈ 2 kg 176 g."
+    },
+    "front": {
+      "ar": "كم رطلًا عراقيًّا الصاع عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre 1 sa' kaç Irak rıtlıdır?",
+      "uz": "Abu Hanifaga köra 1 sö neça Iroq ratli?"
+    },
+    "id": "zakat-flashcard-039",
+    "number": 39,
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "back": {
+      "ar": "سدّ حاجة الفقير من طعام يومه ليشارك في فرحة العيد",
+      "tr": "Fakirin bir günlük yiyeceğini karşılayıp bayram sevincine katılmasını sağlamak",
+      "uz": "Faqirning bir kunlik ovqatini ta’minlab, hayit quvonçiga şerik qiliş"
+    },
+    "explanation": {
+      "ar": "تهدف إلى سدّ حاجة الفقير من قوت يومه بحسب مستوى مجتمعه ليشارك في فرحة العيد.",
+      "tr": "Fitre, fakirin içinde yaşadığı toplumun standardına göre bir günlük yiyeceğini karşılayarak bayram sevincine iştirakini hedefler.",
+      "uz": "Fitr sadaqasi faqirning öz jamiyati darajasida bir kunlik ovqatini ta’minlab, hayit quvonçiga qöşilişini közlaydi."
+    },
+    "front": {
+      "ar": "ما الهدف من صدقة الفطر؟",
+      "tr": "Fitrenin hedefi nedir?",
+      "uz": "Fitr sadaqasining maqsadi nima?"
+    },
+    "id": "zakat-flashcard-040",
+    "number": 40,
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "back": {
+      "ar": "الزكاة فرض، وصدقة الفطر واجبة ثبتت بالسنة",
+      "tr": "Zekât farzdır; fitre vâciptir (sünnetle sabit)",
+      "uz": "Zakot farz; fitr sadaqasi vojib (sunnat bilan sobit)"
+    },
+    "explanation": {
+      "ar": "الزكاة فرض يكفر جاحدها ويفسق مؤخرها، وصدقة الفطر واجبة ثابتة بالسنة.",
+      "tr": "Zekât farzdır, inkâr eden kâfir, geciktiren fâsık olur. Fitre ise sünnetle sabit bir vâciptir.",
+      "uz": "Zakot farz: inkor qilgan kofir, keçiktirgan fosiq böladi. Fitr esa sunnat bilan sobit bölgan vojibdir."
+    },
+    "front": {
+      "ar": "ما الفرق بين حكم الزكاة وحكم صدقة الفطر؟",
+      "tr": "Zekât ile fitrenin hükmü arasındaki fark nedir?",
+      "uz": "Zakot va fitr sadaqasi hukmi orasidagi farq nima?"
+    },
+    "id": "zakat-flashcard-041",
+    "number": 41,
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "back": {
+      "ar": "ربع العشر (٢٫٥٪)",
+      "tr": "1/40 (%2,5)",
+      "uz": "1/40 (2,5%)"
+    },
+    "explanation": {
+      "ar": "في النقود والذهب إذا بلغت النصاب وحال الحول ربع العشر.",
+      "tr": "Nisaba ulaşan ve üzerinden bir yıl geçen paranın/altının 1/40'ı verilir.",
+      "uz": "Nisobga yetgan va ustidan bir yil ötgan pul/oltinning 1/40 qismi beriladi."
+    },
+    "front": {
+      "ar": "ما مقدار الزكاة في النقود والذهب؟",
+      "tr": "Para ve altında zekât oranı nedir?",
+      "uz": "Pul va oltinda zakot nisbati qança?"
+    },
+    "id": "zakat-flashcard-042",
+    "number": 42,
+    "topic": {
+      "ar": "النقود والذهب",
+      "tr": "Nakit / Altın",
+      "uz": "Pul / Oltin"
+    }
+  }
+]

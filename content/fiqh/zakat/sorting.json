@@ -1,0 +1,884 @@
+[
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-001",
+    "item": {
+      "ar": "الفقير",
+      "tr": "Fakîr",
+      "uz": "Faqir"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-002",
+    "item": {
+      "ar": "المسكين",
+      "tr": "Miskîn",
+      "uz": "Miskin"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-003",
+    "item": {
+      "ar": "الغارم",
+      "tr": "Borcunu ödeyemeyen (gârim)",
+      "uz": "Qarzini tölay olmaydigan (ğorim)"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-004",
+    "item": {
+      "ar": "ابن السبيل",
+      "tr": "Yolda kalmış (ibnü's-sebîl)",
+      "uz": "Yölda qolgan (ibn sabil)"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-005",
+    "item": {
+      "ar": "العامل عليها",
+      "tr": "Zekât memuru (âmil)",
+      "uz": "Zakot yiğuvçi (omil)"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-006",
+    "item": {
+      "ar": "مكاتَب غيره",
+      "tr": "Başkasının mükâteb kölesi",
+      "uz": "Boşqa birovning mukotab quli"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-007",
+    "item": {
+      "ar": "من يملك دون النصاب وهو صحيح مكتسب",
+      "tr": "Nisaptan az malı olan, sağlıklı ve kazanan kişi",
+      "uz": "Nisobdan kam moli bor, soğlom va kasbkor kişi"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تُدفع",
+      "tr": "Verilir",
+      "uz": "Beriladi"
+    },
+    "id": "zakat-sorting-008",
+    "item": {
+      "ar": "منقطع الغزاة",
+      "tr": "Fakirlikten cihada gidemeyen gazi",
+      "uz": "Faqirlikdan jihodga çiqa olmagan ğozi"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-009",
+    "item": {
+      "ar": "الفقير الذمّي",
+      "tr": "Zimmî fakir",
+      "uz": "Zimmiy faqir"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-010",
+    "item": {
+      "ar": "أبوه الفقير",
+      "tr": "Fakir babası",
+      "uz": "Faqir otasi"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-011",
+    "item": {
+      "ar": "جدّه الفقير",
+      "tr": "Fakir dedesi",
+      "uz": "Faqir bobosi"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-012",
+    "item": {
+      "ar": "ابنه الفقير",
+      "tr": "Fakir oğlu",
+      "uz": "Faqir öğli"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-013",
+    "item": {
+      "ar": "ابن ابنه الفقير",
+      "tr": "Fakir torunu",
+      "uz": "Faqir nevarasi"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-014",
+    "item": {
+      "ar": "زوجة المزكّي",
+      "tr": "Kocanın hanımı",
+      "uz": "Erning xotini"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-015",
+    "item": {
+      "ar": "الغني مالك النصاب",
+      "tr": "Nisap sahibi zengin",
+      "uz": "Nisob egasi boy"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-016",
+    "item": {
+      "ar": "ولد الغني الصغير",
+      "tr": "Zenginin küçük çocuğu",
+      "uz": "Boyning yoş bolasi"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-017",
+    "item": {
+      "ar": "الهاشمي الفقير",
+      "tr": "Hâşimoğullarından fakir",
+      "uz": "Hoşimiylardan faqir"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-018",
+    "item": {
+      "ar": "مملوكه",
+      "tr": "Kendi kölesi",
+      "uz": "Öz quli"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-019",
+    "item": {
+      "ar": "بناء مسجد",
+      "tr": "Mescid inşası",
+      "uz": "Masjid quriş"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-020",
+    "item": {
+      "ar": "تكفين ميت",
+      "tr": "Ölünün kefeni",
+      "uz": "Mayyitni kafanlaş"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تُدفع",
+      "tr": "Verilmez",
+      "uz": "Berilmaydi"
+    },
+    "id": "zakat-sorting-021",
+    "item": {
+      "ar": "شراء رقبة تُعتق",
+      "tr": "Azat etmek için köle almak",
+      "uz": "Ozod qiliş uçun qul sotib oliş"
+    },
+    "set": {
+      "ar": "هل تُدفع إليه الزكاة؟",
+      "tr": "Zekât verilir mi?",
+      "uz": "Zakot beriladimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "يُخرجها عنه",
+      "tr": "Onun için verir",
+      "uz": "Uning uçun beradi"
+    },
+    "id": "zakat-sorting-022",
+    "item": {
+      "ar": "نفسه",
+      "tr": "Kendisi",
+      "uz": "Özi"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "يُخرجها عنه",
+      "tr": "Onun için verir",
+      "uz": "Uning uçun beradi"
+    },
+    "id": "zakat-sorting-023",
+    "item": {
+      "ar": "ولده الصغير",
+      "tr": "Küçük çocuğu",
+      "uz": "Kiçik farzandi"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "يُخرجها عنه",
+      "tr": "Onun için verir",
+      "uz": "Uning uçun beradi"
+    },
+    "id": "zakat-sorting-024",
+    "item": {
+      "ar": "عبده للخدمة ولو كان كافرًا",
+      "tr": "Hizmetçi kölesi (kâfir olsa bile)",
+      "uz": "Xizmatkor quli (kofir bölsa ham)"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجب عليه",
+      "tr": "Vermesi gerekmez",
+      "uz": "Berişi lozim emas"
+    },
+    "id": "zakat-sorting-025",
+    "item": {
+      "ar": "زوجته",
+      "tr": "Hanımı",
+      "uz": "Xotini"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجب عليه",
+      "tr": "Vermesi gerekmez",
+      "uz": "Berişi lozim emas"
+    },
+    "id": "zakat-sorting-026",
+    "item": {
+      "ar": "ولده الكبير ولو كان في عياله",
+      "tr": "Büyük çocuğu (beraber yaşasa bile)",
+      "uz": "Katta farzandi (birga yaşasa ham)"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُخرجها (فيه الزكاة)",
+      "tr": "Veremez (zekâtı verilir)",
+      "uz": "Bera olmaydi (zakoti beriladi)"
+    },
+    "id": "zakat-sorting-027",
+    "item": {
+      "ar": "المكاتب",
+      "tr": "Mükâteb köle",
+      "uz": "Mukotab qul"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُخرجها (فيه الزكاة)",
+      "tr": "Veremez (zekâtı verilir)",
+      "uz": "Bera olmaydi (zakoti beriladi)"
+    },
+    "id": "zakat-sorting-028",
+    "item": {
+      "ar": "عبد التجارة",
+      "tr": "Ticaret için alınan köle",
+      "uz": "Savdo uçun olingan qul"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُخرجها (فيه الزكاة)",
+      "tr": "Veremez (zekâtı verilir)",
+      "uz": "Bera olmaydi (zakoti beriladi)"
+    },
+    "id": "zakat-sorting-029",
+    "item": {
+      "ar": "العبد المشترك",
+      "tr": "Ortak alınan köle",
+      "uz": "Şerikçilikdagi qul"
+    },
+    "set": {
+      "ar": "صدقة الفطر: عن مَن؟",
+      "tr": "Fitre: kimin adına?",
+      "uz": "Fitr: kim uçun?"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجب",
+      "tr": "Öşür var",
+      "uz": "Uşr bor"
+    },
+    "id": "zakat-sorting-030",
+    "item": {
+      "ar": "طنّان من الحنطة سُقيت بالمطر",
+      "tr": "Yağmurla sulanan 2 ton buğday",
+      "uz": "Yomğir bilan suğorilgan 2 tonna buğdoy"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجب",
+      "tr": "Öşür var",
+      "uz": "Uşr bor"
+    },
+    "id": "zakat-sorting-031",
+    "item": {
+      "ar": "طنّ ونصف من التمر سُقي بالدلو",
+      "tr": "Kova ile sulanan 1,5 ton hurma",
+      "uz": "Çelak bilan suğorilgan 1,5 tonna xurmo"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجب",
+      "tr": "Öşür var",
+      "uz": "Uşr bor"
+    },
+    "id": "zakat-sorting-032",
+    "item": {
+      "ar": "١٢٠٠ كغ من الأرز سُقي بماء النهر",
+      "tr": "Nehir suyuyla sulanan 1.200 kg pirinç",
+      "uz": "Daryo suvi bilan suğorilgan 1 200 kg guruç"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجب",
+      "tr": "Öşür var",
+      "uz": "Uşr bor"
+    },
+    "id": "zakat-sorting-033",
+    "item": {
+      "ar": "ثلاثة أطنان من الشعير سُقيت بالمضخة",
+      "tr": "Pompa ile sulanan 3 ton arpa",
+      "uz": "Nasos bilan suğorilgan 3 tonna arpa"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجب",
+      "tr": "Öşür var",
+      "uz": "Uşr bor"
+    },
+    "id": "zakat-sorting-034",
+    "item": {
+      "ar": "٩٠ كغ من العسل من أرض العشر (عند محمد)",
+      "tr": "Öşür arazisinden 90 kg bal (İmam Muhammed)",
+      "uz": "Uşr yeridan 90 kg asal (Imom Muhammad)"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجب",
+      "tr": "Öşür yok",
+      "uz": "Uşr yöq"
+    },
+    "id": "zakat-sorting-035",
+    "item": {
+      "ar": "٨٠٠ كغ من الشعير",
+      "tr": "800 kg arpa",
+      "uz": "800 kg arpa"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجب",
+      "tr": "Öşür yok",
+      "uz": "Uşr yöq"
+    },
+    "id": "zakat-sorting-036",
+    "item": {
+      "ar": "ثلاثة أطنان من الطماطم",
+      "tr": "3 ton domates",
+      "uz": "3 tonna pomidor"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجب",
+      "tr": "Öşür yok",
+      "uz": "Uşr yöq"
+    },
+    "id": "zakat-sorting-037",
+    "item": {
+      "ar": "١٠٠ كغ من العسل من أرض الخراج",
+      "tr": "Haraç arazisinden 100 kg bal",
+      "uz": "Xiroj yeridan 100 kg asal"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجب",
+      "tr": "Öşür yok",
+      "uz": "Uşr yöq"
+    },
+    "id": "zakat-sorting-038",
+    "item": {
+      "ar": "الحطب والقصب والحشيش",
+      "tr": "Odun, kamış ve ot",
+      "uz": "Ötin, qamiş va öt"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجب",
+      "tr": "Öşür yok",
+      "uz": "Uşr yöq"
+    },
+    "id": "zakat-sorting-039",
+    "item": {
+      "ar": "٦٠٠ كغ من الحمص",
+      "tr": "600 kg nohut",
+      "uz": "600 kg nöxat"
+    },
+    "set": {
+      "ar": "هل يجب العشر؟ (عند الصاحبين)",
+      "tr": "Öşür var mı? (İmameyn)",
+      "uz": "Uşr bormi? (Imomayn)"
+    }
+  },
+  {
+    "group": {
+      "ar": "تجب",
+      "tr": "Zekât var",
+      "uz": "Zakot bor"
+    },
+    "id": "zakat-sorting-040",
+    "item": {
+      "ar": "خمس من الإبل السائمة حال عليها الحول",
+      "tr": "5 sâime deve, bir yıl geçmiş",
+      "uz": "Bir yil ötgan 5 ta soima tuya"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تجب",
+      "tr": "Zekât var",
+      "uz": "Zakot bor"
+    },
+    "id": "zakat-sorting-041",
+    "item": {
+      "ar": "ثلاثون من البقر السائمة حال عليها الحول",
+      "tr": "30 sâime inek, bir yıl geçmiş",
+      "uz": "Bir yil ötgan 30 ta soima sigir"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تجب",
+      "tr": "Zekât var",
+      "uz": "Zakot bor"
+    },
+    "id": "zakat-sorting-042",
+    "item": {
+      "ar": "أربعون من الغنم السائمة حال عليها الحول",
+      "tr": "40 sâime koyun, bir yıl geçmiş",
+      "uz": "Bir yil ötgan 40 ta soima qöy"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تجب",
+      "tr": "Zekât var",
+      "uz": "Zakot bor"
+    },
+    "id": "zakat-sorting-043",
+    "item": {
+      "ar": "مائة وعشرون من الجواميس السائمة حال عليها الحول",
+      "tr": "120 sâime manda, bir yıl geçmiş",
+      "uz": "Bir yil ötgan 120 ta soima qötos"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "تجب",
+      "tr": "Zekât var",
+      "uz": "Zakot bor"
+    },
+    "id": "zakat-sorting-044",
+    "item": {
+      "ar": "خمس وأربعون من المعز السائمة حال عليها الحول",
+      "tr": "45 sâime keçi, bir yıl geçmiş",
+      "uz": "Bir yil ötgan 45 ta soima eçki"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تجب",
+      "tr": "Zekât yok",
+      "uz": "Zakot yöq"
+    },
+    "id": "zakat-sorting-045",
+    "item": {
+      "ar": "أربع من الإبل",
+      "tr": "4 deve",
+      "uz": "4 ta tuya"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تجب",
+      "tr": "Zekât yok",
+      "uz": "Zakot yöq"
+    },
+    "id": "zakat-sorting-046",
+    "item": {
+      "ar": "تسع وعشرون من البقر",
+      "tr": "29 inek",
+      "uz": "29 ta sigir"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تجب",
+      "tr": "Zekât yok",
+      "uz": "Zakot yöq"
+    },
+    "id": "zakat-sorting-047",
+    "item": {
+      "ar": "تسع وثلاثون من الغنم",
+      "tr": "39 koyun",
+      "uz": "39 ta qöy"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تجب",
+      "tr": "Zekât yok",
+      "uz": "Zakot yöq"
+    },
+    "id": "zakat-sorting-048",
+    "item": {
+      "ar": "خمسون شاة معلوفة",
+      "tr": "Ahırda yemle beslenen 50 koyun",
+      "uz": "Oğilda yem bilan boqilgan 50 ta qöy"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا تجب",
+      "tr": "Zekât yok",
+      "uz": "Zakot yöq"
+    },
+    "id": "zakat-sorting-049",
+    "item": {
+      "ar": "مائة شاة لم يحُل عليها الحول",
+      "tr": "Üzerinden yıl geçmemiş 100 koyun",
+      "uz": "Ustidan yil ötmagan 100 ta qöy"
+    },
+    "set": {
+      "ar": "هل في هذه الماشية زكاة؟",
+      "tr": "Hayvanda zekât var mı?",
+      "uz": "Hayvonda zakot bormi?"
+    }
+  }
+]

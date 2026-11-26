@@ -1,0 +1,758 @@
+[
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-001",
+    "item": {
+      "ar": "🚽 البول",
+      "tr": "🚽 insan idrarı",
+      "uz": "🚽 inson siydigi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-002",
+    "item": {
+      "ar": "🚽 الغائط",
+      "tr": "🚽 dışkı (gaita)",
+      "uz": "🚽 axlat (najas)"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-003",
+    "item": {
+      "ar": "🩸 الدم المسفوح",
+      "tr": "🩸 akan kan (dem-i mesfûh)",
+      "uz": "🩸 oqib çiqqan qon"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-004",
+    "item": {
+      "ar": "🐕 خرء الكلب",
+      "tr": "🐕 köpek pisliği",
+      "uz": "🐕 it axlati"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-005",
+    "item": {
+      "ar": "🦁 خرء السبع",
+      "tr": "🦁 yırtıcı hayvan pisliği",
+      "uz": "🦁 yirtqiç hayvon axlati"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-006",
+    "item": {
+      "ar": "🐈 بول السنّور",
+      "tr": "🐈 kedi sidiği",
+      "uz": "🐈 muşuk siydigi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-007",
+    "item": {
+      "ar": "🐁 خرء الفأر",
+      "tr": "🐁 fare pisliği",
+      "uz": "🐁 siçqon qumaloği"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-008",
+    "item": {
+      "ar": "🐔 خرء الدجاج",
+      "tr": "🐔 tavuk pisliği",
+      "uz": "🐔 tovuq göngi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مغلّظة",
+      "tr": "Mugallaza (ağır necaset)",
+      "uz": "Ğaliza (oğir najosat)"
+    },
+    "id": "najasat-sorting-009",
+    "item": {
+      "ar": "🦆 خرء البطّ",
+      "tr": "🦆 ördek pisliği",
+      "uz": "🦆 ördak göngi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مخفّفة",
+      "tr": "Muhaffefe (hafif necaset)",
+      "uz": "Xafifa (yengil najosat)"
+    },
+    "id": "najasat-sorting-010",
+    "item": {
+      "ar": "🐑 بول الغنم",
+      "tr": "🐑 koyun sidiği",
+      "uz": "🐑 qöy siydigi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مخفّفة",
+      "tr": "Muhaffefe (hafif necaset)",
+      "uz": "Xafifa (yengil najosat)"
+    },
+    "id": "najasat-sorting-011",
+    "item": {
+      "ar": "🐪 بول الإبل",
+      "tr": "🐪 deve sidiği",
+      "uz": "🐪 tuya siydigi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مخفّفة",
+      "tr": "Muhaffefe (hafif necaset)",
+      "uz": "Xafifa (yengil najosat)"
+    },
+    "id": "najasat-sorting-012",
+    "item": {
+      "ar": "🐄 بول البقر",
+      "tr": "🐄 inek sidiği",
+      "uz": "🐄 sigir siydigi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مخفّفة",
+      "tr": "Muhaffefe (hafif necaset)",
+      "uz": "Xafifa (yengil najosat)"
+    },
+    "id": "najasat-sorting-013",
+    "item": {
+      "ar": "🐐 بول المعز",
+      "tr": "🐐 keçi sidiği",
+      "uz": "🐐 eçki siydigi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجاسة مخفّفة",
+      "tr": "Muhaffefe (hafif necaset)",
+      "uz": "Xafifa (yengil najosat)"
+    },
+    "id": "najasat-sorting-014",
+    "item": {
+      "ar": "🐎 بول الفرس",
+      "tr": "🐎 at sidiği",
+      "uz": "🐎 ot siydigi"
+    },
+    "set": {
+      "ar": "🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)",
+      "tr": "🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",
+      "uz": "🧪 Ğalizami, xafifami? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-015",
+    "item": {
+      "ar": "🐑💧 بول ما يؤكل لحمه",
+      "tr": "🐑💧 Eti yenen hayvanın sidiği",
+      "uz": "🐑💧 Göşti yeyiladigan hayvon siydigi"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-016",
+    "item": {
+      "ar": "🥩 دم اللحم بعد الذكاة",
+      "tr": "🥩 Kesimden sonra ette kalan kan",
+      "uz": "🥩 Söyilgandan keyin göştda qolgan qon"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-017",
+    "item": {
+      "ar": "🫀 دم الكبد والطحال (الدم الجامد في العضو)",
+      "tr": "🫀 Ciğer ve dalak kanı (organdaki donmuş kan)",
+      "uz": "🫀 Jigar va taloq qoni (a’zodagi qotgan qon)"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-018",
+    "item": {
+      "ar": "🦟 دم البراغيث والقمّل والبقّ",
+      "tr": "🦟 Pire, bit ve tahtakurusu kanı",
+      "uz": "🦟 Burga, bit va kandala qoni"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-019",
+    "item": {
+      "ar": "🐟 دم السمك",
+      "tr": "🐟 Balık kanı",
+      "uz": "🐟 Baliq qoni"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-020",
+    "item": {
+      "ar": "🪱 الدودة الخارجة من السبيلين",
+      "tr": "🪱 İki yoldan (sebîleyn) çıkan kurt",
+      "uz": "🪱 Ikki yöldan (sabilayn) çiqqan qurt"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-021",
+    "item": {
+      "ar": "🪱🩹 الدودة الخارجة من الجرح",
+      "tr": "🪱🩹 Yaradan çıkan kurt",
+      "uz": "🪱🩹 Yaradan çiqqan qurt"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-022",
+    "item": {
+      "ar": "🕊️ خرء الطيور المأكولة (كالحمام والعصافير)",
+      "tr": "🕊️ Eti yenen kuşların pisliği (güvercin, serçe)",
+      "uz": "🕊️ Göşti yeyiladigan quşlar axlati (kaptar, çumçuq)"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-023",
+    "item": {
+      "ar": "🥣🐑 سؤر الحيوان المأكول (ما تبقّى في الإناء)",
+      "tr": "🥣🐑 Eti yenen hayvanın artığı (kapta kalan su)",
+      "uz": "🥣🐑 Göşti yeyiladigan hayvon sarqiti (idişda qolgan suv)"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "طاهر",
+      "tr": "Tâhir (temiz)",
+      "uz": "Pok"
+    },
+    "id": "najasat-sorting-024",
+    "item": {
+      "ar": "💧 رطوبة الفرج (رطوبة داخلية)",
+      "tr": "💧 Fercin rutûbeti (iç nemlilik)",
+      "uz": "💧 Farj namligi (içki namlik)"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-025",
+    "item": {
+      "ar": "🤢 القيء (إذا كان ملء الفم)",
+      "tr": "🤢 Kusmuk (ağız dolusu ise)",
+      "uz": "🤢 Qusuq (oğiz töla bölsa)"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-026",
+    "item": {
+      "ar": "🚽 البول",
+      "tr": "🚽 insan idrarı",
+      "uz": "🚽 inson siydigi"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-027",
+    "item": {
+      "ar": "🚽 الغائط",
+      "tr": "🚽 dışkı (gaita)",
+      "uz": "🚽 axlat (najas)"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-028",
+    "item": {
+      "ar": "🩸 الدم المسفوح",
+      "tr": "🩸 akan kan (dem-i mesfûh)",
+      "uz": "🩸 oqib çiqqan qon"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-029",
+    "item": {
+      "ar": "🐕 خرء الكلب",
+      "tr": "🐕 köpek pisliği",
+      "uz": "🐕 it axlati"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "نجس",
+      "tr": "Necis",
+      "uz": "Najas"
+    },
+    "id": "najasat-sorting-030",
+    "item": {
+      "ar": "🦁 خرء السبع",
+      "tr": "🦁 yırtıcı hayvan pisliği",
+      "uz": "🦁 yirtqiç hayvon axlati"
+    },
+    "set": {
+      "ar": "✨ طاهر أم نجس عند أبي حنيفة؟",
+      "tr": "✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",
+      "uz": "✨ Abu Hanifaga köra pokmi, najasmi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يمنع",
+      "tr": "Mâni değil",
+      "uz": "Monelik qilmaydi"
+    },
+    "id": "najasat-sorting-031",
+    "item": {
+      "ar": "على الثوب قدر درهم من الدم المسفوح",
+      "tr": "Elbisede 1 dirhem kadar akan kan",
+      "uz": "Kiyimda 1 dirham miqdorida oqib çiqqan qon"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يمنع",
+      "tr": "Mânidir",
+      "uz": "Monelik qiladi"
+    },
+    "id": "najasat-sorting-032",
+    "item": {
+      "ar": "على الثوب ثلاثة دراهم من البول",
+      "tr": "Elbisede 3 dirhem insan idrarı",
+      "uz": "Kiyimda 3 dirham inson siydigi"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يمنع",
+      "tr": "Mâni değil",
+      "uz": "Monelik qilmaydi"
+    },
+    "id": "najasat-sorting-033",
+    "item": {
+      "ar": "خُمس الثوب من بول الغنم",
+      "tr": "Elbisenin 1/5'i kadar koyun sidiği",
+      "uz": "Kiyimning 1/5 qismida qöy siydigi"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يمنع",
+      "tr": "Mânidir",
+      "uz": "Monelik qiladi"
+    },
+    "id": "najasat-sorting-034",
+    "item": {
+      "ar": "ثلث الثوب من بول الإبل",
+      "tr": "Elbisenin 1/3'ü kadar deve sidiği",
+      "uz": "Kiyimning 1/3 qismida tuya siydigi"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يمنع",
+      "tr": "Mâni değil",
+      "uz": "Monelik qilmaydi"
+    },
+    "id": "najasat-sorting-035",
+    "item": {
+      "ar": "دم الكبد على الخفّ",
+      "tr": "Mestte ciğer kanı",
+      "uz": "Mahsida jigar qoni"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يمنع",
+      "tr": "Mâni değil",
+      "uz": "Monelik qilmaydi"
+    },
+    "id": "najasat-sorting-036",
+    "item": {
+      "ar": "دم البراغيث الكثير على الثوب",
+      "tr": "Elbisede bolca pire kanı",
+      "uz": "Kiyimda köp burga qoni"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يمنع",
+      "tr": "Mâni değil",
+      "uz": "Monelik qilmaydi"
+    },
+    "id": "najasat-sorting-037",
+    "item": {
+      "ar": "درهمان من خرء الغراب",
+      "tr": "Elbisede 2 dirhem karga pisliği",
+      "uz": "Kiyimda 2 dirham qarğa axlati"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يمنع",
+      "tr": "Mânidir",
+      "uz": "Monelik qiladi"
+    },
+    "id": "najasat-sorting-038",
+    "item": {
+      "ar": "نصف الثوب من خرء الغراب",
+      "tr": "Elbisenin yarısına karga pisliği",
+      "uz": "Kiyimning yarmida qarğa axlati"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يمنع",
+      "tr": "Mâni değil",
+      "uz": "Monelik qilmaydi"
+    },
+    "id": "najasat-sorting-039",
+    "item": {
+      "ar": "نصف درهم من خرء الدجاج",
+      "tr": "Elbisede yarım dirhem tavuk pisliği",
+      "uz": "Kiyimda yarim dirham tovuq göngi"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يمنع",
+      "tr": "Mânidir",
+      "uz": "Monelik qiladi"
+    },
+    "id": "najasat-sorting-040",
+    "item": {
+      "ar": "خمسة دراهم من خرء الكلب",
+      "tr": "Elbisede 5 dirhem köpek pisliği",
+      "uz": "Kiyimda 5 dirham it axlati"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يمنع",
+      "tr": "Mâni değil",
+      "uz": "Monelik qilmaydi"
+    },
+    "id": "najasat-sorting-041",
+    "item": {
+      "ar": "ثُمن الثوب من بول الفرس",
+      "tr": "Elbisenin 1/8'i kadar at sidiği",
+      "uz": "Kiyimning 1/8 qismida ot siydigi"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  },
+  {
+    "group": {
+      "ar": "يمنع",
+      "tr": "Mânidir",
+      "uz": "Monelik qiladi"
+    },
+    "id": "najasat-sorting-042",
+    "item": {
+      "ar": "ربع الثوب من بول البقر",
+      "tr": "Elbisenin dörtte biri kadar inek sidiği",
+      "uz": "Kiyimning törtdan birida sigir siydigi"
+    },
+    "set": {
+      "ar": "👕 هل يمنع الصلاة؟ (عند أبي حنيفة)",
+      "tr": "👕 Namaza mâni mi? (Ebû Hanîfe)",
+      "uz": "👕 Namozga monelik qiladimi? (Abu Hanifa)"
+    }
+  }
+]

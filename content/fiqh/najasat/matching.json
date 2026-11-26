@@ -1,0 +1,326 @@
+[
+  {
+    "id": "najasat-matching-001",
+    "left": {
+      "ar": "🐟 دم السمك",
+      "tr": "🐟 Balık kanı",
+      "uz": "🐟 Baliq qoni"
+    },
+    "right": {
+      "ar": "أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+      "tr": "Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+      "uz": "Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+    },
+    "set": {
+      "ar": "🔎 الحكم ↔ التعليل",
+      "tr": "🔎 Hüküm ↔ gerekçe",
+      "uz": "🔎 Hukm ↔ asos"
+    }
+  },
+  {
+    "id": "najasat-matching-002",
+    "left": {
+      "ar": "🫏 سؤر الحمار والبغل",
+      "tr": "🫏 Eşek ve katırın artığı",
+      "uz": "🫏 Eşak va xaçir sarqiti"
+    },
+    "right": {
+      "ar": "للشكّ، فلا ينجّس الطاهر.",
+      "tr": "Şüphe sebebiyle; temiz olanı necis kılmaz.",
+      "uz": "Şubha sababli; pok narsani najas qilmaydi."
+    },
+    "set": {
+      "ar": "🔎 الحكم ↔ التعليل",
+      "tr": "🔎 Hüküm ↔ gerekçe",
+      "uz": "🔎 Hukm ↔ asos"
+    }
+  },
+  {
+    "id": "najasat-matching-003",
+    "left": {
+      "ar": "💧 رطوبة الفرج (رطوبة داخلية)",
+      "tr": "💧 Fercin rutûbeti (iç nemlilik)",
+      "uz": "💧 Farj namligi (içki namlik)"
+    },
+    "right": {
+      "ar": "لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+      "tr": "(Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+      "uz": "(Abu Yusufga köra) najosat joyida paydo bölgani uçun."
+    },
+    "set": {
+      "ar": "🔎 الحكم ↔ التعليل",
+      "tr": "🔎 Hüküm ↔ gerekçe",
+      "uz": "🔎 Hukm ↔ asos"
+    }
+  },
+  {
+    "id": "najasat-matching-004",
+    "left": {
+      "ar": "🕊️ خرء الطيور المأكولة (كالحمام والعصافير)",
+      "tr": "🕊️ Eti yenen kuşların pisliği (güvercin, serçe)",
+      "uz": "🕊️ Göşti yeyiladigan quşlar axlati (kaptar, çumçuq)"
+    },
+    "right": {
+      "ar": "لأن المسلمين لا يتجنّبونه في المساجد.",
+      "tr": "Müslümanlar mescidlerde ondan sakınmazlar.",
+      "uz": "Musulmonlar masjidlarda undan saqlanmaydilar."
+    },
+    "set": {
+      "ar": "🔎 الحكم ↔ التعليل",
+      "tr": "🔎 Hüküm ↔ gerekçe",
+      "uz": "🔎 Hukm ↔ asos"
+    }
+  },
+  {
+    "id": "najasat-matching-005",
+    "left": {
+      "ar": "🩸 دم الشهيد (دمه على بدنه وثيابه)",
+      "tr": "🩸 Şehidin kanı (bedeni ve elbisesi üzerindeki)",
+      "uz": "🩸 Şahidning qoni (badani va kiyimidagi)"
+    },
+    "right": {
+      "ar": "لا يُغسل عنه ما دام عليه، فإذا انفصل نَجُس.",
+      "tr": "Üzerinde olduğu sürece ondan yıkanmaz; ayrılınca necis olur.",
+      "uz": "Ustida ekan yuvilmaydi; ajralsa najas böladi."
+    },
+    "set": {
+      "ar": "🔎 الحكم ↔ التعليل",
+      "tr": "🔎 Hüküm ↔ gerekçe",
+      "uz": "🔎 Hukm ↔ asos"
+    }
+  },
+  {
+    "id": "najasat-matching-006",
+    "left": {
+      "ar": "🦟 دم البراغيث والقمّل والبقّ",
+      "tr": "🦟 Pire, bit ve tahtakurusu kanı",
+      "uz": "🦟 Burga, bit va kandala qoni"
+    },
+    "right": {
+      "ar": "لأنه غير مسفوح.",
+      "tr": "Akıcı kan (dem-i mesfûh) değildir.",
+      "uz": "Oqib çiquvçi qon (dam masfuh) emas."
+    },
+    "set": {
+      "ar": "🔎 الحكم ↔ التعليل",
+      "tr": "🔎 Hüküm ↔ gerekçe",
+      "uz": "🔎 Hukm ↔ asos"
+    }
+  },
+  {
+    "id": "najasat-matching-007",
+    "left": {
+      "ar": "المغلّظة",
+      "tr": "Mugallaza",
+      "uz": "Ğaliza"
+    },
+    "right": {
+      "ar": "ورد بنجاستها نصّ ولم يرد بطهارتها",
+      "tr": "Necisliğine nass var, temizliğine yok",
+      "uz": "Najasligiga nass bor, pokligiga yöq"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "najasat-matching-008",
+    "left": {
+      "ar": "المخفّفة",
+      "tr": "Muhaffefe",
+      "uz": "Xafifa"
+    },
+    "right": {
+      "ar": "ورد بنجاستها نصّ وبطهارتها نصّ",
+      "tr": "Hem necisliğine hem temizliğine nass var",
+      "uz": "Ham najasligiga, ham pokligiga nass bor"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "najasat-matching-009",
+    "left": {
+      "ar": "الدم المسفوح",
+      "tr": "Dem-i mesfûh",
+      "uz": "Dam masfuh"
+    },
+    "right": {
+      "ar": "الدم السائل",
+      "tr": "Akan kan",
+      "uz": "Oqib çiqadigan qon"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "najasat-matching-010",
+    "left": {
+      "ar": "السؤر",
+      "tr": "Sü'r",
+      "uz": "Sarqit (su’r)"
+    },
+    "right": {
+      "ar": "ما تبقّى في الإناء",
+      "tr": "Kapta kalan artık",
+      "uz": "Idişda qolgan qoldiq"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "najasat-matching-011",
+    "left": {
+      "ar": "الكثير الفاحش",
+      "tr": "Kesîr-i fâhiş",
+      "uz": "Köp-fohiş"
+    },
+    "right": {
+      "ar": "ربع الثوب",
+      "tr": "Elbisenin dörtte biri",
+      "uz": "Kiyimning törtdan biri"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "najasat-matching-012",
+    "left": {
+      "ar": "الدرهم",
+      "tr": "Dirhem",
+      "uz": "Dirham"
+    },
+    "right": {
+      "ar": "القدر المعفوّ عنه من المغلّظة",
+      "tr": "Mugallazada affedilen miktar",
+      "uz": "Ğalizada afv qilinadigan miqdor"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "najasat-matching-013",
+    "left": {
+      "ar": "🕊️ خرء الحمام",
+      "tr": "🕊️ Güvercin pisliği",
+      "uz": "🕊️ Kaptar axlati"
+    },
+    "right": {
+      "ar": "طاهر",
+      "tr": "Tâhir",
+      "uz": "Pok"
+    },
+    "set": {
+      "ar": "🐾 الحيوان ↔ الحكم",
+      "tr": "🐾 Hayvan ↔ hüküm",
+      "uz": "🐾 Hayvon ↔ hukm"
+    }
+  },
+  {
+    "id": "najasat-matching-014",
+    "left": {
+      "ar": "🐔 خرء الدجاج",
+      "tr": "🐔 Tavuk pisliği",
+      "uz": "🐔 Tovuq göngi"
+    },
+    "right": {
+      "ar": "مغلّظ",
+      "tr": "Mugallaza",
+      "uz": "Ğaliza"
+    },
+    "set": {
+      "ar": "🐾 الحيوان ↔ الحكم",
+      "tr": "🐾 Hayvan ↔ hüküm",
+      "uz": "🐾 Hayvon ↔ hukm"
+    }
+  },
+  {
+    "id": "najasat-matching-015",
+    "left": {
+      "ar": "🐑 بول الغنم (عند أبي حنيفة)",
+      "tr": "🐑 Koyun sidiği (Ebû Hanîfe)",
+      "uz": "🐑 Qöy siydigi (Abu Hanifa)"
+    },
+    "right": {
+      "ar": "مخفّف",
+      "tr": "Muhaffefe",
+      "uz": "Xafifa"
+    },
+    "set": {
+      "ar": "🐾 الحيوان ↔ الحكم",
+      "tr": "🐾 Hayvan ↔ hüküm",
+      "uz": "🐾 Hayvon ↔ hukm"
+    }
+  },
+  {
+    "id": "najasat-matching-016",
+    "left": {
+      "ar": "🦅 خرء الغراب (عند أبي حنيفة)",
+      "tr": "🦅 Karga pisliği (Ebû Hanîfe)",
+      "uz": "🦅 Qarğa axlati (Abu Hanifa)"
+    },
+    "right": {
+      "ar": "لا يمنع حتى يفحش",
+      "tr": "Fâhiş olmadıkça mâni değil",
+      "uz": "Fohiş bölmagunça monelik qilmaydi"
+    },
+    "set": {
+      "ar": "🐾 الحيوان ↔ الحكم",
+      "tr": "🐾 Hayvan ↔ hüküm",
+      "uz": "🐾 Hayvon ↔ hukm"
+    }
+  },
+  {
+    "id": "najasat-matching-017",
+    "left": {
+      "ar": "🫏 سؤر الحمار",
+      "tr": "🫏 Eşek artığı",
+      "uz": "🫏 Eşak sarqiti"
+    },
+    "right": {
+      "ar": "مشكوك",
+      "tr": "Meşkûk",
+      "uz": "Maşkuk"
+    },
+    "set": {
+      "ar": "🐾 الحيوان ↔ الحكم",
+      "tr": "🐾 Hayvan ↔ hüküm",
+      "uz": "🐾 Hayvon ↔ hukm"
+    }
+  },
+  {
+    "id": "najasat-matching-018",
+    "left": {
+      "ar": "🐎 بول الفرس (عند محمد)",
+      "tr": "🐎 At sidiği (Muhammed)",
+      "uz": "🐎 Ot siydigi (Muhammad)"
+    },
+    "right": {
+      "ar": "طاهر وإن فحش",
+      "tr": "Fâhiş olsa da tâhir",
+      "uz": "Fohiş bölsa ham pok"
+    },
+    "set": {
+      "ar": "🐾 الحيوان ↔ الحكم",
+      "tr": "🐾 Hayvan ↔ hüküm",
+      "uz": "🐾 Hayvon ↔ hukm"
+    }
+  }
+]

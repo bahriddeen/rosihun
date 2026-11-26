@@ -1,0 +1,5082 @@
+[
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "المغلّظة ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ.",
+      "tr": "Mugallaza: ما ورد بنجاستها نصّ ولم يرد بطهارتها نصّ.",
+      "uz": "Ğaliza – najasligi haqida nass bölib, pokligi haqida nass bölmagan najosat."
+    },
+    "id": "najasat-question-001",
+    "number": 1,
+    "options": {
+      "ar": [
+        "ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ",
+        "ما ساغ الاجتهاد في طهارته",
+        "ما خرج من الحيوان فقط",
+        "ما ورد بنجاسته نصّ وبطهارته نصّ"
+      ],
+      "tr": [
+        "Necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayan",
+        "Temizliği hakkında içtihat caiz olan",
+        "Sadece hayvanlardan çıkan pislik",
+        "Hem necis hem temiz olduğuna dair nass bulunan"
+      ],
+      "uz": [
+        "Najasligi haqida nass bor, pokligi haqida nass yöq najosat",
+        "Pokligi haqida ijtihod joiz bölgan najosat",
+        "Faqat hayvonlardan çiqadigan najosat",
+        "Ham najasligi, ham pokligi haqida nass bor najosat"
+      ]
+    },
+    "text": {
+      "ar": "ما النجاسة المغلّظة عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre mugallaza necaset nedir?",
+      "uz": "Abu Hanifaga köra ğaliza najosat nima?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "المخفّفة ما ورد بنجاسته نصّ وبطهارته نصّ.",
+      "tr": "Muhaffefe: ما ورد بنجاستها نصّ وبطهارتها نصّ.",
+      "uz": "Xafifa – najasligi haqida ham, pokligi haqida ham nass bor najosat."
+    },
+    "id": "najasat-question-002",
+    "number": 2,
+    "options": {
+      "ar": [
+        "ما لم يرد فيه نصّ أصلًا",
+        "ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ",
+        "ما ورد بنجاسته نصّ وبطهارته نصّ",
+        "أنواع الدم فقط"
+      ],
+      "tr": [
+        "Hiç nass bulunmayan",
+        "Necis olduğuna dair nass bulunup temizliğine dair nass bulunmayan",
+        "Hem necis hem temiz olduğuna dair nass bulunan",
+        "Sadece kan türleri"
+      ],
+      "uz": [
+        "Umuman nass yöq narsa",
+        "Najasligi haqida nass bor, pokligi haqida yöq najosat",
+        "Ham najasligi, ham pokligi haqida nass bor najosat",
+        "Faqat qon turlari"
+      ]
+    },
+    "text": {
+      "ar": "ما النجاسة المخفّفة ؟",
+      "tr": "Muhaffefe necaset nedir?",
+      "uz": "Xafifa najosat nima?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "عند أبي يوسف ومحمد: ما ساغ الاجتهاد في طهارته فهو مخفّف.",
+      "tr": "İmameyn: ما ساغ الاجتهاد في طهارته فهو مخفّف.",
+      "uz": "Imomayn: pokligi haqida ijtihod joiz bölgan narsa xafifadir."
+    },
+    "id": "najasat-question-003",
+    "number": 3,
+    "options": {
+      "ar": [
+        "كل ما خرج من الحيوان مخفّف",
+        "ما له لون ورائحة فهو مغلّظ",
+        "كل ما ورد فيه نصّ فهو مغلّظ",
+        "ما ساغ الاجتهاد في طهارته فهو مخفّف"
+      ],
+      "tr": [
+        "Hayvandan çıkan her şey muhaffefedir",
+        "Rengi ve kokusu olan mugallazadır",
+        "Nass olan her şey mugallazadır",
+        "Temizliği hakkında içtihat caiz olan muhaffefedir"
+      ],
+      "uz": [
+        "Hayvondan çiqqan har narsa xafifa",
+        "Rangi va hidi bor narsa ğaliza",
+        "Nass bor har narsa ğaliza",
+        "Pokligi haqida ijtihod joiz bölgani xafifa"
+      ]
+    },
+    "text": {
+      "ar": "ما ضابط التفريق بين المغلّظة والمخفّفة عند الصاحبين؟",
+      "tr": "İmameyn'e (Ebû Yûsuf ve Muhammed) göre mugallaza ile muhaffefeyi ayıran ölçü nedir?",
+      "uz": "Imomaynga (Abu Yusuf va Imom Muhammad) köra ğaliza va xafifani ajratuvçi ölçov nima?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "اليسير من المغلّظة يُعفى عنه قدر الدرهم.",
+      "tr": "Mugallazanın azı (dirhem miktarı) affedilir; fazlası namaza mânidir.",
+      "uz": "Ğalizaning ozi (dirham miqdori) afv qilinadi; ortiği namozga monelik qiladi."
+    },
+    "id": "najasat-question-004",
+    "number": 4,
+    "options": {
+      "ar": [
+        "قدر الدرهم فما دونه",
+        "نصف الثوب",
+        "لا يُعفى عن شيء منها",
+        "ربع الثوب"
+      ],
+      "tr": [
+        "Dirhem kadarı ve azı",
+        "Elbisenin yarısı",
+        "Hiçbir miktarı affedilmez",
+        "Elbisenin dörtte biri"
+      ],
+      "uz": [
+        "Dirham miqdori va undan kami",
+        "Kiyimning yarmi",
+        "Heç miqdori afv qilinmaydi",
+        "Kiyimning törtdan biri"
+      ]
+    },
+    "text": {
+      "ar": "ما القدر المعفوّ عنه من النجاسة المغلّظة؟",
+      "tr": "Mugallaza necasetten affedilen miktar nedir?",
+      "uz": "Ğaliza najosatdan afv qilinadigan miqdor qança?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "يُعفى عن المخفّفة ما لم تبلغ ربع الثوب.",
+      "tr": "Muhaffefe, elbisenin dörtte birine ulaşmadıkça affedilir.",
+      "uz": "Xafifa kiyimning törtdan biriga yetmagunça afv qilinadi."
+    },
+    "id": "najasat-question-005",
+    "number": 5,
+    "options": {
+      "ar": [
+        "إلى نصف الثوب",
+        "ما لم يبلغ ربع الثوب",
+        "لا يُعفى عن شيء منها",
+        "قدر الدرهم"
+      ],
+      "tr": [
+        "Elbisenin yarısına kadar",
+        "Elbisenin dörtte birine ulaşmayan miktar",
+        "Hiçbir miktarı affedilmez",
+        "Dirhem kadarı"
+      ],
+      "uz": [
+        "Kiyimning yarmigaça",
+        "Kiyimning törtdan biriga yetmagan miqdor",
+        "Heç miqdori afv qilinmaydi",
+        "Dirham miqdori"
+      ]
+    },
+    "text": {
+      "ar": "ما القدر المعفوّ عنه من النجاسة المخفّفة؟",
+      "tr": "Muhaffefe necasetten affedilen miktar nedir?",
+      "uz": "Xafifa najosatdan afv qilinadigan miqdor qança?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "ورد نصّ في الترخيص بشرب أبوال الإبل للعرنيّين.",
+      "tr": "Necis olduğuna dair nassın yanında, Ureynîlere deve sidiği içme ruhsatı veren nass da vardır.",
+      "uz": "Najasligi haqidagi nass bilan birga Uraniylarga tuya siydigini içişga ruxsat bergan nass ham bor."
+    },
+    "id": "najasat-question-006",
+    "number": 6,
+    "options": {
+      "ar": [
+        "إباحة أكل السمك بدمه",
+        "وجود الحمام في المساجد",
+        "الترخيص للعُرَنيّين بشرب أبوال الإبل",
+        "دفن الشهيد بدمه"
+      ],
+      "tr": [
+        "Balığın kanıyla yenmesi",
+        "Güvercinlerin mescidde bulunması",
+        "Ureynîlere deve sidiği içmeleri için verilen ruhsat",
+        "Şehidin kanıyla defnedilmesi"
+      ],
+      "uz": [
+        "Baliqning qoni bilan yeyilişi",
+        "Kaptarlarning masjidda bölişi",
+        "Uraniylarga tuya siydigini içişga berilgan ruxsat",
+        "Şahidning qoni bilan dafn qilinişi"
+      ]
+    },
+    "text": {
+      "ar": "ما النصّ الذي جعل بول ما يؤكل لحمه مخفّفًا؟",
+      "tr": "Eti yenen hayvanın sidiğinin muhaffefe sayılmasının nassı nedir?",
+      "uz": "Göşti yeyiladigan hayvon siydigi xafifa sanalişining nassi nima?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "الدم المسفوح مغلّظ، ودم البراغيث والكبد والسمك (عند أبي حنيفة) طاهر.",
+      "tr": "Dem-i mesfûh mugallazadır; pire, ciğer ve (Ebû Hanîfe'ye göre) balık kanı tâhirdir.",
+      "uz": "Oqib çiqqan qon ğaliza; burga, jigar va (Abu Hanifaga köra) baliq qoni pok."
+    },
+    "id": "najasat-question-007",
+    "number": 7,
+    "options": {
+      "ar": [
+        "الدم المسفوح",
+        "دم الكبد",
+        "دم السمك (عند أبي حنيفة)",
+        "دم البراغيث"
+      ],
+      "tr": [
+        "Akan kan (dem-i mesfûh)",
+        "Ciğer kanı",
+        "Balık kanı (Ebû Hanîfe)",
+        "Pire kanı"
+      ],
+      "uz": [
+        "Oqib çiqqan qon (dam masfuh)",
+        "Jigar qoni",
+        "Baliq qoni (Abu Hanifa)",
+        "Burga qoni"
+      ]
+    },
+    "text": {
+      "ar": "أيّ الدماء الآتية نجاسة مغلّظة ؟",
+      "tr": "Aşağıdaki kanlardan hangisi mugallaza necasettir?",
+      "uz": "Quyidagi qonlardan qaysi biri ğaliza najosat?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "دم الشهيد طاهر في حق نفسه نجس في حق غيره، فإذا انفصل نجس.",
+      "tr": "Şehidin kanı kendisi hakkında tâhir, başkası hakkında necistir; ayrılınca necis olur.",
+      "uz": "Şahid qoni özi haqida pok, boşqalar haqida najas; ajralsa najas böladi."
+    },
+    "id": "najasat-question-008",
+    "number": 8,
+    "options": {
+      "ar": [
+        "لأنه طاهر في حقّه ما دام عليه",
+        "لأنه طاهر مطلقًا",
+        "لأنه مغلّظ",
+        "لأنه نجس لكن يحرم غسله"
+      ],
+      "tr": [
+        "Üzerinde olduğu sürece kendisi hakkında tâhirdir",
+        "Her durumda tâhirdir",
+        "Mugallaza olduğu için",
+        "Necistir ama yıkamak haramdır"
+      ],
+      "uz": [
+        "Ustida ekan özi haqida pok bölgani uçun",
+        "Har holda pok bölgani uçun",
+        "Ğaliza bölgani uçun",
+        "Najas, ammo yuviş harom"
+      ]
+    },
+    "text": {
+      "ar": "لماذا لا يُغسل دم الشهيد؟",
+      "tr": "Şehidin kanı neden yıkanmaz?",
+      "uz": "Şahidning qoni nima uçun yuvilmaydi?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "دم الكبد والطحال دم جامد في العضو، وهو طاهر.",
+      "tr": "Ciğer ve dalak kanı organda donmuş kandır; tâhirdir.",
+      "uz": "Jigar va taloq qoni a’zoda qotgan qon; pok."
+    },
+    "id": "najasat-question-009",
+    "number": 9,
+    "options": {
+      "ar": [
+        "باطلة",
+        "تبطل إن زاد على الدرهم",
+        "مكروهة تحريمًا",
+        "صحيحة، لا يمنع"
+      ],
+      "tr": [
+        "Geçersizdir",
+        "Dirhemi aşarsa geçersizdir",
+        "Mekruh tahrîmendir",
+        "Geçerlidir, mâni olmaz"
+      ],
+      "uz": [
+        "Botil",
+        "Dirhamdan oşsa botil",
+        "Makruhi tahrimiy",
+        "Durust, monelik qilmaydi"
+      ]
+    },
+    "text": {
+      "ar": "من طُلي خُفُّه بدم الكبد، ما حكم صلاته؟",
+      "tr": "Mestine ciğer kanı sürülen kimsenin namazı?",
+      "uz": "Mahsiga jigar qoni surtilgan kişining namozi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "خرء الطيور المأكولة كالحمام والعصافير طاهر، وخرء الدجاج والبطّ والفأر مغلّظ.",
+      "tr": "Eti yenen kuşların (güvercin, serçe) pisliği tâhirdir; tavuk, ördek ve fare pisliği mugallazadır.",
+      "uz": "Göşti yeyiladigan quşlar (kaptar, çumçuq) axlati pok; tovuq, ördak va siçqon axlati ğaliza."
+    },
+    "id": "najasat-question-010",
+    "number": 10,
+    "options": {
+      "ar": [
+        "الدجاج",
+        "البطّ",
+        "الحمام",
+        "الفأر"
+      ],
+      "tr": [
+        "Tavuk",
+        "Ördek",
+        "Güvercin",
+        "Fare"
+      ],
+      "uz": [
+        "Tovuq",
+        "Ördak",
+        "Kaptar",
+        "Siçqon"
+      ]
+    },
+    "text": {
+      "ar": "خرءُ أيٍّ مما يأتي طاهر ؟",
+      "tr": "Aşağıdakilerden hangisinin pisliği tâhirdir ?",
+      "uz": "Quyidagilardan qaysi birining axlati pok ?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "عند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+      "tr": "Belgede: حرام لحمه، لحاجة الجهاد وبقاء ظهور الخيل.",
+      "uz": "Abu Hanifaga köra: göşti harom – jihod ehtiyoji va otlar naslini saqlaş uçun."
+    },
+    "id": "najasat-question-011",
+    "number": 11,
+    "options": {
+      "ar": [
+        "حلال في الحرب فقط",
+        "حلال",
+        "حرام، لحاجة الجهاد وبقاء ظهور الخيل",
+        "مكروه تنزيهًا"
+      ],
+      "tr": [
+        "Sadece savaşta helaldir",
+        "Helaldir",
+        "Haramdır; cihad ihtiyacı ve atların neslinin devamı için",
+        "Mekruh tenzîhîdir"
+      ],
+      "uz": [
+        "Faqat uruşda halol",
+        "Halol",
+        "Harom; jihod ehtiyoji va otlar nasli saqlanişi uçun",
+        "Makruhi tanzihiy"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم لحم الفرس عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre at etinin hükmü nedir?",
+      "uz": "Abu Hanifaga köra ot göştining hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "السؤر ما تبقّى في الإناء.",
+      "tr": "Sü'r: kapta kalan artık (ما تبقّى في الإناء).",
+      "uz": "Sarqit – idişda qolgan qoldiq."
+    },
+    "id": "najasat-question-012",
+    "number": 12,
+    "options": {
+      "ar": [
+        "بول الحيوان",
+        "لعاب الحيوان إذا جفّ",
+        "ما تبقّى في الإناء بعد شرب الحيوان",
+        "عرق الحيوان"
+      ],
+      "tr": [
+        "Hayvanın sidiği",
+        "Hayvanın tükürüğü kurumuş hâli",
+        "Hayvanın içtikten sonra kapta kalan artığı",
+        "Hayvanın teri"
+      ],
+      "uz": [
+        "Hayvon siydigi",
+        "Hayvonning qurigan sölagi",
+        "Hayvon içgandan keyin idişda qolgan qoldiq",
+        "Hayvon teri"
+      ]
+    },
+    "text": {
+      "ar": "ما السؤر ؟",
+      "tr": "Sü'r ne demektir?",
+      "uz": "Sarqit (su’r) nima?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "القيء ملء الفم نجس لأنه خارج معتاد من الجوف.",
+      "tr": "Ağız dolusu kusmuk necistir; çünkü cevften mutad çıkan bir şeydir.",
+      "uz": "Oğiz töla qusuq najas; çunki içdan odatiy çiqadigan narsa."
+    },
+    "id": "najasat-question-013",
+    "number": 13,
+    "options": {
+      "ar": [
+        "لا يكون نجسًا أبدًا",
+        "إذا كان ملء الفم",
+        "مطلقًا",
+        "إذا كان فيه دم فقط"
+      ],
+      "tr": [
+        "Hiçbir durumda",
+        "Ağız dolusu olduğunda",
+        "Her durumda",
+        "Sadece kanlı ise"
+      ],
+      "uz": [
+        "Heç qaçon",
+        "Oğiz töla bölganda",
+        "Har doim",
+        "Faqat qonli bölsa"
+      ]
+    },
+    "text": {
+      "ar": "متى يكون القيء نجسًا؟",
+      "tr": "Kusmuk hangi durumda necistir?",
+      "uz": "Qusuq qaçon najas?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "الأولى متولّدة من محلّ النجاسة، والثانية أصلها من اللحم الطاهر.",
+      "tr": "Sebîleyn kurdu necaset mahallinden, yara kurdu temiz etten oluşur.",
+      "uz": "Sabilayn qurti najosat joyidan, yara qurti esa pok göştdan paydo böladi."
+    },
+    "id": "najasat-question-014",
+    "number": 14,
+    "options": {
+      "ar": [
+        "الأولى طاهرة والثانية نجسة",
+        "الأولى نجسة والثانية طاهرة",
+        "كلتاهما نجسة",
+        "كلتاهما طاهرة"
+      ],
+      "tr": [
+        "Birincisi tâhir, ikincisi necistir",
+        "Birincisi necis, ikincisi tâhirdir",
+        "İkisi de necistir",
+        "İkisi de tâhirdir"
+      ],
+      "uz": [
+        "Birinçisi pok, ikkinçisi najas",
+        "Birinçisi najas, ikkinçisi pok",
+        "Ikkalasi ham najas",
+        "Ikkalasi ham pok"
+      ]
+    },
+    "text": {
+      "ar": "ما الفرق بين الدودة الخارجة من السبيلين والخارجة من الجرح؟",
+      "tr": "İki yoldan çıkan kurt ile yaradan çıkan kurt arasındaki fark nedir?",
+      "uz": "Ikki yöldan çiqqan qurt bilan yaradan çiqqan qurt farqi nima?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس نجاسة مخففة · أبو يوسف: نجس نجاسة مخففة · محمد: طاهر. التعليل: يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+      "tr": "Ebû Hanîfe: Necis – muhaffefe (hafif) · Ebû Yûsuf: Necis – muhaffefe (hafif) · İmam Muhammed: Tâhir. Gerekçe: Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+      "uz": "Abu Hanifa: Najas – xafifa (yengil) · Abu Yusuf: Najas – xafifa (yengil) · Imom Muhammad: Pok. Asos: Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor."
+    },
+    "id": "najasat-question-015",
+    "number": 15,
+    "options": {
+      "ar": [
+        "نجس نجاسة مخففة",
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "طاهر",
+        "معفوّ عنه في الأكل لا في الثوب والبدن"
+      ],
+      "tr": [
+        "Necis – muhaffefe (hafif)",
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Tâhir",
+        "Yemekte affedilir; elbise ve bedende değil"
+      ],
+      "uz": [
+        "Najas – xafifa (yengil)",
+        "Özi haqida pok, boşqalar haqida najas",
+        "Pok",
+        "Ovqatda afv qilinadi; kiyim va badanda emas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم بول ما يؤكل لحمه عند أبي حنيفة ؟",
+      "tr": "Eti yenen hayvanın sidiği hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Göşti yeyiladigan hayvon siydigi – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس نجاسة مخففة · أبو يوسف: نجس نجاسة مخففة · محمد: طاهر. التعليل: يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+      "tr": "Ebû Hanîfe: Necis – muhaffefe (hafif) · Ebû Yûsuf: Necis – muhaffefe (hafif) · İmam Muhammed: Tâhir. Gerekçe: Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+      "uz": "Abu Hanifa: Najas – xafifa (yengil) · Abu Yusuf: Najas – xafifa (yengil) · Imom Muhammad: Pok. Asos: Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor."
+    },
+    "id": "najasat-question-016",
+    "number": 16,
+    "options": {
+      "ar": [
+        "نجس نجاسة مخففة",
+        "طاهر وإن فحش",
+        "طاهر",
+        "طاهر في حق نفسه، نجس في حق غيره"
+      ],
+      "tr": [
+        "Necis – muhaffefe (hafif)",
+        "Fâhiş olsa da tâhir",
+        "Tâhir",
+        "Kendisi hakkında tâhir, başkası hakkında necis"
+      ],
+      "uz": [
+        "Najas – xafifa (yengil)",
+        "Fohiş bölsa ham pok",
+        "Pok",
+        "Özi haqida pok, boşqalar haqida najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم بول ما يؤكل لحمه عند أبي يوسف ؟",
+      "tr": "Eti yenen hayvanın sidiği hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Göşti yeyiladigan hayvon siydigi – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس نجاسة مخففة · أبو يوسف: نجس نجاسة مخففة · محمد: طاهر. التعليل: يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+      "tr": "Ebû Hanîfe: Necis – muhaffefe (hafif) · Ebû Yûsuf: Necis – muhaffefe (hafif) · İmam Muhammed: Tâhir. Gerekçe: Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+      "uz": "Abu Hanifa: Najas – xafifa (yengil) · Abu Yusuf: Najas – xafifa (yengil) · Imom Muhammad: Pok. Asos: Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor."
+    },
+    "id": "najasat-question-017",
+    "number": 17,
+    "options": {
+      "ar": [
+        "طاهر وإن فحش",
+        "طاهر",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "نجس نجاسة مخففة"
+      ],
+      "tr": [
+        "Fâhiş olsa da tâhir",
+        "Tâhir",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Necis – muhaffefe (hafif)"
+      ],
+      "uz": [
+        "Fohiş bölsa ham pok",
+        "Pok",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Najas – xafifa (yengil)"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم بول ما يؤكل لحمه عند محمد ؟",
+      "tr": "Eti yenen hayvanın sidiği hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Göşti yeyiladigan hayvon siydigi – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: معفوّ عنه في الأكل لا في الثوب والبدن · محمد: معفوّ عنه في الأكل لا في الثوب والبدن. التعليل: لأنه لا يمكن الاحتراز عنه في الأكل.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Yemekte affedilir; elbise ve bedende değil · İmam Muhammed: Yemekte affedilir; elbise ve bedende değil. Gerekçe: Yemek yerken ondan sakınmak mümkün değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Ovqatda afv qilinadi; kiyim va badanda emas · Imom Muhammad: Ovqatda afv qilinadi; kiyim va badanda emas. Asos: Ovqatlanişda undan saqlaniş mumkin emas."
+    },
+    "id": "najasat-question-018",
+    "number": 18,
+    "options": {
+      "ar": [
+        "مشكوك، لا ينجّس الطاهر",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "طاهر"
+      ],
+      "tr": [
+        "Meşkûk – temizi necis yapmaz",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Dirhemi aşarsa mugallaza",
+        "Tâhir"
+      ],
+      "uz": [
+        "Maşkuk – pokni najas qilmaydi",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Dirhamdan oşsa ğaliza",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم اللحم بعد الذكاة عند أبي حنيفة ؟",
+      "tr": "Kesimden sonra ette kalan kan hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Söyilgandan keyin göştda qolgan qon – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: معفوّ عنه في الأكل لا في الثوب والبدن · محمد: معفوّ عنه في الأكل لا في الثوب والبدن. التعليل: لأنه لا يمكن الاحتراز عنه في الأكل.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Yemekte affedilir; elbise ve bedende değil · İmam Muhammed: Yemekte affedilir; elbise ve bedende değil. Gerekçe: Yemek yerken ondan sakınmak mümkün değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Ovqatda afv qilinadi; kiyim va badanda emas · Imom Muhammad: Ovqatda afv qilinadi; kiyim va badanda emas. Asos: Ovqatlanişda undan saqlaniş mumkin emas."
+    },
+    "id": "najasat-question-019",
+    "number": 19,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "مشكوك، لا ينجّس الطاهر",
+        "طاهر"
+      ],
+      "tr": [
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Dirhemi aşarsa mugallaza",
+        "Meşkûk – temizi necis yapmaz",
+        "Tâhir"
+      ],
+      "uz": [
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Dirhamdan oşsa ğaliza",
+        "Maşkuk – pokni najas qilmaydi",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم اللحم بعد الذكاة عند أبي يوسف ؟",
+      "tr": "Kesimden sonra ette kalan kan hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Söyilgandan keyin göştda qolgan qon – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: معفوّ عنه في الأكل لا في الثوب والبدن · محمد: معفوّ عنه في الأكل لا في الثوب والبدن. التعليل: لأنه لا يمكن الاحتراز عنه في الأكل.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Yemekte affedilir; elbise ve bedende değil · İmam Muhammed: Yemekte affedilir; elbise ve bedende değil. Gerekçe: Yemek yerken ondan sakınmak mümkün değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Ovqatda afv qilinadi; kiyim va badanda emas · Imom Muhammad: Ovqatda afv qilinadi; kiyim va badanda emas. Asos: Ovqatlanişda undan saqlaniş mumkin emas."
+    },
+    "id": "najasat-question-020",
+    "number": 20,
+    "options": {
+      "ar": [
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "نجس",
+        "طاهر"
+      ],
+      "tr": [
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Necis",
+        "Tâhir"
+      ],
+      "uz": [
+        "Özi haqida pok, boşqalar haqida najas",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Najas",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم اللحم بعد الذكاة عند محمد ؟",
+      "tr": "Kesimden sonra ette kalan kan hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Söyilgandan keyin göştda qolgan qon – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لو طُلي به الخفّ لا يمنع الصلاة.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Mestine sürülse namaza mâni olmaz.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Mahsiga surtilsa ham namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-021",
+    "number": 21,
+    "options": {
+      "ar": [
+        "طاهر",
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "نجس",
+        "مشكوك، لا ينجّس الطاهر"
+      ],
+      "tr": [
+        "Tâhir",
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Necis",
+        "Meşkûk – temizi necis yapmaz"
+      ],
+      "uz": [
+        "Pok",
+        "Özi haqida pok, boşqalar haqida najas",
+        "Najas",
+        "Maşkuk – pokni najas qilmaydi"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم الكبد والطحال (الدم الجامد في العضو) عند أبي حنيفة ؟",
+      "tr": "Ciğer ve dalak kanı (organdaki donmuş kan) hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Jigar va taloq qoni (a’zodagi qotgan qon) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لو طُلي به الخفّ لا يمنع الصلاة.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Mestine sürülse namaza mâni olmaz.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Mahsiga surtilsa ham namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-022",
+    "number": 22,
+    "options": {
+      "ar": [
+        "طاهر",
+        "لا يمنع الصلاة حتى يفحش",
+        "نجس نجاسة مخففة",
+        "مغلّظ إذا زاد على قدر الدرهم"
+      ],
+      "tr": [
+        "Tâhir",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Necis – muhaffefe (hafif)",
+        "Dirhemi aşarsa mugallaza"
+      ],
+      "uz": [
+        "Pok",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Najas – xafifa (yengil)",
+        "Dirhamdan oşsa ğaliza"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم الكبد والطحال (الدم الجامد في العضو) عند أبي يوسف ؟",
+      "tr": "Ciğer ve dalak kanı (organdaki donmuş kan) hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Jigar va taloq qoni (a’zodagi qotgan qon) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لو طُلي به الخفّ لا يمنع الصلاة.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Mestine sürülse namaza mâni olmaz.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Mahsiga surtilsa ham namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-023",
+    "number": 23,
+    "options": {
+      "ar": [
+        "نجس نجاسة مخففة",
+        "طاهر",
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "معفوّ عنه في الأكل لا في الثوب والبدن"
+      ],
+      "tr": [
+        "Necis – muhaffefe (hafif)",
+        "Tâhir",
+        "Dirhemi aşarsa mugallaza",
+        "Yemekte affedilir; elbise ve bedende değil"
+      ],
+      "uz": [
+        "Najas – xafifa (yengil)",
+        "Pok",
+        "Dirhamdan oşsa ğaliza",
+        "Ovqatda afv qilinadi; kiyim va badanda emas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم الكبد والطحال (الدم الجامد في العضو) عند محمد ؟",
+      "tr": "Ciğer ve dalak kanı (organdaki donmuş kan) hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Jigar va taloq qoni (a’zodagi qotgan qon) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأنه غير مسفوح.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Akıcı kan (dem-i mesfûh) değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Oqib çiquvçi qon (dam masfuh) emas."
+    },
+    "id": "najasat-question-024",
+    "number": 24,
+    "options": {
+      "ar": [
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "نجس نجاسة مخففة",
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "طاهر"
+      ],
+      "tr": [
+        "Dirhemi aşarsa mugallaza",
+        "Necis – muhaffefe (hafif)",
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Tâhir"
+      ],
+      "uz": [
+        "Dirhamdan oşsa ğaliza",
+        "Najas – xafifa (yengil)",
+        "Özi haqida pok, boşqalar haqida najas",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم البراغيث والقمّل والبقّ عند أبي حنيفة ؟",
+      "tr": "Pire, bit ve tahtakurusu kanı hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Burga, bit va kandala qoni – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأنه غير مسفوح.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Akıcı kan (dem-i mesfûh) değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Oqib çiquvçi qon (dam masfuh) emas."
+    },
+    "id": "najasat-question-025",
+    "number": 25,
+    "options": {
+      "ar": [
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "طاهر",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "مغلّظ إذا زاد على قدر الدرهم"
+      ],
+      "tr": [
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Tâhir",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Dirhemi aşarsa mugallaza"
+      ],
+      "uz": [
+        "Özi haqida pok, boşqalar haqida najas",
+        "Pok",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Dirhamdan oşsa ğaliza"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم البراغيث والقمّل والبقّ عند أبي يوسف ؟",
+      "tr": "Pire, bit ve tahtakurusu kanı hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Burga, bit va kandala qoni – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأنه غير مسفوح.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Akıcı kan (dem-i mesfûh) değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Oqib çiquvçi qon (dam masfuh) emas."
+    },
+    "id": "najasat-question-026",
+    "number": 26,
+    "options": {
+      "ar": [
+        "طاهر",
+        "نجس",
+        "طاهر وإن فحش",
+        "لا يمنع الصلاة حتى يفحش"
+      ],
+      "tr": [
+        "Tâhir",
+        "Necis",
+        "Fâhiş olsa da tâhir",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil"
+      ],
+      "uz": [
+        "Pok",
+        "Najas",
+        "Fohiş bölsa ham pok",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم البراغيث والقمّل والبقّ عند محمد ؟",
+      "tr": "Pire, bit ve tahtakurusu kanı hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Burga, bit va kandala qoni – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس · محمد: طاهر. التعليل: أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis · İmam Muhammed: Tâhir. Gerekçe: Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas · Imom Muhammad: Pok. Asos: Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+    },
+    "id": "najasat-question-027",
+    "number": 27,
+    "options": {
+      "ar": [
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "طاهر",
+        "نجس نجاسة مخففة",
+        "نجس"
+      ],
+      "tr": [
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Tâhir",
+        "Necis – muhaffefe (hafif)",
+        "Necis"
+      ],
+      "uz": [
+        "Özi haqida pok, boşqalar haqida najas",
+        "Pok",
+        "Najas – xafifa (yengil)",
+        "Najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم السمك عند أبي حنيفة ؟",
+      "tr": "Balık kanı hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Baliq qoni – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس · محمد: طاهر. التعليل: أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis · İmam Muhammed: Tâhir. Gerekçe: Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas · Imom Muhammad: Pok. Asos: Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+    },
+    "id": "najasat-question-028",
+    "number": 28,
+    "options": {
+      "ar": [
+        "طاهر وإن فحش",
+        "طاهر",
+        "نجس",
+        "طاهر في حق نفسه، نجس في حق غيره"
+      ],
+      "tr": [
+        "Fâhiş olsa da tâhir",
+        "Tâhir",
+        "Necis",
+        "Kendisi hakkında tâhir, başkası hakkında necis"
+      ],
+      "uz": [
+        "Fohiş bölsa ham pok",
+        "Pok",
+        "Najas",
+        "Özi haqida pok, boşqalar haqida najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم السمك عند أبي يوسف ؟",
+      "tr": "Balık kanı hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Baliq qoni – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس · محمد: طاهر. التعليل: أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis · İmam Muhammed: Tâhir. Gerekçe: Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas · Imom Muhammad: Pok. Asos: Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+    },
+    "id": "najasat-question-029",
+    "number": 29,
+    "options": {
+      "ar": [
+        "نجس نجاسة مخففة",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "طاهر",
+        "نجس"
+      ],
+      "tr": [
+        "Necis – muhaffefe (hafif)",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Tâhir",
+        "Necis"
+      ],
+      "uz": [
+        "Najas – xafifa (yengil)",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Pok",
+        "Najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم السمك عند محمد ؟",
+      "tr": "Balık kanı hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Baliq qoni – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر في حق نفسه، نجس في حق غيره. التعليل: لا يُغسل عنه ما دام عليه، فإذا انفصل نَجُس.",
+      "tr": "Ebû Hanîfe: Kendisi hakkında tâhir, başkası hakkında necis. Gerekçe: Üzerinde olduğu sürece ondan yıkanmaz; ayrılınca necis olur.",
+      "uz": "Abu Hanifa: Özi haqida pok, boşqalar haqida najas. Asos: Ustida ekan yuvilmaydi; ajralsa najas böladi."
+    },
+    "id": "najasat-question-030",
+    "number": 30,
+    "options": {
+      "ar": [
+        "مشكوك، لا ينجّس الطاهر",
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "طاهر وإن فحش"
+      ],
+      "tr": [
+        "Meşkûk – temizi necis yapmaz",
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Fâhiş olsa da tâhir"
+      ],
+      "uz": [
+        "Maşkuk – pokni najas qilmaydi",
+        "Özi haqida pok, boşqalar haqida najas",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Fohiş bölsa ham pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم دم الشهيد (دمه على بدنه وثيابه) عند أبي حنيفة ؟",
+      "tr": "Şehidin kanı (bedeni ve elbisesi üzerindeki) hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Şahidning qoni (badani va kiyimidagi) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس. التعليل: لأنها متولّدة من محلّ النجاسة.",
+      "tr": "Ebû Hanîfe: Necis. Gerekçe: Necaset mahallinden oluşmuştur.",
+      "uz": "Abu Hanifa: Najas. Asos: Najosat joyidan paydo bölgan."
+    },
+    "id": "najasat-question-031",
+    "number": 31,
+    "options": {
+      "ar": [
+        "طاهر",
+        "نجس",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "لا يمنع الصلاة حتى يفحش"
+      ],
+      "tr": [
+        "Tâhir",
+        "Necis",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil"
+      ],
+      "uz": [
+        "Pok",
+        "Najas",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم الدودة الخارجة من السبيلين عند أبي حنيفة ؟",
+      "tr": "İki yoldan (sebîleyn) çıkan kurt hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Ikki yöldan (sabilayn) çiqqan qurt – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر. التعليل: لأن أصلها من اللحم الطاهر.",
+      "tr": "Ebû Hanîfe: Tâhir. Gerekçe: Aslı temiz ettendir.",
+      "uz": "Abu Hanifa: Pok. Asos: Asli pok göştdan."
+    },
+    "id": "najasat-question-032",
+    "number": 32,
+    "options": {
+      "ar": [
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "نجس نجاسة مخففة",
+        "طاهر"
+      ],
+      "tr": [
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Dirhemi aşarsa mugallaza",
+        "Necis – muhaffefe (hafif)",
+        "Tâhir"
+      ],
+      "uz": [
+        "Özi haqida pok, boşqalar haqida najas",
+        "Dirhamdan oşsa ğaliza",
+        "Najas – xafifa (yengil)",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم الدودة الخارجة من الجرح عند أبي حنيفة ؟",
+      "tr": "Yaradan çıkan kurt hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Yaradan çiqqan qurt – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأن المسلمين لا يتجنّبونه في المساجد.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Müslümanlar mescidlerde ondan sakınmazlar.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Musulmonlar masjidlarda undan saqlanmaydilar."
+    },
+    "id": "najasat-question-033",
+    "number": 33,
+    "options": {
+      "ar": [
+        "طاهر",
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "طاهر وإن فحش",
+        "طاهر في حق نفسه، نجس في حق غيره"
+      ],
+      "tr": [
+        "Tâhir",
+        "Dirhemi aşarsa mugallaza",
+        "Fâhiş olsa da tâhir",
+        "Kendisi hakkında tâhir, başkası hakkında necis"
+      ],
+      "uz": [
+        "Pok",
+        "Dirhamdan oşsa ğaliza",
+        "Fohiş bölsa ham pok",
+        "Özi haqida pok, boşqalar haqida najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم خرء الطيور المأكولة (كالحمام والعصافير) عند أبي حنيفة ؟",
+      "tr": "Eti yenen kuşların pisliği (güvercin, serçe) hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Göşti yeyiladigan quşlar axlati (kaptar, çumçuq) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأن المسلمين لا يتجنّبونه في المساجد.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Müslümanlar mescidlerde ondan sakınmazlar.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Musulmonlar masjidlarda undan saqlanmaydilar."
+    },
+    "id": "najasat-question-034",
+    "number": 34,
+    "options": {
+      "ar": [
+        "طاهر وإن فحش",
+        "طاهر",
+        "لا يمنع الصلاة حتى يفحش",
+        "مغلّظ إذا زاد على قدر الدرهم"
+      ],
+      "tr": [
+        "Fâhiş olsa da tâhir",
+        "Tâhir",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Dirhemi aşarsa mugallaza"
+      ],
+      "uz": [
+        "Fohiş bölsa ham pok",
+        "Pok",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Dirhamdan oşsa ğaliza"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم خرء الطيور المأكولة (كالحمام والعصافير) عند أبي يوسف ؟",
+      "tr": "Eti yenen kuşların pisliği (güvercin, serçe) hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Göşti yeyiladigan quşlar axlati (kaptar, çumçuq) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأن المسلمين لا يتجنّبونه في المساجد.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Müslümanlar mescidlerde ondan sakınmazlar.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Musulmonlar masjidlarda undan saqlanmaydilar."
+    },
+    "id": "najasat-question-035",
+    "number": 35,
+    "options": {
+      "ar": [
+        "طاهر",
+        "طاهر وإن فحش",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "نجس"
+      ],
+      "tr": [
+        "Tâhir",
+        "Fâhiş olsa da tâhir",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Necis"
+      ],
+      "uz": [
+        "Pok",
+        "Fohiş bölsa ham pok",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم خرء الطيور المأكولة (كالحمام والعصافير) عند محمد ؟",
+      "tr": "Eti yenen kuşların pisliği (güvercin, serçe) hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Göşti yeyiladigan quşlar axlati (kaptar, çumçuq) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · محمد: مغلّظ إذا زاد على قدر الدرهم. التعليل: لاختلاف النظر في القياس.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Dirhemi aşarsa mugallaza. Gerekçe: Kıyasta görüşlerin farklı olmasından dolayı.",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Dirhamdan oşsa ğaliza. Asos: Qiyosda nazar turliça bölgani uçun."
+    },
+    "id": "najasat-question-036",
+    "number": 36,
+    "options": {
+      "ar": [
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "لا يمنع الصلاة حتى يفحش",
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "طاهر"
+      ],
+      "tr": [
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Dirhemi aşarsa mugallaza",
+        "Tâhir"
+      ],
+      "uz": [
+        "Özi haqida pok, boşqalar haqida najas",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Dirhamdan oşsa ğaliza",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم خرء سباع الطير (كالغراب والحدأة والبازي) عند أبي حنيفة ؟",
+      "tr": "Yırtıcı kuşların pisliği (karga, çaylak, doğan) hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Yirtqiç quşlar axlati (qarğa, kalxat, loçin) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · محمد: مغلّظ إذا زاد على قدر الدرهم. التعليل: لاختلاف النظر في القياس.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Dirhemi aşarsa mugallaza. Gerekçe: Kıyasta görüşlerin farklı olmasından dolayı.",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Dirhamdan oşsa ğaliza. Asos: Qiyosda nazar turliça bölgani uçun."
+    },
+    "id": "najasat-question-037",
+    "number": 37,
+    "options": {
+      "ar": [
+        "نجس نجاسة مخففة",
+        "لا يمنع الصلاة حتى يفحش",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "مغلّظ إذا زاد على قدر الدرهم"
+      ],
+      "tr": [
+        "Necis – muhaffefe (hafif)",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Dirhemi aşarsa mugallaza"
+      ],
+      "uz": [
+        "Najas – xafifa (yengil)",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Dirhamdan oşsa ğaliza"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم خرء سباع الطير (كالغراب والحدأة والبازي) عند محمد ؟",
+      "tr": "Yırtıcı kuşların pisliği (karga, çaylak, doğan) hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Yirtqiç quşlar axlati (qarğa, kalxat, loçin) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · أبو يوسف: لا يمنع الصلاة حتى يفحش · محمد: طاهر وإن فحش. التعليل: لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · Ebû Yûsuf: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Fâhiş olsa da tâhir. Gerekçe: İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Abu Yusuf: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Fohiş bölsa ham pok. Asos: Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun)."
+    },
+    "id": "najasat-question-038",
+    "number": 38,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "نجس نجاسة مخففة",
+        "لا يمنع الصلاة حتى يفحش",
+        "طاهر وإن فحش"
+      ],
+      "tr": [
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Necis – muhaffefe (hafif)",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Fâhiş olsa da tâhir"
+      ],
+      "uz": [
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Najas – xafifa (yengil)",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Fohiş bölsa ham pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم بول الفرس عند أبي حنيفة ؟",
+      "tr": "At sidiği hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Ot siydigi – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · أبو يوسف: لا يمنع الصلاة حتى يفحش · محمد: طاهر وإن فحش. التعليل: لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · Ebû Yûsuf: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Fâhiş olsa da tâhir. Gerekçe: İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Abu Yusuf: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Fohiş bölsa ham pok. Asos: Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun)."
+    },
+    "id": "najasat-question-039",
+    "number": 39,
+    "options": {
+      "ar": [
+        "طاهر",
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "طاهر وإن فحش",
+        "لا يمنع الصلاة حتى يفحش"
+      ],
+      "tr": [
+        "Tâhir",
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Fâhiş olsa da tâhir",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil"
+      ],
+      "uz": [
+        "Pok",
+        "Özi haqida pok, boşqalar haqida najas",
+        "Fohiş bölsa ham pok",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم بول الفرس عند أبي يوسف ؟",
+      "tr": "At sidiği hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Ot siydigi – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · أبو يوسف: لا يمنع الصلاة حتى يفحش · محمد: طاهر وإن فحش. التعليل: لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · Ebû Yûsuf: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Fâhiş olsa da tâhir. Gerekçe: İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Abu Yusuf: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Fohiş bölsa ham pok. Asos: Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun)."
+    },
+    "id": "najasat-question-040",
+    "number": 40,
+    "options": {
+      "ar": [
+        "طاهر",
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "لا يمنع الصلاة حتى يفحش",
+        "طاهر وإن فحش"
+      ],
+      "tr": [
+        "Tâhir",
+        "Dirhemi aşarsa mugallaza",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Fâhiş olsa da tâhir"
+      ],
+      "uz": [
+        "Pok",
+        "Dirhamdan oşsa ğaliza",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Fohiş bölsa ham pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم بول الفرس عند محمد ؟",
+      "tr": "At sidiği hakkında İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Imom Muhammadga köra : Ot siydigi – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر. التعليل: بالإجماع.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir. Gerekçe: İcmâ ile.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok. Asos: Ijmo’ bilan."
+    },
+    "id": "najasat-question-041",
+    "number": 41,
+    "options": {
+      "ar": [
+        "نجس",
+        "مشكوك، لا ينجّس الطاهر",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "طاهر"
+      ],
+      "tr": [
+        "Necis",
+        "Meşkûk – temizi necis yapmaz",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Tâhir"
+      ],
+      "uz": [
+        "Najas",
+        "Maşkuk – pokni najas qilmaydi",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم سؤر الحيوان المأكول (ما تبقّى في الإناء) عند أبي حنيفة ؟",
+      "tr": "Eti yenen hayvanın artığı (kapta kalan su) hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Göşti yeyiladigan hayvon sarqiti (idişda qolgan suv) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر. التعليل: بالإجماع.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir. Gerekçe: İcmâ ile.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok. Asos: Ijmo’ bilan."
+    },
+    "id": "najasat-question-042",
+    "number": 42,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "طاهر",
+        "لا يمنع الصلاة حتى يفحش",
+        "نجس نجاسة مخففة"
+      ],
+      "tr": [
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Tâhir",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Necis – muhaffefe (hafif)"
+      ],
+      "uz": [
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Pok",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Najas – xafifa (yengil)"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم سؤر الحيوان المأكول (ما تبقّى في الإناء) عند أبي يوسف ؟",
+      "tr": "Eti yenen hayvanın artığı (kapta kalan su) hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Göşti yeyiladigan hayvon sarqiti (idişda qolgan suv) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: مشكوك، لا ينجّس الطاهر · أبو يوسف: مشكوك، لا ينجّس الطاهر. التعليل: للشكّ، فلا ينجّس الطاهر.",
+      "tr": "Ebû Hanîfe: Meşkûk – temizi necis yapmaz · Ebû Yûsuf: Meşkûk – temizi necis yapmaz. Gerekçe: Şüphe sebebiyle; temiz olanı necis kılmaz.",
+      "uz": "Abu Hanifa: Maşkuk – pokni najas qilmaydi · Abu Yusuf: Maşkuk – pokni najas qilmaydi. Asos: Şubha sababli; pok narsani najas qilmaydi."
+    },
+    "id": "najasat-question-043",
+    "number": 43,
+    "options": {
+      "ar": [
+        "نجس نجاسة مخففة",
+        "مشكوك، لا ينجّس الطاهر",
+        "نجس",
+        "طاهر"
+      ],
+      "tr": [
+        "Necis – muhaffefe (hafif)",
+        "Meşkûk – temizi necis yapmaz",
+        "Necis",
+        "Tâhir"
+      ],
+      "uz": [
+        "Najas – xafifa (yengil)",
+        "Maşkuk – pokni najas qilmaydi",
+        "Najas",
+        "Pok"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم سؤر الحمار والبغل عند أبي حنيفة ؟",
+      "tr": "Eşek ve katırın artığı hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Eşak va xaçir sarqiti – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: مشكوك، لا ينجّس الطاهر · أبو يوسف: مشكوك، لا ينجّس الطاهر. التعليل: للشكّ، فلا ينجّس الطاهر.",
+      "tr": "Ebû Hanîfe: Meşkûk – temizi necis yapmaz · Ebû Yûsuf: Meşkûk – temizi necis yapmaz. Gerekçe: Şüphe sebebiyle; temiz olanı necis kılmaz.",
+      "uz": "Abu Hanifa: Maşkuk – pokni najas qilmaydi · Abu Yusuf: Maşkuk – pokni najas qilmaydi. Asos: Şubha sababli; pok narsani najas qilmaydi."
+    },
+    "id": "najasat-question-044",
+    "number": 44,
+    "options": {
+      "ar": [
+        "نجس",
+        "طاهر",
+        "مشكوك، لا ينجّس الطاهر",
+        "طاهر في حق نفسه، نجس في حق غيره"
+      ],
+      "tr": [
+        "Necis",
+        "Tâhir",
+        "Meşkûk – temizi necis yapmaz",
+        "Kendisi hakkında tâhir, başkası hakkında necis"
+      ],
+      "uz": [
+        "Najas",
+        "Pok",
+        "Maşkuk – pokni najas qilmaydi",
+        "Özi haqida pok, boşqalar haqida najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم سؤر الحمار والبغل عند أبي يوسف ؟",
+      "tr": "Eşek ve katırın artığı hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Eşak va xaçir sarqiti – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس. التعليل: لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis. Gerekçe: (Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas. Asos: (Abu Yusufga köra) najosat joyida paydo bölgani uçun."
+    },
+    "id": "najasat-question-045",
+    "number": 45,
+    "options": {
+      "ar": [
+        "طاهر",
+        "مشكوك، لا ينجّس الطاهر",
+        "معفوّ عنه في الأكل لا في الثوب والبدن",
+        "نجس"
+      ],
+      "tr": [
+        "Tâhir",
+        "Meşkûk – temizi necis yapmaz",
+        "Yemekte affedilir; elbise ve bedende değil",
+        "Necis"
+      ],
+      "uz": [
+        "Pok",
+        "Maşkuk – pokni najas qilmaydi",
+        "Ovqatda afv qilinadi; kiyim va badanda emas",
+        "Najas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم رطوبة الفرج (رطوبة داخلية) عند أبي حنيفة ؟",
+      "tr": "Fercin rutûbeti (iç nemlilik) hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Farj namligi (içki namlik) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس. التعليل: لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis. Gerekçe: (Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas. Asos: (Abu Yusufga köra) najosat joyida paydo bölgani uçun."
+    },
+    "id": "najasat-question-046",
+    "number": 46,
+    "options": {
+      "ar": [
+        "طاهر في حق نفسه، نجس في حق غيره",
+        "نجس",
+        "طاهر",
+        "معفوّ عنه في الأكل لا في الثوب والبدن"
+      ],
+      "tr": [
+        "Kendisi hakkında tâhir, başkası hakkında necis",
+        "Necis",
+        "Tâhir",
+        "Yemekte affedilir; elbise ve bedende değil"
+      ],
+      "uz": [
+        "Özi haqida pok, boşqalar haqida najas",
+        "Najas",
+        "Pok",
+        "Ovqatda afv qilinadi; kiyim va badanda emas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم رطوبة الفرج (رطوبة داخلية) عند أبي يوسف ؟",
+      "tr": "Fercin rutûbeti (iç nemlilik) hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Farj namligi (içki namlik) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس · أبو يوسف: نجس. التعليل: لأنه خارج معتاد من الجوف.",
+      "tr": "Ebû Hanîfe: Necis · Ebû Yûsuf: Necis. Gerekçe: Cevften (içten) mutad olarak çıkan bir şeydir.",
+      "uz": "Abu Hanifa: Najas · Abu Yusuf: Najas. Asos: Içdan odatiy çiqadigan narsa."
+    },
+    "id": "najasat-question-047",
+    "number": 47,
+    "options": {
+      "ar": [
+        "نجس",
+        "مشكوك، لا ينجّس الطاهر",
+        "لا يمنع الصلاة حتى يفحش",
+        "معفوّ عنه في الأكل لا في الثوب والبدن"
+      ],
+      "tr": [
+        "Necis",
+        "Meşkûk – temizi necis yapmaz",
+        "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+        "Yemekte affedilir; elbise ve bedende değil"
+      ],
+      "uz": [
+        "Najas",
+        "Maşkuk – pokni najas qilmaydi",
+        "Köp-fohiş bölmagunça namozga monelik qilmaydi",
+        "Ovqatda afv qilinadi; kiyim va badanda emas"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم القيء (إذا كان ملء الفم) عند أبي حنيفة ؟",
+      "tr": "Kusmuk (ağız dolusu ise) hakkında Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Abu Hanifaga köra : Qusuq (oğiz töla bölsa) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس · أبو يوسف: نجس. التعليل: لأنه خارج معتاد من الجوف.",
+      "tr": "Ebû Hanîfe: Necis · Ebû Yûsuf: Necis. Gerekçe: Cevften (içten) mutad olarak çıkan bir şeydir.",
+      "uz": "Abu Hanifa: Najas · Abu Yusuf: Najas. Asos: Içdan odatiy çiqadigan narsa."
+    },
+    "id": "najasat-question-048",
+    "number": 48,
+    "options": {
+      "ar": [
+        "مغلّظ إذا زاد على قدر الدرهم",
+        "نجس",
+        "مشكوك، لا ينجّس الطاهر",
+        "نجس نجاسة مخففة"
+      ],
+      "tr": [
+        "Dirhemi aşarsa mugallaza",
+        "Necis",
+        "Meşkûk – temizi necis yapmaz",
+        "Necis – muhaffefe (hafif)"
+      ],
+      "uz": [
+        "Dirhamdan oşsa ğaliza",
+        "Najas",
+        "Maşkuk – pokni najas qilmaydi",
+        "Najas – xafifa (yengil)"
+      ]
+    },
+    "text": {
+      "ar": "ما حكم القيء (إذا كان ملء الفم) عند أبي يوسف ؟",
+      "tr": "Kusmuk (ağız dolusu ise) hakkında Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Abu Yusufga köra : Qusuq (oğiz töla bölsa) – hukmi qanday?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس نجاسة مخففة · أبو يوسف: نجس نجاسة مخففة · محمد: طاهر. التعليل: يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+      "tr": "Ebû Hanîfe: Necis – muhaffefe (hafif) · Ebû Yûsuf: Necis – muhaffefe (hafif) · İmam Muhammed: Tâhir. Gerekçe: Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+      "uz": "Abu Hanifa: Najas – xafifa (yengil) · Abu Yusuf: Najas – xafifa (yengil) · Imom Muhammad: Pok. Asos: Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor."
+    },
+    "id": "najasat-question-049",
+    "number": 49,
+    "options": {
+      "ar": [
+        "ثلاثتهم",
+        "أبو حنيفة",
+        "أبو يوسف",
+        "محمد"
+      ],
+      "tr": [
+        "Üçü de",
+        "Ebû Hanîfe",
+        "Ebû Yûsuf",
+        "İmam Muhammed"
+      ],
+      "uz": [
+        "Uçalasi ham",
+        "Abu Hanifa",
+        "Abu Yusuf",
+        "Imom Muhammad"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في بول ما يؤكل لحمه : «طاهر»؟",
+      "tr": "Eti yenen hayvanın sidiği için “Tâhir” diyen kimdir?",
+      "uz": "Göşti yeyiladigan hayvon siydigi haqida “Pok” degan kim?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: معفوّ عنه في الأكل لا في الثوب والبدن · محمد: معفوّ عنه في الأكل لا في الثوب والبدن. التعليل: لأنه لا يمكن الاحتراز عنه في الأكل.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Yemekte affedilir; elbise ve bedende değil · İmam Muhammed: Yemekte affedilir; elbise ve bedende değil. Gerekçe: Yemek yerken ondan sakınmak mümkün değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Ovqatda afv qilinadi; kiyim va badanda emas · Imom Muhammad: Ovqatda afv qilinadi; kiyim va badanda emas. Asos: Ovqatlanişda undan saqlaniş mumkin emas."
+    },
+    "id": "najasat-question-050",
+    "number": 50,
+    "options": {
+      "ar": [
+        "محمد",
+        "أبو يوسف",
+        "ثلاثتهم",
+        "أبو حنيفة"
+      ],
+      "tr": [
+        "İmam Muhammed",
+        "Ebû Yûsuf",
+        "Üçü de",
+        "Ebû Hanîfe"
+      ],
+      "uz": [
+        "Imom Muhammad",
+        "Abu Yusuf",
+        "Uçalasi ham",
+        "Abu Hanifa"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في دم اللحم بعد الذكاة : «طاهر»؟",
+      "tr": "Kesimden sonra ette kalan kan için “Tâhir” diyen kimdir?",
+      "uz": "Söyilgandan keyin göştda qolgan qon haqida “Pok” degan kim?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لو طُلي به الخفّ لا يمنع الصلاة.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Mestine sürülse namaza mâni olmaz.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Mahsiga surtilsa ham namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-051",
+    "number": 51,
+    "options": {
+      "ar": [
+        "محمد",
+        "أبو يوسف",
+        "أبو حنيفة",
+        "ثلاثتهم"
+      ],
+      "tr": [
+        "İmam Muhammed",
+        "Ebû Yûsuf",
+        "Ebû Hanîfe",
+        "Üçü de"
+      ],
+      "uz": [
+        "Imom Muhammad",
+        "Abu Yusuf",
+        "Abu Hanifa",
+        "Uçalasi ham"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في دم الكبد والطحال (الدم الجامد في العضو) : «طاهر»؟",
+      "tr": "Ciğer ve dalak kanı (organdaki donmuş kan) için “Tâhir” diyen kimdir?",
+      "uz": "Jigar va taloq qoni (a’zodagi qotgan qon) haqida “Pok” degan kim?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأنه غير مسفوح.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Akıcı kan (dem-i mesfûh) değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Oqib çiquvçi qon (dam masfuh) emas."
+    },
+    "id": "najasat-question-052",
+    "number": 52,
+    "options": {
+      "ar": [
+        "ثلاثتهم",
+        "أبو حنيفة",
+        "محمد",
+        "أبو يوسف"
+      ],
+      "tr": [
+        "Üçü de",
+        "Ebû Hanîfe",
+        "İmam Muhammed",
+        "Ebû Yûsuf"
+      ],
+      "uz": [
+        "Uçalasi ham",
+        "Abu Hanifa",
+        "Imom Muhammad",
+        "Abu Yusuf"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في دم البراغيث والقمّل والبقّ : «طاهر»؟",
+      "tr": "Pire, bit ve tahtakurusu kanı için “Tâhir” diyen kimdir?",
+      "uz": "Burga, bit va kandala qoni haqida “Pok” degan kim?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس · محمد: طاهر. التعليل: أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis · İmam Muhammed: Tâhir. Gerekçe: Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas · Imom Muhammad: Pok. Asos: Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+    },
+    "id": "najasat-question-053",
+    "number": 53,
+    "options": {
+      "ar": [
+        "أبو يوسف",
+        "ثلاثتهم",
+        "أبو حنيفة",
+        "محمد"
+      ],
+      "tr": [
+        "Ebû Yûsuf",
+        "Üçü de",
+        "Ebû Hanîfe",
+        "İmam Muhammed"
+      ],
+      "uz": [
+        "Abu Yusuf",
+        "Uçalasi ham",
+        "Abu Hanifa",
+        "Imom Muhammad"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في دم السمك : «نجس»؟",
+      "tr": "Balık kanı için “Necis” diyen kimdir?",
+      "uz": "Baliq qoni haqida “Najas” degan kim?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأن المسلمين لا يتجنّبونه في المساجد.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Müslümanlar mescidlerde ondan sakınmazlar.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Musulmonlar masjidlarda undan saqlanmaydilar."
+    },
+    "id": "najasat-question-054",
+    "number": 54,
+    "options": {
+      "ar": [
+        "أبو حنيفة",
+        "أبو يوسف",
+        "ثلاثتهم",
+        "محمد"
+      ],
+      "tr": [
+        "Ebû Hanîfe",
+        "Ebû Yûsuf",
+        "Üçü de",
+        "İmam Muhammed"
+      ],
+      "uz": [
+        "Abu Hanifa",
+        "Abu Yusuf",
+        "Uçalasi ham",
+        "Imom Muhammad"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في خرء الطيور المأكولة (كالحمام والعصافير) : «طاهر»؟",
+      "tr": "Eti yenen kuşların pisliği (güvercin, serçe) için “Tâhir” diyen kimdir?",
+      "uz": "Göşti yeyiladigan quşlar axlati (kaptar, çumçuq) haqida “Pok” degan kim?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · محمد: مغلّظ إذا زاد على قدر الدرهم. التعليل: لاختلاف النظر في القياس.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Dirhemi aşarsa mugallaza. Gerekçe: Kıyasta görüşlerin farklı olmasından dolayı.",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Dirhamdan oşsa ğaliza. Asos: Qiyosda nazar turliça bölgani uçun."
+    },
+    "id": "najasat-question-055",
+    "number": 55,
+    "options": {
+      "ar": [
+        "أبو حنيفة",
+        "محمد",
+        "أبو يوسف",
+        "ثلاثتهم"
+      ],
+      "tr": [
+        "Ebû Hanîfe",
+        "İmam Muhammed",
+        "Ebû Yûsuf",
+        "Üçü de"
+      ],
+      "uz": [
+        "Abu Hanifa",
+        "Imom Muhammad",
+        "Abu Yusuf",
+        "Uçalasi ham"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في خرء سباع الطير (كالغراب والحدأة والبازي) : «لا يمنع الصلاة حتى يفحش»؟",
+      "tr": "Yırtıcı kuşların pisliği (karga, çaylak, doğan) için “Kesîr-i fâhiş olmadıkça namaza mâni değil” diyen kimdir?",
+      "uz": "Yirtqiç quşlar axlati (qarğa, kalxat, loçin) haqida “Köp-fohiş bölmagunça namozga monelik qilmaydi” degan kim?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · محمد: مغلّظ إذا زاد على قدر الدرهم. التعليل: لاختلاف النظر في القياس.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Dirhemi aşarsa mugallaza. Gerekçe: Kıyasta görüşlerin farklı olmasından dolayı.",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Dirhamdan oşsa ğaliza. Asos: Qiyosda nazar turliça bölgani uçun."
+    },
+    "id": "najasat-question-056",
+    "number": 56,
+    "options": {
+      "ar": [
+        "ثلاثتهم",
+        "محمد",
+        "أبو حنيفة",
+        "أبو يوسف"
+      ],
+      "tr": [
+        "Üçü de",
+        "İmam Muhammed",
+        "Ebû Hanîfe",
+        "Ebû Yûsuf"
+      ],
+      "uz": [
+        "Uçalasi ham",
+        "Imom Muhammad",
+        "Abu Hanifa",
+        "Abu Yusuf"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في خرء سباع الطير (كالغراب والحدأة والبازي) : «مغلّظ إذا زاد على قدر الدرهم»؟",
+      "tr": "Yırtıcı kuşların pisliği (karga, çaylak, doğan) için “Dirhemi aşarsa mugallaza” diyen kimdir?",
+      "uz": "Yirtqiç quşlar axlati (qarğa, kalxat, loçin) haqida “Dirhamdan oşsa ğaliza” degan kim?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · أبو يوسف: لا يمنع الصلاة حتى يفحش · محمد: طاهر وإن فحش. التعليل: لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · Ebû Yûsuf: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Fâhiş olsa da tâhir. Gerekçe: İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Abu Yusuf: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Fohiş bölsa ham pok. Asos: Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun)."
+    },
+    "id": "najasat-question-057",
+    "number": 57,
+    "options": {
+      "ar": [
+        "محمد",
+        "أبو يوسف",
+        "ثلاثتهم",
+        "أبو حنيفة"
+      ],
+      "tr": [
+        "İmam Muhammed",
+        "Ebû Yûsuf",
+        "Üçü de",
+        "Ebû Hanîfe"
+      ],
+      "uz": [
+        "Imom Muhammad",
+        "Abu Yusuf",
+        "Uçalasi ham",
+        "Abu Hanifa"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في بول الفرس : «طاهر وإن فحش»؟",
+      "tr": "At sidiği için “Fâhiş olsa da tâhir” diyen kimdir?",
+      "uz": "Ot siydigi haqida “Fohiş bölsa ham pok” degan kim?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس. التعليل: لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis. Gerekçe: (Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas. Asos: (Abu Yusufga köra) najosat joyida paydo bölgani uçun."
+    },
+    "id": "najasat-question-058",
+    "number": 58,
+    "options": {
+      "ar": [
+        "أبو يوسف",
+        "أبو حنيفة",
+        "محمد",
+        "ثلاثتهم"
+      ],
+      "tr": [
+        "Ebû Yûsuf",
+        "Ebû Hanîfe",
+        "İmam Muhammed",
+        "Üçü de"
+      ],
+      "uz": [
+        "Abu Yusuf",
+        "Abu Hanifa",
+        "Imom Muhammad",
+        "Uçalasi ham"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في رطوبة الفرج (رطوبة داخلية) : «طاهر»؟",
+      "tr": "Fercin rutûbeti (iç nemlilik) için “Tâhir” diyen kimdir?",
+      "uz": "Farj namligi (içki namlik) haqida “Pok” degan kim?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس. التعليل: لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis. Gerekçe: (Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas. Asos: (Abu Yusufga köra) najosat joyida paydo bölgani uçun."
+    },
+    "id": "najasat-question-059",
+    "number": 59,
+    "options": {
+      "ar": [
+        "أبو يوسف",
+        "ثلاثتهم",
+        "أبو حنيفة",
+        "محمد"
+      ],
+      "tr": [
+        "Ebû Yûsuf",
+        "Üçü de",
+        "Ebû Hanîfe",
+        "İmam Muhammed"
+      ],
+      "uz": [
+        "Abu Yusuf",
+        "Uçalasi ham",
+        "Abu Hanifa",
+        "Imom Muhammad"
+      ]
+    },
+    "text": {
+      "ar": "مَن القائل في رطوبة الفرج (رطوبة داخلية) : «نجس»؟",
+      "tr": "Fercin rutûbeti (iç nemlilik) için “Necis” diyen kimdir?",
+      "uz": "Farj namligi (içki namlik) haqida “Najas” degan kim?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس نجاسة مخففة · أبو يوسف: نجس نجاسة مخففة · محمد: طاهر. التعليل: يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+      "tr": "Ebû Hanîfe: Necis – muhaffefe (hafif) · Ebû Yûsuf: Necis – muhaffefe (hafif) · İmam Muhammed: Tâhir. Gerekçe: Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+      "uz": "Abu Hanifa: Najas – xafifa (yengil) · Abu Yusuf: Najas – xafifa (yengil) · Imom Muhammad: Pok. Asos: Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor."
+    },
+    "id": "najasat-question-060",
+    "number": 60,
+    "options": {
+      "ar": [
+        "لأنه خارج معتاد من الجوف.",
+        "يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+        "للشكّ، فلا ينجّس الطاهر.",
+        "لأنه لا يمكن الاحتراز عنه في الأكل."
+      ],
+      "tr": [
+        "Cevften (içten) mutad olarak çıkan bir şeydir.",
+        "Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+        "Şüphe sebebiyle; temiz olanı necis kılmaz.",
+        "Yemek yerken ondan sakınmak mümkün değildir."
+      ],
+      "uz": [
+        "Içdan odatiy çiqadigan narsa.",
+        "Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor.",
+        "Şubha sababli; pok narsani najas qilmaydi.",
+        "Ovqatlanişda undan saqlaniş mumkin emas."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في بول ما يؤكل لحمه ؟",
+      "tr": "Eti yenen hayvanın sidiği hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Göşti yeyiladigan hayvon siydigi hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: معفوّ عنه في الأكل لا في الثوب والبدن · محمد: معفوّ عنه في الأكل لا في الثوب والبدن. التعليل: لأنه لا يمكن الاحتراز عنه في الأكل.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Yemekte affedilir; elbise ve bedende değil · İmam Muhammed: Yemekte affedilir; elbise ve bedende değil. Gerekçe: Yemek yerken ondan sakınmak mümkün değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Ovqatda afv qilinadi; kiyim va badanda emas · Imom Muhammad: Ovqatda afv qilinadi; kiyim va badanda emas. Asos: Ovqatlanişda undan saqlaniş mumkin emas."
+    },
+    "id": "najasat-question-061",
+    "number": 61,
+    "options": {
+      "ar": [
+        "لأنه غير مسفوح.",
+        "لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+        "لأنه لا يمكن الاحتراز عنه في الأكل.",
+        "لأنها متولّدة من محلّ النجاسة."
+      ],
+      "tr": [
+        "Akıcı kan (dem-i mesfûh) değildir.",
+        "İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+        "Yemek yerken ondan sakınmak mümkün değildir.",
+        "Necaset mahallinden oluşmuştur."
+      ],
+      "uz": [
+        "Oqib çiquvçi qon (dam masfuh) emas.",
+        "Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun).",
+        "Ovqatlanişda undan saqlaniş mumkin emas.",
+        "Najosat joyidan paydo bölgan."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في دم اللحم بعد الذكاة ؟",
+      "tr": "Kesimden sonra ette kalan kan hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Söyilgandan keyin göştda qolgan qon hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لو طُلي به الخفّ لا يمنع الصلاة.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Mestine sürülse namaza mâni olmaz.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Mahsiga surtilsa ham namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-062",
+    "number": 62,
+    "options": {
+      "ar": [
+        "لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+        "لأنه غير مسفوح.",
+        "لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+        "لو طُلي به الخفّ لا يمنع الصلاة."
+      ],
+      "tr": [
+        "(Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+        "Akıcı kan (dem-i mesfûh) değildir.",
+        "İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+        "Mestine sürülse namaza mâni olmaz."
+      ],
+      "uz": [
+        "(Abu Yusufga köra) najosat joyida paydo bölgani uçun.",
+        "Oqib çiquvçi qon (dam masfuh) emas.",
+        "Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun).",
+        "Mahsiga surtilsa ham namozga monelik qilmaydi."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في دم الكبد والطحال (الدم الجامد في العضو) ؟",
+      "tr": "Ciğer ve dalak kanı (organdaki donmuş kan) hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Jigar va taloq qoni (a’zodagi qotgan qon) hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأنه غير مسفوح.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Akıcı kan (dem-i mesfûh) değildir.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Oqib çiquvçi qon (dam masfuh) emas."
+    },
+    "id": "najasat-question-063",
+    "number": 63,
+    "options": {
+      "ar": [
+        "للشكّ، فلا ينجّس الطاهر.",
+        "لأنها متولّدة من محلّ النجاسة.",
+        "لأن المسلمين لا يتجنّبونه في المساجد.",
+        "لأنه غير مسفوح."
+      ],
+      "tr": [
+        "Şüphe sebebiyle; temiz olanı necis kılmaz.",
+        "Necaset mahallinden oluşmuştur.",
+        "Müslümanlar mescidlerde ondan sakınmazlar.",
+        "Akıcı kan (dem-i mesfûh) değildir."
+      ],
+      "uz": [
+        "Şubha sababli; pok narsani najas qilmaydi.",
+        "Najosat joyidan paydo bölgan.",
+        "Musulmonlar masjidlarda undan saqlanmaydilar.",
+        "Oqib çiquvçi qon (dam masfuh) emas."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في دم البراغيث والقمّل والبقّ ؟",
+      "tr": "Pire, bit ve tahtakurusu kanı hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Burga, bit va kandala qoni hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس · محمد: طاهر. التعليل: أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis · İmam Muhammed: Tâhir. Gerekçe: Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas · Imom Muhammad: Pok. Asos: Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+    },
+    "id": "najasat-question-064",
+    "number": 64,
+    "options": {
+      "ar": [
+        "لاختلاف النظر في القياس.",
+        "أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+        "يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+        "لأن المسلمين لا يتجنّبونه في المساجد."
+      ],
+      "tr": [
+        "Kıyasta görüşlerin farklı olmasından dolayı.",
+        "Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+        "Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+        "Müslümanlar mescidlerde ondan sakınmazlar."
+      ],
+      "uz": [
+        "Qiyosda nazar turliça bölgani uçun.",
+        "Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi.",
+        "Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor.",
+        "Musulmonlar masjidlarda undan saqlanmaydilar."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في دم السمك ؟",
+      "tr": "Balık kanı hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Baliq qoni hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر في حق نفسه، نجس في حق غيره. التعليل: لا يُغسل عنه ما دام عليه، فإذا انفصل نَجُس.",
+      "tr": "Ebû Hanîfe: Kendisi hakkında tâhir, başkası hakkında necis. Gerekçe: Üzerinde olduğu sürece ondan yıkanmaz; ayrılınca necis olur.",
+      "uz": "Abu Hanifa: Özi haqida pok, boşqalar haqida najas. Asos: Ustida ekan yuvilmaydi; ajralsa najas böladi."
+    },
+    "id": "najasat-question-065",
+    "number": 65,
+    "options": {
+      "ar": [
+        "لاختلاف النظر في القياس.",
+        "لا يُغسل عنه ما دام عليه، فإذا انفصل نَجُس.",
+        "لأن أصلها من اللحم الطاهر.",
+        "يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين."
+      ],
+      "tr": [
+        "Kıyasta görüşlerin farklı olmasından dolayı.",
+        "Üzerinde olduğu sürece ondan yıkanmaz; ayrılınca necis olur.",
+        "Aslı temiz ettendir.",
+        "Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass)."
+      ],
+      "uz": [
+        "Qiyosda nazar turliça bölgani uçun.",
+        "Ustida ekan yuvilmaydi; ajralsa najas böladi.",
+        "Asli pok göştdan.",
+        "Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في دم الشهيد (دمه على بدنه وثيابه) ؟",
+      "tr": "Şehidin kanı (bedeni ve elbisesi üzerindeki) hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Şahidning qoni (badani va kiyimidagi) hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الدماء",
+      "tr": "Kanlar",
+      "uz": "Qonlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس. التعليل: لأنها متولّدة من محلّ النجاسة.",
+      "tr": "Ebû Hanîfe: Necis. Gerekçe: Necaset mahallinden oluşmuştur.",
+      "uz": "Abu Hanifa: Najas. Asos: Najosat joyidan paydo bölgan."
+    },
+    "id": "najasat-question-066",
+    "number": 66,
+    "options": {
+      "ar": [
+        "يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+        "لأنها متولّدة من محلّ النجاسة.",
+        "لأنه غير مسفوح.",
+        "لو طُلي به الخفّ لا يمنع الصلاة."
+      ],
+      "tr": [
+        "Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+        "Necaset mahallinden oluşmuştur.",
+        "Akıcı kan (dem-i mesfûh) değildir.",
+        "Mestine sürülse namaza mâni olmaz."
+      ],
+      "uz": [
+        "Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor.",
+        "Najosat joyidan paydo bölgan.",
+        "Oqib çiquvçi qon (dam masfuh) emas.",
+        "Mahsiga surtilsa ham namozga monelik qilmaydi."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في الدودة الخارجة من السبيلين ؟",
+      "tr": "İki yoldan (sebîleyn) çıkan kurt hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Ikki yöldan (sabilayn) çiqqan qurt hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر. التعليل: لأن أصلها من اللحم الطاهر.",
+      "tr": "Ebû Hanîfe: Tâhir. Gerekçe: Aslı temiz ettendir.",
+      "uz": "Abu Hanifa: Pok. Asos: Asli pok göştdan."
+    },
+    "id": "najasat-question-067",
+    "number": 67,
+    "options": {
+      "ar": [
+        "لأنه لا يمكن الاحتراز عنه في الأكل.",
+        "لأن المسلمين لا يتجنّبونه في المساجد.",
+        "لأن أصلها من اللحم الطاهر.",
+        "لا يُغسل عنه ما دام عليه، فإذا انفصل نَجُس."
+      ],
+      "tr": [
+        "Yemek yerken ondan sakınmak mümkün değildir.",
+        "Müslümanlar mescidlerde ondan sakınmazlar.",
+        "Aslı temiz ettendir.",
+        "Üzerinde olduğu sürece ondan yıkanmaz; ayrılınca necis olur."
+      ],
+      "uz": [
+        "Ovqatlanişda undan saqlaniş mumkin emas.",
+        "Musulmonlar masjidlarda undan saqlanmaydilar.",
+        "Asli pok göştdan.",
+        "Ustida ekan yuvilmaydi; ajralsa najas böladi."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في الدودة الخارجة من الجرح ؟",
+      "tr": "Yaradan çıkan kurt hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Yaradan çiqqan qurt hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر · محمد: طاهر. التعليل: لأن المسلمين لا يتجنّبونه في المساجد.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir · İmam Muhammed: Tâhir. Gerekçe: Müslümanlar mescidlerde ondan sakınmazlar.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok · Imom Muhammad: Pok. Asos: Musulmonlar masjidlarda undan saqlanmaydilar."
+    },
+    "id": "najasat-question-068",
+    "number": 68,
+    "options": {
+      "ar": [
+        "لأنه خارج معتاد من الجوف.",
+        "لأن المسلمين لا يتجنّبونه في المساجد.",
+        "للشكّ، فلا ينجّس الطاهر.",
+        "بالإجماع."
+      ],
+      "tr": [
+        "Cevften (içten) mutad olarak çıkan bir şeydir.",
+        "Müslümanlar mescidlerde ondan sakınmazlar.",
+        "Şüphe sebebiyle; temiz olanı necis kılmaz.",
+        "İcmâ ile."
+      ],
+      "uz": [
+        "Içdan odatiy çiqadigan narsa.",
+        "Musulmonlar masjidlarda undan saqlanmaydilar.",
+        "Şubha sababli; pok narsani najas qilmaydi.",
+        "Ijmo’ bilan."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في خرء الطيور المأكولة (كالحمام والعصافير) ؟",
+      "tr": "Eti yenen kuşların pisliği (güvercin, serçe) hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Göşti yeyiladigan quşlar axlati (kaptar, çumçuq) hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · محمد: مغلّظ إذا زاد على قدر الدرهم. التعليل: لاختلاف النظر في القياس.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Dirhemi aşarsa mugallaza. Gerekçe: Kıyasta görüşlerin farklı olmasından dolayı.",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Dirhamdan oşsa ğaliza. Asos: Qiyosda nazar turliça bölgani uçun."
+    },
+    "id": "najasat-question-069",
+    "number": 69,
+    "options": {
+      "ar": [
+        "لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+        "لأنه لا يمكن الاحتراز عنه في الأكل.",
+        "لاختلاف النظر في القياس.",
+        "أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه."
+      ],
+      "tr": [
+        "(Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+        "Yemek yerken ondan sakınmak mümkün değildir.",
+        "Kıyasta görüşlerin farklı olmasından dolayı.",
+        "Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez."
+      ],
+      "uz": [
+        "(Abu Yusufga köra) najosat joyida paydo bölgani uçun.",
+        "Ovqatlanişda undan saqlaniş mumkin emas.",
+        "Qiyosda nazar turliça bölgani uçun.",
+        "Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في خرء سباع الطير (كالغراب والحدأة والبازي) ؟",
+      "tr": "Yırtıcı kuşların pisliği (karga, çaylak, doğan) hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Yirtqiç quşlar axlati (qarğa, kalxat, loçin) hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: لا يمنع الصلاة حتى يفحش · أبو يوسف: لا يمنع الصلاة حتى يفحش · محمد: طاهر وإن فحش. التعليل: لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+      "tr": "Ebû Hanîfe: Kesîr-i fâhiş olmadıkça namaza mâni değil · Ebû Yûsuf: Kesîr-i fâhiş olmadıkça namaza mâni değil · İmam Muhammed: Fâhiş olsa da tâhir. Gerekçe: İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+      "uz": "Abu Hanifa: Köp-fohiş bölmagunça namozga monelik qilmaydi · Abu Yusuf: Köp-fohiş bölmagunça namozga monelik qilmaydi · Imom Muhammad: Fohiş bölsa ham pok. Asos: Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun)."
+    },
+    "id": "najasat-question-070",
+    "number": 70,
+    "options": {
+      "ar": [
+        "لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+        "لأنه لا يمكن الاحتراز عنه في الأكل.",
+        "لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+        "لو طُلي به الخفّ لا يمنع الصلاة."
+      ],
+      "tr": [
+        "(Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+        "Yemek yerken ondan sakınmak mümkün değildir.",
+        "İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+        "Mestine sürülse namaza mâni olmaz."
+      ],
+      "uz": [
+        "(Abu Yusufga köra) najosat joyida paydo bölgani uçun.",
+        "Ovqatlanişda undan saqlaniş mumkin emas.",
+        "Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun).",
+        "Mahsiga surtilsa ham namozga monelik qilmaydi."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في بول الفرس ؟",
+      "tr": "At sidiği hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Ot siydigi hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: طاهر. التعليل: بالإجماع.",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Tâhir. Gerekçe: İcmâ ile.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Pok. Asos: Ijmo’ bilan."
+    },
+    "id": "najasat-question-071",
+    "number": 71,
+    "options": {
+      "ar": [
+        "لاختلاف النظر في القياس.",
+        "لأن المسلمين لا يتجنّبونه في المساجد.",
+        "بالإجماع.",
+        "لأنه لا يمكن الاحتراز عنه في الأكل."
+      ],
+      "tr": [
+        "Kıyasta görüşlerin farklı olmasından dolayı.",
+        "Müslümanlar mescidlerde ondan sakınmazlar.",
+        "İcmâ ile.",
+        "Yemek yerken ondan sakınmak mümkün değildir."
+      ],
+      "uz": [
+        "Qiyosda nazar turliça bölgani uçun.",
+        "Musulmonlar masjidlarda undan saqlanmaydilar.",
+        "Ijmo’ bilan.",
+        "Ovqatlanişda undan saqlaniş mumkin emas."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في سؤر الحيوان المأكول (ما تبقّى في الإناء) ؟",
+      "tr": "Eti yenen hayvanın artığı (kapta kalan su) hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Göşti yeyiladigan hayvon sarqiti (idişda qolgan suv) hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: مشكوك، لا ينجّس الطاهر · أبو يوسف: مشكوك، لا ينجّس الطاهر. التعليل: للشكّ، فلا ينجّس الطاهر.",
+      "tr": "Ebû Hanîfe: Meşkûk – temizi necis yapmaz · Ebû Yûsuf: Meşkûk – temizi necis yapmaz. Gerekçe: Şüphe sebebiyle; temiz olanı necis kılmaz.",
+      "uz": "Abu Hanifa: Maşkuk – pokni najas qilmaydi · Abu Yusuf: Maşkuk – pokni najas qilmaydi. Asos: Şubha sababli; pok narsani najas qilmaydi."
+    },
+    "id": "najasat-question-072",
+    "number": 72,
+    "options": {
+      "ar": [
+        "لاختلاف النظر في القياس.",
+        "لأن المسلمين لا يتجنّبونه في المساجد.",
+        "بالإجماع.",
+        "للشكّ، فلا ينجّس الطاهر."
+      ],
+      "tr": [
+        "Kıyasta görüşlerin farklı olmasından dolayı.",
+        "Müslümanlar mescidlerde ondan sakınmazlar.",
+        "İcmâ ile.",
+        "Şüphe sebebiyle; temiz olanı necis kılmaz."
+      ],
+      "uz": [
+        "Qiyosda nazar turliça bölgani uçun.",
+        "Musulmonlar masjidlarda undan saqlanmaydilar.",
+        "Ijmo’ bilan.",
+        "Şubha sababli; pok narsani najas qilmaydi."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في سؤر الحمار والبغل ؟",
+      "tr": "Eşek ve katırın artığı hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Eşak va xaçir sarqiti hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "الحيوانات",
+      "tr": "Hayvanlar",
+      "uz": "Hayvonlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "أبو حنيفة: طاهر · أبو يوسف: نجس. التعليل: لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+      "tr": "Ebû Hanîfe: Tâhir · Ebû Yûsuf: Necis. Gerekçe: (Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+      "uz": "Abu Hanifa: Pok · Abu Yusuf: Najas. Asos: (Abu Yusufga köra) najosat joyida paydo bölgani uçun."
+    },
+    "id": "najasat-question-073",
+    "number": 73,
+    "options": {
+      "ar": [
+        "لأنها متولّدة من محلّ النجاسة.",
+        "يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+        "لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+        "لأن المسلمين لا يتجنّبونه في المساجد."
+      ],
+      "tr": [
+        "Necaset mahallinden oluşmuştur.",
+        "Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+        "(Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+        "Müslümanlar mescidlerde ondan sakınmazlar."
+      ],
+      "uz": [
+        "Najosat joyidan paydo bölgan.",
+        "Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor.",
+        "(Abu Yusufga köra) najosat joyida paydo bölgani uçun.",
+        "Musulmonlar masjidlarda undan saqlanmaydilar."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في رطوبة الفرج (رطوبة داخلية) ؟",
+      "tr": "Fercin rutûbeti (iç nemlilik) hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Farj namligi (içki namlik) hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "أبو حنيفة: نجس · أبو يوسف: نجس. التعليل: لأنه خارج معتاد من الجوف.",
+      "tr": "Ebû Hanîfe: Necis · Ebû Yûsuf: Necis. Gerekçe: Cevften (içten) mutad olarak çıkan bir şeydir.",
+      "uz": "Abu Hanifa: Najas · Abu Yusuf: Najas. Asos: Içdan odatiy çiqadigan narsa."
+    },
+    "id": "najasat-question-074",
+    "number": 74,
+    "options": {
+      "ar": [
+        "أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+        "للشكّ، فلا ينجّس الطاهر.",
+        "لاختلاف النظر في القياس.",
+        "لأنه خارج معتاد من الجوف."
+      ],
+      "tr": [
+        "Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+        "Şüphe sebebiyle; temiz olanı necis kılmaz.",
+        "Kıyasta görüşlerin farklı olmasından dolayı.",
+        "Cevften (içten) mutad olarak çıkan bir şeydir."
+      ],
+      "uz": [
+        "Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi.",
+        "Şubha sababli; pok narsani najas qilmaydi.",
+        "Qiyosda nazar turliça bölgani uçun.",
+        "Içdan odatiy çiqadigan narsa."
+      ]
+    },
+    "text": {
+      "ar": "ما تعليل الحكم في القيء (إذا كان ملء الفم) ؟",
+      "tr": "Kusmuk (ağız dolusu ise) hükmünün gerekçesi (ta‘lîli) nedir?",
+      "uz": "Qusuq (oğiz töla bölsa) hukmining asosi (ta’lili) nima?"
+    },
+    "topic": {
+      "ar": "أحكام أخرى",
+      "tr": "Diğer hükümler",
+      "uz": "Boşqa hukmlar"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-075",
+    "number": 75,
+    "options": {
+      "ar": [
+        "طاهر",
+        "مشكوك",
+        "نجاسة مغلّظة",
+        "نجاسة مخفّفة"
+      ],
+      "tr": [
+        "Tâhir (temiz)",
+        "Meşkûk",
+        "Mugallaza (ağır necaset)",
+        "Muhaffefe (hafif necaset)"
+      ],
+      "uz": [
+        "Pok",
+        "Maşkuk",
+        "Ğaliza (oğir najosat)",
+        "Xafifa (yengil najosat)"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع البول عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre insan idrarı hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra inson siydigi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-076",
+    "number": 76,
+    "options": {
+      "ar": [
+        "نجاسة مخفّفة",
+        "طاهر",
+        "نجاسة مغلّظة",
+        "مشكوك"
+      ],
+      "tr": [
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Mugallaza (ağır necaset)",
+        "Meşkûk"
+      ],
+      "uz": [
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Ğaliza (oğir najosat)",
+        "Maşkuk"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع الغائط عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre dışkı (gaita) hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra axlat (najas) qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-077",
+    "number": 77,
+    "options": {
+      "ar": [
+        "مشكوك",
+        "نجاسة مخفّفة",
+        "طاهر",
+        "نجاسة مغلّظة"
+      ],
+      "tr": [
+        "Meşkûk",
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Mugallaza (ağır necaset)"
+      ],
+      "uz": [
+        "Maşkuk",
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Ğaliza (oğir najosat)"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع الدم المسفوح عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre akan kan (dem-i mesfûh) hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra oqib çiqqan qon qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-078",
+    "number": 78,
+    "options": {
+      "ar": [
+        "نجاسة مغلّظة",
+        "نجاسة مخفّفة",
+        "طاهر",
+        "مشكوك"
+      ],
+      "tr": [
+        "Mugallaza (ağır necaset)",
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Meşkûk"
+      ],
+      "uz": [
+        "Ğaliza (oğir najosat)",
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Maşkuk"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع خرء الكلب عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre köpek pisliği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra it axlati qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-079",
+    "number": 79,
+    "options": {
+      "ar": [
+        "مشكوك",
+        "نجاسة مخفّفة",
+        "طاهر",
+        "نجاسة مغلّظة"
+      ],
+      "tr": [
+        "Meşkûk",
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Mugallaza (ağır necaset)"
+      ],
+      "uz": [
+        "Maşkuk",
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Ğaliza (oğir najosat)"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع خرء السبع عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre yırtıcı hayvan pisliği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra yirtqiç hayvon axlati qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-080",
+    "number": 80,
+    "options": {
+      "ar": [
+        "نجاسة مخفّفة",
+        "طاهر",
+        "نجاسة مغلّظة",
+        "مشكوك"
+      ],
+      "tr": [
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Mugallaza (ağır necaset)",
+        "Meşkûk"
+      ],
+      "uz": [
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Ğaliza (oğir najosat)",
+        "Maşkuk"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع بول السنّور عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre kedi sidiği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra muşuk siydigi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-081",
+    "number": 81,
+    "options": {
+      "ar": [
+        "نجاسة مغلّظة",
+        "نجاسة مخفّفة",
+        "طاهر",
+        "مشكوك"
+      ],
+      "tr": [
+        "Mugallaza (ağır necaset)",
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Meşkûk"
+      ],
+      "uz": [
+        "Ğaliza (oğir najosat)",
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Maşkuk"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع خرء الفأر عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre fare pisliği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra siçqon qumaloği qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-082",
+    "number": 82,
+    "options": {
+      "ar": [
+        "نجاسة مخفّفة",
+        "طاهر",
+        "مشكوك",
+        "نجاسة مغلّظة"
+      ],
+      "tr": [
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Meşkûk",
+        "Mugallaza (ağır necaset)"
+      ],
+      "uz": [
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Maşkuk",
+        "Ğaliza (oğir najosat)"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع خرء الدجاج عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre tavuk pisliği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra tovuq göngi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.",
+      "tr": "Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.",
+      "uz": "Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi."
+    },
+    "id": "najasat-question-083",
+    "number": 83,
+    "options": {
+      "ar": [
+        "نجاسة مغلّظة",
+        "نجاسة مخفّفة",
+        "طاهر",
+        "مشكوك"
+      ],
+      "tr": [
+        "Mugallaza (ağır necaset)",
+        "Muhaffefe (hafif necaset)",
+        "Tâhir (temiz)",
+        "Meşkûk"
+      ],
+      "uz": [
+        "Ğaliza (oğir najosat)",
+        "Xafifa (yengil najosat)",
+        "Pok",
+        "Maşkuk"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع خرء البطّ عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre ördek pisliği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra ördak göngi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "المخفّفة: ما ورد بنجاسته نصّ وبطهارته نصّ، ويُعفى عنها ما لم تبلغ ربع الثوب. وعند محمد بول ما يؤكل لحمه طاهر.",
+      "tr": "Muhaffefe: hem necis hem tâhir olduğuna dair nass bulunandır; elbisenin dörtte birine ulaşmayan miktarı affedilir. İmam Muhammed'e göre ise eti yenen hayvanın sidiği tâhirdir.",
+      "uz": "Xafifa: najasligi haqida ham, pokligi haqida ham nass bor najosat; kiyimning törtdan biriga yetmagan miqdori afv qilinadi. Imom Muhammadga köra esa göşti yeyiladigan hayvon siydigi pok."
+    },
+    "id": "najasat-question-084",
+    "number": 84,
+    "options": {
+      "ar": [
+        "مشكوك",
+        "طاهر",
+        "نجاسة مغلّظة",
+        "نجاسة مخفّفة"
+      ],
+      "tr": [
+        "Meşkûk",
+        "Tâhir (temiz)",
+        "Mugallaza (ağır necaset)",
+        "Muhaffefe (hafif necaset)"
+      ],
+      "uz": [
+        "Maşkuk",
+        "Pok",
+        "Ğaliza (oğir najosat)",
+        "Xafifa (yengil najosat)"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع بول الغنم عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre koyun sidiği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra qöy siydigi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "المخفّفة: ما ورد بنجاسته نصّ وبطهارته نصّ، ويُعفى عنها ما لم تبلغ ربع الثوب. وعند محمد بول ما يؤكل لحمه طاهر.",
+      "tr": "Muhaffefe: hem necis hem tâhir olduğuna dair nass bulunandır; elbisenin dörtte birine ulaşmayan miktarı affedilir. İmam Muhammed'e göre ise eti yenen hayvanın sidiği tâhirdir.",
+      "uz": "Xafifa: najasligi haqida ham, pokligi haqida ham nass bor najosat; kiyimning törtdan biriga yetmagan miqdori afv qilinadi. Imom Muhammadga köra esa göşti yeyiladigan hayvon siydigi pok."
+    },
+    "id": "najasat-question-085",
+    "number": 85,
+    "options": {
+      "ar": [
+        "طاهر",
+        "نجاسة مغلّظة",
+        "نجاسة مخفّفة",
+        "مشكوك"
+      ],
+      "tr": [
+        "Tâhir (temiz)",
+        "Mugallaza (ağır necaset)",
+        "Muhaffefe (hafif necaset)",
+        "Meşkûk"
+      ],
+      "uz": [
+        "Pok",
+        "Ğaliza (oğir najosat)",
+        "Xafifa (yengil najosat)",
+        "Maşkuk"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع بول الإبل عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre deve sidiği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra tuya siydigi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "المخفّفة: ما ورد بنجاسته نصّ وبطهارته نصّ، ويُعفى عنها ما لم تبلغ ربع الثوب. وعند محمد بول ما يؤكل لحمه طاهر.",
+      "tr": "Muhaffefe: hem necis hem tâhir olduğuna dair nass bulunandır; elbisenin dörtte birine ulaşmayan miktarı affedilir. İmam Muhammed'e göre ise eti yenen hayvanın sidiği tâhirdir.",
+      "uz": "Xafifa: najasligi haqida ham, pokligi haqida ham nass bor najosat; kiyimning törtdan biriga yetmagan miqdori afv qilinadi. Imom Muhammadga köra esa göşti yeyiladigan hayvon siydigi pok."
+    },
+    "id": "najasat-question-086",
+    "number": 86,
+    "options": {
+      "ar": [
+        "طاهر",
+        "مشكوك",
+        "نجاسة مغلّظة",
+        "نجاسة مخفّفة"
+      ],
+      "tr": [
+        "Tâhir (temiz)",
+        "Meşkûk",
+        "Mugallaza (ağır necaset)",
+        "Muhaffefe (hafif necaset)"
+      ],
+      "uz": [
+        "Pok",
+        "Maşkuk",
+        "Ğaliza (oğir najosat)",
+        "Xafifa (yengil najosat)"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع بول البقر عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre inek sidiği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra sigir siydigi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "المخفّفة: ما ورد بنجاسته نصّ وبطهارته نصّ، ويُعفى عنها ما لم تبلغ ربع الثوب. وعند محمد بول ما يؤكل لحمه طاهر.",
+      "tr": "Muhaffefe: hem necis hem tâhir olduğuna dair nass bulunandır; elbisenin dörtte birine ulaşmayan miktarı affedilir. İmam Muhammed'e göre ise eti yenen hayvanın sidiği tâhirdir.",
+      "uz": "Xafifa: najasligi haqida ham, pokligi haqida ham nass bor najosat; kiyimning törtdan biriga yetmagan miqdori afv qilinadi. Imom Muhammadga köra esa göşti yeyiladigan hayvon siydigi pok."
+    },
+    "id": "najasat-question-087",
+    "number": 87,
+    "options": {
+      "ar": [
+        "طاهر",
+        "نجاسة مغلّظة",
+        "مشكوك",
+        "نجاسة مخفّفة"
+      ],
+      "tr": [
+        "Tâhir (temiz)",
+        "Mugallaza (ağır necaset)",
+        "Meşkûk",
+        "Muhaffefe (hafif necaset)"
+      ],
+      "uz": [
+        "Pok",
+        "Ğaliza (oğir najosat)",
+        "Maşkuk",
+        "Xafifa (yengil najosat)"
+      ]
+    },
+    "text": {
+      "ar": "ما نوع بول المعز عند أبي حنيفة؟",
+      "tr": "Ebû Hanîfe'ye göre keçi sidiği hangi tür necasettir?",
+      "uz": "Abu Hanifaga köra eçki siydigi qaysi turdagi najosat?"
+    },
+    "topic": {
+      "ar": "أنواع النجاسة",
+      "tr": "Necâset türleri",
+      "uz": "Najosat turlari"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "الغائط نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٥ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "Dışkı (gaita) mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 5 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "Axlat (najas) – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 5 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-088",
+    "number": 88,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٥ درهم من الغائط . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 5 dirhem kadar dışkı (gaita) var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 5 dirham miqdorida axlat (najas) bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "عند محمد بول ما يؤكل لحمه طاهر، فلا يمنع الصلاة مهما كان مقداره.",
+      "tr": "İmam Muhammed'e göre eti yenen hayvanın sidiği tâhirdir; miktarı namaza mâni değildir.",
+      "uz": "Imom Muhammadga köra göşti yeyiladigan hayvon siydigi pok; miqdori namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-089",
+    "number": 89,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الغنم ما يعادل ١/٨ الثوب. ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/8 kadar kısmına koyun sidiği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/8 qismiga qöy siydigi tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند أبي يوسف بول الفرس لا يمنع الصلاة حتى يفحش، والحدّ ربع الثوب. ١/٥ ← دون الربع فيُعفى عنه.",
+      "tr": "Ebû Yûsuf'a göre at sidiği kesîr-i fâhiş olmadıkça namaza mâni değildir; ölçü elbisenin dörtte biridir. 1/5 dörtte birden az olduğu için affedilir.",
+      "uz": "Abu Yusufga köra ot siydigi köp-fohiş bölmagunça namozga monelik qilmaydi; ölçov – kiyimning törtdan biri. 1/5 → törtdan birdan kam, afv qilinadi."
+    },
+    "id": "najasat-question-090",
+    "number": 90,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٥ الثوب. ما الحكم عند أبي يوسف ؟",
+      "tr": "Elbisenin 1/5 kadar kısmına at sidiği bulaştı. Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Kiyimning 1/5 qismiga ot siydigi tegdi. Abu Yusufga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند محمد مغلّظ إذا زاد على قدر الدرهم ← زاد فيمنع.",
+      "tr": "İmam Muhammed'e göre dirhemi aşarsa mugallazadır → dirhemi aştığı için mânidir.",
+      "uz": "Imom Muhammadga köra dirhamdan oşsa ğaliza → oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-091",
+    "number": 91,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب الثوبَ قدرُ ٢ درهم من خرء الغراب . ما الحكم عند محمد ؟",
+      "tr": "Elbiseye 2 dirhem kadar karga pisliği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimga 2 dirham miqdorida qarğa axlati tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "خرء البطّ نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٣ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "Ördek pisliği mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 3 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "Ördak göngi – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 3 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-092",
+    "number": 92,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٣ درهم من خرء البطّ . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 3 dirhem kadar ördek pisliği var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 3 dirham miqdorida ördak göngi bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند أبي يوسف بول الإبل نجاسة مخفّفة، والحدّ ربع الثوب. ١/٨ ← دون الربع فيُعفى عنه.",
+      "tr": "Ebû Yûsuf'a göre deve sidiği muhaffefe necasettir; ölçü elbisenin dörtte biridir. 1/8 dörtte birden az olduğu için affedilir.",
+      "uz": "Abu Yusufga köra tuya siydigi xafifa najosat; ölçov – kiyimning törtdan biri. 1/8 → törtdan birdan kam, afv qilinadi."
+    },
+    "id": "najasat-question-093",
+    "number": 93,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الإبل ما يعادل ١/٨ الثوب. ما الحكم عند أبي يوسف ؟",
+      "tr": "Elbisenin 1/8 kadar kısmına deve sidiği bulaştı. Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Kiyimning 1/8 qismiga tuya siydigi tegdi. Abu Yusufga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند أبي يوسف بول الفرس لا يمنع الصلاة حتى يفحش، والحدّ ربع الثوب. ١/٥ ← دون الربع فيُعفى عنه.",
+      "tr": "Ebû Yûsuf'a göre at sidiği kesîr-i fâhiş olmadıkça namaza mâni değildir; ölçü elbisenin dörtte biridir. 1/5 dörtte birden az olduğu için affedilir.",
+      "uz": "Abu Yusufga köra ot siydigi köp-fohiş bölmagunça namozga monelik qilmaydi; ölçov – kiyimning törtdan biri. 1/5 → törtdan birdan kam, afv qilinadi."
+    },
+    "id": "najasat-question-094",
+    "number": 94,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٥ الثوب. ما الحكم عند أبي يوسف ؟",
+      "tr": "Elbisenin 1/5 kadar kısmına at sidiği bulaştı. Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Kiyimning 1/5 qismiga ot siydigi tegdi. Abu Yusufga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند أبي حنيفة خرء سباع الطير لا يمنع الصلاة ما لم يكن كثيرًا فاحشًا ← معفوّ عنه.",
+      "tr": "Ebû Hanîfe'ye göre yırtıcı kuş pisliği kesîr-i fâhiş (dörtte bir) olmadıkça namaza mâni değildir → affedilir.",
+      "uz": "Abu Hanifaga köra yirtqiç quş axlati köp-fohiş (törtdan bir) bölmagunça namozga monelik qilmaydi → afv qilinadi."
+    },
+    "id": "najasat-question-095",
+    "number": 95,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب الثوبَ قدرُ ٠٫٥ درهم من خرء الغراب . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbiseye 0,5 dirhem kadar karga pisliği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimga 0,5 dirham miqdorida qarğa axlati tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "خرء الكلب نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ١٫٥ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "Köpek pisliği mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 1,5 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "It axlati – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 1,5 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-096",
+    "number": 96,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ١٫٥ درهم من خرء الكلب . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 1,5 dirhem kadar köpek pisliği var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 1,5 dirham miqdorida it axlati bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "عند أبي حنيفة بول الإبل نجاسة مخفّفة، والحدّ ربع الثوب. ١/٤ ← بلغ الربع فيمنع الصلاة.",
+      "tr": "Ebû Hanîfe'ye göre deve sidiği muhaffefe necasettir; ölçü elbisenin dörtte biridir. 1/4 dörtte bire ulaştığı için namaza mânidir.",
+      "uz": "Abu Hanifaga köra tuya siydigi xafifa najosat; ölçov – kiyimning törtdan biri. 1/4 → törtdan birga yetgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-097",
+    "number": 97,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الإبل ما يعادل ١/٤ الثوب. ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbisenin 1/4 kadar kısmına deve sidiği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimning 1/4 qismiga tuya siydigi tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "عند محمد بول الفرس طاهر وإن فحش لأنه يؤكل لحمه.",
+      "tr": "İmam Muhammed'e göre at sidiği fâhiş olsa da tâhirdir (eti yenir).",
+      "uz": "Imom Muhammadga köra ot siydigi fohiş bölsa ham pok (göşti yeyiladi)."
+    },
+    "id": "najasat-question-098",
+    "number": 98,
+    "options": {
+      "ar": [
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/١٠ الثوب. ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/10 kadar kısmına at sidiği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/10 qismiga ot siydigi tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند محمد مغلّظ إذا زاد على قدر الدرهم ← زاد فيمنع.",
+      "tr": "İmam Muhammed'e göre dirhemi aşarsa mugallazadır → dirhemi aştığı için mânidir.",
+      "uz": "Imom Muhammadga köra dirhamdan oşsa ğaliza → oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-099",
+    "number": 99,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب الثوبَ قدرُ ٣ درهم من خرء الغراب . ما الحكم عند محمد ؟",
+      "tr": "Elbiseye 3 dirhem kadar karga pisliği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimga 3 dirham miqdorida qarğa axlati tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "بول السنّور نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٢ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "Kedi sidiği mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 2 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "Muşuk siydigi – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 2 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-100",
+    "number": 100,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٢ درهم من بول السنّور . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 2 dirhem kadar kedi sidiği var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 2 dirham miqdorida muşuk siydigi bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "عند أبي يوسف بول الإبل نجاسة مخفّفة، والحدّ ربع الثوب. ١/٤ ← بلغ الربع فيمنع الصلاة.",
+      "tr": "Ebû Yûsuf'a göre deve sidiği muhaffefe necasettir; ölçü elbisenin dörtte biridir. 1/4 dörtte bire ulaştığı için namaza mânidir.",
+      "uz": "Abu Yusufga köra tuya siydigi xafifa najosat; ölçov – kiyimning törtdan biri. 1/4 → törtdan birga yetgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-101",
+    "number": 101,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الإبل ما يعادل ١/٤ الثوب. ما الحكم عند أبي يوسف ؟",
+      "tr": "Elbisenin 1/4 kadar kısmına deve sidiği bulaştı. Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Kiyimning 1/4 qismiga tuya siydigi tegdi. Abu Yusufga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند أبي حنيفة بول الفرس لا يمنع الصلاة حتى يفحش، والحدّ ربع الثوب. ١/٤ ← بلغ الربع فيمنع الصلاة.",
+      "tr": "Ebû Hanîfe'ye göre at sidiği kesîr-i fâhiş olmadıkça namaza mâni değildir; ölçü elbisenin dörtte biridir. 1/4 dörtte bire ulaştığı için namaza mânidir.",
+      "uz": "Abu Hanifaga köra ot siydigi köp-fohiş bölmagunça namozga monelik qilmaydi; ölçov – kiyimning törtdan biri. 1/4 → törtdan birga yetgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-102",
+    "number": 102,
+    "options": {
+      "ar": [
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Namaza mânidir – yıkanmalıdır",
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Namozga monelik qiladi – yuviş lozim",
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٤ الثوب. ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbisenin 1/4 kadar kısmına at sidiği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimning 1/4 qismiga ot siydigi tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند محمد مغلّظ إذا زاد على قدر الدرهم ← زاد فيمنع.",
+      "tr": "İmam Muhammed'e göre dirhemi aşarsa mugallazadır → dirhemi aştığı için mânidir.",
+      "uz": "Imom Muhammadga köra dirhamdan oşsa ğaliza → oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-103",
+    "number": 103,
+    "options": {
+      "ar": [
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب خرءُ الغراب ما يعادل ١/٤ الثوب (كثير فاحش). ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/4 kadar kısmına (kesîr-i fâhiş) karga pisliği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/4 qismiga (köp-fohiş) qarğa axlati tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "خرء الكلب نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٣ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "Köpek pisliği mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 3 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "It axlati – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 3 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-104",
+    "number": 104,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٣ درهم من خرء الكلب . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 3 dirhem kadar köpek pisliği var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 3 dirham miqdorida it axlati bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "عند أبي يوسف بول المعز نجاسة مخفّفة، والحدّ ربع الثوب. ١/٦ ← دون الربع فيُعفى عنه.",
+      "tr": "Ebû Yûsuf'a göre keçi sidiği muhaffefe necasettir; ölçü elbisenin dörtte biridir. 1/6 dörtte birden az olduğu için affedilir.",
+      "uz": "Abu Yusufga köra eçki siydigi xafifa najosat; ölçov – kiyimning törtdan biri. 1/6 → törtdan birdan kam, afv qilinadi."
+    },
+    "id": "najasat-question-105",
+    "number": 105,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول المعز ما يعادل ١/٦ الثوب. ما الحكم عند أبي يوسف ؟",
+      "tr": "Elbisenin 1/6 kadar kısmına keçi sidiği bulaştı. Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Kiyimning 1/6 qismiga eçki siydigi tegdi. Abu Yusufga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند أبي حنيفة بول الفرس لا يمنع الصلاة حتى يفحش، والحدّ ربع الثوب. ١/٥ ← دون الربع فيُعفى عنه.",
+      "tr": "Ebû Hanîfe'ye göre at sidiği kesîr-i fâhiş olmadıkça namaza mâni değildir; ölçü elbisenin dörtte biridir. 1/5 dörtte birden az olduğu için affedilir.",
+      "uz": "Abu Hanifaga köra ot siydigi köp-fohiş bölmagunça namozga monelik qilmaydi; ölçov – kiyimning törtdan biri. 1/5 → törtdan birdan kam, afv qilinadi."
+    },
+    "id": "najasat-question-106",
+    "number": 106,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٥ الثوب. ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbisenin 1/5 kadar kısmına at sidiği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimning 1/5 qismiga ot siydigi tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "عند محمد مغلّظ إذا زاد على قدر الدرهم ← لم يزد فيُعفى عنه.",
+      "tr": "İmam Muhammed'e göre dirhemi aşarsa mugallazadır → dirhemi aşmadığı için affedilir.",
+      "uz": "Imom Muhammadga köra dirhamdan oşsa ğaliza → oşmagani uçun afv qilinadi."
+    },
+    "id": "najasat-question-107",
+    "number": 107,
+    "options": {
+      "ar": [
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب الثوبَ قدرُ ١ درهم من خرء الغراب . ما الحكم عند محمد ؟",
+      "tr": "Elbiseye 1 dirhem kadar karga pisliği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimga 1 dirham miqdorida qarğa axlati tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "خرء الفأر نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٠٫٥ درهم ← معفوّ عنه.",
+      "tr": "Fare pisliği mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 0,5 dirhem → affedilir.",
+      "uz": "Siçqon qumaloği – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 0,5 dirham → afv qilinadi."
+    },
+    "id": "najasat-question-108",
+    "number": 108,
+    "options": {
+      "ar": [
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٠٫٥ درهم من خرء الفأر . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 0,5 dirhem kadar fare pisliği var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 0,5 dirham miqdorida siçqon qumaloği bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند محمد بول ما يؤكل لحمه طاهر، فلا يمنع الصلاة مهما كان مقداره.",
+      "tr": "İmam Muhammed'e göre eti yenen hayvanın sidiği tâhirdir; miktarı namaza mâni değildir.",
+      "uz": "Imom Muhammadga köra göşti yeyiladigan hayvon siydigi pok; miqdori namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-109",
+    "number": 109,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول البقر ما يعادل ١/٤ الثوب. ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/4 kadar kısmına inek sidiği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/4 qismiga sigir siydigi tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند أبي حنيفة بول الفرس لا يمنع الصلاة حتى يفحش، والحدّ ربع الثوب. ١/٥ ← دون الربع فيُعفى عنه.",
+      "tr": "Ebû Hanîfe'ye göre at sidiği kesîr-i fâhiş olmadıkça namaza mâni değildir; ölçü elbisenin dörtte biridir. 1/5 dörtte birden az olduğu için affedilir.",
+      "uz": "Abu Hanifaga köra ot siydigi köp-fohiş bölmagunça namozga monelik qilmaydi; ölçov – kiyimning törtdan biri. 1/5 → törtdan birdan kam, afv qilinadi."
+    },
+    "id": "najasat-question-110",
+    "number": 110,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٥ الثوب. ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbisenin 1/5 kadar kısmına at sidiği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimning 1/5 qismiga ot siydigi tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند محمد مغلّظ إذا زاد على قدر الدرهم ← زاد فيمنع.",
+      "tr": "İmam Muhammed'e göre dirhemi aşarsa mugallazadır → dirhemi aştığı için mânidir.",
+      "uz": "Imom Muhammadga köra dirhamdan oşsa ğaliza → oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-111",
+    "number": 111,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Tâhirdir – miktarı önemsizdir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Pok – miqdori ahamiyatsiz",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب خرءُ الغراب ما يعادل ١/٣ الثوب (كثير فاحش). ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/3 kadar kısmına (kesîr-i fâhiş) karga pisliği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/3 qismiga (köp-fohiş) qarğa axlati tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "خرء الفأر نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٢ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "Fare pisliği mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 2 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "Siçqon qumaloği – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 2 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-112",
+    "number": 112,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٢ درهم من خرء الفأر . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 2 dirhem kadar fare pisliği var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 2 dirham miqdorida siçqon qumaloği bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "عند أبي يوسف بول البقر نجاسة مخفّفة، والحدّ ربع الثوب. ١/٢ ← بلغ الربع فيمنع الصلاة.",
+      "tr": "Ebû Yûsuf'a göre inek sidiği muhaffefe necasettir; ölçü elbisenin dörtte biridir. 1/2 dörtte bire ulaştığı için namaza mânidir.",
+      "uz": "Abu Yusufga köra sigir siydigi xafifa najosat; ölçov – kiyimning törtdan biri. 1/2 → törtdan birga yetgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-113",
+    "number": 113,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول البقر ما يعادل ١/٢ الثوب. ما الحكم عند أبي يوسف ؟",
+      "tr": "Elbisenin 1/2 kadar kısmına inek sidiği bulaştı. Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Kiyimning 1/2 qismiga sigir siydigi tegdi. Abu Yusufga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 2,
+    "explanation": {
+      "ar": "عند محمد بول الفرس طاهر وإن فحش لأنه يؤكل لحمه.",
+      "tr": "İmam Muhammed'e göre at sidiği fâhiş olsa da tâhirdir (eti yenir).",
+      "uz": "Imom Muhammadga köra ot siydigi fohiş bölsa ham pok (göşti yeyiladi)."
+    },
+    "id": "najasat-question-114",
+    "number": 114,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ٣/٤ الثوب. ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 3/4 kadar kısmına at sidiği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 3/4 qismiga ot siydigi tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "عند محمد مغلّظ إذا زاد على قدر الدرهم ← زاد فيمنع.",
+      "tr": "İmam Muhammed'e göre dirhemi aşarsa mugallazadır → dirhemi aştığı için mânidir.",
+      "uz": "Imom Muhammadga köra dirhamdan oşsa ğaliza → oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-115",
+    "number": 115,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "أصاب الثوبَ قدرُ ٣ درهم من خرء الغراب . ما الحكم عند محمد ؟",
+      "tr": "Elbiseye 3 dirhem kadar karga pisliği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimga 3 dirham miqdorida qarğa axlati tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "البول نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٥ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "İnsan idrarı mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 5 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "Inson siydigi – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 5 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-116",
+    "number": 116,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٥ درهم من البول . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 5 dirhem kadar insan idrarı var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 5 dirham miqdorida inson siydigi bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند محمد بول ما يؤكل لحمه طاهر، فلا يمنع الصلاة مهما كان مقداره.",
+      "tr": "İmam Muhammed'e göre eti yenen hayvanın sidiği tâhirdir; miktarı namaza mâni değildir.",
+      "uz": "Imom Muhammadga köra göşti yeyiladigan hayvon siydigi pok; miqdori namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-117",
+    "number": 117,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الغنم ما يعادل ١/٥ الثوب. ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/5 kadar kısmına koyun sidiği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/5 qismiga qöy siydigi tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند أبي حنيفة بول الفرس لا يمنع الصلاة حتى يفحش، والحدّ ربع الثوب. ١/٢ ← بلغ الربع فيمنع الصلاة.",
+      "tr": "Ebû Hanîfe'ye göre at sidiği kesîr-i fâhiş olmadıkça namaza mâni değildir; ölçü elbisenin dörtte biridir. 1/2 dörtte bire ulaştığı için namaza mânidir.",
+      "uz": "Abu Hanifaga köra ot siydigi köp-fohiş bölmagunça namozga monelik qilmaydi; ölçov – kiyimning törtdan biri. 1/2 → törtdan birga yetgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-118",
+    "number": 118,
+    "options": {
+      "ar": [
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Namaza mânidir – yıkanmalıdır",
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Namozga monelik qiladi – yuviş lozim",
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٢ الثوب. ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbisenin 1/2 kadar kısmına at sidiği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimning 1/2 qismiga ot siydigi tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند محمد مغلّظ إذا زاد على قدر الدرهم ← زاد فيمنع.",
+      "tr": "İmam Muhammed'e göre dirhemi aşarsa mugallazadır → dirhemi aştığı için mânidir.",
+      "uz": "Imom Muhammadga köra dirhamdan oşsa ğaliza → oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-119",
+    "number": 119,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "أصاب الثوبَ قدرُ ٣ درهم من خرء الغراب . ما الحكم عند محمد ؟",
+      "tr": "Elbiseye 3 dirhem kadar karga pisliği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimga 3 dirham miqdorida qarğa axlati tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "الدم المسفوح نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٠٫٥ درهم ← معفوّ عنه.",
+      "tr": "Akan kan (dem-i mesfûh) mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 0,5 dirhem → affedilir.",
+      "uz": "Oqib çiqqan qon – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 0,5 dirham → afv qilinadi."
+    },
+    "id": "najasat-question-120",
+    "number": 120,
+    "options": {
+      "ar": [
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه في الأكل فقط",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Yalnız yemekte affedilir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz",
+        "Faqat ovqatda afv qilinadi",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٠٫٥ درهم من الدم المسفوح . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 0,5 dirhem kadar akan kan (dem-i mesfûh) var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 0,5 dirham miqdorida oqib çiqqan qon bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند أبي حنيفة بول الإبل نجاسة مخفّفة، والحدّ ربع الثوب. ١/٣ ← بلغ الربع فيمنع الصلاة.",
+      "tr": "Ebû Hanîfe'ye göre deve sidiği muhaffefe necasettir; ölçü elbisenin dörtte biridir. 1/3 dörtte bire ulaştığı için namaza mânidir.",
+      "uz": "Abu Hanifaga köra tuya siydigi xafifa najosat; ölçov – kiyimning törtdan biri. 1/3 → törtdan birga yetgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-121",
+    "number": 121,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الإبل ما يعادل ١/٣ الثوب. ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbisenin 1/3 kadar kısmına deve sidiği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimning 1/3 qismiga tuya siydigi tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند أبي يوسف بول الفرس لا يمنع الصلاة حتى يفحش، والحدّ ربع الثوب. ١/٨ ← دون الربع فيُعفى عنه.",
+      "tr": "Ebû Yûsuf'a göre at sidiği kesîr-i fâhiş olmadıkça namaza mâni değildir; ölçü elbisenin dörtte biridir. 1/8 dörtte birden az olduğu için affedilir.",
+      "uz": "Abu Yusufga köra ot siydigi köp-fohiş bölmagunça namozga monelik qilmaydi; ölçov – kiyimning törtdan biri. 1/8 → törtdan birdan kam, afv qilinadi."
+    },
+    "id": "najasat-question-122",
+    "number": 122,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٨ الثوب. ما الحكم عند أبي يوسف ؟",
+      "tr": "Elbisenin 1/8 kadar kısmına at sidiği bulaştı. Ebû Yûsuf'a göre hüküm nedir?",
+      "uz": "Kiyimning 1/8 qismiga ot siydigi tegdi. Abu Yusufga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "عند أبي حنيفة خرء سباع الطير لا يمنع الصلاة ما لم يكن كثيرًا فاحشًا ← معفوّ عنه.",
+      "tr": "Ebû Hanîfe'ye göre yırtıcı kuş pisliği kesîr-i fâhiş (dörtte bir) olmadıkça namaza mâni değildir → affedilir.",
+      "uz": "Abu Hanifaga köra yirtqiç quş axlati köp-fohiş (törtdan bir) bölmagunça namozga monelik qilmaydi → afv qilinadi."
+    },
+    "id": "najasat-question-123",
+    "number": 123,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "أصاب الثوبَ قدرُ ٣ درهم من خرء الغراب . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbiseye 3 dirhem kadar karga pisliği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimga 3 dirham miqdorida qarğa axlati tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "خرء الدجاج نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ٣ درهم ← زاد على الدرهم فيمنع.",
+      "tr": "Tavuk pisliği mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. 3 dirhem → dirhemi aştığı için mânidir.",
+      "uz": "Tovuq göngi – ğaliza najosat; dirham miqdori va undan kami afv qilinadi, ortiği namozga monelik qiladi. 3 dirham → dirhamdan oşgani uçun monelik qiladi."
+    },
+    "id": "najasat-question-124",
+    "number": 124,
+    "options": {
+      "ar": [
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره"
+      ],
+      "tr": [
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir"
+      ],
+      "uz": [
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz"
+      ]
+    },
+    "text": {
+      "ar": "على ثوب المصلّي قدرُ ٣ درهم من خرء الدجاج . ما الحكم عند أبي حنيفة ؟",
+      "tr": "Namaz kılan birinin elbisesinde 3 dirhem kadar tavuk pisliği var. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Namoz öqiyotgan kişining kiyimida 3 dirham miqdorida tovuq göngi bor. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 0,
+    "explanation": {
+      "ar": "عند محمد بول ما يؤكل لحمه طاهر، فلا يمنع الصلاة مهما كان مقداره.",
+      "tr": "İmam Muhammed'e göre eti yenen hayvanın sidiği tâhirdir; miktarı namaza mâni değildir.",
+      "uz": "Imom Muhammadga köra göşti yeyiladigan hayvon siydigi pok; miqdori namozga monelik qilmaydi."
+    },
+    "id": "najasat-question-125",
+    "number": 125,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة",
+        "معفوّ عنه في الأكل فقط"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir",
+        "Yalnız yemekte affedilir"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust",
+        "Faqat ovqatda afv qilinadi"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الغنم ما يعادل ١/٣ الثوب. ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/3 kadar kısmına koyun sidiği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/3 qismiga qöy siydigi tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 1,
+    "explanation": {
+      "ar": "عند محمد بول الفرس طاهر وإن فحش لأنه يؤكل لحمه.",
+      "tr": "İmam Muhammed'e göre at sidiği fâhiş olsa da tâhirdir (eti yenir).",
+      "uz": "Imom Muhammadga köra ot siydigi fohiş bölsa ham pok (göşti yeyiladi)."
+    },
+    "id": "najasat-question-126",
+    "number": 126,
+    "options": {
+      "ar": [
+        "معفوّ عنه في الأكل فقط",
+        "طاهر – لا عبرة بمقداره",
+        "يمنع الصلاة – يجب غسله",
+        "معفوّ عنه – الصلاة صحيحة"
+      ],
+      "tr": [
+        "Yalnız yemekte affedilir",
+        "Tâhirdir – miktarı önemsizdir",
+        "Namaza mânidir – yıkanmalıdır",
+        "Affedilir – namaz sahihtir"
+      ],
+      "uz": [
+        "Faqat ovqatda afv qilinadi",
+        "Pok – miqdori ahamiyatsiz",
+        "Namozga monelik qiladi – yuviş lozim",
+        "Afv qilinadi – namoz durust"
+      ]
+    },
+    "text": {
+      "ar": "أصاب بول الفرس ما يعادل ١/٤ الثوب. ما الحكم عند محمد ؟",
+      "tr": "Elbisenin 1/4 kadar kısmına at sidiği bulaştı. İmam Muhammed'e göre hüküm nedir?",
+      "uz": "Kiyimning 1/4 qismiga ot siydigi tegdi. Imom Muhammadga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  },
+  {
+    "answer": 3,
+    "explanation": {
+      "ar": "عند أبي حنيفة خرء سباع الطير لا يمنع الصلاة ما لم يكن كثيرًا فاحشًا ← يمنع.",
+      "tr": "Ebû Hanîfe'ye göre yırtıcı kuş pisliği kesîr-i fâhiş (dörtte bir) olmadıkça namaza mâni değildir → mânidir.",
+      "uz": "Abu Hanifaga köra yirtqiç quş axlati köp-fohiş (törtdan bir) bölmagunça namozga monelik qilmaydi → monelik qiladi."
+    },
+    "id": "najasat-question-127",
+    "number": 127,
+    "options": {
+      "ar": [
+        "طاهر – لا عبرة بمقداره",
+        "معفوّ عنه في الأكل فقط",
+        "معفوّ عنه – الصلاة صحيحة",
+        "يمنع الصلاة – يجب غسله"
+      ],
+      "tr": [
+        "Tâhirdir – miktarı önemsizdir",
+        "Yalnız yemekte affedilir",
+        "Affedilir – namaz sahihtir",
+        "Namaza mânidir – yıkanmalıdır"
+      ],
+      "uz": [
+        "Pok – miqdori ahamiyatsiz",
+        "Faqat ovqatda afv qilinadi",
+        "Afv qilinadi – namoz durust",
+        "Namozga monelik qiladi – yuviş lozim"
+      ]
+    },
+    "text": {
+      "ar": "أصاب خرءُ الغراب ما يعادل ١/٣ الثوب (كثير فاحش). ما الحكم عند أبي حنيفة ؟",
+      "tr": "Elbisenin 1/3 kadar kısmına (kesîr-i fâhiş) karga pisliği bulaştı. Ebû Hanîfe'ye göre hüküm nedir?",
+      "uz": "Kiyimning 1/3 qismiga (köp-fohiş) qarğa axlati tegdi. Abu Hanifaga köra hukm qanday?"
+    },
+    "topic": {
+      "ar": "القدر المعفوّ عنه",
+      "tr": "Affedilen miktar",
+      "uz": "Afv qilinadigan miqdor"
+    }
+  }
+]

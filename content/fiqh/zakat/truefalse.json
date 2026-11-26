@@ -1,0 +1,1202 @@
+[
+  {
+    "correct": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "id": "zakat-truefalse-001",
+    "isTrue": true,
+    "number": 1,
+    "proposed": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "question": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣ أتبعة",
+      "tr": "3 Tebî‘ (1 yaşlı)",
+      "uz": "3 ta Tabi’ (1 yoşli)"
+    },
+    "explanation": {
+      "ar": "بعد الستين في كل ثلاثين تبيع وفي كل أربعين مسنة. يُعتبر في ٩٦: ٩٠ = ٣٠×٣ + ٤٠×٠ ← ٣ أتبعة. وما زاد (٦) عفو.",
+      "tr": "60'tan sonra her 30'a 1 Tebî‘, her 40'a 1 Müsinne. 96 inekte hesaba 90 esas alınır: 30×3 + 40×0 → 3 Tebî‘ (1 yaşlı). Aradaki 6 afvdır.",
+      "uz": "60 dan keyin har 30 taga 1 ta Tabi’, har 40 taga 1 ta Musinna. 96 ta sigirda 90 hisobga olinadi: 30×3 + 40×0 → 3 ta Tabi’ (1 yoşli). Oradagi 6 afv qilinadi."
+    },
+    "id": "zakat-truefalse-002",
+    "isTrue": false,
+    "number": 2,
+    "proposed": {
+      "ar": "٣ أتبعة + مسنة",
+      "tr": "3 Tebî‘ (1 yaşlı) + 1 Müsinne (2 yaşlı)",
+      "uz": "3 ta Tabi’ (1 yoşli) + 1 ta Musinna (2 yoşli)"
+    },
+    "question": {
+      "ar": "ما زكاة ٩٦ من البقر السائمة التي حال عليها الحول عند الصاحبين؟",
+      "tr": "İmameyn'e göre sâime ve üzerinden bir yıl geçmiş 96 ineğin zekâtı nedir?",
+      "uz": "Imomayn (Abu Yusuf va Imom Muhammad)ga köra soima va ustidan bir yil ötgan 96 ta sigirning zakoti qança?"
+    },
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣ شياه",
+      "tr": "3 koyun",
+      "uz": "3 ta qöy"
+    },
+    "explanation": {
+      "ar": "من ٢٠١ إلى ٣٩٩ ثلاث شياه.",
+      "tr": "201–399 arası → 3 koyun.",
+      "uz": "201–399 → 3 ta qöy."
+    },
+    "id": "zakat-truefalse-003",
+    "isTrue": true,
+    "number": 3,
+    "proposed": {
+      "ar": "٣ شياه",
+      "tr": "3 koyun",
+      "uz": "3 ta qöy"
+    },
+    "question": {
+      "ar": "كم شاةً تجب في ٢١٠ من الغنم (ضأنًا أو معزًا) السائمة التي حال عليها الحول؟",
+      "tr": "Sâime olan ve üzerinden bir yıl geçmiş 210 koyun/keçinin zekâtı kaç koyundur?",
+      "uz": "Soima va ustidan bir yil ötgan 210 ta qöy/eçkining zakoti neça qöy?"
+    },
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "correct": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "id": "zakat-truefalse-004",
+    "isTrue": false,
+    "number": 4,
+    "proposed": {
+      "ar": "بلوغ العدد النصاب فقط",
+      "tr": "Sadece sayının nisaba ulaşması",
+      "uz": "Faqat sonining nisobga yetişi"
+    },
+    "question": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٥ غرام",
+      "tr": "5 gram",
+      "uz": "5 gramm"
+    },
+    "explanation": {
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٥ غرام.",
+      "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 200 ÷ 40 = 5 gram.",
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 200 ÷ 40 = 5 gramm."
+    },
+    "id": "zakat-truefalse-005",
+    "isTrue": true,
+    "number": 5,
+    "proposed": {
+      "ar": "٥ غرام",
+      "tr": "5 gram",
+      "uz": "5 gramm"
+    },
+    "question": {
+      "ar": "عنده ٢٠٠ غرام من الذهب فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 200 gram altın var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 200 gramm oltin bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+    },
+    "topic": {
+      "ar": "النقود والذهب",
+      "tr": "Nakit / Altın",
+      "uz": "Pul / Oltin"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٩٬٩٨٤ غ",
+      "tr": "9.984 g",
+      "uz": "9 984 g"
+    },
+    "explanation": {
+      "ar": "يُخرج صدقة الفطر عن نفسه وعن أولاده الصغار، ولا يجب عليه أن يُخرجها عن زوجته وأولاده الكبار ولو كانوا في عياله ← عدد الأشخاص: ٣. ومن الشعير صاع = ٣٣٢٨ غ. المجموع ← ٩٬٩٨٤ غ.",
+      "tr": "Kişi; kendisi ve küçük çocukları için fitre verir. Hanımı ve büyük çocukları için (beraber yaşasalar bile) vermesi gerekmez → 3 kişi. Arpadan 1 sa' = 3.328 g. 3 × 3.328 = 9.984 g.",
+      "uz": "Fitr sadaqasi özi va kiçik farzandlari uçun beriladi; xotini va katta farzandlari uçun (birga yaşasalar ham) lozim emas → 3 kişi. Arpadan 1 sö = 3 328 g. 3 × 3 328 = 9 984 g."
+    },
+    "id": "zakat-truefalse-006",
+    "isTrue": false,
+    "number": 6,
+    "proposed": {
+      "ar": "٤٬٩٩٢ غ",
+      "tr": "4.992 g",
+      "uz": "4 992 g"
+    },
+    "question": {
+      "ar": "أبٌ غنيٌّ (مالك للنصاب) يعيش مع ٢ من أولاده الصغار و٣ من أولاده الكبار البالغين. إن أخرجها من الشعير، فكم غرامًا مجموع ما يجب عليه؟",
+      "tr": "Zengin (nisap sahibi) bir baba 2 küçük çocuğu ve 3 büyük (ergin) çocuğu ile birlikte yaşıyor. Arpadan fitre verecekse, kendi üzerine vâcip olan toplam miktar kaç gramdır?",
+      "uz": "Boy (nisob egasi) ota 2 nafar kiçik farzandi va 3 nafar katta (baloğatga yetgan) farzandi bilan birga yaşaydi. Arpadan fitr sadaqasi bersa, öziga vojib bölgan jami miqdor neça gramm?"
+    },
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "id": "zakat-truefalse-007",
+    "isTrue": true,
+    "number": 7,
+    "proposed": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "question": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "تبيع + مسنة",
+      "tr": "1 Tebî‘ (1 yaşlı) + 1 Müsinne (2 yaşlı)",
+      "uz": "1 ta Tabi’ (1 yoşli) + 1 ta Musinna (2 yoşli)"
+    },
+    "explanation": {
+      "ar": "بعد الستين في كل ثلاثين تبيع وفي كل أربعين مسنة. يُعتبر في ٧٧: ٧٠ = ٣٠×١ + ٤٠×١ ← تبيع + مسنة. وما زاد (٧) عفو.",
+      "tr": "60'tan sonra her 30'a 1 Tebî‘, her 40'a 1 Müsinne. 77 inekte hesaba 70 esas alınır: 30×1 + 40×1 → 1 Tebî‘ (1 yaşlı) + 1 Müsinne (2 yaşlı). Aradaki 7 afvdır.",
+      "uz": "60 dan keyin har 30 taga 1 ta Tabi’, har 40 taga 1 ta Musinna. 77 ta sigirda 70 hisobga olinadi: 30×1 + 40×1 → 1 ta Tabi’ (1 yoşli) + 1 ta Musinna (2 yoşli). Oradagi 7 afv qilinadi."
+    },
+    "id": "zakat-truefalse-008",
+    "isTrue": false,
+    "number": 8,
+    "proposed": {
+      "ar": "مسنة",
+      "tr": "1 Müsinne (2 yaşlı)",
+      "uz": "1 ta Musinna (2 yoşli)"
+    },
+    "question": {
+      "ar": "ما زكاة ٧٧ من البقر السائمة التي حال عليها الحول عند الصاحبين؟",
+      "tr": "İmameyn'e göre sâime ve üzerinden bir yıl geçmiş 77 ineğin zekâtı nedir?",
+      "uz": "Imomayn (Abu Yusuf va Imom Muhammad)ga köra soima va ustidan bir yil ötgan 77 ta sigirning zakoti qança?"
+    },
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "correct": {
+      "ar": "١١ شاة",
+      "tr": "11 koyun",
+      "uz": "11 ta qöy"
+    },
+    "explanation": {
+      "ar": "في أربعمائة أربع شياه، ثم في كل مائة شاة ← في ١٬١٠١: ١١ شاة، وما بينهما عفو.",
+      "tr": "400'de 4 koyun; sonra her 100 koyun için 1 koyun → 1.101 koyunda 11 koyun (aradaki küsurat afv).",
+      "uz": "400 taga 4 ta qöy; keyin har 100 ta qöyga 1 ta qöy → 1 101 ta qöyga 11 ta qöy (oradagi ortiqça afv)."
+    },
+    "id": "zakat-truefalse-009",
+    "isTrue": true,
+    "number": 9,
+    "proposed": {
+      "ar": "١١ شاة",
+      "tr": "11 koyun",
+      "uz": "11 ta qöy"
+    },
+    "question": {
+      "ar": "كم شاةً تجب في ١٬١٠١ من الغنم (ضأنًا أو معزًا) السائمة التي حال عليها الحول؟",
+      "tr": "Sâime olan ve üzerinden bir yıl geçmiş 1.101 koyun/keçinin zekâtı kaç koyundur?",
+      "uz": "Soima va ustidan bir yil ötgan 1 101 ta qöy/eçkining zakoti neça qöy?"
+    },
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "correct": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "id": "zakat-truefalse-010",
+    "isTrue": false,
+    "number": 10,
+    "proposed": {
+      "ar": "بلوغ العدد النصاب فقط",
+      "tr": "Sadece sayının nisaba ulaşması",
+      "uz": "Faqat sonining nisobga yetişi"
+    },
+    "question": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٦٬٢٥٠ ليرة",
+      "tr": "6.250 TL",
+      "uz": "6 250 TL"
+    },
+    "explanation": {
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٦٬٢٥٠ ليرة.",
+      "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 250.000 ÷ 40 = 6.250 TL.",
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 250 000 ÷ 40 = 6 250 TL."
+    },
+    "id": "zakat-truefalse-011",
+    "isTrue": true,
+    "number": 11,
+    "proposed": {
+      "ar": "٦٬٢٥٠ ليرة",
+      "tr": "6.250 TL",
+      "uz": "6 250 TL"
+    },
+    "question": {
+      "ar": "عنده مدخرات قيمتها ٢٥٠٬٠٠٠ ليرة فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 250.000 TL değerinde birikim var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 250 000 TL qiymatidagi jamğarma bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+    },
+    "topic": {
+      "ar": "النقود والذهب",
+      "tr": "Nakit / Altın",
+      "uz": "Pul / Oltin"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٩٬٩٨٤ غ",
+      "tr": "9.984 g",
+      "uz": "9 984 g"
+    },
+    "explanation": {
+      "ar": "يُخرج صدقة الفطر عن نفسه وعن أولاده الصغار، ولا يجب عليه أن يُخرجها عن زوجته وأولاده الكبار ولو كانوا في عياله ← عدد الأشخاص: ٣. ومن التمر صاع = ٣٣٢٨ غ. المجموع ← ٩٬٩٨٤ غ.",
+      "tr": "Kişi; kendisi ve küçük çocukları için fitre verir. Hanımı ve büyük çocukları için (beraber yaşasalar bile) vermesi gerekmez → 3 kişi. Hurmadan 1 sa' = 3.328 g. 3 × 3.328 = 9.984 g.",
+      "uz": "Fitr sadaqasi özi va kiçik farzandlari uçun beriladi; xotini va katta farzandlari uçun (birga yaşasalar ham) lozim emas → 3 kişi. Xurmodan 1 sö = 3 328 g. 3 × 3 328 = 9 984 g."
+    },
+    "id": "zakat-truefalse-012",
+    "isTrue": false,
+    "number": 12,
+    "proposed": {
+      "ar": "٤٬٩٩٢ غ",
+      "tr": "4.992 g",
+      "uz": "4 992 g"
+    },
+    "question": {
+      "ar": "أبٌ غنيٌّ (مالك للنصاب) يعيش مع ٢ من أولاده الصغار و٢ من أولاده الكبار البالغين. إن أخرجها من التمر، فكم غرامًا مجموع ما يجب عليه؟",
+      "tr": "Zengin (nisap sahibi) bir baba 2 küçük çocuğu ve 2 büyük (ergin) çocuğu ile birlikte yaşıyor. Hurmadan fitre verecekse, kendi üzerine vâcip olan toplam miktar kaç gramdır?",
+      "uz": "Boy (nisob egasi) ota 2 nafar kiçik farzandi va 2 nafar katta (baloğatga yetgan) farzandi bilan birga yaşaydi. Xurmodan fitr sadaqasi bersa, öziga vojib bölgan jami miqdor neça gramm?"
+    },
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "id": "zakat-truefalse-013",
+    "isTrue": true,
+    "number": 13,
+    "proposed": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "question": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "تبيع + مسنة",
+      "tr": "1 Tebî‘ (1 yaşlı) + 1 Müsinne (2 yaşlı)",
+      "uz": "1 ta Tabi’ (1 yoşli) + 1 ta Musinna (2 yoşli)"
+    },
+    "explanation": {
+      "ar": "بعد الستين في كل ثلاثين تبيع وفي كل أربعين مسنة. يُعتبر في ٧٨: ٧٠ = ٣٠×١ + ٤٠×١ ← تبيع + مسنة. وما زاد (٨) عفو.",
+      "tr": "60'tan sonra her 30'a 1 Tebî‘, her 40'a 1 Müsinne. 78 inekte hesaba 70 esas alınır: 30×1 + 40×1 → 1 Tebî‘ (1 yaşlı) + 1 Müsinne (2 yaşlı). Aradaki 8 afvdır.",
+      "uz": "60 dan keyin har 30 taga 1 ta Tabi’, har 40 taga 1 ta Musinna. 78 ta sigirda 70 hisobga olinadi: 30×1 + 40×1 → 1 ta Tabi’ (1 yoşli) + 1 ta Musinna (2 yoşli). Oradagi 8 afv qilinadi."
+    },
+    "id": "zakat-truefalse-014",
+    "isTrue": false,
+    "number": 14,
+    "proposed": {
+      "ar": "تبيع",
+      "tr": "1 Tebî‘ (1 yaşlı)",
+      "uz": "1 ta Tabi’ (1 yoşli)"
+    },
+    "question": {
+      "ar": "ما زكاة ٧٨ من البقر السائمة التي حال عليها الحول عند الصاحبين؟",
+      "tr": "İmameyn'e göre sâime ve üzerinden bir yıl geçmiş 78 ineğin zekâtı nedir?",
+      "uz": "Imomayn (Abu Yusuf va Imom Muhammad)ga köra soima va ustidan bir yil ötgan 78 ta sigirning zakoti qança?"
+    },
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "correct": {
+      "ar": "لا تجب الزكاة",
+      "tr": "Zekât gerekmez",
+      "uz": "Zakot lozim emas"
+    },
+    "explanation": {
+      "ar": "لا زكاة في أقل من أربعين شاة.",
+      "tr": "40 koyundan azına zekât yoktur.",
+      "uz": "40 tadan kam qöyga zakot yöq."
+    },
+    "id": "zakat-truefalse-015",
+    "isTrue": true,
+    "number": 15,
+    "proposed": {
+      "ar": "لا تجب الزكاة",
+      "tr": "Zekât gerekmez",
+      "uz": "Zakot lozim emas"
+    },
+    "question": {
+      "ar": "كم شاةً تجب في ٢٩ من الغنم (ضأنًا أو معزًا) السائمة التي حال عليها الحول؟",
+      "tr": "Sâime olan ve üzerinden bir yıl geçmiş 29 koyun/keçinin zekâtı kaç koyundur?",
+      "uz": "Soima va ustidan bir yil ötgan 29 ta qöy/eçkining zakoti neça qöy?"
+    },
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "correct": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "id": "zakat-truefalse-016",
+    "isTrue": false,
+    "number": 16,
+    "proposed": {
+      "ar": "بلوغ العدد النصاب فقط",
+      "tr": "Sadece sayının nisaba ulaşması",
+      "uz": "Faqat sonining nisobga yetişi"
+    },
+    "question": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "correct": {
+      "ar": "١٠٬٠٠٠ ليرة",
+      "tr": "10.000 TL",
+      "uz": "10 000 TL"
+    },
+    "explanation": {
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ١٠٬٠٠٠ ليرة.",
+      "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 400.000 ÷ 40 = 10.000 TL.",
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 400 000 ÷ 40 = 10 000 TL."
+    },
+    "id": "zakat-truefalse-017",
+    "isTrue": true,
+    "number": 17,
+    "proposed": {
+      "ar": "١٠٬٠٠٠ ليرة",
+      "tr": "10.000 TL",
+      "uz": "10 000 TL"
+    },
+    "question": {
+      "ar": "عنده عروض تجارة قيمتها ٤٠٠٬٠٠٠ ليرة فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 400.000 TL değerinde ticaret malı var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 400 000 TL qiymatidagi savdo moli bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+    },
+    "topic": {
+      "ar": "النقود والذهب",
+      "tr": "Nakit / Altın",
+      "uz": "Pul / Oltin"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣٬٣٢٨ غ",
+      "tr": "3.328 g",
+      "uz": "3 328 g"
+    },
+    "explanation": {
+      "ar": "يُخرج صدقة الفطر عن نفسه وعن أولاده الصغار، ولا يجب عليه أن يُخرجها عن زوجته وأولاده الكبار ولو كانوا في عياله ← عدد الأشخاص: ١. ومن التمر صاع = ٣٣٢٨ غ. المجموع ← ٣٬٣٢٨ غ.",
+      "tr": "Kişi; kendisi ve küçük çocukları için fitre verir. Hanımı ve büyük çocukları için (beraber yaşasalar bile) vermesi gerekmez → 1 kişi. Hurmadan 1 sa' = 3.328 g. 1 × 3.328 = 3.328 g.",
+      "uz": "Fitr sadaqasi özi va kiçik farzandlari uçun beriladi; xotini va katta farzandlari uçun (birga yaşasalar ham) lozim emas → 1 kişi. Xurmodan 1 sö = 3 328 g. 1 × 3 328 = 3 328 g."
+    },
+    "id": "zakat-truefalse-018",
+    "isTrue": false,
+    "number": 18,
+    "proposed": {
+      "ar": "٦٬٦٥٦ غ",
+      "tr": "6.656 g",
+      "uz": "6 656 g"
+    },
+    "question": {
+      "ar": "أبٌ غنيٌّ (مالك للنصاب) يعيش مع زوجته و٣ من أولاده الكبار البالغين. إن أخرجها من التمر، فكم غرامًا مجموع ما يجب عليه؟",
+      "tr": "Zengin (nisap sahibi) bir baba hanımı ve 3 büyük (ergin) çocuğu ile birlikte yaşıyor. Hurmadan fitre verecekse, kendi üzerine vâcip olan toplam miktar kaç gramdır?",
+      "uz": "Boy (nisob egasi) ota xotini va 3 nafar katta (baloğatga yetgan) farzandi bilan birga yaşaydi. Xurmodan fitr sadaqasi bersa, öziga vojib bölgan jami miqdor neça gramm?"
+    },
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "id": "zakat-truefalse-019",
+    "isTrue": true,
+    "number": 19,
+    "proposed": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "question": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "مسنة",
+      "tr": "1 Müsinne (2 yaşlı)",
+      "uz": "1 ta Musinna (2 yoşli)"
+    },
+    "explanation": {
+      "ar": "في أربعين مسنة أو مسن (ما له سنتان)، وما بين ٤١ و٥٩ عفو عند الصاحبين.",
+      "tr": "40 ineğe 1 Müsinne (2 yaşlı). İmameyn'e göre 41–59 arası afvdır.",
+      "uz": "40 ta sigirga 1 ta Musinna (2 yoşli). Imomaynga köra 41–59 oraliği afv qilinadi."
+    },
+    "id": "zakat-truefalse-020",
+    "isTrue": false,
+    "number": 20,
+    "proposed": {
+      "ar": "مسنتان",
+      "tr": "2 Müsinne (2 yaşlı)",
+      "uz": "2 ta Musinna (2 yoşli)"
+    },
+    "question": {
+      "ar": "ما زكاة ٤٢ من البقر السائمة التي حال عليها الحول عند الصاحبين؟",
+      "tr": "İmameyn'e göre sâime ve üzerinden bir yıl geçmiş 42 ineğin zekâtı nedir?",
+      "uz": "Imomayn (Abu Yusuf va Imom Muhammad)ga köra soima va ustidan bir yil ötgan 42 ta sigirning zakoti qança?"
+    },
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "correct": {
+      "ar": "لا تجب الزكاة",
+      "tr": "Zekât gerekmez",
+      "uz": "Zakot lozim emas"
+    },
+    "explanation": {
+      "ar": "لا زكاة في أقل من أربعين شاة.",
+      "tr": "40 koyundan azına zekât yoktur.",
+      "uz": "40 tadan kam qöyga zakot yöq."
+    },
+    "id": "zakat-truefalse-021",
+    "isTrue": true,
+    "number": 21,
+    "proposed": {
+      "ar": "لا تجب الزكاة",
+      "tr": "Zekât gerekmez",
+      "uz": "Zakot lozim emas"
+    },
+    "question": {
+      "ar": "كم شاةً تجب في ٣٦ من الغنم (ضأنًا أو معزًا) السائمة التي حال عليها الحول؟",
+      "tr": "Sâime olan ve üzerinden bir yıl geçmiş 36 koyun/keçinin zekâtı kaç koyundur?",
+      "uz": "Soima va ustidan bir yil ötgan 36 ta qöy/eçkining zakoti neça qöy?"
+    },
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "correct": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "id": "zakat-truefalse-022",
+    "isTrue": false,
+    "number": 22,
+    "proposed": {
+      "ar": "بلوغ العدد النصاب فقط",
+      "tr": "Sadece sayının nisaba ulaşması",
+      "uz": "Faqat sonining nisobga yetişi"
+    },
+    "question": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣ غرام",
+      "tr": "3 gram",
+      "uz": "3 gramm"
+    },
+    "explanation": {
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٣ غرام.",
+      "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 120 ÷ 40 = 3 gram.",
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 120 ÷ 40 = 3 gramm."
+    },
+    "id": "zakat-truefalse-023",
+    "isTrue": true,
+    "number": 23,
+    "proposed": {
+      "ar": "٣ غرام",
+      "tr": "3 gram",
+      "uz": "3 gramm"
+    },
+    "question": {
+      "ar": "عنده ١٢٠ غرام من الذهب فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 120 gram altın var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 120 gramm oltin bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+    },
+    "topic": {
+      "ar": "النقود والذهب",
+      "tr": "Nakit / Altın",
+      "uz": "Pul / Oltin"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٦٬٦٥٦ غ",
+      "tr": "6.656 g",
+      "uz": "6 656 g"
+    },
+    "explanation": {
+      "ar": "يُخرج صدقة الفطر عن نفسه وعن أولاده الصغار، ولا يجب عليه أن يُخرجها عن زوجته وأولاده الكبار ولو كانوا في عياله ← عدد الأشخاص: ٤. ومن الحنطة نصف صاع = ١٦٦٤ غ. المجموع ← ٦٬٦٥٦ غ.",
+      "tr": "Kişi; kendisi ve küçük çocukları için fitre verir. Hanımı ve büyük çocukları için (beraber yaşasalar bile) vermesi gerekmez → 4 kişi. Buğdaydan yarım sa' = 1.664 g. 4 × 1.664 = 6.656 g.",
+      "uz": "Fitr sadaqasi özi va kiçik farzandlari uçun beriladi; xotini va katta farzandlari uçun (birga yaşasalar ham) lozim emas → 4 kişi. Buğdoydan yarim sö = 1 664 g. 4 × 1 664 = 6 656 g."
+    },
+    "id": "zakat-truefalse-024",
+    "isTrue": false,
+    "number": 24,
+    "proposed": {
+      "ar": "١٣٬٣١٢ غ",
+      "tr": "13.312 g",
+      "uz": "13 312 g"
+    },
+    "question": {
+      "ar": "أبٌ غنيٌّ (مالك للنصاب) يعيش مع زوجته، ٣ من أولاده الصغار و٢ من أولاده الكبار البالغين. إن أخرجها من الحنطة، فكم غرامًا مجموع ما يجب عليه؟",
+      "tr": "Zengin (nisap sahibi) bir baba hanımı, 3 küçük çocuğu ve 2 büyük (ergin) çocuğu ile birlikte yaşıyor. Buğdaydan fitre verecekse, kendi üzerine vâcip olan toplam miktar kaç gramdır?",
+      "uz": "Boy (nisob egasi) ota xotini, 3 nafar kiçik farzandi va 2 nafar katta (baloğatga yetgan) farzandi bilan birga yaşaydi. Buğdoydan fitr sadaqasi bersa, öziga vojib bölgan jami miqdor neça gramm?"
+    },
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "id": "zakat-truefalse-025",
+    "isTrue": true,
+    "number": 25,
+    "proposed": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "question": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "تبيعان",
+      "tr": "2 Tebî‘ (1 yaşlı)",
+      "uz": "2 ta Tabi’ (1 yoşli)"
+    },
+    "explanation": {
+      "ar": "بعد الستين في كل ثلاثين تبيع وفي كل أربعين مسنة. يُعتبر في ٦٥: ٦٠ = ٣٠×٢ + ٤٠×٠ ← تبيعان. وما زاد (٥) عفو.",
+      "tr": "60'tan sonra her 30'a 1 Tebî‘, her 40'a 1 Müsinne. 65 inekte hesaba 60 esas alınır: 30×2 + 40×0 → 2 Tebî‘ (1 yaşlı). Aradaki 5 afvdır.",
+      "uz": "60 dan keyin har 30 taga 1 ta Tabi’, har 40 taga 1 ta Musinna. 65 ta sigirda 60 hisobga olinadi: 30×2 + 40×0 → 2 ta Tabi’ (1 yoşli). Oradagi 5 afv qilinadi."
+    },
+    "id": "zakat-truefalse-026",
+    "isTrue": false,
+    "number": 26,
+    "proposed": {
+      "ar": "تبيع",
+      "tr": "1 Tebî‘ (1 yaşlı)",
+      "uz": "1 ta Tabi’ (1 yoşli)"
+    },
+    "question": {
+      "ar": "ما زكاة ٦٥ من البقر السائمة التي حال عليها الحول عند الصاحبين؟",
+      "tr": "İmameyn'e göre sâime ve üzerinden bir yıl geçmiş 65 ineğin zekâtı nedir?",
+      "uz": "Imomayn (Abu Yusuf va Imom Muhammad)ga köra soima va ustidan bir yil ötgan 65 ta sigirning zakoti qança?"
+    },
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣ شياه",
+      "tr": "3 koyun",
+      "uz": "3 ta qöy"
+    },
+    "explanation": {
+      "ar": "من ٢٠١ إلى ٣٩٩ ثلاث شياه.",
+      "tr": "201–399 arası → 3 koyun.",
+      "uz": "201–399 → 3 ta qöy."
+    },
+    "id": "zakat-truefalse-027",
+    "isTrue": true,
+    "number": 27,
+    "proposed": {
+      "ar": "٣ شياه",
+      "tr": "3 koyun",
+      "uz": "3 ta qöy"
+    },
+    "question": {
+      "ar": "كم شاةً تجب في ٢١٠ من الغنم (ضأنًا أو معزًا) السائمة التي حال عليها الحول؟",
+      "tr": "Sâime olan ve üzerinden bir yıl geçmiş 210 koyun/keçinin zekâtı kaç koyundur?",
+      "uz": "Soima va ustidan bir yil ötgan 210 ta qöy/eçkining zakoti neça qöy?"
+    },
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "correct": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "id": "zakat-truefalse-028",
+    "isTrue": false,
+    "number": 28,
+    "proposed": {
+      "ar": "بلوغ العدد النصاب فقط",
+      "tr": "Sadece sayının nisaba ulaşması",
+      "uz": "Faqat sonining nisobga yetişi"
+    },
+    "question": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣٬٠٠٠ ليرة",
+      "tr": "3.000 TL",
+      "uz": "3 000 TL"
+    },
+    "explanation": {
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٣٬٠٠٠ ليرة.",
+      "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 120.000 ÷ 40 = 3.000 TL.",
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 120 000 ÷ 40 = 3 000 TL."
+    },
+    "id": "zakat-truefalse-029",
+    "isTrue": true,
+    "number": 29,
+    "proposed": {
+      "ar": "٣٬٠٠٠ ليرة",
+      "tr": "3.000 TL",
+      "uz": "3 000 TL"
+    },
+    "question": {
+      "ar": "عنده نقود قيمتها ١٢٠٬٠٠٠ ليرة فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 120.000 TL değerinde nakit para var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 120 000 TL qiymatidagi naqd pul bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+    },
+    "topic": {
+      "ar": "النقود والذهب",
+      "tr": "Nakit / Altın",
+      "uz": "Pul / Oltin"
+    }
+  },
+  {
+    "correct": {
+      "ar": "١٣٬٣١٢ غ",
+      "tr": "13.312 g",
+      "uz": "13 312 g"
+    },
+    "explanation": {
+      "ar": "يُخرج صدقة الفطر عن نفسه وعن أولاده الصغار، ولا يجب عليه أن يُخرجها عن زوجته وأولاده الكبار ولو كانوا في عياله ← عدد الأشخاص: ٤. ومن الزبيب صاع = ٣٣٢٨ غ. المجموع ← ١٣٬٣١٢ غ.",
+      "tr": "Kişi; kendisi ve küçük çocukları için fitre verir. Hanımı ve büyük çocukları için (beraber yaşasalar bile) vermesi gerekmez → 4 kişi. Kuru üzümden 1 sa' = 3.328 g. 4 × 3.328 = 13.312 g.",
+      "uz": "Fitr sadaqasi özi va kiçik farzandlari uçun beriladi; xotini va katta farzandlari uçun (birga yaşasalar ham) lozim emas → 4 kişi. Mayizdan 1 sö = 3 328 g. 4 × 3 328 = 13 312 g."
+    },
+    "id": "zakat-truefalse-030",
+    "isTrue": false,
+    "number": 30,
+    "proposed": {
+      "ar": "١٦٬٦٤٠ غ",
+      "tr": "16.640 g",
+      "uz": "16 640 g"
+    },
+    "question": {
+      "ar": "أبٌ غنيٌّ (مالك للنصاب) يعيش مع ٣ من أولاده الصغار و٣ من أولاده الكبار البالغين. إن أخرجها من الزبيب، فكم غرامًا مجموع ما يجب عليه؟",
+      "tr": "Zengin (nisap sahibi) bir baba 3 küçük çocuğu ve 3 büyük (ergin) çocuğu ile birlikte yaşıyor. Kuru üzümden fitre verecekse, kendi üzerine vâcip olan toplam miktar kaç gramdır?",
+      "uz": "Boy (nisob egasi) ota 3 nafar kiçik farzandi va 3 nafar katta (baloğatga yetgan) farzandi bilan birga yaşaydi. Mayizdan fitr sadaqasi bersa, öziga vojib bölgan jami miqdor neça gramm?"
+    },
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "id": "zakat-truefalse-031",
+    "isTrue": true,
+    "number": 31,
+    "proposed": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "question": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "تبيعان",
+      "tr": "2 Tebî‘ (1 yaşlı)",
+      "uz": "2 ta Tabi’ (1 yoşli)"
+    },
+    "explanation": {
+      "ar": "بعد الستين في كل ثلاثين تبيع وفي كل أربعين مسنة. يُعتبر في ٦٣: ٦٠ = ٣٠×٢ + ٤٠×٠ ← تبيعان. وما زاد (٣) عفو.",
+      "tr": "60'tan sonra her 30'a 1 Tebî‘, her 40'a 1 Müsinne. 63 inekte hesaba 60 esas alınır: 30×2 + 40×0 → 2 Tebî‘ (1 yaşlı). Aradaki 3 afvdır.",
+      "uz": "60 dan keyin har 30 taga 1 ta Tabi’, har 40 taga 1 ta Musinna. 63 ta sigirda 60 hisobga olinadi: 30×2 + 40×0 → 2 ta Tabi’ (1 yoşli). Oradagi 3 afv qilinadi."
+    },
+    "id": "zakat-truefalse-032",
+    "isTrue": false,
+    "number": 32,
+    "proposed": {
+      "ar": "تبيعان + مسنة",
+      "tr": "2 Tebî‘ (1 yaşlı) + 1 Müsinne (2 yaşlı)",
+      "uz": "2 ta Tabi’ (1 yoşli) + 1 ta Musinna (2 yoşli)"
+    },
+    "question": {
+      "ar": "ما زكاة ٦٣ من البقر السائمة التي حال عليها الحول عند الصاحبين؟",
+      "tr": "İmameyn'e göre sâime ve üzerinden bir yıl geçmiş 63 ineğin zekâtı nedir?",
+      "uz": "Imomayn (Abu Yusuf va Imom Muhammad)ga köra soima va ustidan bir yil ötgan 63 ta sigirning zakoti qança?"
+    },
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣ شياه",
+      "tr": "3 koyun",
+      "uz": "3 ta qöy"
+    },
+    "explanation": {
+      "ar": "من ٢٠١ إلى ٣٩٩ ثلاث شياه.",
+      "tr": "201–399 arası → 3 koyun.",
+      "uz": "201–399 → 3 ta qöy."
+    },
+    "id": "zakat-truefalse-033",
+    "isTrue": true,
+    "number": 33,
+    "proposed": {
+      "ar": "٣ شياه",
+      "tr": "3 koyun",
+      "uz": "3 ta qöy"
+    },
+    "question": {
+      "ar": "كم شاةً تجب في ٣٩٥ من الغنم (ضأنًا أو معزًا) السائمة التي حال عليها الحول؟",
+      "tr": "Sâime olan ve üzerinden bir yıl geçmiş 395 koyun/keçinin zekâtı kaç koyundur?",
+      "uz": "Soima va ustidan bir yil ötgan 395 ta qöy/eçkining zakoti neça qöy?"
+    },
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "correct": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "id": "zakat-truefalse-034",
+    "isTrue": false,
+    "number": 34,
+    "proposed": {
+      "ar": "بلوغ العدد النصاب فقط",
+      "tr": "Sadece sayının nisaba ulaşması",
+      "uz": "Faqat sonining nisobga yetişi"
+    },
+    "question": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٨ غرام",
+      "tr": "8 gram",
+      "uz": "8 gramm"
+    },
+    "explanation": {
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٨ غرام.",
+      "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 320 ÷ 40 = 8 gram.",
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 320 ÷ 40 = 8 gramm."
+    },
+    "id": "zakat-truefalse-035",
+    "isTrue": true,
+    "number": 35,
+    "proposed": {
+      "ar": "٨ غرام",
+      "tr": "8 gram",
+      "uz": "8 gramm"
+    },
+    "question": {
+      "ar": "عنده ٣٢٠ غرام من الذهب فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 320 gram altın var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 320 gramm oltin bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+    },
+    "topic": {
+      "ar": "النقود والذهب",
+      "tr": "Nakit / Altın",
+      "uz": "Pul / Oltin"
+    }
+  },
+  {
+    "correct": {
+      "ar": "٣٬٣٢٨ غ",
+      "tr": "3.328 g",
+      "uz": "3 328 g"
+    },
+    "explanation": {
+      "ar": "يُخرج صدقة الفطر عن نفسه وعن أولاده الصغار، ولا يجب عليه أن يُخرجها عن زوجته وأولاده الكبار ولو كانوا في عياله ← عدد الأشخاص: ١. ومن الشعير صاع = ٣٣٢٨ غ. المجموع ← ٣٬٣٢٨ غ.",
+      "tr": "Kişi; kendisi ve küçük çocukları için fitre verir. Hanımı ve büyük çocukları için (beraber yaşasalar bile) vermesi gerekmez → 1 kişi. Arpadan 1 sa' = 3.328 g. 1 × 3.328 = 3.328 g.",
+      "uz": "Fitr sadaqasi özi va kiçik farzandlari uçun beriladi; xotini va katta farzandlari uçun (birga yaşasalar ham) lozim emas → 1 kişi. Arpadan 1 sö = 3 328 g. 1 × 3 328 = 3 328 g."
+    },
+    "id": "zakat-truefalse-036",
+    "isTrue": false,
+    "number": 36,
+    "proposed": {
+      "ar": "١٣٬٣١٢ غ",
+      "tr": "13.312 g",
+      "uz": "13 312 g"
+    },
+    "question": {
+      "ar": "أبٌ غنيٌّ (مالك للنصاب) يعيش مع زوجته و٣ من أولاده الكبار البالغين. إن أخرجها من الشعير، فكم غرامًا مجموع ما يجب عليه؟",
+      "tr": "Zengin (nisap sahibi) bir baba hanımı ve 3 büyük (ergin) çocuğu ile birlikte yaşıyor. Arpadan fitre verecekse, kendi üzerine vâcip olan toplam miktar kaç gramdır?",
+      "uz": "Boy (nisob egasi) ota xotini va 3 nafar katta (baloğatga yetgan) farzandi bilan birga yaşaydi. Arpadan fitr sadaqasi bersa, öziga vojib bölgan jami miqdor neça gramm?"
+    },
+    "topic": {
+      "ar": "صدقة الفطر",
+      "tr": "Fitre",
+      "uz": "Fitr sadaqasi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "explanation": {
+      "ar": "الفقير من له أدنى شيء، والمسكين من لا شيء له.",
+      "tr": "Fakîr az da olsa bir şeyi olandır; hiçbir şeyi olmayan ise miskîndir.",
+      "uz": "Faqir – oz bölsa ham biror narsasi bor kişi; heç narsasi yöq kişi esa miskindir."
+    },
+    "id": "zakat-truefalse-037",
+    "isTrue": true,
+    "number": 37,
+    "proposed": {
+      "ar": "من له أدنى شيء (دون النصاب)",
+      "tr": "Az da olsa bir şeyi olan (nisaptan az malı olan)",
+      "uz": "Oz bölsa ham biror narsasi bor (nisobdan kam moli bor) kişi"
+    },
+    "question": {
+      "ar": "من هو الفقير؟",
+      "tr": "الفقير (fakîr) kimdir?",
+      "uz": "الفقير (faqir) kim?"
+    },
+    "topic": {
+      "ar": "مصارف الزكاة",
+      "tr": "Kimlere verilir",
+      "uz": "Kimlarga beriladi"
+    }
+  },
+  {
+    "correct": {
+      "ar": "مسنة و٧ من أربعين جزءًا من قيمة مسنة",
+      "tr": "1 Müsinne + Müsinne değerinin 7/40'ı kadar para",
+      "uz": "1 ta Musinna + Musinna qiymatining 7/40 qismi"
+    },
+    "explanation": {
+      "ar": "عند أبي حنيفة في الزائد على الأربعين بحسابه: لكل بقرة ربع عشر مسنة، فالزائد ٧ ← ٧ من أربعين جزءًا من قيمة مسنة. وعند الصاحبين ما بين ٤١ و٥٩ عفو.",
+      "tr": "Ebû Hanîfe'ye göre 40'ı aşan her inek için Müsinne değerinin 1/40'ı (%2,5) eklenir: 7 fazlalık → 7/40 (%17,5). İmameyn'e göre ise 41–59 arası afvdır.",
+      "uz": "Abu Hanifaga köra 40 dan oşgan har bir sigir uçun Musinna qiymatining 1/40 qismi (2,5%) qöşiladi: 7 ta ortiqça → 7/40 (17,5%). Imomaynga köra esa 41–59 afv qilinadi."
+    },
+    "id": "zakat-truefalse-038",
+    "isTrue": false,
+    "number": 38,
+    "proposed": {
+      "ar": "مسنة وتبيع",
+      "tr": "1 Müsinne + 1 Tebî‘",
+      "uz": "1 ta Musinna + 1 ta Tabi’"
+    },
+    "question": {
+      "ar": "ما زكاة ٤٧ من البقر عند أبي حنيفة (يُذكر للاطلاع)؟",
+      "tr": "Ebû Hanîfe'ye göre (bilgi için zikredilen görüş) 47 ineğin zekâtı nedir?",
+      "uz": "Abu Hanifaga köra (ma’lumot uçun zikr qilingan qavl) 47 ta sigirning zakoti qança?"
+    },
+    "topic": {
+      "ar": "البقر",
+      "tr": "İnek",
+      "uz": "Sigir"
+    }
+  },
+  {
+    "correct": {
+      "ar": "شاة",
+      "tr": "1 koyun",
+      "uz": "1 ta qöy"
+    },
+    "explanation": {
+      "ar": "من ٤٠ إلى ١٢٠ شاة واحدة.",
+      "tr": "40–120 arası → 1 koyun.",
+      "uz": "40–120 → 1 ta qöy."
+    },
+    "id": "zakat-truefalse-039",
+    "isTrue": true,
+    "number": 39,
+    "proposed": {
+      "ar": "شاة",
+      "tr": "1 koyun",
+      "uz": "1 ta qöy"
+    },
+    "question": {
+      "ar": "كم شاةً تجب في ١٠٣ من الغنم (ضأنًا أو معزًا) السائمة التي حال عليها الحول؟",
+      "tr": "Sâime olan ve üzerinden bir yıl geçmiş 103 koyun/keçinin zekâtı kaç koyundur?",
+      "uz": "Soima va ustidan bir yil ötgan 103 ta qöy/eçkining zakoti neça qöy?"
+    },
+    "topic": {
+      "ar": "الغنم",
+      "tr": "Koyun",
+      "uz": "Qöy"
+    }
+  },
+  {
+    "correct": {
+      "ar": "أن تكون سائمة وأن يحول عليها الحول",
+      "tr": "Sâime olması ve üzerinden bir yıl geçmesi",
+      "uz": "Soima bölişi va ustidan bir yil ötişi"
+    },
+    "explanation": {
+      "ar": "الشرط: السائمة وحولان الحول.",
+      "tr": "Şart: sâime (yılın çoğunda merada otlayan) olması ve havelân-ı havl (bir yıl geçmesi).",
+      "uz": "Şart: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi."
+    },
+    "id": "zakat-truefalse-040",
+    "isTrue": false,
+    "number": 40,
+    "proposed": {
+      "ar": "بلوغ العدد النصاب فقط",
+      "tr": "Sadece sayının nisaba ulaşması",
+      "uz": "Faqat sonining nisobga yetişi"
+    },
+    "question": {
+      "ar": "ما شرط وجوب الزكاة في المواشي؟",
+      "tr": "Hayvanlarda zekâtın vâcip olmasının şartları nelerdir?",
+      "uz": "Hayvonlarda zakot vojib bölişining şartlari qanday?"
+    },
+    "topic": {
+      "ar": "الإبل",
+      "tr": "Deve",
+      "uz": "Tuya"
+    }
+  }
+]

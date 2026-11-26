@@ -1,0 +1,668 @@
+[
+  {
+    "id": "zakat-matching-001",
+    "left": {
+      "ar": "بنت مخاض",
+      "tr": "Bint-i Mahâd",
+      "uz": "Bint maxoz"
+    },
+    "right": {
+      "ar": "ما أتمّت سنة من الإبل",
+      "tr": "1 yaşlı dişi deve",
+      "uz": "1 yoşli urğoçi tuya"
+    },
+    "set": {
+      "ar": "الأسنان",
+      "tr": "Yaşlar",
+      "uz": "Yoşlar"
+    }
+  },
+  {
+    "id": "zakat-matching-002",
+    "left": {
+      "ar": "بنت لبون",
+      "tr": "Bint-i Lebûn",
+      "uz": "Bint labun"
+    },
+    "right": {
+      "ar": "ما أتمّت سنتين من الإبل",
+      "tr": "2 yaşlı dişi deve",
+      "uz": "2 yoşli urğoçi tuya"
+    },
+    "set": {
+      "ar": "الأسنان",
+      "tr": "Yaşlar",
+      "uz": "Yoşlar"
+    }
+  },
+  {
+    "id": "zakat-matching-003",
+    "left": {
+      "ar": "حقة",
+      "tr": "Hıkka",
+      "uz": "Hiqqa"
+    },
+    "right": {
+      "ar": "ما أتمّت ثلاث سنين من الإبل",
+      "tr": "3 yaşlı dişi deve",
+      "uz": "3 yoşli urğoçi tuya"
+    },
+    "set": {
+      "ar": "الأسنان",
+      "tr": "Yaşlar",
+      "uz": "Yoşlar"
+    }
+  },
+  {
+    "id": "zakat-matching-004",
+    "left": {
+      "ar": "جذعة",
+      "tr": "Ceza‘a",
+      "uz": "Jaza’a"
+    },
+    "right": {
+      "ar": "ما أتمّت أربع سنين من الإبل",
+      "tr": "4 yaşlı dişi deve",
+      "uz": "4 yoşli urğoçi tuya"
+    },
+    "set": {
+      "ar": "الأسنان",
+      "tr": "Yaşlar",
+      "uz": "Yoşlar"
+    }
+  },
+  {
+    "id": "zakat-matching-005",
+    "left": {
+      "ar": "تبيع",
+      "tr": "Tebî‘",
+      "uz": "Tabi’"
+    },
+    "right": {
+      "ar": "ما له سنة من البقر",
+      "tr": "1 yaşlı sığır",
+      "uz": "1 yoşli qoramol"
+    },
+    "set": {
+      "ar": "الأسنان",
+      "tr": "Yaşlar",
+      "uz": "Yoşlar"
+    }
+  },
+  {
+    "id": "zakat-matching-006",
+    "left": {
+      "ar": "مسنة",
+      "tr": "Müsinne",
+      "uz": "Musinna"
+    },
+    "right": {
+      "ar": "ما لها سنتان من البقر",
+      "tr": "2 yaşlı sığır",
+      "uz": "2 yoşli qoramol"
+    },
+    "set": {
+      "ar": "الأسنان",
+      "tr": "Yaşlar",
+      "uz": "Yoşlar"
+    }
+  },
+  {
+    "id": "zakat-matching-007",
+    "left": {
+      "ar": "الفقير",
+      "tr": "Fakîr",
+      "uz": "Faqir"
+    },
+    "right": {
+      "ar": "من له أدنى شيء",
+      "tr": "Az da olsa bir şeyi olan",
+      "uz": "Oz bölsa ham biror narsasi bor"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-008",
+    "left": {
+      "ar": "المسكين",
+      "tr": "Miskîn",
+      "uz": "Miskin"
+    },
+    "right": {
+      "ar": "من لا شيء له",
+      "tr": "Hiçbir şeyi olmayan",
+      "uz": "Heç narsasi yöq"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-009",
+    "left": {
+      "ar": "العامل",
+      "tr": "Âmil",
+      "uz": "Omil"
+    },
+    "right": {
+      "ar": "من يجمع الزكاة ويحسبها",
+      "tr": "Zekâtı toplayan görevli",
+      "uz": "Zakot yiğuvçi xodim"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-010",
+    "left": {
+      "ar": "في الرقاب",
+      "tr": "Fi'r-rikâb",
+      "uz": "Fir-riqob"
+    },
+    "right": {
+      "ar": "إعانة المكاتبين",
+      "tr": "Mükâteb köleye yardım",
+      "uz": "Mukotab qulga yordam"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-011",
+    "left": {
+      "ar": "الغارم",
+      "tr": "Gârim",
+      "uz": "Ğorim"
+    },
+    "right": {
+      "ar": "من لزمه دين",
+      "tr": "Borcunu ödeyemeyen",
+      "uz": "Qarzini tölay olmaydigan"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-012",
+    "left": {
+      "ar": "في سبيل الله",
+      "tr": "Fî sebîlillâh",
+      "uz": "Fi sabilillah"
+    },
+    "right": {
+      "ar": "منقطع الغزاة",
+      "tr": "Fakirlikten cihada gidemeyen gazi",
+      "uz": "Faqirlikdan jihodga çiqa olmagan ğozi"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-013",
+    "left": {
+      "ar": "ابن السبيل",
+      "tr": "İbnü's-sebîl",
+      "uz": "Ibn sabil"
+    },
+    "right": {
+      "ar": "من له مال في وطنه ولا شيء معه",
+      "tr": "Memleketinde malı olup yolda kalan",
+      "uz": "Yurtida moli bor, yölda qolgan"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-014",
+    "left": {
+      "ar": "المؤلفة قلوبهم",
+      "tr": "Müellefe-i kulûb",
+      "uz": "Muallafatul qulub"
+    },
+    "right": {
+      "ar": "سهم ساقط",
+      "tr": "Hükmü sâkıt olan sınıf",
+      "uz": "Hukmi soqit bölgan toifa"
+    },
+    "set": {
+      "ar": "مصارف الزكاة",
+      "tr": "Zekât sınıfları",
+      "uz": "Zakot toifalari"
+    }
+  },
+  {
+    "id": "zakat-matching-015",
+    "left": {
+      "ar": "ما سُقي بالمطر",
+      "tr": "Yağmurla sulanan ekin",
+      "uz": "Yomğir bilan suğorilgan ekin"
+    },
+    "right": {
+      "ar": "العشر",
+      "tr": "1/10 (öşür)",
+      "uz": "1/10 (uşr)"
+    },
+    "set": {
+      "ar": "المقادير",
+      "tr": "Oranlar ve miktarlar",
+      "uz": "Nisbat va miqdorlar"
+    }
+  },
+  {
+    "id": "zakat-matching-016",
+    "left": {
+      "ar": "ما سُقي بالدلو أو الدولاب",
+      "tr": "Kova/dolapla sulanan ekin",
+      "uz": "Çelak/çarxpalak bilan suğorilgan ekin"
+    },
+    "right": {
+      "ar": "نصف العشر",
+      "tr": "1/20 (nısfu'l-öşr)",
+      "uz": "1/20 (nisf uşr)"
+    },
+    "set": {
+      "ar": "المقادير",
+      "tr": "Oranlar ve miktarlar",
+      "uz": "Nisbat va miqdorlar"
+    }
+  },
+  {
+    "id": "zakat-matching-017",
+    "left": {
+      "ar": "النقود والذهب وعروض التجارة",
+      "tr": "Para, altın, ticaret malı",
+      "uz": "Pul, oltin, savdo moli"
+    },
+    "right": {
+      "ar": "ربع العشر",
+      "tr": "1/40 (%2,5)",
+      "uz": "1/40 (2,5%)"
+    },
+    "set": {
+      "ar": "المقادير",
+      "tr": "Oranlar ve miktarlar",
+      "uz": "Nisbat va miqdorlar"
+    }
+  },
+  {
+    "id": "zakat-matching-018",
+    "left": {
+      "ar": "صدقة الفطر من الحنطة",
+      "tr": "Buğdaydan fitre",
+      "uz": "Buğdoydan fitr"
+    },
+    "right": {
+      "ar": "نصف صاع (١٦٦٤ غ)",
+      "tr": "Yarım sa' (1.664 g)",
+      "uz": "Yarim sö (1 664 g)"
+    },
+    "set": {
+      "ar": "المقادير",
+      "tr": "Oranlar ve miktarlar",
+      "uz": "Nisbat va miqdorlar"
+    }
+  },
+  {
+    "id": "zakat-matching-019",
+    "left": {
+      "ar": "صدقة الفطر من التمر أو الشعير أو الزبيب",
+      "tr": "Hurma/arpa/kuru üzümden fitre",
+      "uz": "Xurmo/arpa/mayizdan fitr"
+    },
+    "right": {
+      "ar": "صاع (٣٣٢٨ غ)",
+      "tr": "1 sa' (3.328 g)",
+      "uz": "1 sö (3 328 g)"
+    },
+    "set": {
+      "ar": "المقادير",
+      "tr": "Oranlar ve miktarlar",
+      "uz": "Nisbat va miqdorlar"
+    }
+  },
+  {
+    "id": "zakat-matching-020",
+    "left": {
+      "ar": "نصاب الزروع عند الصاحبين",
+      "tr": "Ekin nisabı (İmameyn)",
+      "uz": "Ekin nisobi (Imomayn)"
+    },
+    "right": {
+      "ar": "خمسة أوسق (≈ طن)",
+      "tr": "5 vesk (≈ 1 ton)",
+      "uz": "5 vasq (≈ 1 tonna)"
+    },
+    "set": {
+      "ar": "المقادير",
+      "tr": "Oranlar ve miktarlar",
+      "uz": "Nisbat va miqdorlar"
+    }
+  },
+  {
+    "id": "zakat-matching-021",
+    "left": {
+      "ar": "الوسق",
+      "tr": "1 vesk",
+      "uz": "1 vasq"
+    },
+    "right": {
+      "ar": "ستون صاعًا",
+      "tr": "60 sa'",
+      "uz": "60 sö"
+    },
+    "set": {
+      "ar": "المكاييل والأوزان",
+      "tr": "Ölçü birimleri",
+      "uz": "Ölçov birliklari"
+    }
+  },
+  {
+    "id": "zakat-matching-022",
+    "left": {
+      "ar": "الفرق",
+      "tr": "1 fark",
+      "uz": "1 farq"
+    },
+    "right": {
+      "ar": "ستة وثلاثون رطلًا",
+      "tr": "36 rıtl",
+      "uz": "36 ratl"
+    },
+    "set": {
+      "ar": "المكاييل والأوزان",
+      "tr": "Ölçü birimleri",
+      "uz": "Ölçov birliklari"
+    }
+  },
+  {
+    "id": "zakat-matching-023",
+    "left": {
+      "ar": "الرطل البغدادي",
+      "tr": "1 rıtl (Bağdat)",
+      "uz": "1 ratl (Bağdod)"
+    },
+    "right": {
+      "ar": "≈ ٤٠٨ غ",
+      "tr": "≈ 408 g",
+      "uz": "≈ 408 g"
+    },
+    "set": {
+      "ar": "المكاييل والأوزان",
+      "tr": "Ölçü birimleri",
+      "uz": "Ölçov birliklari"
+    }
+  },
+  {
+    "id": "zakat-matching-024",
+    "left": {
+      "ar": "المنّ",
+      "tr": "1 menn",
+      "uz": "1 mann"
+    },
+    "right": {
+      "ar": "رطلان",
+      "tr": "2 rıtl",
+      "uz": "2 ratl"
+    },
+    "set": {
+      "ar": "المكاييل والأوزان",
+      "tr": "Ölçü birimleri",
+      "uz": "Ölçov birliklari"
+    }
+  },
+  {
+    "id": "zakat-matching-025",
+    "left": {
+      "ar": "خمسة أفراق",
+      "tr": "5 fark",
+      "uz": "5 farq"
+    },
+    "right": {
+      "ar": "≈ ٧٣٫٤٤ كغ",
+      "tr": "≈ 73,44 kg",
+      "uz": "≈ 73,44 kg"
+    },
+    "set": {
+      "ar": "المكاييل والأوزان",
+      "tr": "Ölçü birimleri",
+      "uz": "Ölçov birliklari"
+    }
+  },
+  {
+    "id": "zakat-matching-026",
+    "left": {
+      "ar": "خمسة أمناء",
+      "tr": "5 menn",
+      "uz": "5 mann"
+    },
+    "right": {
+      "ar": "≈ ٤٫٠٨ كغ",
+      "tr": "≈ 4,08 kg",
+      "uz": "≈ 4,08 kg"
+    },
+    "set": {
+      "ar": "المكاييل والأوزان",
+      "tr": "Ölçü birimleri",
+      "uz": "Ölçov birliklari"
+    }
+  },
+  {
+    "id": "zakat-matching-027",
+    "left": {
+      "ar": "١٣٢ من الإبل",
+      "tr": "132 deve",
+      "uz": "132 ta tuya"
+    },
+    "right": {
+      "ar": "حقتان + شاتان",
+      "tr": "2 Hıkka (3 yaşlı) + 2 koyun",
+      "uz": "2 ta Hiqqa (3 yoşli) + 2 ta qöy"
+    },
+    "set": {
+      "ar": "عدد الإبل ← الزكاة",
+      "tr": "Deve sayısı → zekât",
+      "uz": "Tuya soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-028",
+    "left": {
+      "ar": "١٩٤ من الإبل",
+      "tr": "194 deve",
+      "uz": "194 ta tuya"
+    },
+    "right": {
+      "ar": "٣ حقاق + بنت لبون",
+      "tr": "3 Hıkka (3 yaşlı) + 1 Bint-i Lebûn (2 yaşlı)",
+      "uz": "3 ta Hiqqa (3 yoşli) + 1 ta Bint labun (2 yoşli)"
+    },
+    "set": {
+      "ar": "عدد الإبل ← الزكاة",
+      "tr": "Deve sayısı → zekât",
+      "uz": "Tuya soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-029",
+    "left": {
+      "ar": "٩٦ من الإبل",
+      "tr": "96 deve",
+      "uz": "96 ta tuya"
+    },
+    "right": {
+      "ar": "حقتان",
+      "tr": "2 Hıkka (3 yaşlı)",
+      "uz": "2 ta Hiqqa (3 yoşli)"
+    },
+    "set": {
+      "ar": "عدد الإبل ← الزكاة",
+      "tr": "Deve sayısı → zekât",
+      "uz": "Tuya soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-030",
+    "left": {
+      "ar": "٣٠٨ من الإبل",
+      "tr": "308 deve",
+      "uz": "308 ta tuya"
+    },
+    "right": {
+      "ar": "٦ حقاق + شاة",
+      "tr": "6 Hıkka (3 yaşlı) + 1 koyun",
+      "uz": "6 ta Hiqqa (3 yoşli) + 1 ta qöy"
+    },
+    "set": {
+      "ar": "عدد الإبل ← الزكاة",
+      "tr": "Deve sayısı → zekât",
+      "uz": "Tuya soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-031",
+    "left": {
+      "ar": "٣٢ من الإبل",
+      "tr": "32 deve",
+      "uz": "32 ta tuya"
+    },
+    "right": {
+      "ar": "بنت مخاض",
+      "tr": "1 Bint-i Mahâd (1 yaşlı)",
+      "uz": "1 ta Bint maxoz (1 yoşli)"
+    },
+    "set": {
+      "ar": "عدد الإبل ← الزكاة",
+      "tr": "Deve sayısı → zekât",
+      "uz": "Tuya soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-032",
+    "left": {
+      "ar": "٩٠ من الإبل",
+      "tr": "90 deve",
+      "uz": "90 ta tuya"
+    },
+    "right": {
+      "ar": "بنتا لبون",
+      "tr": "2 Bint-i Lebûn (2 yaşlı)",
+      "uz": "2 ta Bint labun (2 yoşli)"
+    },
+    "set": {
+      "ar": "عدد الإبل ← الزكاة",
+      "tr": "Deve sayısı → zekât",
+      "uz": "Tuya soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-033",
+    "left": {
+      "ar": "١١٧ من الغنم",
+      "tr": "117 koyun",
+      "uz": "117 ta qöy"
+    },
+    "right": {
+      "ar": "شاة",
+      "tr": "1 koyun",
+      "uz": "1 ta qöy"
+    },
+    "set": {
+      "ar": "عدد الغنم ← الزكاة",
+      "tr": "Koyun sayısı → zekât",
+      "uz": "Qöy soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-034",
+    "left": {
+      "ar": "٣٢٣ من الغنم",
+      "tr": "323 koyun",
+      "uz": "323 ta qöy"
+    },
+    "right": {
+      "ar": "٣ شياه",
+      "tr": "3 koyun",
+      "uz": "3 ta qöy"
+    },
+    "set": {
+      "ar": "عدد الغنم ← الزكاة",
+      "tr": "Koyun sayısı → zekât",
+      "uz": "Qöy soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-035",
+    "left": {
+      "ar": "١٩٥ من الغنم",
+      "tr": "195 koyun",
+      "uz": "195 ta qöy"
+    },
+    "right": {
+      "ar": "شاتان",
+      "tr": "2 koyun",
+      "uz": "2 ta qöy"
+    },
+    "set": {
+      "ar": "عدد الغنم ← الزكاة",
+      "tr": "Koyun sayısı → zekât",
+      "uz": "Qöy soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-036",
+    "left": {
+      "ar": "٣٣ من الغنم",
+      "tr": "33 koyun",
+      "uz": "33 ta qöy"
+    },
+    "right": {
+      "ar": "لا تجب الزكاة",
+      "tr": "Zekât gerekmez",
+      "uz": "Zakot lozim emas"
+    },
+    "set": {
+      "ar": "عدد الغنم ← الزكاة",
+      "tr": "Koyun sayısı → zekât",
+      "uz": "Qöy soni → zakot"
+    }
+  },
+  {
+    "id": "zakat-matching-037",
+    "left": {
+      "ar": "٩٧٢ من الغنم",
+      "tr": "972 koyun",
+      "uz": "972 ta qöy"
+    },
+    "right": {
+      "ar": "٩ شياه",
+      "tr": "9 koyun",
+      "uz": "9 ta qöy"
+    },
+    "set": {
+      "ar": "عدد الغنم ← الزكاة",
+      "tr": "Koyun sayısı → zekât",
+      "uz": "Qöy soni → zakot"
+    }
+  }
+]
