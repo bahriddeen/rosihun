@@ -1,8 +1,27 @@
 {
-  "contentVersion": "87c4458a566222b0",
-  "counts": {},
+  "contentVersion": "d2174f2660c2a3b9",
+  "counts": {
+    "books.jawhara.chapters": 101,
+    "books.jawhara.kitabs": 65,
+    "books.jawhara.paragraphs": 10585,
+    "books.lubab.chapters": 72,
+    "books.lubab.kitabs": 65,
+    "books.lubab.paragraphs": 3413,
+    "books.quduri.chapters": 59,
+    "books.quduri.kitabs": 56,
+    "books.quduri.paragraphs": 2375,
+    "pages.about.ar.images-skipped": 3,
+    "pages.about.tr.images-skipped": 3,
+    "pages.about.uz.images-skipped": 3
+  },
   "schemaVersion": 1,
   "sources": {
+    "resources/1 Who we are/Biz Kimiz Türkça.docx": "b0e4ab55e01a95bd1fc096d82eacd44accffd1770c5518bc6a471c727bb42a66",
+    "resources/1 Who we are/Biz_Kimiz_Arapca.docx": "15e4e28a7ad0c95b8b5979f2fd1e5fad17631e58bedd36a84302b62afc68b3df",
+    "resources/1 Who we are/Biz_Kimiz_Ozbekcha.docx": "512e4f9dd87ff227f58af5cd954653875d7a359774bb20051695275ac825442e",
+    "resources/3 ARAPÇA ORJİNAL METİN/KUDURİ HAREKELİ TAM METNİ.docx": "739580ef5a52b56dfa95f8192e2f14632a341fc4740a71783ed76c0a6a97c589",
+    "resources/4 KİTABIN ŞERHİ/الجوهرة النيرة.docx": "f1377465d2f52145ccc46d13a67523e4feafd280dafdc15d082c0ed4f1002724",
+    "resources/4 KİTABIN ŞERHİ/اللباب في شرح الكتاب.docx": "03f67140af02df6c936dbba391ae08f028182c97f863c082e59c6585d83a86c8",
     "scripts/content/config/access.json": "9d83e1cfdb0649b1046788702f4914034093a20413c41dae96e6837b66683ba2"
   }
 }
