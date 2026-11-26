@@ -1,0 +1,71 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+/**
+ * One app, three installable variants. EAS sets APP_VARIANT per build profile (eas.json),
+ * so the dev build installs next to the store app instead of replacing it.
+ */
+export const APP_VARIANTS = ['development', 'preview', 'production'] as const;
+export type AppVariant = (typeof APP_VARIANTS)[number];
+
+const APP_IDS: Record<AppVariant, string> = {
+  development: 'app.rosihun.dev',
+  preview: 'app.rosihun.preview',
+  production: 'app.rosihun',
+};
+
+const APP_NAMES: Record<AppVariant, string> = {
+  development: 'Rosihun (Dev)',
+  preview: 'Rosihun (Preview)',
+  production: 'Rosihun',
+};
+
+function isAppVariant(value: string): value is AppVariant {
+  return (APP_VARIANTS as readonly string[]).includes(value);
+}
+
+/** Unknown values throw: a typo in eas.json must never produce a store build with the wrong ID. */
+function readVariant(): AppVariant {
+  const raw = process.env.APP_VARIANT ?? 'development';
+  if (!isAppVariant(raw)) {
+    throw new Error(`Unknown APP_VARIANT "${raw}". Use one of: ${APP_VARIANTS.join(', ')}.`);
+  }
+  return raw;
+}
+
+export default ({ config }: ConfigContext): ExpoConfig => {
+  const variant = readVariant();
+
+  return {
+    ...config,
+    name: APP_NAMES[variant],
+    slug: 'rosihun',
+    scheme:
+      variant === 'production'
+        ? 'rosihun'
+        : `rosihun-${variant === 'development' ? 'dev' : variant}`,
+    version: '0.1.0',
+    orientation: 'default',
+    icon: './assets/icon.png',
+    userInterfaceStyle: 'automatic',
+    ios: {
+      bundleIdentifier: APP_IDS[variant],
+      supportsTablet: true,
+    },
+    android: {
+      package: APP_IDS[variant],
+      allowBackup: true,
+      adaptiveIcon: {
+        backgroundColor: '#E6F4FE',
+        foregroundImage: './assets/android-icon-foreground.png',
+        backgroundImage: './assets/android-icon-background.png',
+        monochromeImage: './assets/android-icon-monochrome.png',
+      },
+      predictiveBackGestureEnabled: false,
+    },
+    runtimeVersion: { policy: 'fingerprint' },
+    extra: {
+      appVariant: variant,
+    },
+    plugins: [],
+  };
+};

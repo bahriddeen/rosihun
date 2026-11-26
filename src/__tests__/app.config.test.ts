@@ -1,0 +1,82 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+import createConfig from '../../app.config';
+
+const context: ConfigContext = {
+  projectRoot: '/',
+  staticConfigPath: null,
+  packageJsonPath: null,
+  config: {},
+};
+
+/** Builds the app config as EAS would for one build profile. */
+function configFor(variant: string | undefined): ExpoConfig {
+  const previous = process.env.APP_VARIANT;
+  if (variant === undefined) {
+    delete process.env.APP_VARIANT;
+  } else {
+    process.env.APP_VARIANT = variant;
+  }
+  try {
+    return createConfig(context);
+  } finally {
+    if (previous === undefined) {
+      delete process.env.APP_VARIANT;
+    } else {
+      process.env.APP_VARIANT = previous;
+    }
+  }
+}
+
+describe('app config variants', () => {
+  test('production uses the store IDs and name', () => {
+    const config = configFor('production');
+    expect(config.ios?.bundleIdentifier).toBe('app.rosihun');
+    expect(config.android?.package).toBe('app.rosihun');
+    expect(config.name).toBe('Rosihun');
+  });
+
+  test('preview uses the preview IDs and name', () => {
+    const config = configFor('preview');
+    expect(config.ios?.bundleIdentifier).toBe('app.rosihun.preview');
+    expect(config.android?.package).toBe('app.rosihun.preview');
+    expect(config.name).toBe('Rosihun (Preview)');
+  });
+
+  test('development uses the dev IDs and name', () => {
+    const config = configFor('development');
+    expect(config.ios?.bundleIdentifier).toBe('app.rosihun.dev');
+    expect(config.android?.package).toBe('app.rosihun.dev');
+    expect(config.name).toBe('Rosihun (Dev)');
+  });
+
+  test('defaults to development when APP_VARIANT is unset', () => {
+    expect(configFor(undefined).ios?.bundleIdentifier).toBe('app.rosihun.dev');
+  });
+
+  test('an unknown variant fails loudly instead of building the wrong app', () => {
+    expect(() => configFor('staging')).toThrow(/APP_VARIANT/);
+  });
+
+  test('each variant gets its own deep-link scheme so installs do not clash', () => {
+    expect(configFor('production').scheme).toBe('rosihun');
+    expect(configFor('development').scheme).toBe('rosihun-dev');
+  });
+});
+
+describe('app config shared settings', () => {
+  test('uses the fingerprint runtime version policy for EAS Update', () => {
+    expect(configFor('production').runtimeVersion).toEqual({ policy: 'fingerprint' });
+  });
+
+  test('exposes the variant to the running app', () => {
+    expect(configFor('preview').extra?.appVariant).toBe('preview');
+  });
+
+  test('supports tablets, rotation and dark mode', () => {
+    const config = configFor('production');
+    expect(config.ios?.supportsTablet).toBe(true);
+    expect(config.orientation).toBe('default');
+    expect(config.userInterfaceStyle).toBe('automatic');
+  });
+});

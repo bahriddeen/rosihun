@@ -1,0 +1,11 @@
+# Source material and design exports are never reformatted
+design/
+resources/
+_unused/
+# Docs keep their hand-written layout
+**/*.md
+# Generated or vendored
+package-lock.json
+coverage/
+.expo/
+.superpowers/
