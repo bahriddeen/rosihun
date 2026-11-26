@@ -18,6 +18,7 @@ import { buildDb } from './db/buildDb';
 import { findStaleFiles, sha256File, writeManifest } from './lib/manifest';
 import { buildPages } from './pages/buildPages';
 import { CONTENT_DIR, ROOT, SOURCES } from './paths';
+import { buildReview } from './review/buildReview';
 import { buildTests } from './tests/buildTests';
 
 export type BuildStep = { name: string; run(ctx: BuildContext): Promise<void> | void };
@@ -75,6 +76,10 @@ export async function build(contentDir: string = CONTENT_DIR): Promise<void> {
   // Stage 2: content.db, from content/ only.
   const db = buildDb(writer.dir, join(writer.dir, 'content.db'));
   console.log(`content:build — content.db ${(db.bytes / 1024 / 1024).toFixed(1)} MB`);
+
+  // Proofreading pages (git-ignored), from the content and this build's reports.
+  const pages = buildReview(writer, ctx.reports);
+  console.log(`content:build — ${pages.length} proofreading pages: content/_review/index.html`);
 }
 
 if (require.main === module) {

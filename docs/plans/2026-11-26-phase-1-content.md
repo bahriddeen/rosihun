@@ -291,13 +291,14 @@ The owner chose to reuse the quiz apps' own question makers instead of rewriting
 
 ### Task 16: Review pages and reports
 
-**Files:** Create `scripts/content/review/buildReview.ts`, `scripts/content/review/template.ts`. Test `scripts/content/review/__tests__/buildReview.test.ts`. Output (git-ignored) `content/_review/`: `index.html`, `book-<book>-<chapterKey>.html` for the first 2 chapters of each book, `questions-v<n>.html` (UZ / TR / AR side by side with the answer, passage, commentary and link status), `uzbek-changes.html` (every changed word with its count, plus the `findUzbekDoubts` list), `links.html` (unresolved passages), `ids-report.html` (added / changed / removed IDs of the last build).
+**Files:** Create `scripts/content/review/buildReview.ts`, `scripts/content/review/template.ts`, `.claude/launch.json` ("review-pages": a local server for `content/_review`). Test `scripts/content/review/__tests__/buildReview.test.ts`. `content:build` writes the pages at the end of every run.
 
-**Interfaces:** `buildReview(contentDir: string, reports: BuildReports): void`; pages are self-contained HTML (fonts via `@font-face` from the bundled font files copied next to them, right-to-left for Arabic).
+**Output** (git-ignored) `content/_review/`: `index.html` (counts, "please confirm" list, what to check, how to report a mistake by its ID, links), `book-<book>-<key>.html` (first two reading parts of each book, right to left, paragraph IDs shown), `questions-v<n>.html` (every question: uz | tr | ar side by side, right answer green, passage and commentary with "in the book" / "not found" status), `tables.html` (the fiqh tables in each language; header rows the build filled in are yellow), `uzbek.html` (every changed word with counts, and the ʼ words to check), `links.html` (passages and commentary excerpts not found in the book), `ids.html` (ID changes of the build), plus `reports.json`.
 
-- [ ] **Step 1: Failing test:** on the fixture, `index.html` links every page; `questions-v1.html` contains all three languages of the fixture question and marks the right option.
-- [ ] **Step 2–4:** run → FAIL; implement; run → PASS; open `content/_review/index.html` in the browser pane and check a book page and a question page in all 3 languages.
-- [ ] **Step 5: Commit** `feat(content): review pages for proofreading`.
+**Interfaces:** `buildReview(writer, reports): string[]` (page names). `page({ title, body, back? })`, `escapeHtml`, `textHtml` in `template.ts`; colours come from `src/theme/colors.json` (light and dark), fonts from Google Fonts (Inter, Noto Naskh Arabic, Amiri Quran). Filled-in table headers are shown with their words isolated (`<bdi>`) and Uzbek in the new letters.
+
+- [x] Tests: index links every page; confirm list readable; three languages side by side with the right option marked; link status; RTL book pages with IDs; Uzbek counts; unresolved links; app colours in both themes; escaping.
+- [x] Checked in the browser pane (index, a question page, a book page).
 
 ### Task 17: CI, EAS, determinism, docs, phase end
 
