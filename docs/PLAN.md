@@ -1,6 +1,6 @@
 # Rosihun — Step 1 findings and implementation plan
 
-**Status:** Step 1 (analysis) done. On 26 Nov 2026 you chose my recommended answers, and they are applied below (§8). Waiting for your approval of this plan, plus a few account details (§8, "Still needed from you"). No app code has been written.
+**Status:** Plan approved on 26 Nov 2026. **Phase 0 (Setup) is in progress:** the local setup is done and the remaining steps need your accounts. See `docs/PROGRESS.md`.
 **Date:** 26 Nov 2026
 
 Contents
