@@ -24,6 +24,17 @@ describe('toNewUzbek', () => {
     expect(convert('Isʼhoq')).toBe('Isʼhoq');
   });
 
+  it('never changes web addresses, e-mails or handles', () => {
+    expect(convert('Instagram: /irshodmadrasasi')).toBe('Instagram: /irshodmadrasasi');
+    expect(convert('E-pochta: shahar.chi@gmail.com, sayt: www.irshod.uz')).toBe(
+      'E-poçta: shahar.chi@gmail.com, sayt: www.irshod.uz',
+    );
+    expect(convert('https://irshod.uz/shart va @irshod_chat')).toBe(
+      'https://irshod.uz/shart va @irshod_chat',
+    );
+    expect(convert('IRSHOD e-MADRASASI')).toBe('IRŞOD e-MADRASASI');
+  });
+
   it('leaves Arabic and punctuation alone', () => {
     expect(convert('Muxtasar (مختصر) — 1.')).toBe('Muxtasar (مختصر) — 1.');
   });

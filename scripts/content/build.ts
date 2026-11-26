@@ -7,17 +7,12 @@ import { readFileSync } from 'node:fs';
 import { relative, sep } from 'node:path';
 
 import { AccessSchema } from '../../src/content/schema/access';
+import { IdsLockSchema } from '../../src/content/schema/idsLock';
+import { buildBooks } from './books/buildBooks';
+import { type BuildContext, createContext, LOCK_FILE } from './context';
 import { findStaleFiles, sha256File, writeManifest } from './lib/manifest';
-import { type ContentWriter, createWriter } from './lib/writeOutput';
+import { buildPages } from './pages/buildPages';
 import { CONTENT_DIR, ROOT, SOURCES } from './paths';
-
-export type BuildContext = {
-  writer: ContentWriter;
-  /** Totals that end up in manifest.json, e.g. `questions` → 1171. */
-  counts: Record<string, number>;
-  /** Marks an input file as used, so manifest.json records its hash. */
-  useSource(path: string): string;
-};
 
 export type BuildStep = { name: string; run(ctx: BuildContext): Promise<void> | void };
 
@@ -32,25 +27,24 @@ const accessStep: BuildStep = {
 };
 
 /** Stage 1, in order. Later tasks add their steps here. */
-const STEPS: BuildStep[] = [accessStep];
+const STEPS: BuildStep[] = [
+  accessStep,
+  { name: 'books', run: buildBooks },
+  { name: 'pages', run: buildPages },
+];
 
 export async function build(contentDir: string = CONTENT_DIR): Promise<void> {
-  const writer = createWriter(contentDir);
-  const counts: Record<string, number> = {};
-  const sources = new Set<string>();
-  const ctx: BuildContext = {
-    writer,
-    counts,
-    useSource(path) {
-      sources.add(path);
-      return path;
-    },
-  };
+  const ctx = createContext(contentDir);
+  const { writer, counts, sources } = ctx;
 
   for (const step of STEPS) {
     console.log(`content:build — ${step.name}`);
     await step.run(ctx);
   }
+
+  // The lock and the reports are written last, after every step has finished without unclear IDs.
+  writer.writeJson(LOCK_FILE, IdsLockSchema.parse(ctx.lock));
+  writer.writeJson('_review/reports.json', ctx.reports);
 
   const stale = findStaleFiles(writer.dir, writer.written);
   if (stale.length > 0) {

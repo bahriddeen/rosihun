@@ -15,6 +15,10 @@ const NEW_O_G: Record<string, string> = { o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' };
 // stays one word.
 const WORD = /[\p{L}\p{M}ʻʼ‘’'`]+/gu;
 
+// Web addresses, e-mail addresses, handles and paths: whitespace-separated chunks with @ or /,
+// or a domain such as www.irshod.uz. They are never converted, or the links would break.
+const ADDRESS = /[^\s,;()«»"]*(?:[@/]|\.(?:uz|com|org|net|app|tr|io)\b)[^\s,;()«»"]*/giu;
+
 function convertWord(word: string): string {
   return word
     .replace(O_G_WITH_MARK, (_, letter: string) => NEW_O_G[letter] ?? letter)
@@ -24,13 +28,23 @@ function convertWord(word: string): string {
     .replace(/C[hH]/g, 'Ç');
 }
 
-export function toNewUzbek(text: string): { text: string; changes: UzbekChange[] } {
-  const changes: UzbekChange[] = [];
-  const converted = text.replace(WORD, (word) => {
+function convertWords(text: string, changes: UzbekChange[]): string {
+  return text.replace(WORD, (word) => {
     const to = convertWord(word);
     if (to !== word) changes.push({ from: word, to });
     return to;
   });
+}
+
+export function toNewUzbek(text: string): { text: string; changes: UzbekChange[] } {
+  const changes: UzbekChange[] = [];
+  let converted = '';
+  let last = 0;
+  for (const match of text.matchAll(ADDRESS)) {
+    converted += convertWords(text.slice(last, match.index), changes) + match[0];
+    last = match.index + match[0].length;
+  }
+  converted += convertWords(text.slice(last), changes);
   return { text: converted, changes };
 }
 
