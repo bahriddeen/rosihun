@@ -1,5 +1,5 @@
 {
-  "contentVersion": "a834ebe3bd6faf25",
+  "contentVersion": "34d51db14f0a998c",
   "counts": {
     "books.jawhara.chapters": 101,
     "books.jawhara.kitabs": 65,
@@ -13,6 +13,8 @@
     "pages.about.ar.images-skipped": 3,
     "pages.about.tr.images-skipped": 3,
     "pages.about.uz.images-skipped": 3,
+    "tests.quduri.links.commentary": 1133,
+    "tests.quduri.links.passage": 1156,
     "tests.quduri.questions": 1171,
     "tests.quduri.questions.v1": 292,
     "tests.quduri.questions.v2": 245,
