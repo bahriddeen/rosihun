@@ -12,8 +12,10 @@ import {
 import { normalizeArabic } from '../../../src/content/text/arabic';
 import type { BuildContext } from '../context';
 import { assignIds, finishIds, type IdReport } from '../lib/ids';
+import { readBookParagraphs } from '../lib/readChapters';
 import { readDocx } from '../lib/readDocx';
 import { SOURCES } from '../paths';
+import { flattenBook, linkPassage } from './linkPassages';
 import { mergeLanguages, type MergedVolume } from './mergeLanguages';
 import { parseQuestionBook, type ParsedBook } from './parseQuestionBook';
 import TOPIC_MAP from './topic-map.json';
@@ -118,11 +120,33 @@ export async function buildTests(ctx: BuildContext): Promise<void> {
     });
   });
 
+  // "Read in book": link each passage to the Quduri (topic kitab first) and each commentary excerpt to al-Jawhara.
+  const quduri = flattenBook(readBookParagraphs(ctx.writer.dir, 'quduri'));
+  const jawhara = flattenBook(readBookParagraphs(ctx.writer.dir, 'jawhara'));
+  for (const q of questions) {
+    q.passage.link = linkPassage(q.passage.text, quduri, q.topicId);
+    q.commentary.link = linkPassage(q.commentary.text, jawhara, null);
+    if (q.passage.link === null)
+      ctx.reports.links.push({ questionId: q.id, kind: 'passage', text: q.passage.text });
+    if (q.commentary.link === null) {
+      ctx.reports.links.push({ questionId: q.id, kind: 'commentary', text: q.commentary.text });
+    }
+  }
+  ctx.counts['tests.quduri.links.passage'] = questions.filter(
+    (q) => q.passage.link !== null,
+  ).length;
+  ctx.counts['tests.quduri.links.commentary'] = questions.filter(
+    (q) => q.commentary.link !== null,
+  ).length;
+
   ctx.writer.writeJson(
     'tests/quduri/topics.json',
     topics.map((t) => TopicSchema.parse(t)),
   );
-  ctx.writer.writeJson('tests/quduri/questions.json', questions);
+  ctx.writer.writeJson(
+    'tests/quduri/questions.json',
+    questions.map((q) => QuestionSchema.parse(q)),
+  );
   for (const volume of VOLUMES) {
     ctx.counts[`tests.quduri.questions.v${volume}`] = questions.filter(
       (q) => q.volume === volume,

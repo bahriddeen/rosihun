@@ -156,11 +156,11 @@ Matching, in this order:
 
 ### Task 6: Link passages to the book
 
-**Files:** Create `scripts/content/tests/linkPassages.ts`. Test `scripts/content/tests/__tests__/linkPassages.test.ts`, extend `buildTests.integration.test.ts`. Output: links inside `questions.json`; `content/_review/links.json` (unresolved list, git-ignored).
+**Files:** Create `scripts/content/tests/linkPassages.ts`, `scripts/content/lib/readChapters.ts` (reads the books' Markdown back into `{ chapterId, kitabId, paragraphs: { id, text }[] }`). Test `scripts/content/tests/__tests__/linkPassages.test.ts`, `scripts/content/lib/__tests__/readChapters.test.ts`, extend `buildTests.integration.test.ts`. Output: links inside `questions.json`; unresolved passages in `reports.links` (`content/_review/reports.json`, git-ignored).
 
 **Interfaces:**
 - Consumes: Quduri and al-Jawhara chapters as `{ chapterId, paragraphs: { id, text }[] }[]` (read back from `content/books/`), `normalizeArabic`.
-- `linkPassage(text: string, chapters: ChapterParas[], preferChapterId: string | null): PassageLink | null`: split the passage on `…` and `...`; drop segments under 3 words; each segment must be a substring of one paragraph's normalized text (search `preferChapterId` first, then the whole book); the link is the run of paragraphs from the first to the last segment's paragraph, in book order. Any segment not found → `null`.
+- `linkPassage(text, book: ChapterParagraphs[] | flattenBook(...), preferKitabId: string | null, { maxSpan = 12 }): PassageLink | null`: split the passage on `…`, `...`, `/` and line breaks; drop segments under 2 words; each segment must be a substring of one paragraph's normalized text, or of two neighbouring paragraphs when neither holds it alone. Try each occurrence of the first segment (topic kitab first); later segments must follow in order within `maxSpan` paragraphs. The link is the run from the first to the last segment's paragraph. Otherwise `null`.
 - Commentary links go to al-Jawhara with `preferChapterId = null`.
 
 - [ ] **Step 1: Failing tests:** an exact passage → one paragraph; a passage of two segments joined with `…` spanning paragraphs 3–5 → `[p3, p4, p5]`; passage with different harakat still links; unknown text → `null`.
