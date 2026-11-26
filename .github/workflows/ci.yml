@@ -32,6 +32,10 @@ jobs:
       - name: Content check
         run: npm run content:check
 
+      # content.db is built from content/ (it is not in git); the app bundles it.
+      - name: Build the content database
+        run: npm run content:db
+
       # iPhone testing comes later (Android first), so prove the iOS bundle still builds on every push.
       - name: Bundle iOS and Android
         run: |

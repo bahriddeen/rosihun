@@ -24,5 +24,10 @@
   "debug": {
     "sentryTest": "Sentry'ga sinov xatosini yuboriş",
     "sentrySent": "Sinov xatosi yuborildi"
+  },
+  "content": {
+    "errorTitle": "Kitoblarni oçib bölmadi",
+    "errorBody": "Ilovani qayta oçib köring. Muammo takrorlansa, bizga xabar bering.",
+    "retry": "Qayta urinib köriş"
   }
 }

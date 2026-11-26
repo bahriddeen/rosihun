@@ -11,6 +11,8 @@ module.exports = {
   // Same alias as tsconfig.json: `@/lib/x` → `src/lib/x`
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
+    // Bundled binary assets: an asset ID, as Metro gives.
+    '\\.db$': '<rootDir>/__mocks__/fileAsset.js',
   },
   testPathIgnorePatterns: ['/node_modules/', '/.superpowers/', '/design/', '/resources/'],
 };

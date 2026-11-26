@@ -276,21 +276,18 @@ The owner chose to reuse the quiz apps' own question makers instead of rewriting
 ### Task 15: App loaders
 
 **Files:**
-- Create: `src/content/contentDb.ts`, `src/content/ContentProvider.tsx`, `src/content/queries.ts`, `src/content/__tests__/nodeSqliteAdapter.ts` (test helper)
-- Modify: `app/_layout.tsx` (wrap the navigation in `ContentProvider`; loading and error states use existing components), `src/lib/i18n/locales/{uz,tr,ar}.json` (content loading/error strings)
+- Create: `src/content/contentDb.ts`, `src/content/ContentProvider.tsx`, `src/content/ContentErrorScreen.tsx`, `src/content/queries.ts`, `src/content/text/html.ts` (shared with `src/features/fiqh/richText.ts`), `scripts/content/db/nodeContentDb.ts` (Node SQLite adapter for tests), `__mocks__/fileAsset.js`
+- Modify: `app/_layout.tsx` (splash stays until fonts **and** content are settled; screens render inside `ContentProvider`), `src/lib/i18n/locales/{uz,tr,ar}.json` (`content.errorTitle`, `content.errorBody`, `content.retry`), `jest.config.js` (`.db` → asset ID stub), `.github/workflows/ci.yml` (build `content.db` before bundling)
 - Test: `src/content/__tests__/contentDb.test.ts`, `src/content/__tests__/queries.test.ts`
 
 **Interfaces:**
-- Consumes: `content/manifest.json` (imported as JSON), `content/content.db` (bundled asset), schemas.
-- `contentDbFileName(contentVersion: string): string` → `content-<contentVersion>.db`; `contentDbDirectory(): string` → `Paths.cache` (expo-file-system) + `/content`. Read the SDK 58 docs for `SQLiteProvider` (`assetSource: { assetId }`, `directory`, `options: { readOnly }`) and `expo-file-system` `Paths` before writing it.
-- `ContentProvider({ children })`: `SQLiteProvider` with the file name, the cache directory and `assetSource`; `onError` → `reportError(error, 'content.open')` and an error screen with a retry.
-- `queries.ts`, all taking `db: ContentDb` (`Pick<SQLiteDatabase, 'getAllAsync' | 'getFirstAsync'>`) and validating JSON columns with the schemas: `listBooks`, `getBook(id)`, `listChapters(bookId)`, `getChapter(id)` (HTML), `listTopics()`, `listQuestions({ topicIds?, volume?, sectionId? })`, `getQuestion(id)`, `listFiqhItems(chapter, kind)`, `listFiqhTables(chapter)`, `getAccess()`, `getResourcesTab()`, `getAboutHtml(lang)`, `searchBooks(query, { bookId?, limit })` (normalizes the query with `normalizeArabic`, returns `{ paragraphId, chapterId, snippet }[]`).
-- `useContentDb(): ContentDb` (from `useSQLiteContext`).
+- `contentDbFileName(version)` → `content-<version>.db`; `contentDbDirectory()` → `new Directory(Paths.cache, 'content')`; `staleContentFiles(names, current)`; `isBundledAssetCopy(name)` (`ExponentAsset-*.db`, expo-asset's Android cache copy); `cleanUpContentCache(current)` — after opening, deletes older versions' copies and Android's temporary asset copy (one 23 MB copy stays).
+- `ContentProvider({ children, onSettled })`: `SQLiteProvider` (non-suspense) with `databaseName`, the cache folder URI, `assetSource: { assetId: require('content/content.db') }`, `onInit` = cleanup; `onError` reports (`content.open`) and shows `ContentErrorScreen` with a retry (remounts the provider). `useContentDb(): ContentDb`.
+- `queries.ts` (`ContentDb = { getAllAsync<T>(sql, params), getFirstAsync<T>(sql, params) }`, which expo-sqlite's database satisfies): `listBooks`, `getBook`, `listChapters(bookId)`, `getChapter(id)` → `{ …summary, bookId, paragraphs: { id, kind, html }[], notesHtml }`, `listTopics`, `listQuestions({ volume?, topicIds?, sectionId? })`, `getQuestion`, `listFiqhItems(chapter, kind)`, `getFiqhTables(chapter)`, `getAccess`, `getResourcesTab`, `getAboutHtml(lang)`, `searchBooks(query, { bookId?, limit? })` → `{ paragraphId, chapterId, bookId, text }[]`, `searchQuestions(query, lang, limit?)`, `ftsQuery(text)` (every word quoted, last one a prefix). JSON columns are parsed with the schemas; a broken row throws `ContentDataError` naming table and row.
 
-- [ ] **Step 1: Failing tests** (queries run against a fixture `content.db` built by Task 10's `buildDb` through `nodeSqliteAdapter`): "file name changes with contentVersion"; `listBooks` returns 3 books in order; `listQuestions({ volume: 1 })` returns only volume 1; `searchBooks('مَسْحِ')` finds the fixture paragraph; a corrupt `data` column throws a schema error with the row ID.
-- [ ] **Step 2–4:** run → FAIL; implement; run → PASS.
-- [ ] **Step 5:** in the dev build on the emulator: the app opens; a temporary debug line on the Home placeholder shows the counts (3 books, 1,171 questions) — removed before the commit; check that the file sits in the cache folder. Record the result in the ledger.
-- [ ] **Step 6: Commit** `feat(content): open content.db in the app, typed queries`.
+- [x] Tests: queries against a fixture `content.db` (built by `buildDb`) through `nodeContentDb`; "file name changes with contentVersion"; cleanup rules.
+- [x] `expo export` for Android and iOS bundles the 24 MB database.
+- [ ] Device check moves to Task 17: expo-sqlite and expo-file-system are new native modules, so it needs a new development build.
 
 ### Task 16: Review pages and reports
 

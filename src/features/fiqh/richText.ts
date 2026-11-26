@@ -1,4 +1,5 @@
 import type { Lang } from '@/content/schema/common';
+import { decodeEntities } from '@/content/text/html';
 import { toNewUzbek } from '@/content/text/uzbek';
 
 /**
@@ -13,24 +14,8 @@ export type RichText = TextPart[];
 
 type Mark = 'bold' | 'arabic' | 'figure' | 'other';
 
-const ENTITIES: Record<string, string> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  nbsp: ' ',
-};
 const VOID_TAGS = new Set(['br', 'hr', 'img', 'input', 'wbr']);
 const TOKEN = /<(\/?)([a-z][a-z0-9]*)\b([^>]*)>|([^<]+|<)/gi;
-
-function decode(text: string): string {
-  return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity: string, name: string) => {
-    if (/^#x/i.test(name)) return String.fromCodePoint(parseInt(name.slice(2), 16));
-    if (name.startsWith('#')) return String.fromCodePoint(Number(name.slice(1)));
-    return ENTITIES[name.toLowerCase()] ?? entity;
-  });
-}
 
 function markOf(tag: string, attrs: string): Mark {
   if (tag === 'b' || tag === 'strong') return 'bold';
@@ -55,7 +40,7 @@ export function toRichText(html: string, lang: Lang): RichText {
     else parts.push(part);
   };
   for (const [, closing, tag, attrs = '', text] of html.matchAll(TOKEN)) {
-    if (text !== undefined) push(decode(text));
+    if (text !== undefined) push(decodeEntities(text));
     else if (tag !== undefined) {
       const name = tag.toLowerCase();
       if (name === 'br') push('\n');

@@ -24,5 +24,10 @@
   "debug": {
     "sentryTest": "Sentry'ye test hatası gönder",
     "sentrySent": "Test hatası gönderildi"
+  },
+  "content": {
+    "errorTitle": "Kitaplar açılamadı",
+    "errorBody": "Uygulamayı yeniden açmayı deneyin. Sorun devam ederse bize bildirin.",
+    "retry": "Tekrar dene"
   }
 }
