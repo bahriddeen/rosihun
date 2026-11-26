@@ -21,7 +21,7 @@ function plain(markdown: string): string {
   return markdown
     .replace(/^#{1,6} /, '')
     .replace(/(?<!\\)\[\^\d+\]/g, '')
-    .replace(/(?<!\\)\*\*/g, '')
+    .replace(/(?<!\\)<\/?strong>/g, '')
     .replace(/\\\n/g, '\n')
     .replace(/\\([^\n])/g, '$1');
 }

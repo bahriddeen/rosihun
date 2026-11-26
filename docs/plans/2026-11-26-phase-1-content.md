@@ -10,7 +10,7 @@
 - The app opens `content.db` through `expo-sqlite`'s `SQLiteProvider` from a bundled asset, copied into the cache folder (not backed up) under a file name that contains the content version.
 - The fiqh random generators are app code (`src/features/fiqh/generators/`), ported by hand from the HTML apps and proven equal to the originals by running both with the same seed.
 
-**Tech Stack:** Node 24 (built-in `node:sqlite`, FTS5 confirmed working on Arabic), tsx, mammoth, exceljs, markdown-it + markdown-it-footnote + markdown-it-attrs (all build-time, devDependencies); zod, expo-sqlite, expo-file-system (in the app); Jest.
+**Tech Stack:** Node 24 (built-in `node:sqlite`, FTS5 confirmed working on Arabic), tsx, mammoth, exceljs, markdown-it + markdown-it-footnote (all build-time, devDependencies; markdown-it-attrs was installed, then removed in Task 9); zod, expo-sqlite, expo-file-system (in the app); Jest.
 
 **Spec:** `docs/PLAN.md` — §4 (source content), §5 (conversion), §6 Content / User data, §8 Q2–Q5, Q7, Q11, §9.6–9.8, §10 Phase 1.
 
@@ -120,7 +120,7 @@ Matching, in this order:
   - **lubab:** `Balk1` = kitab, `Balk2` = h2, `Balk3` = h3; editor footnotes kept. The title block before the first kitab = front matter.
 - `BookSchema`: `{ id, titles: Localized, authors: Localized, source: string[], chapters: { id, kitabId, key, kitabIndex, part, partCount, title: string (ar), subtitle: string | null, paragraphCount, charCount }[] }`.
 - IDs: lock scope `<book>:chapters` → kitab ID `<book>-k<nn>` (front matter `<book>-k00`); scope `<kitabId>:paras` → `<kitabId>-p<nnnn>` (headings included). Every kitab has reading parts `<kitabId>-<part>` (file `chapters/k<nn>-<part>.md`); a kitab over **60,000 characters** is split at `h2`, a bab still too long at `h3`, then between paragraphs. Paragraph IDs stay scoped to the kitab, so splitting never changes them. Shared `BuildContext` (lock, reports, `uzbek(text, where)`) lives in `scripts/content/context.ts`.
-- Markdown per chapter: front matter (`id`, `title`); `#` for the kitab title, `##`/`###` for headings, paragraphs; every block ends with ` {#<paragraph-id>}` (markdown-it-attrs); bold as `**…**`; footnotes as `[^n]`. Text is escaped with `escapeMarkdown(text: string): string` (exported from `toMarkdown.ts`). Quran: `﴿…﴾` is kept; in al-Jawhara `{…}` directly followed by ` [<sura>: <digits>]` becomes `﴿…﴾`. Other braces (hadith in the Quduri) stay as they are.
+- Markdown per chapter: front matter (`id`, `title`); `#` for the kitab title, `##`/`###` for headings, paragraphs; every block ends with ` {#<paragraph-id>}`; bold as `<strong>…</strong>` (Task 9: `**` is not read as bold between a letter and a bracket, e.g. «وَ**(…)**»); footnotes as `[^n]`. Text is escaped with `escapeMarkdown(text: string): string` (exported from `toMarkdown.ts`). Quran: `﴿…﴾` is kept; in al-Jawhara `{…}` directly followed by ` [<sura>: <digits>]` becomes `﴿…﴾`. Other braces (hadith in the Quduri) stay as they are.
 - About pages: `Biz Kimiz` in 3 languages → `about.<lang>.md`, the Uzbek one through `toNewUzbek`.
 - `books.config.ts`: titles and authors in 3 languages (Quduri: "Muxtasar al-Quduriy" / "Muhtasaru'l-Kudûrî" / "مختصر القدوري"; al-Jawhara: "al-Javhara an-Nayyira" / "el-Cevhere en-Neyyire" / "الجوهرة النيرة"; al-Lubab: "al-Lubob fi şarh al-Kitob" / "el-Lübâb fî Şerhi'l-Kitâb" / "اللباب في شرح الكتاب"), marked for the client's proofreading.
 
@@ -206,7 +206,7 @@ Matching, in this order:
 **Files:** Create `scripts/content/db/renderMarkdown.ts`. Test `scripts/content/db/__tests__/markdown.test.ts`.
 
 **Interfaces:**
-- `renderChapter(markdown: string): { frontMatter: { id: string; title: string }; html: string; paragraphs: { id: string; kind: 'h1'|'h2'|'h3'|'p'; text: string }[] }` — markdown-it (`html: false`, `linkify: false`, `typographer: false`) + footnote + attrs (attrs restricted to `id` and `class`). `﴿…﴾` is wrapped in `<span class="quran">`. `text` is the plain text of the block (for search and links).
+- `renderChapter(markdown: string): { frontMatter: { id: string; title: string }; html: string; paragraphs: { id: string; kind: 'h1'|'h2'|'h3'|'p'; text: string }[] }` — markdown-it (`html: true` for the writer's own `<strong>`; text `<` is always escaped, `linkify: false`, `typographer: false`) + footnote + our own `blockIds` core rule, which moves the trailing ` {#id}` onto the block (markdown-it-attrs dropped: it ignored IDs after an odd number of `"` marks and could read `{…}` after bold text as attributes). `﴿…﴾` is wrapped in `<span class="quran">`. `text` is the plain text of the block (for search and links). A real-content test renders all chapter files and compares IDs and text with `readChapters`.
 
 - [ ] **Step 1: Failing tests:** "round-trips special characters unchanged": for blocks `'*نص* _x_ [y] #z'`, `'١. أولًا'`, `'1. first'`, `escapeMarkdown` → markdown → `renderChapter` → `paragraphs[0].text` equals the input; heading attrs give `<h2 id="quduri-k01-p0002">`; a footnote renders; Quran span present.
 - [ ] **Step 2–4:** run → FAIL; implement; run → PASS.

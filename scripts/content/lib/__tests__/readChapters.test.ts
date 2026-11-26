@@ -20,7 +20,7 @@ const md = chapterMarkdown({
       kind: 'p',
       inlines: [
         { kind: 'text', text: '(فَفَرْضُ) ', bold: true },
-        { kind: 'text', text: 'نَصٌّ {أَنَّ} *نجمة* [قوس]\nسطر ثان', bold: false },
+        { kind: 'text', text: 'نَصٌّ {أَنَّ} *نجمة* [قوس] <strong>لا</strong>\nسطر ثان', bold: false },
         { kind: 'note', text: 'حاشية' },
       ],
     },
@@ -33,7 +33,7 @@ describe('parseChapterParagraphs', () => {
       id: 'x-k01-1',
       paragraphs: [
         { id: 'x-k01-p0001', text: 'كِتَابُ الطَّهَارَةِ' },
-        { id: 'x-k01-p0002', text: '(فَفَرْضُ) نَصٌّ {أَنَّ} *نجمة* [قوس]\nسطر ثان' },
+        { id: 'x-k01-p0002', text: '(فَفَرْضُ) نَصٌّ {أَنَّ} *نجمة* [قوس] <strong>لا</strong>\nسطر ثان' },
       ],
     });
   });

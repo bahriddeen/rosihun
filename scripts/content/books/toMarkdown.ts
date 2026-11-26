@@ -3,7 +3,7 @@ import type { BlockKind } from './structure';
 
 /**
  * Writes one reading chapter as Markdown: front matter, then one block per paragraph, each ending
- * with its permanent ID (`{#id}`, read by markdown-it-attrs), bold as `**…**`, footnotes as `[^n]`.
+ * with its permanent ID (` {#id}`, moved onto the block when rendered), bold as `<strong>…</strong>`, footnotes as `[^n]`.
  */
 
 export type MarkdownBlock = { id: string; kind: BlockKind; inlines: DocxInline[] };
@@ -11,7 +11,7 @@ export type MarkdownChapter = { id: string; title: string; blocks: MarkdownBlock
 
 const HEADING: Record<BlockKind, string> = { h1: '# ', h2: '## ', h3: '### ', p: '' };
 
-/** Escapes everything Markdown (and markdown-it-attrs) would otherwise read as formatting. */
+/** Escapes everything Markdown would otherwise read as formatting (braces too, so text can never look like an ID). */
 export function escapeMarkdown(text: string): string {
   return text
     .replace(/[\\*_[\]{}<>`#|~&]/g, (c) => `\\${c}`)
@@ -19,11 +19,15 @@ export function escapeMarkdown(text: string): string {
     .replace(/^([-+=>])/gm, '\\$1');
 }
 
-/** Bold markers go around the words only: spaces at either end stay outside, as Markdown requires. */
+/**
+ * Bold is written as <strong>…</strong>, not **…**: al-Lubab bolds quoted words glued to a letter before
+ * a bracket («وَ**(…)**»), where Markdown does not read ** as bold. Text can never contain a real tag,
+ * because escapeMarkdown escapes every "<". Spaces at either end stay outside the tags.
+ */
 function bold(text: string): string {
   const match = /^(\s*)([\s\S]*?)(\s*)$/.exec(text);
   const [, lead = '', core = '', trail = ''] = match ?? [];
-  return core === '' ? text : `${lead}**${core}**${trail}`;
+  return core === '' ? text : `${lead}<strong>${core}</strong>${trail}`;
 }
 
 /** A paragraph's inline content as Markdown; footnote texts are appended to `notes` and referenced as `[^n]`. */
