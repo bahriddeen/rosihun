@@ -35,6 +35,12 @@ describe('toNewUzbek', () => {
     expect(convert('IRSHOD e-MADRASASI')).toBe('IRŞOD e-MADRASASI');
   });
 
+  it('converts words joined by a slash, which are not addresses', () => {
+    expect(convert('qo‘y/echkining')).toBe('qöy/eçkining');
+    expect(convert('Chelak/charxpalak')).toBe('Çelak/çarxpalak');
+    expect(convert('1/40 qismi')).toBe('1/40 qismi');
+  });
+
   it('leaves Arabic and punctuation alone', () => {
     expect(convert('Muxtasar (مختصر) — 1.')).toBe('Muxtasar (مختصر) — 1.');
   });

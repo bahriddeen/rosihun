@@ -1,4 +1,5 @@
 import type { Lang } from '../../../src/content/schema/common';
+import { answerIndex, toNumber } from '../lib/letters';
 import { blockText, type DocxBlock } from '../lib/readDocx';
 
 /**
@@ -37,12 +38,6 @@ const NUMBER = '(\\d+|[٠-٩]+)';
 const QUESTION = new RegExp(`^${NUMBER}\\.\\s+(.+)$`, 's');
 const OPTION = /^([A-D]|[أبجد])\)\s*(.+)$/s;
 const KEY_LINE = new RegExp(`^${NUMBER}\\s*-\\s*([A-D]|[أبجد])$`);
-const LETTERS: Record<string, 0 | 1 | 2 | 3> = { A: 0, B: 1, C: 2, D: 3, أ: 0, ب: 1, ج: 2, د: 3 };
-
-function toNumber(digits: string): number {
-  return Number(digits.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)));
-}
-
 type Draft = Omit<ParsedQuestion, 'options' | 'answer' | 'passage' | 'commentary'> & {
   options: string[];
   passage: string[];
@@ -74,7 +69,7 @@ export function parseQuestionBook(
       if (match === null) return fail('expected an answer-key line');
       answers.set(
         toNumber(match[1] ?? ''),
-        LETTERS[match[2] ?? ''] ?? fail('unknown answer letter'),
+        answerIndex(match[2] ?? '') ?? fail('unknown answer letter'),
       );
       mode = 'key';
       return;
@@ -119,7 +114,7 @@ export function parseQuestionBook(
     if (current === undefined) return fail('unexpected line before the first question');
     if (mode === 'options') {
       const option = OPTION.exec(text);
-      if (option !== null && LETTERS[option[1] ?? ''] === current.options.length) {
+      if (option !== null && answerIndex(option[1] ?? '') === current.options.length) {
         current.options.push(option[2] ?? '');
         return;
       }

@@ -15,9 +15,14 @@ const NEW_O_G: Record<string, string> = { o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' };
 // stays one word.
 const WORD = /[\p{L}\p{M}ʻʼ‘’'`]+/gu;
 
-// Web addresses, e-mail addresses, handles and paths: whitespace-separated chunks with @ or /,
-// or a domain such as www.irshod.uz. They are never converted, or the links would break.
-const ADDRESS = /[^\s,;()«»"]*(?:[@/]|\.(?:uz|com|org|net|app|tr|io)\b)[^\s,;()«»"]*/giu;
+// Web addresses, e-mail addresses, handles and paths: chunks with @ or ://, a domain such as
+// www.irshod.uz, or a chunk that starts with / (a handle such as /irshodmadrasasi). They are never
+// converted, or the links would break. A slash between two words ("qo‘y/echki") is ordinary text.
+const CHUNK = '[^\\s,;()«»"]';
+const ADDRESS = new RegExp(
+  `${CHUNK}*(?:@|://|\\.(?:uz|com|org|net|app|tr|io)\\b)${CHUNK}*|(?<![\\p{L}\\p{M}\\d])/${CHUNK}+`,
+  'giu',
+);
 
 function convertWord(word: string): string {
   return word

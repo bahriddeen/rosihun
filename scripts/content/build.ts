@@ -10,6 +10,7 @@ import { AccessSchema } from '../../src/content/schema/access';
 import { IdsLockSchema } from '../../src/content/schema/idsLock';
 import { buildBooks } from './books/buildBooks';
 import { type BuildContext, createContext, LOCK_FILE } from './context';
+import { buildFiqhExcel } from './fiqh/buildFiqhExcel';
 import { findStaleFiles, sha256File, writeManifest } from './lib/manifest';
 import { buildPages } from './pages/buildPages';
 import { CONTENT_DIR, ROOT, SOURCES } from './paths';
@@ -33,6 +34,7 @@ const STEPS: BuildStep[] = [
   { name: 'books', run: buildBooks },
   { name: 'pages', run: buildPages },
   { name: 'tests', run: buildTests },
+  { name: 'fiqh (spreadsheets)', run: buildFiqhExcel },
 ];
 
 export async function build(contentDir: string = CONTENT_DIR): Promise<void> {

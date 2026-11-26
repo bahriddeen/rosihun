@@ -170,12 +170,12 @@ Matching, in this order:
 
 ### Task 7: Excel → Zakat and Najasat JSON
 
-**Files:** Create `scripts/content/fiqh/readSheets.ts`, `scripts/content/fiqh/buildFiqhExcel.ts`, `src/content/schema/fiqh.ts`. Test `scripts/content/fiqh/__tests__/buildFiqhExcel.test.ts`, `…/buildFiqhExcel.integration.test.ts`. Output `content/fiqh/{zakat,najasat}/{questions,problems,matching,sorting,truefalse,flashcards}.json`.
+**Files:** Create `scripts/content/fiqh/readSheets.ts`, `scripts/content/fiqh/fiqhRows.ts`, `scripts/content/fiqh/buildFiqhExcel.ts`, `scripts/content/lib/letters.ts`, `scripts/content/lib/uzbekFields.ts`, `src/content/schema/fiqh.ts`. Test `scripts/content/fiqh/__tests__/fiqhRows.test.ts`, `…/buildFiqhExcel.integration.test.ts`. Output `content/fiqh/{zakat,najasat}/{questions,problems,matching,sorting,truefalse,flashcards}.json`.
 
 **Interfaces:**
-- `readSheets(path): Promise<{ name: string; rows: string[][] }[]>` (exceljs; cell values as cleaned text; empty trailing rows dropped).
+- `readSheets(path): Promise<{ name; header: string[]; rows: { number (Excel row); cells: string[] }[] }[]>` (exceljs; cells as cleaned text; dates and error cells throw).
 - Sheets map by **position** across languages (TR names: Zakat `Sorular, Hesap Problemleri, Eşleştirme, Sınıflandırma, Doğru-Yanlış, Ezber Kartları`; Najasat `Sorular, Hüküm Tablosu, Miktar Problemleri, Eşleştirme, Sınıflandırma, Doğru-Yanlış, Ezber Kartları`). Rows merge by position into one record with `Localized` fields; non-text columns (answers, amounts, categories) must be equal in all 3 languages or the build throws.
-- First step of the task: read each sheet's header row in the 3 languages and write the column → field mapping into `fiqh.ts` schemas (one schema per kind: `FiqhQuestion`, `FiqhProblem`, `FiqhMatchingPair`, `FiqhSortingItem`, `FiqhTrueFalse`, `FiqhFlashcard`). Emoji category icons are kept as data.
+- Schemas (`fiqh.ts`): `FiqhQuestion { id, number, topic, text, options{uz,tr,ar: 4}, answer 0–3, explanation }`, `FiqhProblem { id, number, topic, text, answer, solution }`, `FiqhMatchingPair { id, set, left, right }`, `FiqhSortingItem { id, set, item, group }`, `FiqhTrueFalse { id, number, topic, question, proposed, isTrue, correct, explanation }`, `FiqhFlashcard { id, number, topic, front, back, explanation }` (text fields `Localized`). `mapRow(kind, { uz, tr, ar }, where)` checks number / answer letter / true-false word agree across languages and no text cell is empty. The Turkish header row of every sheet must equal `TR_HEADERS[kind]` (guards against reordered columns). `convertUzbekFields(record, convert)` converts every `uz` field. Emoji category icons are kept as data.
 - The Najasat `Hüküm Tablosu` is read only to cross-check Task 8's rulings table (Q7: tables come from the HTML apps).
 - IDs: scope `<chapter>:<kind>` → `<chapter>-<kind>-<nnn>` (e.g. `zakat-question-001`).
 
