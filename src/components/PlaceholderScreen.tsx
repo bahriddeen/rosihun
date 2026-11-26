@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type PlaceholderScreenProps = {
@@ -10,15 +10,11 @@ type PlaceholderScreenProps = {
 /** Temporary screen body used by the Phase 0 tabs until the real screens arrive in Phase 2. */
 export function PlaceholderScreen({ title, children }: PlaceholderScreenProps) {
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
-      {children ? <View style={styles.body}>{children}</View> : null}
+    <SafeAreaView style={{ flex: 1 }}>
+      <View className="flex-1 items-center justify-center bg-bg px-5">
+        <Text className="text-2xl font-semibold text-ink">{title}</Text>
+        {children ? <View className="mt-6 self-stretch">{children}</View> : null}
+      </View>
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
-  title: { fontSize: 24, fontWeight: '600' },
-  body: { marginTop: 24, alignSelf: 'stretch' },
-});
