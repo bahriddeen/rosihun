@@ -32,5 +32,11 @@ jobs:
       - name: Content check
         run: npm run content:check
 
+      # iPhone testing comes later (Android first), so prove the iOS bundle still builds on every push.
+      - name: Bundle iOS and Android
+        run: |
+          npx expo export --platform ios --output-dir dist/ios
+          npx expo export --platform android --output-dir dist/android
+
       - name: Expo doctor
         run: npx expo-doctor

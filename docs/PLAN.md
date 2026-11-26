@@ -488,7 +488,7 @@ The schema can only change through a migration, and every release is tested by u
 3. **Arabic search** needs our own normalization for harakat and alef forms. It will have tests.
 4. **al-Jawhara is very large.** It will be split by chapter, and by section where a chapter is huge, so each reader page stays fast.
 5. **NativeWind v4 with Reanimated 4.7.** I'll verify it in Phase 0, and the fallback is ready.
-6. **Testing on your iPhone needs a paid Apple Developer account now, not at Phase 9.** EAS can only install dev builds on a physical iPhone with that account. The alternative is building locally in Xcode with a free Apple ID: the app expires every 7 days, and purchases can't be tested. Decided (Q14a): get the account now.
+6. **iPhone testing is postponed (Android first).** iOS-only problems may show up late. To limit that, CI builds the iOS bundle on every push, and the code avoids platform-specific paths unless needed. EAS can only install dev builds on a physical iPhone with a paid Apple Developer account, so that account is needed before iPhone testing starts.
 7. **Xcode is installed, but its command-line tools point to the wrong place.** You'll need to run one command, which asks for your password. I'll give it to you in Phase 0.
 8. **Bundled premium content can be extracted** from the app file. There's no server, so this is accepted.
 9. **Google Play's 12-tester / 14-day rule applies to us.** New personal accounts must run a closed test with at least 12 testers, opted in for 14 days in a row, before they can publish to production. The closed test starts at the beginning of Phase 4 (Q14). It also means some Play Console paperwork moves earlier, from Phase 8 to Phase 4: a privacy policy link, the Data safety form, the content rating and a draft store listing.
@@ -517,6 +517,7 @@ On 26 Nov 2026 you chose **"use your picks"**, so every question is decided as I
 | Q11 | Currency | **Keep Turkish lira (TL)** as written, in all languages, for v1 |
 | Q12 | Intro sound and reminder | Sound **on by default**. It needs a short sound file from the client; until the file arrives, the switch stays hidden (my call). The daily reminder is **off** until the user turns it on; the notification permission is asked at that moment |
 | Q14 | Store accounts | **Personal accounts in your own name**, on both Google Play and Apple; not an organization. No D-U-N-S number is needed. Because Google Play is a new personal account, we must run a closed test with at least 12 testers for 14 days in a row before production (Phase 4) |
+| — | Platform order | **Android first** (your decision, 26 Nov 2026). The Apple account and iPhone testing come later. Until then, CI builds the iOS bundle on every push, so iOS-breaking changes still show up early |
 | Q16 | Folder names | **Done:** renamed to `design/` and `resources/`. Only the two folder names changed |
 
 ### Still needed from you
@@ -524,7 +525,7 @@ On 26 Nov 2026 you chose **"use your picks"**, so every question is decided as I
 | # | What | Needed by |
 |---|---|---|
 | Q13 | The client's written confirmation that they have the rights to publish al-Lubab (an edited edition), al-Jawhara, the translated questions and the Uthman Taha font in a paid app | Before the first public release (Phase 8) |
-| Q14a | Apple Developer Program account, enrolled as an individual (decided: get it now). Your name is shown as the seller | Phase 0, to install dev builds on your iPhone |
+| Q14a | Apple Developer Program account, enrolled as an individual. Your name is shown as the seller. **Postponed:** Android first | Before iPhone testing starts (at the latest Phase 9) |
 | Q14b | Your personal Google Play developer account ($25 one time; Google verifies your identity) | Start of Phase 4 |
 | Q14d | **12 testers** for the closed test: people with an Android phone and a Google account. They must opt in and stay in for 14 days in a row (friends, students, colleagues) | Start of Phase 4 |
 | Q14c | Your GitHub account and repository name, and your Expo account name | Start of Phase 0 |
@@ -559,9 +560,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 **Your prerequisites** (I'll remind you):
 - Expo account and GitHub repository.
-- Apple Developer account (Q14).
-- Run the Xcode switch command (one line, needs your password).
 - Android phone ready to install an APK from a link.
+- Later, for the iPhone: Apple Developer account and the Xcode switch command.
 
 **Tasks:**
 - `git init`, `.gitignore`, connect to GitHub.
@@ -573,12 +573,12 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - MMKV + Zustand persistence. Confirm the real storage folders on iOS and Android, and record them in docs.
 - Sentry (DSN from EAS environment variables, `sendDefaultPii` off) with a test error.
 - `eas.json` with development / preview / production profiles. `app.config.ts` with three app IDs. EAS Update channels with the fingerprint runtime version.
-- Dev builds installed on your Android phone and your iPhone.
+- Dev build installed on your Android phone (iPhone later).
 - GitHub Actions: typecheck, lint, tests, `content:check` (stub for now), expo-doctor.
 - `CLAUDE.md` + `AGENTS.md` (rules + architecture) and `docs/PROGRESS.md`.
 
 **Done when:**
-- The dev build opens on both your phones and shows the 5 placeholder tabs in Uzbek and in Arabic (right-to-left), with the right fonts.
+- The dev build opens on your Android phone and shows the 5 placeholder tabs in Uzbek and in Arabic (right-to-left), with the right fonts. The iOS bundle builds in CI.
 - A test error shows up in Sentry.
 - CI is green on GitHub.
 - `expo-doctor` passes.
@@ -751,7 +751,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 | When | What |
 |---|---|
-| **Now** | Expo account (free). GitHub account and repository. **Apple Developer Program ($99 / year), enrolled as an individual, now**, so you can test on your iPhone from Phase 0. Your name is shown as the seller; no D-U-N-S number is needed. Start finding **12 testers** for the Google Play closed test |
+| **Now** | Expo account (free, done). GitHub account and repository. Start finding **12 testers** for the Google Play closed test |
+| Before iPhone testing | **Apple Developer Program ($99 / year)**, enrolled as an individual. Your name is shown as the seller; no D-U-N-S number is needed |
 | Phase 0 | Sentry project (free): get the DSN |
 | End of Phase 3 / start of Phase 4 | Personal Google Play developer account in your name ($25; Google verifies your identity). Draft store listing, privacy policy link, Data safety form, content rating. **Closed test: 12 testers opted in for 14 days in a row**, required before production for new personal accounts |
 | Phase 6 | Play payments profile (merchant account). Upload a build with the billing permission to internal testing. Create the in-app product. Create the RevenueCat project and connect Play. Add the license tester |
