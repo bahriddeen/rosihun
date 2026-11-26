@@ -15,7 +15,8 @@
     "doctor": "npx expo-doctor",
     "content:check": "tsx scripts/content/check/cli.ts",
     "content:build": "tsx scripts/content/build.ts",
-    "content:db": "tsx scripts/content/db/buildDb.ts"
+    "content:db": "tsx scripts/content/db/buildDb.ts",
+    "eas-build-post-install": "npm run content:db"
   },
   "dependencies": {
     "@expo-google-fonts/amiri": "^0.4.1",

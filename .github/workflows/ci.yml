@@ -20,6 +20,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The committed content/ must be exactly what the build makes from resources/ today
+      # (this also builds content.db, which the app bundles and which is not in git).
+      - name: Build the content from the client's files
+        run: npm run content:build
+
+      - name: Content in git matches the build
+        run: |
+          if [ -n "$(git status --porcelain -- content/)" ]; then
+            git status --porcelain -- content/
+            echo "content/ differs from the build: run npm run content:build and commit the result."
+            exit 1
+          fi
+
       - name: Typecheck
         run: npm run typecheck
 
@@ -31,10 +44,6 @@ jobs:
 
       - name: Content check
         run: npm run content:check
-
-      # content.db is built from content/ (it is not in git); the app bundles it.
-      - name: Build the content database
-        run: npm run content:db
 
       # iPhone testing comes later (Android first), so prove the iOS bundle still builds on every push.
       - name: Bundle iOS and Android
