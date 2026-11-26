@@ -19,6 +19,9 @@ const APP_NAMES: Record<AppVariant, string> = {
   production: 'Rosihun',
 };
 
+/** The Expo (EAS) project @bahriddenn/rosihun — created with `eas init`. */
+const EAS_PROJECT_ID = '94b7f5b4-d1d7-4264-b295-81b0f024d1c4';
+
 function isAppVariant(value: string): value is AppVariant {
   return (APP_VARIANTS as readonly string[]).includes(value);
 }
@@ -37,6 +40,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 
   return {
     ...config,
+    owner: 'bahriddenn',
     name: APP_NAMES[variant],
     slug: 'rosihun',
     scheme:
@@ -63,8 +67,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       predictiveBackGestureEnabled: false,
     },
     runtimeVersion: { policy: 'fingerprint' },
+    // EAS Update: each build profile listens on its own channel (eas.json).
+    updates: {
+      url: `https://u.expo.dev/${EAS_PROJECT_ID}`,
+    },
     extra: {
       appVariant: variant,
+      eas: { projectId: EAS_PROJECT_ID },
     },
     experiments: {
       typedRoutes: true,

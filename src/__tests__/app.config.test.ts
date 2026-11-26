@@ -65,6 +65,13 @@ describe('app config variants', () => {
 });
 
 describe('app config shared settings', () => {
+  test('is linked to the Expo project and its update server', () => {
+    const config = configFor('production');
+    expect(config.owner).toBe('bahriddenn');
+    expect(config.extra?.eas?.projectId).toBe('94b7f5b4-d1d7-4264-b295-81b0f024d1c4');
+    expect(config.updates?.url).toBe('https://u.expo.dev/94b7f5b4-d1d7-4264-b295-81b0f024d1c4');
+  });
+
   test('uses the fingerprint runtime version policy for EAS Update', () => {
     expect(configFor('production').runtimeVersion).toEqual({ policy: 'fingerprint' });
   });
