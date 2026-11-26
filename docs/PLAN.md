@@ -255,7 +255,7 @@ None of the files contain printed page numbers.
 | Najasat | 127 questions, rulings table (15 issues × 3 imams), 32 amount problems, 18 matching pairs, 42 sorting items, 40 true / false, 29 flashcards | generators, rulings table, exercises |
 | Fasting | — (none) | **the only source** — generators (sickness, fidya, hilal, iʻtikaf …), exercises |
 
-Money problems use **Turkish lira (TL) in all three languages**. They stay as written for v1 (Q11).
+Money problems use **Turkish lira (TL) in all three languages** in the client's files. Your decision on 26 Nov 2026 (replacing Q11): the app names the money **söm in Uzbek, TL in Turkish and dirham in Arabic**; the amounts stay as written.
 
 **Who we are:** the same text as the design's About screens. The designer converted the Uzbek to the new letters.
 
@@ -314,6 +314,7 @@ It's one command, safe to re-run: **`npm run content:build`** (TypeScript, run w
 5. **Uzbek letters** (Q5):
    - Convert oʻ / o‘ / o' → ö, gʻ → ğ, sh → ş, ch → ç.
    - Keep the ʼ (tutuq belgisi) as it is.
+   - Keep **mash** (wiping, مسح, where s and h are separate letters) and its forms (Mash, Mashga) as they are (your decision, 26 Nov 2026).
    - Write a list of every changed word, for proofreading.
 6. **Permanent IDs:** `content/ids.lock.json` records every ID ever issued.
    - A re-run keeps the old IDs even if the client reorders items or fixes typos. Items are matched by position and text similarity.
@@ -518,7 +519,7 @@ On 26 Nov 2026 you chose **"use your picks"**, so every question is decided as I
 | Q8 | Reader | **Vertical scrolling** with a progress slider. "Page X / Y" counts screens in the current chapter |
 | Q9 | Progress rules | Solved = answered correctly at least once. "Only unsolved" = never answered correctly. Mistakes to review = the last answer was wrong. A streak day = at least 1 question answered or about 2 minutes of reading. Weekly goal = 5 days, not editable in v1 |
 | Q10 | Flashcard schedule | Simple spaced repetition. "Again" brings the card back tomorrow; "Know" moves it to 3, then 7, then 21 days |
-| Q11 | Currency | **Keep Turkish lira (TL)** as written, in all languages, for v1 |
+| Q11 | Currency | **Changed on 26 Nov 2026:** the money is named **söm** in Uzbek, **TL** in Turkish and **dirham** in Arabic, in the content and in generated questions; the amounts stay as written |
 | Q12 | Intro sound and reminder | Sound **on by default**. It needs a short sound file from the client; until the file arrives, the switch stays hidden (my call). The daily reminder is **off** until the user turns it on; the notification permission is asked at that moment |
 | Q14 | Store accounts | **Personal accounts in your own name**, on both Google Play and Apple; not an organization. No D-U-N-S number is needed. Because Google Play is a new personal account, we must run a closed test with at least 12 testers for 14 days in a row before production (Phase 4) |
 | — | Platform order | **Android first** (your decision, 26 Nov 2026). The Apple account and iPhone testing come later. Until then, CI builds the iOS bundle on every push, so iOS-breaking changes still show up early |
@@ -662,7 +663,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
   - Then upload the build and invite the 12 testers. The 14 days count from when all 12 have opted in.
 - **Builder:** books, topics, only unsolved, counts, mode, time limit.
 - **Question engine:** random selection, shuffled options.
-- **Practice mode:** feedback, the Quduri passage and al-Jawhara commentary, "Read in book".
+- **Practice mode:** feedback, the Quduri passage and al-Jawhara commentary, "Read in book". A passage that is not found in the book files (the teachers' own wording) shows a **yellow "!"** instead of "Read in book" (your decision, 26 Nov 2026).
+- **Report a problem** (your request, 26 Nov 2026): a button on every question screen. It opens the phone's email app, addressed to the admins, already filled in with the question's details (ID, volume and number, topic, the question and options in the user's language, the right answer, the user's answer, app version) and room for the user's own message. There is no server, so the phone's own email app sends it. The admin address is to be confirmed.
 - **Exam mode:** timer and auto-finish, flags, question map.
 - **Results:** score, per topic, weak topics, change vs the previous attempt, time; review wrong / skipped; history; "work on mistakes".
 - **Stats:** solved, % correct, lessons read, streak, weekly goal.

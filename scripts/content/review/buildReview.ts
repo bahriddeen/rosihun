@@ -22,9 +22,12 @@ const BOOK_ORDER = ['quduri', 'jawhara', 'lubab'] as const;
 const FIQH_ORDER = ['zakat', 'najasat', 'fasting'] as const;
 const LANG_NAMES: Record<Lang, string> = { uz: 'Uzbek', tr: 'Turkish', ar: 'Arabic' };
 const LETTERS: Record<Lang, readonly string[]> = { uz: ['A', 'B', 'C', 'D'], tr: ['A', 'B', 'C', 'D'], ar: ['أ', 'ب', 'ج', 'د'] };
-/** Differences found while building that are kept as written; the client may still want to know. */
-const KEPT_AS_WRITTEN = [
-  'Money in the Zakat problems stays in Turkish lira (Q11): the Turkish and Uzbek texts say “TL”, the Arabic says «ليرة».',
+/** Decisions the owner made after reading the first version of these pages (26 Nov 2026). */
+const DECIDED = [
+  'Money in the fiqh problems is named söm in Uzbek, TL in Turkish and dirham (درهم) in Arabic; the amounts stay as written.',
+  'Uzbek words with ʼ after o or g (Arabic loanwords such as ijmoʼ) stay as they are.',
+  'The Uzbek word mash (wiping, مسح) and its forms (Mash, Mashga) keep their spelling.',
+  'Passages that are not found in the book files are the teachers\' own wording: the app marks them with a yellow “!” instead of a “Read in book” link.',
 ];
 
 const dirOf = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
@@ -36,7 +39,7 @@ function readJson(dir: string, path: string): unknown {
 }
 
 function linkChip(link: PassageLink | null): string {
-  if (link === null) return '<span class="chip todo">Not found in the book</span>';
+  if (link === null) return '<span class="chip todo"><b>!</b> Teachers\' answer (not in the book)</span>';
   const first = link.paragraphIds[0] ?? '';
   const last = link.paragraphIds[link.paragraphIds.length - 1] ?? '';
   const ids = first === last ? first : `${first} … ${last}`;
@@ -63,21 +66,22 @@ function questionCard(q: Question): string {
 </section>`;
 }
 
-/** The table headers the build filled in, from its notes: "zakat table 2 (ar): … please confirm". */
-function filledHeaders(notes: readonly string[]): Set<string> {
-  const filled = new Set<string>();
+/** The table headers the build filled in, from its notes ("zakat table 2 (ar): … filled in by the build, …"), and whether each is confirmed. */
+function filledHeaders(notes: readonly string[]): Map<string, 'confirmed' | 'todo'> {
+  const filled = new Map<string, 'confirmed' | 'todo'>();
   for (const note of notes) {
-    const match = /^(\w+) table (\d+) \((uz|tr|ar)\):.*please confirm/.exec(note);
-    if (match !== null) filled.add(`${match[1]} ${match[2]} ${match[3]}`);
+    const match = /^(\w+) table (\d+) \((uz|tr|ar)\):.*filled in by the build, (please confirm|confirmed)/.exec(note);
+    if (match !== null) filled.set(`${match[1]} ${match[2]} ${match[3]}`, match[4] === 'confirmed' ? 'confirmed' : 'todo');
   }
   return filled;
 }
 
-function tablesSection(doc: FiqhTables, filled: Set<string>): string {
+function tablesSection(doc: FiqhTables, filled: Map<string, 'confirmed' | 'todo'>): string {
   const tables = doc.tables
     .map((table, t) => {
       const versions = LANGS.map((lang) => {
-        const isFilled = filled.has(`${doc.chapter} ${t + 1} ${lang}`);
+        const fill = filled.get(`${doc.chapter} ${t + 1} ${lang}`);
+        const isFilled = fill !== undefined;
         const header =
           table.header === null
             ? ''
@@ -85,7 +89,7 @@ function tablesSection(doc: FiqhTables, filled: Set<string>): string {
         const rows = table.rows.map((row) => `<tr>${row.map((cell) => `<td>${textHtml(cell[lang])}</td>`).join('')}</tr>`).join('');
         const notes = table.notes.map((note) => `<p class="muted">${textHtml(note[lang])}</p>`).join('');
         return `<div lang="${lang}" dir="${dirOf(lang)}">
-<p class="label">${LANG_NAMES[lang]}${isFilled ? ' · <span class="chip todo">Header filled in by the build: please confirm</span>' : ''}</p>
+<p class="label">${LANG_NAMES[lang]}${fill === 'todo' ? ' · <span class="chip todo">Header added by the build: please confirm</span>' : fill === 'confirmed' ? ' · <span class="chip ok">Header added by the build, confirmed</span>' : ''}</p>
 <div class="table-wrap"><table>${header}${rows}</table></div>${notes}
 </div>`;
       }).join('\n');
@@ -96,9 +100,9 @@ function tablesSection(doc: FiqhTables, filled: Set<string>): string {
   return `<div class="topic"><h2>${localizedLine(doc.title)}</h2><p class="label">${doc.chapter}</p></div>\n${tables}`;
 }
 
-/** A "please confirm" note from the build as a readable line, with the filled-in words kept in their own direction. */
+/** A table note from the build as a readable line, with the filled-in words kept in their own direction. */
 function confirmItem(note: string): string {
-  const match = /^(\w+) table (\d+) \((uz|tr|ar)\): (.*) — filled in by the build, please confirm: (.*)$/.exec(note);
+  const match = /^(\w+) table (\d+) \((uz|tr|ar)\): (.*) — filled in by the build, (?:please confirm|confirmed by [^:]+): (.*)$/.exec(note);
   if (match === null) return `<li>${escapeHtml(note)}</li>`;
   const [, chapter = '', table = '', lang = 'tr', why = '', value = ''] = match;
   const language = lang as Lang;
@@ -183,7 +187,7 @@ ${parts.join('\n')}`,
     page({
       title: 'Fiqh Tables',
       body: `<header><p class="label">Resources</p><h1>Fiqh reference tables</h1>
-<p class="lead">The summary tables of the Zakat, Najasat and Fasting chapters, in each language. A yellow header row was missing in that language and was filled in from the app's own wording: please confirm it.</p></header>
+<p class="lead">The summary tables of the Zakat, Najasat and Fasting chapters, in each language. A highlighted header row was missing in that language and was added from the quiz app's own wording (all five are confirmed).</p></header>
 ${tableDocs.map((doc) => tablesSection(doc, filled)).join('\n')}`,
     }),
   );
@@ -244,7 +248,7 @@ ${tableDocs.map((doc) => tablesSection(doc, filled)).join('\n')}`,
     page({
       title: 'Passages Not Found',
       body: `<header><p class="label">Tests</p><h1>Passages not found in the book</h1>
-<p class="lead">"Read in book" opens the exact place of a question's passage. For these questions the wording in the question book differs from the book file, so no link was made. The client may want to correct either text.</p></header>
+<p class="lead">"Read in book" opens the exact place of a question's passage. For these questions the passage is the teachers' own wording (it is not found in the book file), so there is no link: the app marks them with a yellow “!”.</p></header>
 <section class="panel"><h2>Quduri passages (${passages})</h2><div class="table-wrap"><table><tr><th>Question</th><th>Passage in the question book</th></tr>${linkRows('passage')}</table></div></section>
 <section class="panel"><h2>al-Jawhara commentary excerpts (${commentaries})</h2><div class="table-wrap"><table><tr><th>Question</th><th>Excerpt in the question book</th></tr>${linkRows('commentary')}</table></div></section>`,
     }),
@@ -276,7 +280,8 @@ ${tableDocs.map((doc) => tablesSection(doc, filled)).join('\n')}`,
 
   // Index.
   const confirm = reports.notes.filter((n) => n.includes('please confirm'));
-  const otherNotes = reports.notes.filter((n) => !n.includes('please confirm'));
+  const confirmedTables = reports.notes.filter((n) => n.includes('filled in by the build, confirmed'));
+  const otherNotes = reports.notes.filter((n) => !n.includes('please confirm') && !n.includes('filled in by the build, confirmed'));
   const paragraphs = books.reduce((sum, b) => sum + b.chapters.reduce((s, c) => s + c.paragraphCount, 0), 0);
   const pagesList = [
     ...bookPages.map((p) => `<li><a href="${p.name}">${escapeHtml(p.label)}</a></li>`),
@@ -299,11 +304,16 @@ ${tableDocs.map((doc) => tablesSection(doc, filled)).join('\n')}`,
 <div><b>${questions.length.toLocaleString('en-US')}</b><span class="muted">questions × 3 languages</span></div>
 <div><b>${tableDocs.reduce((s, d) => s + d.tables.length, 0)}</b><span class="muted">fiqh tables</span></div>
 </section>
-<section class="panel"><h2>Please confirm</h2><ul>
-${confirm.map(confirmItem).join('\n')}
-<li>${passages} Quduri passages and ${commentaries} commentary excerpts are worded differently from the book files, so they have no "Read in book" link. <a href="links.html">See the list</a>.</li>
-<li>${doubts.size} Uzbek words with ʼ after o or g were left as written. <a href="uzbek.html">Check them</a>.</li>
-${[...KEPT_AS_WRITTEN, ...otherNotes].map((n) => `<li>${escapeHtml(n)}</li>`).join('\n')}
+<section class="panel"><h2>Please confirm</h2>${
+        confirm.length + otherNotes.length === 0
+          ? '<p class="muted">Nothing is waiting for a decision.</p>'
+          : `<ul>\n${[...confirm.map(confirmItem), ...otherNotes.map((n) => `<li>${escapeHtml(n)}</li>`)].join('\n')}\n</ul>`
+      }</section>
+<section class="panel"><h2>Decided</h2><ul>
+${DECIDED.map((n) => `<li>${escapeHtml(n)}</li>`).join('\n')}
+${confirmedTables.map(confirmItem).join('\n')}
+<li>${passages} Quduri passages and ${commentaries} commentary excerpts are the teachers' own wording. <a href="links.html">See the list</a>.</li>
+<li>${doubts.size} Uzbek words with ʼ after o or g are kept as written. <a href="uzbek.html">See them</a>.</li>
 </ul></section>
 <section class="panel"><h2>What to check</h2><ol>
 <li>The book chapters: text, headings, footnotes and Quran quotes.</li>

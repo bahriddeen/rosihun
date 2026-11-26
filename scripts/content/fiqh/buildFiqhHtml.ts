@@ -11,7 +11,7 @@ import {
 import { normalizeArabic } from '../../../src/content/text/arabic';
 import type { BuildContext } from '../context';
 import { assignIds, finishIds } from '../lib/ids';
-import { convertUzbekFields } from '../lib/uzbekFields';
+import { prepareFiqhFields } from '../lib/uzbekFields';
 import { SOURCES } from '../paths';
 import { readChapterSheets, SHEET_KINDS } from './buildFiqhExcel';
 import { fastingConcepts, fastingMatching, fastingSorting } from './fastingItems';
@@ -89,7 +89,7 @@ function writeItems<K extends FiqhKind>(
   const items = records.map((record, i) => {
     const id = ids[i] ?? '';
     return FIQH_ITEM_SCHEMAS[kind].parse(
-      convertUzbekFields({ id, ...record }, (t) => ctx.uzbek(t, id)),
+      prepareFiqhFields({ id, ...record }, (t) => ctx.uzbek(t, id)),
     );
   });
   ctx.writer.writeJson(`fiqh/${chapter}/${FIQH_FILES[kind]}.json`, items);
@@ -119,7 +119,7 @@ export async function buildFiqhHtml(ctx: BuildContext): Promise<void> {
     finishIds([report]);
     ctx.reports.ids.push(report);
     const doc = FiqhTablesSchema.parse(
-      convertUzbekFields(
+      prepareFiqhFields(
         { chapter, ...merged, tables: merged.tables.map((t, i) => ({ id: ids[i] ?? '', ...t })) },
         (t) => ctx.uzbek(t, `${chapter} tables`),
       ),

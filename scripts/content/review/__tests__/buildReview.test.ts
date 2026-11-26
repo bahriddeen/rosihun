@@ -19,6 +19,7 @@ const reports: BuildReports = {
   notes: [
     'zakat table 1 (ar): the Arabic camel table has no header row — filled in by the build, please confirm: العدد | الواجب',
     'fasting table 4 (uz): the Uzbek table has no header row — filled in by the build, please confirm: Kishi | Hukm',
+    'najasat table 1 (ar): the Arabic table has no header row — filled in by the build, confirmed by the owner on 26 Nov 2026: المسألة | الحكم',
   ],
 };
 
@@ -43,6 +44,15 @@ describe('buildReview', () => {
     expect(index).toContain('<bdi lang="ar" dir="rtl">العدد | الواجب</bdi>');
   });
 
+  it('lists confirmed headers and the owner\'s decisions under Decided, not under Please confirm', () => {
+    const index = page('index.html');
+    const decided = index.slice(index.indexOf('<h2>Decided</h2>'));
+    expect(decided).toContain('<bdi lang="ar" dir="rtl">المسألة | الحكم</bdi>');
+    expect(decided).toContain('söm in Uzbek');
+    const toConfirm = index.slice(index.indexOf('<h2>Please confirm</h2>'), index.indexOf('<h2>Decided</h2>'));
+    expect(toConfirm).not.toContain('المسألة');
+  });
+
   it('shows filled-in Uzbek words as the app shows them, in the new letters', () => {
     expect(page('index.html')).toContain('<bdi lang="uz" dir="ltr">Kişi | Hukm</bdi>');
   });
@@ -59,7 +69,7 @@ describe('buildReview', () => {
   it('says whether each passage was found in the book', () => {
     const questions = page('questions-v1.html');
     expect(questions).toContain('quduri-k01-p0003');
-    expect(questions).toContain('Not found in the book');
+    expect(questions).toContain("<b>!</b> Teachers' answer (not in the book)");
   });
 
   it("shows book chapters right to left with their paragraphs' IDs", () => {

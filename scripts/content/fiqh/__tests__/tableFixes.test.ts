@@ -27,6 +27,13 @@ describe('applyTableFixes', () => {
     ]);
   });
 
+  it('reports a confirmed fill-in as confirmed', () => {
+    const pages = { uz: page(['x', 'y']), tr: page(['x', 'y']), ar: page(null) };
+    expect(applyTableFixes('zakat', pages, [{ ...FIX, confirmed: 'the owner on 26 Nov 2026' }])).toEqual([
+      'zakat table 2 (ar): no header row — filled in by the build, confirmed by the owner on 26 Nov 2026: العدد | عند الصاحبين',
+    ]);
+  });
+
   it('says so when the source has been fixed and the fill-in is no longer needed', () => {
     const pages = {
       uz: page(['x', 'y']),

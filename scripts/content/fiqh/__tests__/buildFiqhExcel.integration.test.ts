@@ -1,3 +1,4 @@
+import { toNewUzbek } from '../../../../src/content/text/uzbek';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -68,14 +69,17 @@ describeIfResources('Zakat and Najasat from the real spreadsheets', () => {
       .match(/"uz":("[^"]*"|\[[^\]]*\])/g)
       ?.join('\n');
     expect(uzbek).toBeDefined();
-    expect(uzbek).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/i);
+    expect(toNewUzbek(uzbek ?? '').changes).toEqual([]);
   });
 
-  it('keeps the money in Turkish lira (TL) as written', () => {
+  it('names the money söm in Uzbek, TL in Turkish and dirham in Arabic', () => {
     const problems = read('zakat', 'problem');
-    const withTl = problems.filter((p) => p.text.tr.includes('TL'));
-    expect(withTl.length).toBeGreaterThan(0);
-    expect(withTl.every((p) => p.text.uz.includes('TL'))).toBe(true);
+    const withMoney = problems.filter((p) => p.text.tr.includes('TL'));
+    expect(withMoney.length).toBeGreaterThan(0);
+    expect(withMoney.every((p) => p.text.uz.includes('söm') && !p.text.uz.includes('TL'))).toBe(true);
+    const all = JSON.stringify(problems);
+    expect(all).not.toContain('ليرة');
+    expect(withMoney.some((p) => `${p.text.ar} ${p.answer.ar}`.includes('درهم'))).toBe(true);
   });
 
   it('keeps the Najasat emoji icons', () => {

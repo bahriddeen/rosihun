@@ -87,10 +87,11 @@ Task plan: `docs/plans/2026-11-26-phase-1-content.md`. One command, `npm run con
 | Proofreading pages | `content/_review/index.html` (open with `npm run content:build`, then the file, or the "review-pages" preview) |
 | CI | Rebuilds the content from the client's files and fails if it differs from what is committed; builds `content.db` before bundling |
 
-### For the client (also listed on the proofreading pages)
+### Decided after the first proofreading (owner, 26 Nov 2026)
 
-- Five table header rows were missing in Uzbek or Arabic and were filled in from the apps' own wording: please confirm them (Zakat cows AR; Zakat sheep UZ + AR; Fasting excuse holders UZ + AR).
-- 15 Quduri passages and 38 commentary excerpts in the question books are worded differently from the book files, so they have no "Read in book" link.
-- The Arabic Zakat money problems say «ليرة» where Turkish and Uzbek say "TL"; kept as written (Q11).
-- 82 emoji are used in the fiqh chapters; a few recent ones (such as 🫏) show as boxes on older Android phones and get icons in Phase 2.
-- 15 Uzbek words with ʼ after o or g (Arabic loanwords such as ijmoʼ) were left as written.
+- The five table header rows the build added (Zakat cows AR; Zakat sheep UZ + AR; Fasting excuse holders UZ + AR) are confirmed.
+- The money is named söm in Uzbek, TL in Turkish and dirham in Arabic (replacing Q11); the amounts stay as written.
+- The 15 Quduri passages and 38 commentary excerpts that are not found in the book files are the teachers' own wording: the app will show a yellow "!" instead of "Read in book" (Phase 4).
+- Uzbek: *mash* (wiping) and its forms keep their spelling; the 15 words with ʼ after o or g stay as written.
+- New for Phase 4: a "Report a problem" button on every question screen that opens the phone's email app with the question's details (admin address to be confirmed).
+- Still open for Phase 2: 82 emoji are used in the fiqh chapters; a few recent ones (such as 🫏) show as boxes on older Android phones and get icons.

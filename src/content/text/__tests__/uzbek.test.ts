@@ -19,6 +19,12 @@ describe('toNewUzbek', () => {
     expect(convert(from)).toBe(to);
   });
 
+  it('keeps "mash" (wiping, Arabic مسح) and its forms, where s and h are separate letters', () => {
+    expect(convert('Boshga mash tortishda')).toBe('Boşga mash tortişda');
+    expect(convert('Mash va Mashga')).toBe('Mash va Mashga');
+    expect(convert('Mashkuk, mashaqqat, mashgʻul')).toBe('Maşkuk, maşaqqat, maşğul');
+  });
+
   it('keeps the tutuq belgisi (U+02BC)', () => {
     expect(convert('Qurʼon')).toBe('Qurʼon');
     expect(convert('Isʼhoq')).toBe('Isʼhoq');

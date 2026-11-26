@@ -1,3 +1,5 @@
+import { localizeMoney } from '../../../src/content/text/currency';
+
 /**
  * Applies the Uzbek letter conversion to every localized field (`{ uz, tr, ar }`) of a content record,
  * however deeply nested, so build steps don't have to list each field by hand.
@@ -27,4 +29,33 @@ export function convertUzbekFields<T>(value: T, convert: (text: string) => strin
       convertUzbekFields(inner as unknown, convert),
     ]),
   ) as T;
+}
+
+const LANG_KEYS = ['uz', 'tr', 'ar'] as const;
+
+function mapLocalized<T>(value: T, map: (text: string, lang: (typeof LANG_KEYS)[number]) => string): T {
+  if (Array.isArray(value)) return value.map((item: unknown) => mapLocalized(item, map)) as T;
+  if (value === null || typeof value !== 'object') return value;
+  if (isLocalized(value)) {
+    const out: Record<string, unknown> = { ...value };
+    for (const lang of LANG_KEYS) {
+      const text = value[lang];
+      out[lang] =
+        typeof text === 'string'
+          ? map(text, lang)
+          : Array.isArray(text)
+            ? text.map((item: unknown) => (typeof item === 'string' ? map(item, lang) : item))
+            : text;
+    }
+    return out as T;
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, mapLocalized(inner as unknown, map)])) as T;
+}
+
+/**
+ * What every fiqh record gets before it is written: Uzbek in the new letters, and the money named
+ * söm / TL / dirham (localizeMoney).
+ */
+export function prepareFiqhFields<T>(value: T, convertUzbek: (text: string) => string): T {
+  return mapLocalized(convertUzbekFields(value, convertUzbek), (text, lang) => localizeMoney(text, lang));
 }

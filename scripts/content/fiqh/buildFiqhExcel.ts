@@ -2,7 +2,7 @@ import { LANGS, type Lang } from '../../../src/content/schema/common';
 import { FIQH_FILES, FIQH_ITEM_SCHEMAS, type FiqhKind } from '../../../src/content/schema/fiqh';
 import type { BuildContext } from '../context';
 import { assignIds, finishIds } from '../lib/ids';
-import { convertUzbekFields } from '../lib/uzbekFields';
+import { prepareFiqhFields } from '../lib/uzbekFields';
 import { SOURCES } from '../paths';
 import { type FiqhRecord, mapRow, TR_HEADERS } from './fiqhRows';
 import { readSheets, type Sheet } from './readSheets';
@@ -109,7 +109,7 @@ export async function buildFiqhExcel(ctx: BuildContext): Promise<void> {
       const items = records.map((record, r) => {
         const id = ids[r] ?? '';
         return FIQH_ITEM_SCHEMAS[kind].parse(
-          convertUzbekFields({ id, ...record }, (text) => ctx.uzbek(text, id)),
+          prepareFiqhFields({ id, ...record }, (text) => ctx.uzbek(text, id)),
         );
       });
       ctx.writer.writeJson(`fiqh/${chapter}/${FIQH_FILES[kind]}.json`, items);

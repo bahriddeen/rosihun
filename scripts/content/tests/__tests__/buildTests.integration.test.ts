@@ -1,3 +1,4 @@
+import { toNewUzbek } from '../../../../src/content/text/uzbek';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -88,7 +89,7 @@ describeIfResources('Quduri questions from the real files', () => {
       .flatMap((q) => [q.text.uz, ...q.options.uz])
       .concat(topics().flatMap((t) => [t.titles.uz, ...t.sections.map((s) => s.titles.uz)]))
       .join('\n');
-    expect(uzbek).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/i);
+    expect(toNewUzbek(uzbek).changes).toEqual([]);
   });
 
   it('keeps the option order of "all/none of the above" questions', () => {

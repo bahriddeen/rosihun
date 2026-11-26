@@ -1,3 +1,4 @@
+import { toNewUzbek } from '../../../../src/content/text/uzbek';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -46,8 +47,8 @@ describeIfResources('tables and Fasting exercises from the real quiz apps', () =
     expect(reports.notes.filter((n) => n.startsWith('Najasat rulings'))).toEqual([]);
   });
 
-  it('fills the five missing header rows and lists them for the client', () => {
-    expect(reports.notes.filter((n) => n.includes('please confirm'))).toHaveLength(5);
+  it('fills the five missing header rows, which the owner confirmed', () => {
+    expect(reports.notes.filter((n) => n.includes('confirmed by the owner'))).toHaveLength(5);
   });
 
   it("has Fasting's 36 questions (right answer first), 36 flashcards, and its fixed matching and sorting sets", () => {
@@ -69,7 +70,7 @@ describeIfResources('tables and Fasting exercises from the real quiz apps', () =
       .join('\n');
     expect(all).not.toMatch(/<[a-z/][^>]*>|&[a-z]+;/i);
     const uzbek = all.match(/"uz":"[^"]*"/g)?.join('\n') ?? '';
-    expect(uzbek).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/i);
+    expect(toNewUzbek(uzbek).changes).toEqual([]);
   });
 
   it('lists the flashcard decks and tables for the Resources tab', () => {

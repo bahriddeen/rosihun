@@ -1,3 +1,4 @@
+import { toNewUzbek } from '@/content/text/uzbek';
 import { LANGS } from '@/content/schema/common';
 
 import { generateQuestion, questionCategories } from '../questions';
@@ -79,12 +80,24 @@ describe('generateQuestion', () => {
                     .join(''),
                 )
                 .join('\n');
-              expect(uzbek).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/i);
+              expect(toNewUzbek(uzbek).changes).toEqual([]);
             }
           }
         }
       }
     }
+  });
+
+  it('names the money söm in Uzbek and dirham in Arabic in generated questions', () => {
+    const text = (lang: 'uz' | 'tr' | 'ar') => {
+      const q = generateQuestion('zakat', 'nakit', lang, createRng(3));
+      return [q.text, ...q.options].map(plainText).join(' ');
+    };
+    expect(text('uz')).toContain('söm');
+    expect(text('uz')).not.toContain('TL');
+    expect(text('tr')).toContain('TL');
+    expect(text('ar')).toContain('درهم');
+    expect(text('ar')).not.toContain('ليرة');
   });
 
   it('refuses a category the chapter does not have', () => {

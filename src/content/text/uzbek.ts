@@ -24,7 +24,12 @@ const ADDRESS = new RegExp(
   'giu',
 );
 
+// "mash" (wiping in ablution, Arabic مسح) is m-a-s-h with s and h as separate letters, so it keeps "sh"
+// with its suffixes (owner, 26 Nov 2026). Words from Arabic ش (Mashkuk, mashaqqat) still become ş.
+const KEEP_SH = /^mash(ga|ni|i|da|dan|ning|lar|lari|larini|ini)?$/i;
+
 function convertWord(word: string): string {
+  if (KEEP_SH.test(word)) return word;
   return word
     .replace(O_G_WITH_MARK, (_, letter: string) => NEW_O_G[letter] ?? letter)
     .replace(/sh/g, 'ş')

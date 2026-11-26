@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type { Lang } from '@/content/schema/common';
 import type { FiqhChapter } from '@/content/schema/fiqh';
+import { localizeMoney } from '@/content/text/currency';
 import { toNewUzbek } from '@/content/text/uzbek';
 
 import fastingEngine from '../../../content/fiqh/fasting/engine';
@@ -86,14 +87,16 @@ export function generateQuestion(
     if (make === undefined)
       throw new Error(`The ${chapter} chapter has no question maker "${category}"`);
     const raw = RawQuestionSchema.parse(make());
-    const [a = [], b = [], c = [], d = []] = raw.o.map((option) => toRichText(option, lang));
+    // The engines write Turkish lira in every language; the app names it söm / TL / dirham (localizeMoney).
+    const text = (html: string) => toRichText(localizeMoney(html, lang), lang);
+    const [a = [], b = [], c = [], d = []] = raw.o.map(text);
     return {
       chapter,
       category,
       icon: raw.ic ?? engine.CAT_IC[category] ?? '',
-      text: toRichText(raw.q, lang),
+      text: text(raw.q),
       options: [a, b, c, d],
-      explanation: toRichText(raw.e, lang),
+      explanation: text(raw.e),
       workshop: raw.work ?? null,
     };
   });
