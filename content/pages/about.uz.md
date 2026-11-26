@@ -79,6 +79,6 @@ Xatolar haqida xabar beriş, tuzatiş takliflari va hamkorlik uçun biz bilan bo
 E-poçta: rosihun.app@gmail.com\
 Instagram: /irshodmadrasasi
 
-**وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ**
+<strong>وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ</strong>
 
 «Ayting: “Amal qilinglar! Bas, amallaringizni Alloh ham, Rasuli ham, möminlar ham körajak”». (Tavba surasi, 105-oyat)

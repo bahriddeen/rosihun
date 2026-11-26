@@ -79,6 +79,6 @@ Hata bildirimi, düzeltme önerisi ve iş birliği için bize ulaşabilirsiniz. 
 E-posta: rosihun.app@gmail.com\
 Instagram: /irshodmadrasasi
 
-**وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ**
+<strong>وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ</strong>
 
 “Ve de ki: Çalışın! Yapacağınızı Allah da Resulü de müminler de görecektir.” (Tevbe, 9/105)
