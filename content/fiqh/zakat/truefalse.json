@@ -301,27 +301,27 @@
   },
   {
     "correct": {
-      "ar": "٦٬٢٥٠ ليرة",
+      "ar": "٦٬٢٥٠ درهم",
       "tr": "6.250 TL",
-      "uz": "6 250 TL"
+      "uz": "6 250 söm"
     },
     "explanation": {
-      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٦٬٢٥٠ ليرة.",
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٦٬٢٥٠ درهم.",
       "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 250.000 ÷ 40 = 6.250 TL.",
-      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 250 000 ÷ 40 = 6 250 TL."
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 250 000 ÷ 40 = 6 250 söm."
     },
     "id": "zakat-truefalse-011",
     "isTrue": true,
     "number": 11,
     "proposed": {
-      "ar": "٦٬٢٥٠ ليرة",
+      "ar": "٦٬٢٥٠ درهم",
       "tr": "6.250 TL",
-      "uz": "6 250 TL"
+      "uz": "6 250 söm"
     },
     "question": {
-      "ar": "عنده مدخرات قيمتها ٢٥٠٬٠٠٠ ليرة فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "ar": "عنده مدخرات قيمتها ٢٥٠٬٠٠٠ درهم فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
       "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 250.000 TL değerinde birikim var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
-      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 250 000 TL qiymatidagi jamğarma bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 250 000 söm qiymatidagi jamğarma bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
     },
     "topic": {
       "ar": "النقود والذهب",
@@ -481,27 +481,27 @@
   },
   {
     "correct": {
-      "ar": "١٠٬٠٠٠ ليرة",
+      "ar": "١٠٬٠٠٠ درهم",
       "tr": "10.000 TL",
-      "uz": "10 000 TL"
+      "uz": "10 000 söm"
     },
     "explanation": {
-      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ١٠٬٠٠٠ ليرة.",
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ١٠٬٠٠٠ درهم.",
       "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 400.000 ÷ 40 = 10.000 TL.",
-      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 400 000 ÷ 40 = 10 000 TL."
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 400 000 ÷ 40 = 10 000 söm."
     },
     "id": "zakat-truefalse-017",
     "isTrue": true,
     "number": 17,
     "proposed": {
-      "ar": "١٠٬٠٠٠ ليرة",
+      "ar": "١٠٬٠٠٠ درهم",
       "tr": "10.000 TL",
-      "uz": "10 000 TL"
+      "uz": "10 000 söm"
     },
     "question": {
-      "ar": "عنده عروض تجارة قيمتها ٤٠٠٬٠٠٠ ليرة فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "ar": "عنده عروض تجارة قيمتها ٤٠٠٬٠٠٠ درهم فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
       "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 400.000 TL değerinde ticaret malı var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
-      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 400 000 TL qiymatidagi savdo moli bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 400 000 söm qiymatidagi savdo moli bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
     },
     "topic": {
       "ar": "النقود والذهب",
@@ -841,27 +841,27 @@
   },
   {
     "correct": {
-      "ar": "٣٬٠٠٠ ليرة",
+      "ar": "٣٬٠٠٠ درهم",
       "tr": "3.000 TL",
-      "uz": "3 000 TL"
+      "uz": "3 000 söm"
     },
     "explanation": {
-      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٣٬٠٠٠ ليرة.",
+      "ar": "في النقود والذهب وعروض التجارة ربع العشر (٢٫٥٪) ← ٣٬٠٠٠ درهم.",
       "tr": "Para, altın ve ticaret mallarında zekât 1/40'tır (%2,5): 120.000 ÷ 40 = 3.000 TL.",
-      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 120 000 ÷ 40 = 3 000 TL."
+      "uz": "Pul, oltin va savdo mollarida zakot 1/40 (2,5%): 120 000 ÷ 40 = 3 000 söm."
     },
     "id": "zakat-truefalse-029",
     "isTrue": true,
     "number": 29,
     "proposed": {
-      "ar": "٣٬٠٠٠ ليرة",
+      "ar": "٣٬٠٠٠ درهم",
       "tr": "3.000 TL",
-      "uz": "3 000 TL"
+      "uz": "3 000 söm"
     },
     "question": {
-      "ar": "عنده نقود قيمتها ١٢٠٬٠٠٠ ليرة فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
+      "ar": "عنده نقود قيمتها ١٢٠٬٠٠٠ درهم فاضلة عن حوائجه الأصلية وقد بلغت النصاب. وقد حال عليها الحول. كم الزكاة الواجبة؟",
       "tr": "Aslî ihtiyaçlarından fazla, nisaba ulaşmış 120.000 TL değerinde nakit para var. Üzerinden tam bir yıl geçti. Verilmesi gereken zekât nedir?",
-      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 120 000 TL qiymatidagi naqd pul bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
+      "uz": "Asosiy ehtiyojlaridan ortiqça, nisobga yetgan 120 000 söm qiymatidagi naqd pul bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?"
     },
     "topic": {
       "ar": "النقود والذهب",

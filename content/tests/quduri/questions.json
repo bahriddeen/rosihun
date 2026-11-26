@@ -41,7 +41,7 @@
     "text": {
       "ar": "مَا الْمِقْدَارُ الْمَفْرُوضُ فِي مَسْحِ الرَّأْسِ؟",
       "tr": "Başı meshetmede farz olan miktar nedir?",
-      "uz": "Boşga maş tortişda farz bölgan miqdor qança?"
+      "uz": "Boşga mash tortişda farz bölgan miqdor qança?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -88,7 +88,7 @@
     "text": {
       "ar": "عَنْ أَيِّ صَحَابِيٍّ رُوِيَ الْحَدِيثُ الَّذِي اسْتُدِلَّ بِهِ عَلَى مَسْحِ النَّاصِيَةِ؟",
       "tr": "Nâsiyeyi meshetmeye delil getirilen hadis hangi sahâbîden rivayet edilmiştir?",
-      "uz": "Nosiyaga maş tortişga dalil qilingan hadis qaysi sahobiydan rivoyat qilingan?"
+      "uz": "Nosiyaga mash tortişga dalil qilingan hadis qaysi sahobiydan rivoyat qilingan?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -129,7 +129,7 @@
       "uz": [
         "Yuvişga kirmaydi",
         "Yuvişga kiradi",
-        "Maşga kiradi",
+        "Mashga kiradi",
         "Faqat ularni yuviş mustahab"
       ]
     },
@@ -177,7 +177,7 @@
         "Tahoratni tartib bilan qiliş",
         "Tahoratga niyat qiliş",
         "Soqol va barmoqlarni xilol qiliş",
-        "Boşning hammasiga maş tortiş"
+        "Boşning hammasiga mash tortiş"
       ]
     },
     "passage": {
@@ -2142,10 +2142,10 @@
         "İki vuruşla yüzü ve elleri bileklere kadar mesheder"
       ],
       "uz": [
-        "Ikki uriş: biri bilan yuziga, ikkinçisi bilan ikki qöliga tirsaklarigaça maş tortadi",
+        "Ikki uriş: biri bilan yuziga, ikkinçisi bilan ikki qöliga tirsaklarigaça mash tortadi",
         "Yuz va ikki qöl uçun bir uriş",
         "Uç uriş",
-        "Ikki uriş bilan yuz va ikki qölga kaftlargaça maş tortadi"
+        "Ikki uriş bilan yuz va ikki qölga kaftlargaça mash tortadi"
       ]
     },
     "passage": {
@@ -2710,7 +2710,7 @@
     "text": {
       "ar": "مَا شَرْطُ جَوَازِ الْمَسْحِ عَلَى الْخُفَّيْنِ؟",
       "tr": "Mestler üzerine meshin caiz olmasının şartı nedir?",
-      "uz": "Mahsilarga maş tortiş joiz bölişining şarti nima?"
+      "uz": "Mahsilarga mash tortiş joiz bölişining şarti nima?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -2764,7 +2764,7 @@
     "text": {
       "ar": "كَمْ مُدَّةُ الْمَسْحِ لِلْمُقِيمِ؟",
       "tr": "Mukim için mesh müddeti ne kadardır?",
-      "uz": "Muqim uçun maş muddati qança?"
+      "uz": "Muqim uçun mash muddati qança?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -2818,7 +2818,7 @@
     "text": {
       "ar": "كَمْ مُدَّةُ الْمَسْحِ لِلْمُسَافِرِ؟",
       "tr": "Yolcu için mesh müddeti ne kadardır?",
-      "uz": "Musofir uçun maş muddati qança?"
+      "uz": "Musofir uçun mash muddati qança?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -2872,7 +2872,7 @@
     "text": {
       "ar": "مِنْ أَيْنَ يَبْتَدِئُ احْتِسَابُ مُدَّةِ الْمَسْحِ؟",
       "tr": "Mesh müddetinin hesabı ne zamandan başlar?",
-      "uz": "Maş muddatini hisoblaş qaçondan boşlanadi?"
+      "uz": "Mash muddatini hisoblaş qaçondan boşlanadi?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -2919,7 +2919,7 @@
     "text": {
       "ar": "كَيْفَ يَكُونُ الْمَسْحُ عَلَى الْخُفَّيْنِ؟",
       "tr": "Mestler üzerine mesh nasıl yapılır?",
-      "uz": "Mahsilarga maş qanday tortiladi?"
+      "uz": "Mahsilarga mash qanday tortiladi?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -2971,7 +2971,7 @@
     "text": {
       "ar": "مَا مِقْدَارُ فَرْضِ الْمَسْحِ عَلَى الْخُفَّيْنِ؟",
       "tr": "Mestler üzerine meshin farz miktarı nedir?",
-      "uz": "Mahsilarga maş tortişning farz miqdori qança?"
+      "uz": "Mahsilarga mash tortişning farz miqdori qança?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3018,7 +3018,7 @@
     "text": {
       "ar": "مَتَى لَا يَجُوزُ الْمَسْحُ عَلَى خُفٍّ فِيهِ خَرْقٌ؟",
       "tr": "Yırtık bulunan mest üzerine mesh ne zaman caiz olmaz?",
-      "uz": "Yirtiği bor mahsiga qaçon maş tortiş joiz emas?"
+      "uz": "Yirtiği bor mahsiga qaçon mash tortiş joiz emas?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3070,7 +3070,7 @@
     "text": {
       "ar": "مَنْ لَا يَجُوزُ لَهُ الْمَسْحُ عَلَى الْخُفَّيْنِ هُوَ:",
       "tr": "Mestler üzerine meshetmesi caiz olmayan kişi kimdir?",
-      "uz": "Mahsilarga maş tortişi joiz bölmagan kişi:"
+      "uz": "Mahsilarga mash tortişi joiz bölmagan kişi:"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3106,7 +3106,7 @@
       "uz": [
         "Butun tahoratni yangidan oladi",
         "Mahsilarini yeçib, oyoqlarini yuvadi va namoz öqiydi, unga tahoratning qolgan qismini qayta oliş lozim emas",
-        "Yana bir kun maş tortadi",
+        "Yana bir kun mash tortadi",
         "Tayammum qiladi"
       ]
     },
@@ -3124,7 +3124,7 @@
     "text": {
       "ar": "مَاذَا يَفْعَلُ مَنْ مَضَتْ مُدَّةُ مَسْحِهِ؟",
       "tr": "Mesh müddeti dolan kişi ne yapar?",
-      "uz": "Maş muddati ötib ketgan kişi nima qiladi?"
+      "uz": "Mash muddati ötib ketgan kişi nima qiladi?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3160,7 +3160,7 @@
         "Uç keça-kunduz",
         "Faqat bir keça-kunduz",
         "Ikki kun",
-        "Safaridan keyin maş tortmaydi"
+        "Safaridan keyin mash tortmaydi"
       ]
     },
     "passage": {
@@ -3177,7 +3177,7 @@
     "text": {
       "ar": "مَنِ ابْتَدَأَ الْمَسْحَ وَهُوَ مُقِيمٌ فَسَافَرَ قَبْلَ تَمَامِ يَوْمٍ وَلَيْلَةٍ، فَكَمْ يَمْسَحُ؟",
       "tr": "Mukimken meshe başlayıp bir gün bir gece dolmadan yolculuğa çıkan kişi ne kadar mesheder?",
-      "uz": "Muqim holida maş tortişni boşlab, bir keça-kunduz tugaşidan oldin safarga çiqqan kişi qança maş tortadi?"
+      "uz": "Muqim holida mash tortişni boşlab, bir keça-kunduz tugaşidan oldin safarga çiqqan kişi qança mash tortadi?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3217,7 +3217,7 @@
         "Uç kunni tugatiş",
         "Ikki kunni tugatiş",
         "Mahsilarini yeçib, oyoqlarini yuviş",
-        "Maş tortişni davom ettiriş"
+        "Mash tortişni davom ettiriş"
       ]
     },
     "passage": {
@@ -3234,7 +3234,7 @@
     "text": {
       "ar": "مَنِ ابْتَدَأَ الْمَسْحَ وَهُوَ مُسَافِرٌ ثُمَّ أَقَامَ، وَقَدْ مَسَحَ يَوْمًا وَلَيْلَةً أَوْ أَكْثَرَ، فَمَاذَا يَلْزَمُهُ؟",
       "tr": "Yolcuyken meshe başlayan, sonra bir gün bir gece veya daha fazla meshetmiş olarak mukim olan kişiye ne gerekir?",
-      "uz": "Musofir holida maş tortişni boşlab, söngra muqim bölgan va bir keça-kunduz yoki undan köp maş tortgan kişiga nima lozim böladi?"
+      "uz": "Musofir holida mash tortişni boşlab, söngra muqim bölgan va bir keça-kunduz yoki undan köp mash tortgan kişiga nima lozim böladi?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3281,7 +3281,7 @@
     "text": {
       "ar": "مَا قَوْلُ أَبِي حَنِيفَةَ رَحِمَهُ اللهُ فِي الْمَسْحِ عَلَى الْجَوْرَبَيْنِ؟",
       "tr": "Ebû Hanîfe'nin (r.a.) çoraplar üzerine mesh hakkındaki görüşü nedir?",
-      "uz": "Jurablarga maş tortiş haqida Abu Hanifa rahimahullohning qavli qanday?"
+      "uz": "Jurablarga mash tortiş haqida Abu Hanifa rahimahullohning qavli qanday?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3344,7 +3344,7 @@
     "text": {
       "ar": "أَيٌّ مِمَّا يَأْتِي يَجُوزُ الْمَسْحُ عَلَيْهِ؟",
       "tr": "Aşağıdakilerden hangisi üzerine mesh caizdir?",
-      "uz": "Quyidagilardan qaysi biriga maş tortiş joiz?"
+      "uz": "Quyidagilardan qaysi biriga mash tortiş joiz?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -3380,8 +3380,8 @@
         "Teyemmüm eder"
       ],
       "uz": [
-        "Maş botil böladi",
-        "Maş botil bölmaydi",
+        "Mash botil böladi",
+        "Mash botil bölmaydi",
         "Tahoratni töliq qayta oladi",
         "Tayammum qiladi"
       ]
