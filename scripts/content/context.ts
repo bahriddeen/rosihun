@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { type IdsLock, IdsLockSchema } from '../../src/content/schema/idsLock';
 import { emptyLock, type IdReport } from './lib/ids';
-import { findUzbekDoubts, toNewUzbek } from './lib/uzbek';
+import { findUzbekDoubts, toNewUzbek } from '../../src/content/text/uzbek';
 import { type ContentWriter, createWriter } from './lib/writeOutput';
 
 /** What every build step gets: where to write, the ID lock, and where to record totals and reports. */

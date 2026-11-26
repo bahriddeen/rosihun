@@ -11,6 +11,7 @@ import { AccessSchema } from '../../src/content/schema/access';
 import { IdsLockSchema } from '../../src/content/schema/idsLock';
 import { buildBooks } from './books/buildBooks';
 import { type BuildContext, createContext, LOCK_FILE } from './context';
+import { buildEngines } from './fiqh/buildEngines';
 import { buildFiqhExcel } from './fiqh/buildFiqhExcel';
 import { buildFiqhHtml } from './fiqh/buildFiqhHtml';
 import { buildDb } from './db/buildDb';
@@ -39,6 +40,7 @@ const STEPS: BuildStep[] = [
   { name: 'tests', run: buildTests },
   { name: 'fiqh (spreadsheets)', run: buildFiqhExcel },
   { name: 'fiqh (quiz apps)', run: buildFiqhHtml },
+  { name: 'fiqh (question engines)', run: buildEngines },
 ];
 
 export async function build(contentDir: string = CONTENT_DIR): Promise<void> {

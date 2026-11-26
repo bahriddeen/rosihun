@@ -1,0 +1,93 @@
+import { LANGS } from '@/content/schema/common';
+
+import { generateQuestion, questionCategories } from '../questions';
+import { plainText } from '../richText';
+import { createRng } from '../rng';
+
+const CHAPTERS = ['zakat', 'najasat', 'fasting'] as const;
+
+describe('questionCategories', () => {
+  it("lists each chapter's question makers with their name and icon", () => {
+    expect(questionCategories('zakat', 'tr').map((c) => c.key)).toEqual([
+      'deve',
+      'inek',
+      'koyun',
+      'ekin',
+      'nakit',
+      'fitre',
+    ]);
+    expect(questionCategories('zakat', 'tr')[0]).toEqual({ key: 'deve', name: 'Deve', icon: '🐪' });
+    expect(questionCategories('najasat', 'tr')).toHaveLength(5);
+    expect(questionCategories('fasting', 'tr')).toHaveLength(6);
+  });
+
+  it('gives the Uzbek names in the new letters', () => {
+    const names = questionCategories('fasting', 'uz')
+      .map((c) => c.name)
+      .join(' ');
+    expect(names).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/i);
+  });
+});
+
+describe('generateQuestion', () => {
+  it('makes a camel zakat question with four options, the right one first, and an explanation', () => {
+    const q = generateQuestion('zakat', 'deve', 'tr', createRng(5));
+    expect(q.chapter).toBe('zakat');
+    expect(q.category).toBe('deve');
+    expect(q.icon).toBe('🐪');
+    expect(q.text.some((part) => part.bold === true && /\d/.test(part.text))).toBe(true);
+    expect(q.options).toHaveLength(4);
+    expect(plainText(q.explanation)).not.toBe('');
+  });
+
+  it('makes the same question for the same seed, and others for other seeds', () => {
+    const a = generateQuestion('najasat', 'miktar', 'ar', createRng(3));
+    const b = generateQuestion('najasat', 'miktar', 'ar', createRng(3));
+    expect(b).toEqual(a);
+    const others = [4, 5, 6, 7, 8].map((seed) =>
+      JSON.stringify(generateQuestion('najasat', 'miktar', 'ar', createRng(seed))),
+    );
+    expect(others.some((o) => o !== JSON.stringify(a))).toBe(true);
+  });
+
+  it('never uses unseeded randomness', () => {
+    const spy = jest.spyOn(Math, 'random');
+    for (const chapter of CHAPTERS) {
+      for (const { key } of questionCategories(chapter, 'tr'))
+        generateQuestion(chapter, key, 'tr', createRng(1));
+    }
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
+  });
+
+  it('passes no HTML and no old Uzbek letters to our screens, for every category, language and many seeds', () => {
+    for (const chapter of CHAPTERS) {
+      for (const { key } of questionCategories(chapter, 'tr')) {
+        for (const lang of LANGS) {
+          for (let seed = 1; seed <= 25; seed++) {
+            const q = generateQuestion(chapter, key, lang, createRng(seed));
+            const fields = [q.text, ...q.options, q.explanation];
+            const all = fields.map((f) => f.map((p) => p.text).join('')).join('\n');
+            expect(all).not.toMatch(/<\/?[a-z][^>]*>|&[a-z]+;/i);
+            if (lang === 'uz') {
+              // Joined per field, so old spelling split across two parts would still show.
+              const uzbek = fields
+                .map((f) =>
+                  f
+                    .filter((p) => p.arabic !== true)
+                    .map((p) => p.text)
+                    .join(''),
+                )
+                .join('\n');
+              expect(uzbek).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/i);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('refuses a category the chapter does not have', () => {
+    expect(() => generateQuestion('zakat', 'tur', 'tr', createRng(1))).toThrow(/zakat.*tur/);
+  });
+});

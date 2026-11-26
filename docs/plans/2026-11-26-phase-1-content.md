@@ -236,20 +236,28 @@ Matching, in this order:
 - [ ] **Step 2–4:** run → FAIL; implement; run → PASS. Run `npm run content:build` on the real content; note the `content.db` size in the ledger.
 - [ ] **Step 5: Commit** `feat(content): content.db with search index`.
 
-### Tasks 11–13: Port the fiqh generators (one task per chapter)
+### Tasks 11–13: The fiqh question makers — reuse the client's code (owner's decision, 26 Nov 2026)
 
-One task each: **11 Zakat** (`genCamel, genCow, genSheep, genCrop, genCash, genFitre` and the calculation-workshop problem generator behind `calcNew`), **12 Najasat** (`genHukm, genWho, genReason, genType, genAmount, genMix`), **13 Fasting** (`genBozan, genNiyet, genHilal, genFidye, genSick, genMesail, genItikaf` and its `calcNew`).
+The owner chose to reuse the quiz apps' own question makers instead of rewriting them by hand (about 1,060 dense lines of fiqh rules and data), shown in the app's own design. Done as one task.
 
-**Files (per chapter `<c>`):** Create `src/features/fiqh/generators/<c>.ts` (and `<c>Data.ts` for the generator-only constants from the inventory). Shared: `src/features/fiqh/generators/rng.ts`, `src/features/fiqh/generators/types.ts` (created in Task 11). Test `src/features/fiqh/generators/__tests__/<c>.parity.test.ts`.
+**Files:**
+- Create: `scripts/content/fiqh/buildEngines.ts` (build step "fiqh (question engines)"), `src/features/fiqh/engineTypes.ts`, `src/features/fiqh/rng.ts`, `src/features/fiqh/richText.ts`, `src/features/fiqh/questions.ts`
+- Output (generated, committed): `content/fiqh/{zakat,najasat,fasting}/engine.js` (each app's first `<script>`, byte for byte, plus a header and `module.exports = ZK;`) and `engine.d.ts` (its type)
+- Move: `scripts/content/lib/uzbek.ts` → `src/content/text/uzbek.ts` (the app now converts the engines' Uzbek at runtime)
+- Modify: `scripts/content/fiqh/loadQuizApp.ts` (exports `readQuizAppScripts`), `eslint.config.js` and `.prettierignore` (ignore `content/`)
+- Test: `src/features/fiqh/__tests__/{rng,richText,questions}.test.ts`, `scripts/content/fiqh/__tests__/engineParity.integration.test.ts`
 
 **Interfaces:**
-- `createRng(seed: number): () => number` (mulberry32) in `rng.ts`.
-- `GENERATORS_<C>: Record<string, (rng: () => number, lang: Lang) => GeneratedItem>`, keys = the original function names. `GeneratedItem` in `types.ts` is the original apps' question shape (read from `makeQ`/`buildQs` in Task 11; Tasks 12–13 reuse it and extend it only if an app's shape differs).
-- No DOM, no `Math.random` (only the passed `rng`), pure functions.
+- `createRng(seed): () => number` (mulberry32).
+- `toRichText(html, lang): RichText`, `RichText = { text; bold?; arabic?; figure? }[]` — `<b>` → bold, `<span class="ar">` → arabic, `<div class="fam">` → figure, `<br>` → line break, other tags dropped (text kept), entities decoded; Uzbek parts converted to the new letters. `plainText(parts)`.
+- `questionCategories(chapter, lang): { key, name, icon }[]` (Zakat: deve, inek, koyun, ekin, nakit, fitre; Najasat: tur, kan, hayvan, diger, miktar; Fasting: niyet, hilal, bozan, ozur, mesail, itikaf).
+- `generateQuestion(chapter, category, lang, rng): { chapter, category, icon, text, options: [4 × RichText] (right one first), explanation, workshop }` — the engine output is checked with Zod; `workshop` is the calculation-workshop data (Phase 4).
+- `runEngine(chapter, lang, rng, task)` — sets the engine's language and random function before every use (the engines keep both as module state); Phase 4 builds the random matching/matrix exercises through it.
 
-- [ ] **Step 1: Failing parity test:** for each generator, for seeds 1…200 and each language: `port(createRng(s), lang)` deep-equals the original via `loadQuizApp` (Task 8) with `setRng(createRng(s))`, `setLang(lang)`; for `uz`, the original's strings go through `toNewUzbek` first. A test that `Math.random` is never called (spy).
-- [ ] **Step 2–4:** run → FAIL; port; run → PASS.
-- [ ] **Step 5: Commit** `feat(fiqh): port the <chapter> generators (parity with the original app)`.
+- [x] Engines copied byte for byte (checked); `content:check` passes with them; the build stays byte-identical.
+- [x] Tests: same seed → same question; never `Math.random`; no HTML and no old Uzbek letters reach the screens (all categories × 3 languages × 25 seeds); unknown category throws.
+- [x] Parity: copies vs the original HTML apps (in `node:vm`) with the same seeds — all 17 categories × 3 languages × 100 seeds, plus `concepts`, `matchSets`, `sortSets`, `matrixSets` × 20 seeds: identical.
+- [ ] On the Android emulator (Task 15/17 device check): a generated question's numbers format the Turkish way (`toLocaleString('tr-TR')` under Hermes), e.g. 2.400.000 / 2 400 000 / ٢٬٤٠٠٬٠٠٠.
 
 ### Task 14: `content:check`
 

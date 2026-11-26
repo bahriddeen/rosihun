@@ -19,7 +19,7 @@ import { ManifestSchema } from '../../../src/content/schema/manifest';
 import { QuestionSchema, TopicSchema } from '../../../src/content/schema/tests';
 import { renderChapter } from '../db/renderMarkdown';
 import { computeContentVersion, listContentFiles, sha256File } from '../lib/manifest';
-import { toNewUzbek } from '../lib/uzbek';
+import { toNewUzbek } from '../../../src/content/text/uzbek';
 import { ROOT } from '../paths';
 import { CONTENT_FONTS, uncoveredCharacters } from './fontCoverage';
 

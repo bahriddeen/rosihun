@@ -5,6 +5,7 @@ _unused/
 # Docs keep their hand-written layout
 **/*.md
 # Generated or vendored
+content/
 package-lock.json
 coverage/
 .expo/

@@ -309,8 +309,8 @@ It's one command, safe to re-run: **`npm run content:build`** (TypeScript, run w
 3. **Excel → JSON** (library: exceljs). The Zakat and Najasat banks in all 3 languages: questions, problems, matching, sorting, true / false, flashcards and the rulings table.
 4. **HTML quiz apps:**
    - The static data (tables, terms and all the Fasting items) is extracted to JSON.
-   - The **random generators are code, not content.** I port them by hand to TypeScript.
-   - I test them against the original scripts using the same random seed, so the results match exactly. The apps already have a hook for a custom random function.
+   - The **random question makers** (e.g. "a man has 37 camels…", a new number each time): **you decided on 26 Nov 2026 to reuse the client's own code instead of rewriting it.** The build copies each app's question engine unchanged into `content/fiqh/<chapter>/engine.js`; a small layer (`src/features/fiqh/questions.ts`) picks the language and a repeatable random seed, turns their formatting into marked text, and converts Uzbek to the new letters, so the questions show in **our app's own design**, not the quiz pages' look.
+   - Tests run the copies and the original HTML pages side by side with the same seeds: 17 kinds of questions × 3 languages × 100 seeds, all identical.
 5. **Uzbek letters** (Q5):
    - Convert oʻ / o‘ / o' → ö, gʻ → ğ, sh → ş, ch → ç.
    - Keep the ʼ (tutuq belgisi) as it is.
@@ -593,7 +593,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - `scripts/content/`: Word → Markdown for the 3 books (heading fixes, al-Jawhara chapter detection, paragraph IDs, footnotes, Quran brackets).
 - Question books → `questions.json` (3 languages merged, answers, topics, links to book passages).
 - Excel → fiqh JSON (Zakat, Najasat); extract the Fasting data and the tables from the HTML apps.
-- Port the fiqh generators to TypeScript, with tests that match the original HTML scripts output-for-output.
+- Bring in the fiqh question makers: the client's own code, copied unchanged by the build (your decision, 26 Nov 2026), shown in our design; tests prove they match the original HTML apps output for output.
 - Uzbek letter conversion (ö ğ ş ç) and its change report for the client.
 - `ids.lock.json` (permanent IDs).
 - Zod schemas shared by the build, the check and the app; `npm run content:check`.

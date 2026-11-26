@@ -50,17 +50,23 @@ function toPlain(value: unknown): unknown {
 
 const UI_START_CALL = /setLang\(LANG\);\s*$/;
 
-export function loadQuizApp(path: string, uiNames: readonly string[] = []): QuizApp {
+/** The two inline scripts of a quiz app: the engine (`var ZK = (function(){ … })()`) and the UI script. */
+export function readQuizAppScripts(path: string): { engine: string; ui: string } {
   const html = readFileSync(path, 'utf8');
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
-  const [engineSource, uiSource] = scripts;
-  if (scripts.length !== 2 || engineSource === undefined || uiSource === undefined) {
+  const [engine, ui] = scripts;
+  if (scripts.length !== 2 || engine === undefined || ui === undefined) {
     throw new Error(`${path}: expected 2 inline scripts (engine + UI), found ${scripts.length}`);
   }
-  if (!/var ZK\s*=\s*\(function\s*\(\)/.test(engineSource))
+  if (!/var ZK\s*=\s*\(function\s*\(\)/.test(engine)) {
     throw new Error(`${path}: the engine (var ZK) was not found`);
-  if (!UI_START_CALL.test(uiSource))
-    throw new Error(`${path}: the UI script no longer ends with setLang(LANG);`);
+  }
+  if (!UI_START_CALL.test(ui)) throw new Error(`${path}: the UI script no longer ends with setLang(LANG);`);
+  return { engine, ui };
+}
+
+export function loadQuizApp(path: string, uiNames: readonly string[] = []): QuizApp {
+  const { engine: engineSource, ui: uiSource } = readQuizAppScripts(path);
 
   const inert = makeInert();
   const context = vm.createContext({
