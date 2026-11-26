@@ -1,0 +1,562 @@
+{
+  "chapter": "zakat",
+  "intro": [
+    {
+      "ar": "شرط زكاة المواشي: السائمة وحولان الحول.",
+      "tr": "Hayvan zekâtında şart: sâime (yılın çoğunda merada otlayan) olması ve üzerinden bir yıl geçmesi (السائمة + حولان الحول).",
+      "uz": "Hayvon zakotining şarti: soima (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi (السائمة + حولان الحول)."
+    }
+  ],
+  "tables": [
+    {
+      "header": [
+        {
+          "ar": "العدد",
+          "tr": "Adet",
+          "uz": "Soni"
+        },
+        {
+          "ar": "الواجب",
+          "tr": "Verilecek",
+          "uz": "Beriladi"
+        },
+        {
+          "ar": "العدد",
+          "tr": "Adet",
+          "uz": "Soni"
+        },
+        {
+          "ar": "الواجب",
+          "tr": "Verilecek",
+          "uz": "Beriladi"
+        }
+      ],
+      "id": "zakat-table-01",
+      "notes": [
+        {
+          "ar": "ثم تُستأنف الفريضة أبدًا كما استؤنفت بعد المائة والخمسين: في كل خمسين حقة، وللباقي في كل خمس شاة، وفي خمس وعشرين بنت مخاض، وفي ست وثلاثين بنت لبون، وفي ست وأربعين حقة أخرى. البخت والعراب سواء.",
+          "tr": "200'den sonra farz, 150'den sonra olduğu gibi yeniden başlar: her 50 için 1 Hıkka; kalan için 5'te 1 koyun, 25'te Bint-i Mahâd, 36'da Bint-i Lebûn, 46'da bir Hıkka daha. Örn. 271 = 5 Hıkka + 4 koyun; 391 = 7 Hıkka + Bint-i Lebûn.",
+          "uz": "200 dan keyin farz 150 dan keyingidek qaytadan boşlanadi: har 50 taga 1 Hiqqa; qoldiq uçun har 5 taga 1 qöy, 25 da Bint maxoz, 36 da Bint labun, 46 da yana bitta Hiqqa. Masalan, 271 = 5 Hiqqa + 4 qöy; 391 = 7 Hiqqa + Bint labun."
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "٥–٩",
+            "tr": "5–9",
+            "uz": "5–9"
+          },
+          {
+            "ar": "شاة",
+            "tr": "1 koyun",
+            "uz": "1 ta qöy"
+          },
+          {
+            "ar": "١٢٥",
+            "tr": "125",
+            "uz": "125"
+          },
+          {
+            "ar": "حقتان + شاة",
+            "tr": "2 Hıkka + 1 koyun",
+            "uz": "2 Hiqqa + 1 qöy"
+          }
+        ],
+        [
+          {
+            "ar": "١٠–١٤",
+            "tr": "10–14",
+            "uz": "10–14"
+          },
+          {
+            "ar": "شاتان",
+            "tr": "2 koyun",
+            "uz": "2 ta qöy"
+          },
+          {
+            "ar": "١٣٠",
+            "tr": "130",
+            "uz": "130"
+          },
+          {
+            "ar": "حقتان + شاتان",
+            "tr": "2 Hıkka + 2 koyun",
+            "uz": "2 Hiqqa + 2 qöy"
+          }
+        ],
+        [
+          {
+            "ar": "١٥–١٩",
+            "tr": "15–19",
+            "uz": "15–19"
+          },
+          {
+            "ar": "ثلاث شياه",
+            "tr": "3 koyun",
+            "uz": "3 ta qöy"
+          },
+          {
+            "ar": "١٣٥",
+            "tr": "135",
+            "uz": "135"
+          },
+          {
+            "ar": "حقتان + ثلاث شياه",
+            "tr": "2 Hıkka + 3 koyun",
+            "uz": "2 Hiqqa + 3 qöy"
+          }
+        ],
+        [
+          {
+            "ar": "٢٠–٢٤",
+            "tr": "20–24",
+            "uz": "20–24"
+          },
+          {
+            "ar": "أربع شياه",
+            "tr": "4 koyun",
+            "uz": "4 ta qöy"
+          },
+          {
+            "ar": "١٤٠",
+            "tr": "140",
+            "uz": "140"
+          },
+          {
+            "ar": "حقتان + أربع شياه",
+            "tr": "2 Hıkka + 4 koyun",
+            "uz": "2 Hiqqa + 4 qöy"
+          }
+        ],
+        [
+          {
+            "ar": "٢٥–٣٥",
+            "tr": "25–35",
+            "uz": "25–35"
+          },
+          {
+            "ar": "بنت مخاض",
+            "tr": "Bint-i Mahâd (1 yaşlı)",
+            "uz": "Bint maxoz (1 yoşli)"
+          },
+          {
+            "ar": "١٤٥",
+            "tr": "145",
+            "uz": "145"
+          },
+          {
+            "ar": "حقتان + بنت مخاض",
+            "tr": "2 Hıkka + Bint-i Mahâd",
+            "uz": "2 Hiqqa + Bint maxoz"
+          }
+        ],
+        [
+          {
+            "ar": "٣٦–٤٥",
+            "tr": "36–45",
+            "uz": "36–45"
+          },
+          {
+            "ar": "بنت لبون",
+            "tr": "Bint-i Lebûn (2 yaşlı)",
+            "uz": "Bint labun (2 yoşli)"
+          },
+          {
+            "ar": "١٥٠",
+            "tr": "150",
+            "uz": "150"
+          },
+          {
+            "ar": "ثلاث حقاق",
+            "tr": "3 Hıkka",
+            "uz": "3 Hiqqa"
+          }
+        ],
+        [
+          {
+            "ar": "٤٦–٦٠",
+            "tr": "46–60",
+            "uz": "46–60"
+          },
+          {
+            "ar": "حقة",
+            "tr": "Hıkka (3 yaşlı)",
+            "uz": "Hiqqa (3 yoşli)"
+          },
+          {
+            "ar": "١٥٥ / ١٦٠ / ١٦٥ / ١٧٠",
+            "tr": "155 / 160 / 165 / 170",
+            "uz": "155 / 160 / 165 / 170"
+          },
+          {
+            "ar": "ثلاث حقاق + ١ / ٢ / ٣ / ٤ شياه",
+            "tr": "3 Hıkka + 1 / 2 / 3 / 4 koyun",
+            "uz": "3 Hiqqa + 1 / 2 / 3 / 4 qöy"
+          }
+        ],
+        [
+          {
+            "ar": "٦١–٧٥",
+            "tr": "61–75",
+            "uz": "61–75"
+          },
+          {
+            "ar": "جذعة",
+            "tr": "Ceza‘a (4 yaşlı)",
+            "uz": "Jaza’a (4 yoşli)"
+          },
+          {
+            "ar": "١٧٥–١٨٥",
+            "tr": "175–185",
+            "uz": "175–185"
+          },
+          {
+            "ar": "ثلاث حقاق + بنت مخاض",
+            "tr": "3 Hıkka + Bint-i Mahâd",
+            "uz": "3 Hiqqa + Bint maxoz"
+          }
+        ],
+        [
+          {
+            "ar": "٧٦–٩٠",
+            "tr": "76–90",
+            "uz": "76–90"
+          },
+          {
+            "ar": "بنتا لبون",
+            "tr": "2 Bint-i Lebûn",
+            "uz": "2 Bint labun"
+          },
+          {
+            "ar": "١٨٦–١٩٥",
+            "tr": "186–195",
+            "uz": "186–195"
+          },
+          {
+            "ar": "ثلاث حقاق + بنت لبون",
+            "tr": "3 Hıkka + Bint-i Lebûn",
+            "uz": "3 Hiqqa + Bint labun"
+          }
+        ],
+        [
+          {
+            "ar": "٩١–١٢٠",
+            "tr": "91–120",
+            "uz": "91–120"
+          },
+          {
+            "ar": "حقتان",
+            "tr": "2 Hıkka",
+            "uz": "2 Hiqqa"
+          },
+          {
+            "ar": "١٩٦–٢٠٠",
+            "tr": "196–200",
+            "uz": "196–200"
+          },
+          {
+            "ar": "أربع حقاق",
+            "tr": "4 Hıkka",
+            "uz": "4 Hiqqa"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "الإبل",
+        "tr": "Deve الإبل",
+        "uz": "Tuya الإبل"
+      }
+    },
+    {
+      "header": [
+        {
+          "ar": "العدد",
+          "tr": "Adet",
+          "uz": "Soni"
+        },
+        {
+          "ar": "عند الصاحبين",
+          "tr": "İmameyn'e göre",
+          "uz": "Imomaynga köra"
+        }
+      ],
+      "id": "zakat-table-02",
+      "notes": [
+        {
+          "ar": "ثم في كل ثلاثين تبيع وفي كل أربعين مسنة. وعند أبي حنيفة في الزائد على الأربعين بحسابه (يُذكر للاطلاع). الجواميس والبقر سواء.",
+          "tr": "Sonra her 30'da 1 Tebî‘, her 40'ta 1 Müsinne. Ebû Hanîfe'ye göre 40'ı aşan her inek için Müsinne değerinin 1/40'ı (bilgi için). Manda ile inek aynıdır.",
+          "uz": "Keyin har 30 taga 1 Tabi’, har 40 taga 1 Musinna. Abu Hanifaga köra 40 dan oşgan har bir sigir uçun Musinna qiymatining 1/40 qismi (ma’lumot uçun). Qötos va sigir bir xil."
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "٣٠–٣٩",
+            "tr": "30–39",
+            "uz": "30–39"
+          },
+          {
+            "ar": "تبيع أو تبيعة",
+            "tr": "Tebî‘ (1 yaşlı)",
+            "uz": "Tabi’ (1 yoşli)"
+          }
+        ],
+        [
+          {
+            "ar": "٤٠–٥٩",
+            "tr": "40–59",
+            "uz": "40–59"
+          },
+          {
+            "ar": "مسنة أو مسن (وما بين ٤١ و٥٩ عفو)",
+            "tr": "Müsinne (2 yaşlı) — 41–59 afv",
+            "uz": "Musinna (2 yoşli) — 41–59 afv"
+          }
+        ],
+        [
+          {
+            "ar": "٦٠ / ٧٠ / ٨٠ / ٩٠ / ١٠٠",
+            "tr": "60 / 70 / 80 / 90 / 100",
+            "uz": "60 / 70 / 80 / 90 / 100"
+          },
+          {
+            "ar": "تبيعان / تبيع ومسنة / مسنتان / ثلاثة أتبعة / تبيعان ومسنة",
+            "tr": "2 Tebî‘ / Tebî‘+Müsinne / 2 Müsinne / 3 Tebî‘ / 2 Tebî‘+Müsinne",
+            "uz": "2 Tabi’ / Tabi’+Musinna / 2 Musinna / 3 Tabi’ / 2 Tabi’+Musinna"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "البقر (عند الصاحبين)",
+        "tr": "İnek البقر",
+        "uz": "Sigir البقر"
+      }
+    },
+    {
+      "header": [
+        {
+          "ar": "العدد",
+          "tr": "Adet",
+          "uz": "Soni"
+        },
+        {
+          "ar": "الواجب",
+          "tr": "Verilecek",
+          "uz": "Beriladi"
+        }
+      ],
+      "id": "zakat-table-03",
+      "notes": [],
+      "rows": [
+        [
+          {
+            "ar": "٤٠–١٢٠",
+            "tr": "40–120",
+            "uz": "40–120"
+          },
+          {
+            "ar": "شاة",
+            "tr": "1",
+            "uz": "1"
+          }
+        ],
+        [
+          {
+            "ar": "١٢١–٢٠٠",
+            "tr": "121–200",
+            "uz": "121–200"
+          },
+          {
+            "ar": "شاتان",
+            "tr": "2",
+            "uz": "2"
+          }
+        ],
+        [
+          {
+            "ar": "٢٠١–٣٩٩",
+            "tr": "201–399",
+            "uz": "201–399"
+          },
+          {
+            "ar": "ثلاث شياه",
+            "tr": "3",
+            "uz": "3"
+          }
+        ],
+        [
+          {
+            "ar": "٤٠٠",
+            "tr": "400+",
+            "uz": "400+"
+          },
+          {
+            "ar": "أربع شياه، ثم في كل مائة شاة",
+            "tr": "4; sonra her 100'de 1",
+            "uz": "4; keyin har 100 taga 1"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "الغنم",
+        "tr": "Koyun الغنم",
+        "uz": "Qöy الغنم"
+      }
+    },
+    {
+      "header": null,
+      "id": "zakat-table-04",
+      "notes": [],
+      "rows": [
+        [
+          {
+            "ar": "ما سُقي بالمطر أو سيحًا",
+            "tr": "Yağmur / doğal akış",
+            "uz": "Yomğir / tabiiy oqim"
+          },
+          {
+            "ar": "العشر",
+            "tr": "1/10",
+            "uz": "1/10"
+          }
+        ],
+        [
+          {
+            "ar": "ما سُقي بالدلو أو الدولاب أو السانية",
+            "tr": "Kova, dolap, hayvan gücü, düzenek",
+            "uz": "Çelak, çarxpalak, hayvon kuçi, qurilma"
+          },
+          {
+            "ar": "نصف العشر",
+            "tr": "1/20",
+            "uz": "1/20"
+          }
+        ],
+        [
+          {
+            "ar": "النصاب عند الصاحبين",
+            "tr": "Nisap (İmameyn)",
+            "uz": "Nisob (Imomayn)"
+          },
+          {
+            "ar": "خمسة أوسق (الوسق ٦٠ صاعًا ≈ ١٩٩٫٧ كغ ← ≈ طن). عند الحجازيين ٦٥٠ كغ",
+            "tr": "5 vesk; 1 vesk = 60 sa' ≈ 199,7 kg → ≈ 1 ton. Hicazlılar: 5 vesk = 650 kg",
+            "uz": "5 vasq; 1 vasq = 60 sö ≈ 199,7 kg → ≈ 1 tonna. Hijozliklar: 650 kg"
+          }
+        ],
+        [
+          {
+            "ar": "عند أبي حنيفة",
+            "tr": "Ebû Hanîfe",
+            "uz": "Abu Hanifa"
+          },
+          {
+            "ar": "في قليله وكثيره إلا الحطب والقصب والحشيش",
+            "tr": "Az-çok öşür var; odun, kamış, ot hariç",
+            "uz": "Ozmi-köpmi uşr bor; ötin, qamiş, öt mustasno"
+          }
+        ],
+        [
+          {
+            "ar": "الخضروات",
+            "tr": "Sebze",
+            "uz": "Sabzavot"
+          },
+          {
+            "ar": "لا زكاة فيها عند الصاحبين",
+            "tr": "İmameyn'e göre zekât yok",
+            "uz": "Imomaynga köra zakot yöq"
+          }
+        ],
+        [
+          {
+            "ar": "القطن / الزعفران (عند محمد)",
+            "tr": "Pamuk / safran (Muhammed)",
+            "uz": "Paxta / za’faron (Muhammad)"
+          },
+          {
+            "ar": "خمسة أحمال / خمسة أمناء ≈ ٤٫٠٨ كغ",
+            "tr": "5 yük / 5 menn ≈ 4,08 kg",
+            "uz": "5 yuk / 5 mann ≈ 4,08 kg"
+          }
+        ],
+        [
+          {
+            "ar": "العسل من أرض العشر",
+            "tr": "Bal (öşür arazisi)",
+            "uz": "Asal (uşr yeri)"
+          },
+          {
+            "ar": "أبو حنيفة: قلّ أو كثر · أبو يوسف: عشرة أزقاق · محمد: خمسة أفراق ≈ ٧٣٫٤٤ كغ",
+            "tr": "Ebû Hanîfe: az-çok 1/10 · Ebû Yûsuf: 10 tulum · Muhammed: 5 fark ≈ 73,44 kg",
+            "uz": "Abu Hanifa: ozmi-köpmi 1/10 · Abu Yusuf: 10 meşkob · Muhammad: 5 farq ≈ 73,44 kg"
+          }
+        ],
+        [
+          {
+            "ar": "أرض الخراج",
+            "tr": "Haraç arazisi",
+            "uz": "Xiroj yeri"
+          },
+          {
+            "ar": "لا عشر فيها",
+            "tr": "Öşür yok",
+            "uz": "Uşr yöq"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "الزروع والثمار",
+        "tr": "Ziraî mahsuller (öşür)",
+        "uz": "Ekinlar (uşr)"
+      }
+    },
+    {
+      "header": null,
+      "id": "zakat-table-05",
+      "notes": [
+        {
+          "ar": "يُخرجها عن نفسه وولده الصغير وعبده للخدمة، ولا يجب عن زوجته وولده الكبير. تجب بطلوع الفجر يوم الفطر. ولمعرفة مقدار صدقة الفطر كل سنة، يمكن لكلّ أحد أن يراعي ما تعلنه دُور الإفتاء والقضاء المسؤولة عن إدارة شؤون المسلمين في بلده.",
+          "tr": "Kendisi, küçük çocukları ve hizmetçi kölesi için verir; hanımı ve büyük çocuğu için gerekmez. Fıtır günü fecr-i sâdık ile vâcip olur. Fitre miktarı için herkes, her sene bulunduğu memleketin Müslümanlar idaresinden sorumlu müftülük ve kadılıkların ilanına riayet edebilir.",
+          "uz": "Özi, kiçik farzandlari va xizmatkor quli uçun beradi; xotini va katta farzandi uçun lozim emas. Hayit kuni subhi sodiq bilan vojib böladi. Fitr sadaqasi miqdori uçun har kim har yili öz yurtidagi musulmonlar idorasiga mas’ul muftiylik va qoziliklar e’loniga rioya qilişi mumkin."
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "الحنطة",
+            "tr": "Buğday",
+            "uz": "Buğdoy"
+          },
+          {
+            "ar": "نصف صاع = ١٦٦٤ غ",
+            "tr": "Yarım sa' = 1.664 g",
+            "uz": "Yarim sö = 1 664 g"
+          }
+        ],
+        [
+          {
+            "ar": "التمر / الزبيب / الشعير",
+            "tr": "Hurma / kuru üzüm / arpa",
+            "uz": "Xurmo / mayiz / arpa"
+          },
+          {
+            "ar": "صاع = ٣٣٢٨ غ",
+            "tr": "1 sa' = 3.328 g",
+            "uz": "1 sö = 3 328 g"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "صدقة الفطر",
+        "tr": "Fitre",
+        "uz": "Fitr sadaqasi"
+      }
+    }
+  ],
+  "title": {
+    "ar": "جداول مختصرة",
+    "tr": "Özet tablolar",
+    "uz": "Qisqa jadvallar"
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "chapter": "fasting",
+  "intro": [
+    {
+      "ar": "الصوم: الإمساك عن الأكل والشرب والجماع نهارًا مع النية، من طلوع الفجر الثاني إلى غروب الشمس.",
+      "tr": "Oruç: ikinci fecirden (fecr-i sâdık) güneşin batışına kadar, niyetle birlikte yemek, içmek ve cimadan uzak durmaktır (الإمساك عن الأكل والشرب والجماع نهارًا مع النية).",
+      "uz": "Röza – ikkinçi tongdan (subhi sodiq) quyoş botgunça niyat bilan yeyiş, içiş va jimo’dan tiyiliş (الإمساك عن الأكل والشرب والجماع نهارًا مع النية)."
+    }
+  ],
+  "tables": [
+    {
+      "header": [
+        {
+          "ar": "الصوم",
+          "tr": "Oruç",
+          "uz": "Röza"
+        },
+        {
+          "ar": "وقت النية",
+          "tr": "Niyet vakti",
+          "uz": "Niyat vaqti"
+        }
+      ],
+      "id": "fasting-table-01",
+      "notes": [],
+      "rows": [
+        [
+          {
+            "ar": "🌙 رمضان · 📆 النذر المعيّن · 🌟 النفل",
+            "tr": "🌙 Ramazan · 📆 muayyen nezir · 🌟 nafile",
+            "uz": "🌙 Ramazon · 📆 muayyan nazr · 🌟 nafl"
+          },
+          {
+            "ar": "من الليل، فإن لم ينوِ أجزأته قبل الزوال",
+            "tr": "Geceden; yapılmadıysa zevalden önce de olur",
+            "uz": "Keçadan; qilinmagan bölsa zavoldan oldin ham böladi"
+          }
+        ],
+        [
+          {
+            "ar": "📅 قضاء رمضان · 🤲 النذر المطلق · ⚖️ الكفارات",
+            "tr": "📅 Ramazan kazası · 🤲 mutlak nezir · ⚖️ kefaretler",
+            "uz": "📅 Ramazon qazosi · 🤲 mutlaq nazr · ⚖️ kafforatlar"
+          },
+          {
+            "ar": "لا يجوز إلا بنية من الليل",
+            "tr": "Yalnız geceden",
+            "uz": "Faqat keçadan"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "🕛 النية",
+        "tr": "🕛 Niyet النية",
+        "uz": "🕛 Niyat النية"
+      }
+    },
+    {
+      "header": [
+        {
+          "ar": "",
+          "tr": "",
+          "uz": ""
+        },
+        {
+          "ar": "بالسماء علّة",
+          "tr": "Hava kapalı (illet var)",
+          "uz": "Havo yopiq (illat bor)"
+        },
+        {
+          "ar": "ليس بالسماء علّة",
+          "tr": "Hava açık",
+          "uz": "Havo oçiq"
+        }
+      ],
+      "id": "fasting-table-02",
+      "notes": [
+        {
+          "ar": "يُلتمس الهلال في التاسع والعشرين من شعبان، فإن غُمّ أكملوا عدة شعبان ثلاثين. من رأى هلال رمضان وحده صام، ومن رأى هلال الفطر وحده لم يُفطر.",
+          "tr": "Şaban'ın 29'unda hilal aranır; görülemezse Şaban 30'a tamamlanır. Ramazan hilalini yalnız gören oruç tutar; fıtır hilalini yalnız gören orucunu bozmaz.",
+          "uz": "Şaʼbonning 29-kuni hilol izlanadi; körinmasa Şaʼbon 30 ga töldiriladi. Ramazon hilolini yolğiz körgan röza tutadi; fitr hilolini yolğiz körgan rözasini oçmaydi."
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "هلال رمضان",
+            "tr": "Ramazan hilali",
+            "uz": "Ramazon hiloli"
+          },
+          {
+            "ar": "الواحد العدل رجلًا أو امرأة، حرًّا أو عبدًا",
+            "tr": "Tek âdil kişi (erkek/kadın, hür/köle)",
+            "uz": "Bitta odil kişi (erkak/ayol, hur/qul)"
+          },
+          {
+            "ar": "جمع كثير يقع العلم بخبرهم",
+            "tr": "Büyük bir topluluk",
+            "uz": "Katta jamoa"
+          }
+        ],
+        [
+          {
+            "ar": "هلال الفطر",
+            "tr": "Fıtır hilali",
+            "uz": "Fitr hiloli"
+          },
+          {
+            "ar": "رجلان أو رجل وامرأتان",
+            "tr": "İki erkek veya bir erkek ile iki kadın",
+            "uz": "Ikki erkak yoki bitta erkak va ikki ayol"
+          },
+          {
+            "ar": "جمع كثير",
+            "tr": "Büyük bir topluluk",
+            "uz": "Katta jamoa"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "🌙 الهلال والشهادة",
+        "tr": "🌙 Hilal ve şahitlik الهلال",
+        "uz": "🌙 Hilol va guvohlik الهلال"
+      }
+    },
+    {
+      "header": [
+        {
+          "ar": "الحكم",
+          "tr": "Hüküm",
+          "uz": "Hukm"
+        },
+        {
+          "ar": "الأمثلة",
+          "tr": "Örnekler",
+          "uz": "Misollar"
+        }
+      ],
+      "id": "fasting-table-03",
+      "notes": [
+        {
+          "ar": "الكفارة مثل كفارة الظهار. وليس في إفساد الصوم في غير رمضان كفارة.",
+          "tr": "Kefaret, zıhâr kefareti gibidir: köle azadı; bulamazsa iki ay peş peşe oruç; gücü yetmezse 60 fakiri doyurmak. Ramazan dışındaki orucu bozmanın kefareti yoktur.",
+          "uz": "Kafforat zihor kafforati kabi: qul ozod qiliş; topmasa ikki oy ketma-ket röza; qodir bölmasa 60 miskinni töydiriş. Ramazondan boşqa rözani buzişda kafforat yöq."
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "✅ لا يُفطر",
+            "tr": "✅ Bozmaz",
+            "uz": "✅ Buzmaydi"
+          },
+          {
+            "ar": "الأكل والشرب والجماع ناسيًا · الاحتلام · النظر مع الإنزال · الادّهان · الاحتجام · الاكتحال · القبلة بلا إنزال · ذرع القيء · الإقطار في الإحليل (عند أبي حنيفة)",
+            "tr": "Unutarak yemek, içmek, cima · ihtilam · bakmakla inzal · yağ sürünmek · hacamat · sürme · öpmek (inzalsız) · elde olmadan kusmak · (Ebû Hanîfe) idrar yoluna damla",
+            "uz": "Unutib yeyiş, içiş, jimo’ · ihtilom · qaraş bilan inzol · yoğ surtiş · hijoma · surma · öpiş (inzolsiz) · ixtiyorsiz qusiş · (Abu Hanifa) siydik yöliga tomçi"
+          }
+        ],
+        [
+          {
+            "ar": "⚠️ لا يُفطر ويُكره",
+            "tr": "⚠️ Bozmaz, mekruh",
+            "uz": "⚠️ Buzmaydi, makruh"
+          },
+          {
+            "ar": "الذوق · مضغ العلك · مضغ المرأة الطعام لصبيّها ولها منه بدّ · القبلة إن لم يأمن",
+            "tr": "Tatmak · sakız çiğnemek · kadının imkânı varken çocuğuna yemek çiğnemesi · güvenmeden öpmek",
+            "uz": "Tatib köriş · saqiç çaynaş · ayolning imkoni böla turib bolasiga ovqat çaynab berişi · öziga işonmay öpiş"
+          }
+        ],
+        [
+          {
+            "ar": "📅 القضاء فقط",
+            "tr": "📅 Yalnız kaza",
+            "uz": "📅 Faqat qazo"
+          },
+          {
+            "ar": "الإنزال بقبلة أو لمس · الاستقاءة ملء الفم · ابتلاع الحصاة والحديد · الجماع فيما دون الفرج مع الإنزال · الاحتقان · الاستعاط · الإقطار في الأذن · مداواة الجائفة والآمّة · الخطأ في السحور والإفطار",
+            "tr": "Öpme/dokunmayla inzal · kasten ağız dolusu kusmak · çakıl veya demir yutmak · ferc dışı temasla inzal · lavman · burna ilaç · kulağa damla · câife/âmme ilacının içeri ulaşması · sahur/iftar vaktinde yanılmak",
+            "uz": "Öpiş/tegiş bilan inzol · qasddan oğiz töla qusiş · toş yoki temir yutiş · farjdan taşqari aloqa bilan inzol · huqna · burunga dori · quloqqa tomçi · joifa/omma dorisining içkariga yetişi · saharlik/iftor vaqtida adaşiş"
+          }
+        ],
+        [
+          {
+            "ar": "⚖️ القضاء والكفارة",
+            "tr": "⚖️ Kaza + kefaret",
+            "uz": "⚖️ Qazo + kafforat"
+          },
+          {
+            "ar": "الجماع عمدًا · الأكل والشرب عمدًا مما يُتغذّى به أو يُتداوى به",
+            "tr": "Kasten cima · kasten gıda veya ilaç olarak yemek-içmek",
+            "uz": "Qasddan jimo’ · qasddan ozuqa yoki dori sifatida yeb-içiş"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "🍽️ المفطرات وغيرها",
+        "tr": "🍽️ Bozanlar ve bozmayanlar المفطرات",
+        "uz": "🍽️ Buzuvçi va buzmaydiganlar المفطرات"
+      }
+    },
+    {
+      "header": [
+        {
+          "ar": "صاحب العذر",
+          "tr": "Kişi",
+          "uz": "Kişi"
+        },
+        {
+          "ar": "الحكم",
+          "tr": "Hüküm",
+          "uz": "Hukm"
+        }
+      ],
+      "id": "fasting-table-04",
+      "notes": [
+        {
+          "ar": "نصف صاع = ١٦٦٤ غ · صاع = ٣٣٢٨ غ.",
+          "tr": "Ölçüler (Zekât bahsindeki gibi): yarım sâ' = 1.664 g · bir sâ' = 3.328 g.",
+          "uz": "Ölçovlar (Zakot bobidagidek): yarim sö = 1 664 g · bir sö = 3 328 g."
+        }
+      ],
+      "rows": [
+        [
+          {
+            "ar": "المريض يخاف زيادة المرض",
+            "tr": "Hastalığı artacak hasta",
+            "uz": "Kasalligi kuçayadigan bemor"
+          },
+          {
+            "ar": "أفطر وقضى",
+            "tr": "Tutmaz, kaza eder",
+            "uz": "Tutmaydi, qazo qiladi"
+          }
+        ],
+        [
+          {
+            "ar": "المسافر",
+            "tr": "Yolcu",
+            "uz": "Musofir"
+          },
+          {
+            "ar": "صومه أفضل إن لم يستضرّ، وإن أفطر قضى",
+            "tr": "Zarar görmüyorsa tutması faziletli; tutmazsa kaza",
+            "uz": "Zarar körmasa tutgani afzal; tutmasa qazo"
+          }
+        ],
+        [
+          {
+            "ar": "الحامل والمرضع",
+            "tr": "Hamile / emzikli (çocuğu için korkarsa)",
+            "uz": "Homilador / emizikli"
+          },
+          {
+            "ar": "أفطرتا وقضتا ولا فدية",
+            "tr": "Tutmaz, kaza eder; fidye yok",
+            "uz": "Tutmaydi, qazo qiladi; fidya yöq"
+          }
+        ],
+        [
+          {
+            "ar": "الشيخ الفاني",
+            "tr": "Pîr-i fânî",
+            "uz": "Şayx foniy"
+          },
+          {
+            "ar": "يُفطر ويُطعم لكل يوم مسكينًا",
+            "tr": "Tutmaz, her gün için bir fakire fidye",
+            "uz": "Tutmaydi, har kun uçun bitta miskinga fidya"
+          }
+        ],
+        [
+          {
+            "ar": "المريض والمسافر إذا ماتا على حالهما",
+            "tr": "Hâli üzere ölen hasta/yolcu",
+            "uz": "Holi davomida vafot etgan bemor/musofir"
+          },
+          {
+            "ar": "لا يلزمهما القضاء",
+            "tr": "Kaza lazım olmaz",
+            "uz": "Qazo lozim emas"
+          }
+        ],
+        [
+          {
+            "ar": "إن صحّ أو أقام ثم مات",
+            "tr": "İyileşip/mukim olup ölen",
+            "uz": "Tuzalib/muqim bölib vafot etgan"
+          },
+          {
+            "ar": "يلزمه القضاء بقدر الصحة والإقامة",
+            "tr": "Sağlıklı/mukim geçen gün kadar kaza lazım",
+            "uz": "Soğ/muqim kunlari miqdorida qazo lozim"
+          }
+        ],
+        [
+          {
+            "ar": "من مات وعليه قضاء فأوصى",
+            "tr": "Kaza borcuyla ölüp vasiyet eden",
+            "uz": "Qazo qarzi bilan vafot etib vasiyat qilgan"
+          },
+          {
+            "ar": "نصف صاع من بُرّ أو صاع من تمر أو شعير لكل يوم",
+            "tr": "Velisi her gün için yarım sâ' buğday ya da bir sâ' hurma veya arpa verir",
+            "uz": "Valiysi har kun uçun yarim sö buğdoy yoki bir sö xurmo yoxud arpa beradi"
+          }
+        ],
+        [
+          {
+            "ar": "من أخّر القضاء حتى دخل رمضان آخر",
+            "tr": "Kazayı yeni Ramazan'a bırakan",
+            "uz": "Qazoni yangi Ramazongaça qoldirgan"
+          },
+          {
+            "ar": "صام الثاني وقضى الأول ولا فدية",
+            "tr": "Yeni Ramazan'ı tutar, sonra kaza eder; fidye yok",
+            "uz": "Yangi Ramazonni tutadi, keyin qazo qiladi; fidya yöq"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "🤒 أصحاب الأعذار",
+        "tr": "🤒 Özür sahipleri أصحاب الأعذار",
+        "uz": "🤒 Uzr egalari أصحاب الأعذار"
+      }
+    },
+    {
+      "header": null,
+      "id": "fasting-table-05",
+      "notes": [],
+      "rows": [
+        [
+          {
+            "ar": "المغمى عليه",
+            "tr": "Bayılan (mugmâ aleyh)",
+            "uz": "Huşdan ketgan"
+          },
+          {
+            "ar": "لا يقضي يوم الإغماء ويقضي ما بعده",
+            "tr": "Başladığı günü kaza etmez, sonrasını eder",
+            "uz": "Boşlangan kunni qazo qilmaydi, keyingisini qiladi"
+          }
+        ],
+        [
+          {
+            "ar": "المجنون",
+            "tr": "Mecnun",
+            "uz": "Majnun"
+          },
+          {
+            "ar": "إن أفاق في بعض الشهر قضى ما مضى (ومن جُنّ الشهر كلّه لم يقضه – الجوهرة)",
+            "tr": "Bir kısmında ayılırsa geçeni kaza eder (tamamında ise kaza yok – Cevhere)",
+            "uz": "Bir qismida tuzalsa ötganini qazo qiladi (butun oy majnun bölsa qazo yöq – Javhara)"
+          }
+        ],
+        [
+          {
+            "ar": "الصبي إذا بلغ والكافر إذا أسلم",
+            "tr": "Bâliğ olan çocuk / Müslüman olan",
+            "uz": "Baloğatga yetgan bola / musulmon bölgan"
+          },
+          {
+            "ar": "أمسكا بقية يومهما، ولم يقضيا ما مضى",
+            "tr": "Günün kalanında imsak, sonrasını tutar, geçeni kaza etmez",
+            "uz": "Kunning qolganida tiyiladi, keyingisini tutadi, ötganini qazo qilmaydi"
+          }
+        ],
+        [
+          {
+            "ar": "الحائض",
+            "tr": "Hayızlı kadın",
+            "uz": "Hayzli ayol"
+          },
+          {
+            "ar": "أفطرت وقضت",
+            "tr": "Tutmaz, kaza eder",
+            "uz": "Tutmaydi, qazo qiladi"
+          }
+        ],
+        [
+          {
+            "ar": "المسافر إذا قدم والحائض إذا طهرت نهارًا",
+            "tr": "Gündüz gelen yolcu / temizlenen hayızlı",
+            "uz": "Kunduzi kelgan musofir / pok bölgan hayzli"
+          },
+          {
+            "ar": "أمسكا بقية يومهما",
+            "tr": "Günün kalanında imsak eder",
+            "uz": "Kunning qolganida tiyiladi"
+          }
+        ],
+        [
+          {
+            "ar": "من أفسد صوم التطوع",
+            "tr": "Bozulan nafile oruç",
+            "uz": "Buzilgan nafl röza"
+          },
+          {
+            "ar": "قضاه",
+            "tr": "Kaza edilir",
+            "uz": "Qazo qilinadi"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "📅 مسائل القضاء",
+        "tr": "📅 Kaza meseleleri",
+        "uz": "📅 Qazo masalalari"
+      }
+    },
+    {
+      "header": null,
+      "id": "fasting-table-06",
+      "notes": [],
+      "rows": [
+        [
+          {
+            "ar": "تعريفه",
+            "tr": "Tanım",
+            "uz": "Taʼrifi"
+          },
+          {
+            "ar": "اللبث في المسجد مع الصوم ونية الاعتكاف، وهو مستحب",
+            "tr": "Oruç ve itikâf niyetiyle mescitte kalmak; müstehap",
+            "uz": "Röza va eʼtikof niyati bilan masjidda turiş; mustahab"
+          }
+        ],
+        [
+          {
+            "ar": "يحرم",
+            "tr": "Haram",
+            "uz": "Harom"
+          },
+          {
+            "ar": "الوطء واللمس والقبلة، والجماع ليلًا أو نهارًا يُبطله",
+            "tr": "Cima, dokunmak, öpmek; cima (gece veya gündüz) itikâfı bozar",
+            "uz": "Jimo’, tegiş, öpiş; jimo’ (keçasi yoki kunduzi) eʼtikofni buzadi"
+          }
+        ],
+        [
+          {
+            "ar": "الخروج",
+            "tr": "Çıkmak",
+            "uz": "Çiqiş"
+          },
+          {
+            "ar": "لحاجة الإنسان أو الجمعة فقط",
+            "tr": "Yalnız insanî ihtiyaç ve cuma için",
+            "uz": "Faqat inson ehtiyoji va juma uçun"
+          }
+        ],
+        [
+          {
+            "ar": "يجوز",
+            "tr": "Caiz",
+            "uz": "Joiz"
+          },
+          {
+            "ar": "البيع والابتياع من غير إحضار السلع، والكلام بالخير",
+            "tr": "Mal getirmeden alım-satım; hayırlı söz",
+            "uz": "Molni keltirmasdan oldi-sotdi; yaxşi söz"
+          }
+        ],
+        [
+          {
+            "ar": "يُكره",
+            "tr": "Mekruh",
+            "uz": "Makruh"
+          },
+          {
+            "ar": "الصمت",
+            "tr": "Tamamen susmak",
+            "uz": "Butunlay jim turiş"
+          }
+        ],
+        [
+          {
+            "ar": "نذر أيام",
+            "tr": "Adanan günler",
+            "uz": "Nazr qilingan kunlar"
+          },
+          {
+            "ar": "بلياليها متتابعة",
+            "tr": "Geceleriyle ve peş peşe",
+            "uz": "Keçalari bilan va ketma-ket"
+          }
+        ]
+      ],
+      "title": {
+        "ar": "🕌 الاعتكاف",
+        "tr": "🕌 İtikâf الاعتكاف",
+        "uz": "🕌 Eʼtikof الاعتكاف"
+      }
+    }
+  ],
+  "title": {
+    "ar": "جداول مختصرة",
+    "tr": "Özet tablolar",
+    "uz": "Qisqa jadvallar"
+  }
+}

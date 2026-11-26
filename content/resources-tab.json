@@ -1,0 +1,66 @@
+{
+  "flashcardDecks": [
+    {
+      "chapter": "zakat",
+      "count": 42
+    },
+    {
+      "chapter": "najasat",
+      "count": 29
+    },
+    {
+      "chapter": "fasting",
+      "count": 36
+    }
+  ],
+  "tables": [
+    {
+      "chapter": "zakat",
+      "tableId": "zakat-table-01"
+    },
+    {
+      "chapter": "zakat",
+      "tableId": "zakat-table-02"
+    },
+    {
+      "chapter": "zakat",
+      "tableId": "zakat-table-03"
+    },
+    {
+      "chapter": "zakat",
+      "tableId": "zakat-table-04"
+    },
+    {
+      "chapter": "zakat",
+      "tableId": "zakat-table-05"
+    },
+    {
+      "chapter": "najasat",
+      "tableId": "najasat-table-01"
+    },
+    {
+      "chapter": "fasting",
+      "tableId": "fasting-table-01"
+    },
+    {
+      "chapter": "fasting",
+      "tableId": "fasting-table-02"
+    },
+    {
+      "chapter": "fasting",
+      "tableId": "fasting-table-03"
+    },
+    {
+      "chapter": "fasting",
+      "tableId": "fasting-table-04"
+    },
+    {
+      "chapter": "fasting",
+      "tableId": "fasting-table-05"
+    },
+    {
+      "chapter": "fasting",
+      "tableId": "fasting-table-06"
+    }
+  ]
+}

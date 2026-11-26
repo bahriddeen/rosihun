@@ -1,0 +1,1064 @@
+[
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-001",
+    "item": {
+      "ar": "😴 نام فاحتلم",
+      "tr": "😴 Uyurken ihtilam oldu",
+      "uz": "😴 Uxlab ihtilom böldi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-002",
+    "item": {
+      "ar": "👀 نظر إلى امرأة فأنزل",
+      "tr": "👀 Bir kadına bakıp menisi geldi",
+      "uz": "👀 Bir ayolga qarab inzol böldi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-003",
+    "item": {
+      "ar": "🧴 ادّهن",
+      "tr": "🧴 Bedenine yağ sürdü",
+      "uz": "🧴 Badaniga yoğ surtdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-004",
+    "item": {
+      "ar": "🩸 احتجم",
+      "tr": "🩸 Hacamat oldu",
+      "uz": "🩸 Hijoma qildirdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-005",
+    "item": {
+      "ar": "👁️ اكتحل",
+      "tr": "👁️ Gözüne sürme çekti",
+      "uz": "👁️ Köziga surma tortdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-006",
+    "item": {
+      "ar": "💋 قبّل امرأته وهو يأمن على نفسه ولم يُنزل",
+      "tr": "💋 Kendine güvenerek eşini öptü, menisi gelmedi",
+      "uz": "💋 Öziga işonib xotinini öpdi, inzol bölmadi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-007",
+    "item": {
+      "ar": "🤢 ذرعه القيء",
+      "tr": "🤢 Elinde olmadan kustu",
+      "uz": "🤢 Ixtiyorsiz qusdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-008",
+    "item": {
+      "ar": "🍽️❓ أكل ناسيًا",
+      "tr": "🍽️❓ Oruçlu olduğunu unutarak yemek yedi",
+      "uz": "🍽️❓ Rözadorligini unutib ovqat yedi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-009",
+    "item": {
+      "ar": "🥤❓ شرب ناسيًا",
+      "tr": "🥤❓ Oruçlu olduğunu unutarak su içti",
+      "uz": "🥤❓ Rözadorligini unutib suv içdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-010",
+    "item": {
+      "ar": "💑❓ جامع ناسيًا",
+      "tr": "💑❓ Oruçlu olduğunu unutarak eşiyle cinsel ilişkide bulundu",
+      "uz": "💑❓ Rözadorligini unutib jinsiy aloqa qildi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-011",
+    "item": {
+      "ar": "👅 ذاق شيئًا بفمه",
+      "tr": "👅 Yemeğin tuzuna ağzıyla baktı (tattı)",
+      "uz": "👅 Ovqatni oğzi bilan tatib kördi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-012",
+    "item": {
+      "ar": "🍬 مضغ العلك",
+      "tr": "🍬 Sakız (ilk) çiğnedi",
+      "uz": "🍬 Saqiç çaynadi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-013",
+    "item": {
+      "ar": "🍼 مضغت المرأة الطعام لصبيّها ولها منه بدّ",
+      "tr": "🍼 (kadın) başka imkânı varken çocuğu için yemeği ağzında çiğnedi",
+      "uz": "🍼 (ayol) boşqa imkoni bor bölsa-da, bolasi uçun ovqatni çaynab berdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يُفطر",
+      "tr": "Bozmaz",
+      "uz": "Buzmaydi"
+    },
+    "id": "fasting-sorting-014",
+    "item": {
+      "ar": "💋⚠️ قبّل وهو لا يأمن على نفسه ولم يُنزل",
+      "tr": "💋⚠️ Kendine güvenmediği hâlde eşini öptü, menisi gelmedi",
+      "uz": "💋⚠️ Öziga işonmagan holda xotinini öpdi, inzol bölmadi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-015",
+    "item": {
+      "ar": "💋💧 قبّل فأنزل",
+      "tr": "💋💧 Eşini öptü ve menisi geldi",
+      "uz": "💋💧 Xotinini öpdi va inzol böldi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-016",
+    "item": {
+      "ar": "🤝💧 لمس فأنزل",
+      "tr": "🤝💧 Eşine dokundu ve menisi geldi",
+      "uz": "🤝💧 Xotiniga tegdi va inzol böldi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-017",
+    "item": {
+      "ar": "🤮 استقاء عامدًا ملء فيه",
+      "tr": "🤮 Kasten ağız dolusu kustu",
+      "uz": "🤮 Qasddan oğiz töla qusdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-018",
+    "item": {
+      "ar": "🪨 ابتلع حصاة",
+      "tr": "🪨 Bir çakıl taşı yuttu",
+      "uz": "🪨 Bir mayda toş yutib yubordi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-019",
+    "item": {
+      "ar": "🔩 ابتلع حديدًا",
+      "tr": "🔩 Bir demir parçası yuttu",
+      "uz": "🔩 Bir parça temir yutib yubordi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-020",
+    "item": {
+      "ar": "💑🚫 جامع فيما دون الفرج فأنزل",
+      "tr": "💑🚫 Ferc dışında temas edip menisi geldi",
+      "uz": "💑🚫 Farjdan taşqarida aloqa qilib inzol böldi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-021",
+    "item": {
+      "ar": "💉 احتقن",
+      "tr": "💉 Lavman (ihtikan) yaptırdı",
+      "uz": "💉 Huqna (klizma) qildirdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-022",
+    "item": {
+      "ar": "👃 استعط",
+      "tr": "👃 Burnuna ilaç çekti (istiât)",
+      "uz": "👃 Burniga dori tortdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-023",
+    "item": {
+      "ar": "👂💧 أقطر في أذنيه",
+      "tr": "👂💧 Kulağına damla damlattı",
+      "uz": "👂💧 Quloğiga tomçi tomizdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-024",
+    "item": {
+      "ar": "🩹 داوى جائفة بدواء فوصل إلى جوفه",
+      "tr": "🩹 Karın boşluğuna ulaşan yarasına (câife) ilaç koydu, ilaç içeri ulaştı",
+      "uz": "🩹 Qorin böşliğigaça yetgan yarasiga (joifa) dori qöydi, dori içkariga yetdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-025",
+    "item": {
+      "ar": "🤕 داوى آمّة بدواء فوصل إلى دماغه",
+      "tr": "🤕 Beyin zarına ulaşan baş yarasına (âmme) ilaç koydu, ilaç dimağa ulaştı",
+      "uz": "🤕 Miya pardasigaça yetgan boş yarasiga (omma) dori qöydi, dori miyaga yetdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-026",
+    "item": {
+      "ar": "🌙🍞 تسحّر وهو يظن أن الفجر لم يطلع، ثم تبيّن أنه قد طلع",
+      "tr": "🌙🍞 Fecrin doğmadığını zannederek sahur yaptı; meğer fecir doğmuştu",
+      "uz": "🌙🍞 Tong otmagan deb öylab saharlik qildi; aslida tong otgan ekan"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء فقط",
+      "tr": "Yalnız kaza",
+      "uz": "Faqat qazo"
+    },
+    "id": "fasting-sorting-027",
+    "item": {
+      "ar": "🌇🍽️ أفطر وهو يرى أن الشمس قد غربت، ثم تبيّن أنها لم تغرب",
+      "tr": "🌇🍽️ Güneşin battığını zannederek iftar etti; meğer batmamıştı",
+      "uz": "🌇🍽️ Quyoş botdi deb öylab iftor qildi; aslida botmagan ekan"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء والكفارة",
+      "tr": "Kaza + kefaret",
+      "uz": "Qazo + kafforat"
+    },
+    "id": "fasting-sorting-028",
+    "item": {
+      "ar": "🍽️ أكل عامدًا",
+      "tr": "🍽️ Bilerek yemek yedi",
+      "uz": "🍽️ Bila turib ovqat yedi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء والكفارة",
+      "tr": "Kaza + kefaret",
+      "uz": "Qazo + kafforat"
+    },
+    "id": "fasting-sorting-029",
+    "item": {
+      "ar": "🥤 شرب الماء عامدًا",
+      "tr": "🥤 Bilerek su içti",
+      "uz": "🥤 Bila turib suv içdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء والكفارة",
+      "tr": "Kaza + kefaret",
+      "uz": "Qazo + kafforat"
+    },
+    "id": "fasting-sorting-030",
+    "item": {
+      "ar": "💊 شرب دواءً عامدًا",
+      "tr": "💊 Tedavi için bilerek ilaç içti",
+      "uz": "💊 Davolaniş uçun bila turib dori içdi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء والكفارة",
+      "tr": "Kaza + kefaret",
+      "uz": "Qazo + kafforat"
+    },
+    "id": "fasting-sorting-031",
+    "item": {
+      "ar": "💑 جامع عامدًا في أحد السبيلين",
+      "tr": "💑 Bilerek eşiyle cinsel ilişkide bulundu",
+      "uz": "💑 Bila turib jinsiy aloqa qildi"
+    },
+    "set": {
+      "ar": "🍽️ هل يُفطر؟",
+      "tr": "🍽️ Orucu bozar mı?",
+      "uz": "🍽️ Rözani buzadimi?"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجوز قبل الزوال",
+      "tr": "Zevalden önce de olur",
+      "uz": "Zavoldan oldin ham böladi"
+    },
+    "id": "fasting-sorting-032",
+    "item": {
+      "ar": "🌙 صوم رمضان",
+      "tr": "🌙 Ramazan orucu",
+      "uz": "🌙 Ramazon rözasi"
+    },
+    "set": {
+      "ar": "🕛 متى تجزئ النية؟",
+      "tr": "🕛 Niyet ne zamana kadar?",
+      "uz": "🕛 Niyat qaçongaça?"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجوز قبل الزوال",
+      "tr": "Zevalden önce de olur",
+      "uz": "Zavoldan oldin ham böladi"
+    },
+    "id": "fasting-sorting-033",
+    "item": {
+      "ar": "📆 صوم النذر المعيّن",
+      "tr": "📆 Belirli bir güne adanmış (muayyen) nezir orucu",
+      "uz": "📆 Muayyan kunga nazr qilingan röza"
+    },
+    "set": {
+      "ar": "🕛 متى تجزئ النية؟",
+      "tr": "🕛 Niyet ne zamana kadar?",
+      "uz": "🕛 Niyat qaçongaça?"
+    }
+  },
+  {
+    "group": {
+      "ar": "يجوز قبل الزوال",
+      "tr": "Zevalden önce de olur",
+      "uz": "Zavoldan oldin ham böladi"
+    },
+    "id": "fasting-sorting-034",
+    "item": {
+      "ar": "🌟 صوم النفل",
+      "tr": "🌟 Nafile oruç",
+      "uz": "🌟 Nafl röza"
+    },
+    "set": {
+      "ar": "🕛 متى تجزئ النية؟",
+      "tr": "🕛 Niyet ne zamana kadar?",
+      "uz": "🕛 Niyat qaçongaça?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجوز إلا بنية من الليل",
+      "tr": "Geceden niyet şart",
+      "uz": "Keçadan niyat şart"
+    },
+    "id": "fasting-sorting-035",
+    "item": {
+      "ar": "📅 قضاء رمضان",
+      "tr": "📅 Ramazan kazası",
+      "uz": "📅 Ramazon qazosi"
+    },
+    "set": {
+      "ar": "🕛 متى تجزئ النية؟",
+      "tr": "🕛 Niyet ne zamana kadar?",
+      "uz": "🕛 Niyat qaçongaça?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجوز إلا بنية من الليل",
+      "tr": "Geceden niyet şart",
+      "uz": "Keçadan niyat şart"
+    },
+    "id": "fasting-sorting-036",
+    "item": {
+      "ar": "🤲 صوم النذر المطلق",
+      "tr": "🤲 Mutlak nezir orucu",
+      "uz": "🤲 Mutlaq nazr rözasi"
+    },
+    "set": {
+      "ar": "🕛 متى تجزئ النية؟",
+      "tr": "🕛 Niyet ne zamana kadar?",
+      "uz": "🕛 Niyat qaçongaça?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجوز إلا بنية من الليل",
+      "tr": "Geceden niyet şart",
+      "uz": "Keçadan niyat şart"
+    },
+    "id": "fasting-sorting-037",
+    "item": {
+      "ar": "⚖️ صوم كفارة اليمين",
+      "tr": "⚖️ Yemin kefareti orucu",
+      "uz": "⚖️ Qasam kafforati rözasi"
+    },
+    "set": {
+      "ar": "🕛 متى تجزئ النية؟",
+      "tr": "🕛 Niyet ne zamana kadar?",
+      "uz": "🕛 Niyat qaçongaça?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا يجوز إلا بنية من الليل",
+      "tr": "Geceden niyet şart",
+      "uz": "Keçadan niyat şart"
+    },
+    "id": "fasting-sorting-038",
+    "item": {
+      "ar": "⚖️ صوم كفارة الظهار",
+      "tr": "⚖️ Zıhâr kefareti orucu",
+      "uz": "⚖️ Zihor kafforati rözasi"
+    },
+    "set": {
+      "ar": "🕛 متى تجزئ النية؟",
+      "tr": "🕛 Niyet ne zamana kadar?",
+      "uz": "🕛 Niyat qaçongaça?"
+    }
+  },
+  {
+    "group": {
+      "ar": "جائز",
+      "tr": "Caiz",
+      "uz": "Joiz"
+    },
+    "id": "fasting-sorting-039",
+    "item": {
+      "ar": "🛒 باع وابتاع في المسجد من غير أن يُحضر السلع",
+      "tr": "🛒 Malı mescide getirmeden alım-satım yaptı",
+      "uz": "🛒 Molni masjidga keltirmasdan oldi-sotdi qildi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "جائز",
+      "tr": "Caiz",
+      "uz": "Joiz"
+    },
+    "id": "fasting-sorting-040",
+    "item": {
+      "ar": "🚻 خرج من المسجد لحاجة الإنسان",
+      "tr": "🚻 İnsanî ihtiyacı (tuvalet) için mescitten çıktı",
+      "uz": "🚻 Inson ehtiyoji (hojat) uçun masjiddan çiqdi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "جائز",
+      "tr": "Caiz",
+      "uz": "Joiz"
+    },
+    "id": "fasting-sorting-041",
+    "item": {
+      "ar": "🕌 خرج إلى الجمعة",
+      "tr": "🕌 Cuma namazı için mescitten çıktı",
+      "uz": "🕌 Juma namozi uçun masjiddan çiqdi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "جائز",
+      "tr": "Caiz",
+      "uz": "Joiz"
+    },
+    "id": "fasting-sorting-042",
+    "item": {
+      "ar": "💬 تكلّم بالخير",
+      "tr": "💬 Yalnız hayırlı sözler konuştu",
+      "uz": "💬 Faqat yaxşi sözlarni gapirdi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "مكروه",
+      "tr": "Mekruh",
+      "uz": "Makruh"
+    },
+    "id": "fasting-sorting-043",
+    "item": {
+      "ar": "🤐 صمت فلم يتكلّم",
+      "tr": "🤐 Hiç konuşmayıp tamamen sustu",
+      "uz": "🤐 Umuman gapirmay butunlay jim turdi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "حرام أو مُبطل",
+      "tr": "Haram / bozar",
+      "uz": "Harom / buzadi"
+    },
+    "id": "fasting-sorting-044",
+    "item": {
+      "ar": "💋 قبّل امرأته",
+      "tr": "💋 Eşini öptü",
+      "uz": "💋 Xotinini öpdi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "حرام أو مُبطل",
+      "tr": "Haram / bozar",
+      "uz": "Harom / buzadi"
+    },
+    "id": "fasting-sorting-045",
+    "item": {
+      "ar": "🤝 لمس امرأته بشهوة",
+      "tr": "🤝 Eşine şehvetle dokundu",
+      "uz": "🤝 Xotiniga şahvat bilan tegdi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "حرام أو مُبطل",
+      "tr": "Haram / bozar",
+      "uz": "Harom / buzadi"
+    },
+    "id": "fasting-sorting-046",
+    "item": {
+      "ar": "🌙💑 جامع ليلًا",
+      "tr": "🌙💑 Gece eşiyle cinsel ilişkide bulundu",
+      "uz": "🌙💑 Keçasi xotini bilan jinsiy aloqa qildi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "حرام أو مُبطل",
+      "tr": "Haram / bozar",
+      "uz": "Harom / buzadi"
+    },
+    "id": "fasting-sorting-047",
+    "item": {
+      "ar": "☀️💑 جامع نهارًا",
+      "tr": "☀️💑 Gündüz eşiyle cinsel ilişkide bulundu",
+      "uz": "☀️💑 Kunduzi xotini bilan jinsiy aloqa qildi"
+    },
+    "set": {
+      "ar": "🕌 حكم أفعال المعتكف",
+      "tr": "🕌 İtikâfta hüküm",
+      "uz": "🕌 Eʼtikofda hukm"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء",
+      "tr": "Kaza",
+      "uz": "Qazo"
+    },
+    "id": "fasting-sorting-048",
+    "item": {
+      "ar": "🤒 مريض أفطر خوف زيادة المرض",
+      "tr": "🤒 Hastalığı artacağı için tutmayan hasta",
+      "uz": "🤒 Kasalligi kuçayişi sababli tutmagan bemor"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء",
+      "tr": "Kaza",
+      "uz": "Qazo"
+    },
+    "id": "fasting-sorting-049",
+    "item": {
+      "ar": "🧳 مسافر أفطر في سفره",
+      "tr": "🧳 Yolculukta tutmayan yolcu",
+      "uz": "🧳 Safarda tutmagan musofir"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء",
+      "tr": "Kaza",
+      "uz": "Qazo"
+    },
+    "id": "fasting-sorting-050",
+    "item": {
+      "ar": "🤰 حامل خافت على ولدها",
+      "tr": "🤰 Çocuğu için korkan hamile",
+      "uz": "🤰 Bolasi uçun qörqqan homilador"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء",
+      "tr": "Kaza",
+      "uz": "Qazo"
+    },
+    "id": "fasting-sorting-051",
+    "item": {
+      "ar": "🤱 مرضع خافت على ولدها",
+      "tr": "🤱 Çocuğu için korkan emzikli",
+      "uz": "🤱 Bolasi uçun qörqqan emizikli"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء",
+      "tr": "Kaza",
+      "uz": "Qazo"
+    },
+    "id": "fasting-sorting-052",
+    "item": {
+      "ar": "🧕 الحائض",
+      "tr": "🧕 Hayızlı kadın",
+      "uz": "🧕 Hayzli ayol"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "الفدية",
+      "tr": "Fidye",
+      "uz": "Fidya"
+    },
+    "id": "fasting-sorting-053",
+    "item": {
+      "ar": "👴 الشيخ الفاني",
+      "tr": "👴 Oruca gücü yetmeyen pîr-i fânî",
+      "uz": "👴 Rözaga qodir bölmagan şayx foniy"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "الفدية",
+      "tr": "Fidye",
+      "uz": "Fidya"
+    },
+    "id": "fasting-sorting-054",
+    "item": {
+      "ar": "📜 من مات وعليه قضاء فأوصى",
+      "tr": "📜 Kaza borcuyla ölüp vasiyet eden",
+      "uz": "📜 Qazo qarzi bilan vafot etib vasiyat qilgan"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا شيء",
+      "tr": "Hiçbiri",
+      "uz": "Heç narsa"
+    },
+    "id": "fasting-sorting-055",
+    "item": {
+      "ar": "⚰️ مريض مات على حاله",
+      "tr": "⚰️ Hastalığı devam ederken ölen",
+      "uz": "⚰️ Kasalligi davom etayotganda vafot etgan"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا شيء",
+      "tr": "Hiçbiri",
+      "uz": "Heç narsa"
+    },
+    "id": "fasting-sorting-056",
+    "item": {
+      "ar": "🧒 ما مضى قبل بلوغ الصبي",
+      "tr": "🧒 Bâliğ olan çocuğun geçen günleri",
+      "uz": "🧒 Baloğatga yetgan bolaning ötgan kunlari"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا شيء",
+      "tr": "Hiçbiri",
+      "uz": "Heç narsa"
+    },
+    "id": "fasting-sorting-057",
+    "item": {
+      "ar": "☪️ ما مضى قبل إسلام الكافر",
+      "tr": "☪️ Müslüman olanın geçen günleri",
+      "uz": "☪️ Musulmon bölganning ötgan kunlari"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "لا شيء",
+      "tr": "Hiçbiri",
+      "uz": "Heç narsa"
+    },
+    "id": "fasting-sorting-058",
+    "item": {
+      "ar": "😵 يوم الإغماء الأول",
+      "tr": "😵 Bayıldığı ilk gün",
+      "uz": "😵 Huşdan ketgan birinçi kun"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  },
+  {
+    "group": {
+      "ar": "القضاء",
+      "tr": "Kaza",
+      "uz": "Qazo"
+    },
+    "id": "fasting-sorting-059",
+    "item": {
+      "ar": "😵 ما بعد يوم الإغماء",
+      "tr": "😵 Baygın kaldığı sonraki günler",
+      "uz": "😵 Huşsiz yotgan keyingi kunlar"
+    },
+    "set": {
+      "ar": "🤒 ما الواجب؟",
+      "tr": "🤒 Ne gerekir?",
+      "uz": "🤒 Nima lozim?"
+    }
+  }
+]

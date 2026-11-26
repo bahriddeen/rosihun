@@ -1,0 +1,434 @@
+[
+  {
+    "id": "fasting-matching-001",
+    "left": {
+      "ar": "ذرعه القيء",
+      "tr": "Zerahu’l-kay",
+      "uz": "Zaraahul qay’"
+    },
+    "right": {
+      "ar": "سبقه القيء بغير صنعه",
+      "tr": "Elde olmadan gelen kusma",
+      "uz": "Ixtiyorsiz kelgan qusuq"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-002",
+    "left": {
+      "ar": "الاستقاءة",
+      "tr": "İstikâe",
+      "uz": "Istiqo’"
+    },
+    "right": {
+      "ar": "طلب القيء عمدًا",
+      "tr": "Kasten kusmak",
+      "uz": "Qasddan qusiş"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-003",
+    "left": {
+      "ar": "الاحتقان",
+      "tr": "İhtikan",
+      "uz": "Ihtiqon"
+    },
+    "right": {
+      "ar": "إدخال الدواء من الدبر",
+      "tr": "Lavman yaptırmak",
+      "uz": "Huqna (klizma) qildiriş"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-004",
+    "left": {
+      "ar": "الاستعاط",
+      "tr": "İstiât",
+      "uz": "Isti’ot"
+    },
+    "right": {
+      "ar": "إدخال الدواء في الأنف",
+      "tr": "Burna ilaç çekmek",
+      "uz": "Burunga dori tortiş"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-005",
+    "left": {
+      "ar": "الإحليل",
+      "tr": "İhlîl",
+      "uz": "Ihlil"
+    },
+    "right": {
+      "ar": "مخرج البول",
+      "tr": "İdrar yolu",
+      "uz": "Siydik yöli"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-006",
+    "left": {
+      "ar": "الجائفة",
+      "tr": "Câife",
+      "uz": "Joifa"
+    },
+    "right": {
+      "ar": "جراحة تصل إلى الجوف",
+      "tr": "Karın boşluğuna ulaşan yara",
+      "uz": "Qorin böşliğigaça yetgan yara"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-007",
+    "left": {
+      "ar": "الآمّة",
+      "tr": "Âmme",
+      "uz": "Omma"
+    },
+    "right": {
+      "ar": "شجّة تصل إلى أمّ الدماغ",
+      "tr": "Beyin zarına ulaşan yara",
+      "uz": "Miya pardasigaça yetgan yara"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-008",
+    "left": {
+      "ar": "العِلك",
+      "tr": "İlk",
+      "uz": "Ilk"
+    },
+    "right": {
+      "ar": "ما يُمضغ",
+      "tr": "Sakız",
+      "uz": "Saqiç"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-009",
+    "left": {
+      "ar": "اللُّبث",
+      "tr": "Lübs",
+      "uz": "Lubs"
+    },
+    "right": {
+      "ar": "المكث في المسجد",
+      "tr": "Mescitte kalmak (itikâf)",
+      "uz": "Masjidda turiş (eʼtikof)"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-010",
+    "left": {
+      "ar": "الشيخ الفاني",
+      "tr": "Pîr-i fânî",
+      "uz": "Şayx foniy"
+    },
+    "right": {
+      "ar": "العاجز عن الصوم لكبره",
+      "tr": "Oruca gücü yetmeyen çok yaşlı",
+      "uz": "Rözaga qodir bölmagan keksa"
+    },
+    "set": {
+      "ar": "📖 المصطلحات",
+      "tr": "📖 Terimler",
+      "uz": "📖 Atamalar"
+    }
+  },
+  {
+    "id": "fasting-matching-011",
+    "left": {
+      "ar": "هلال رمضان وبالسماء علّة",
+      "tr": "Ramazan hilali, hava kapalı",
+      "uz": "Ramazon hiloli, havo yopiq"
+    },
+    "right": {
+      "ar": "الواحد العدل",
+      "tr": "Tek bir âdil kişi",
+      "uz": "Bitta odil kişi"
+    },
+    "set": {
+      "ar": "🌙 الشهادة على الهلال",
+      "tr": "🌙 Hilal şahitliği",
+      "uz": "🌙 Hilol guvohligi"
+    }
+  },
+  {
+    "id": "fasting-matching-012",
+    "left": {
+      "ar": "هلال رمضان وليس بالسماء علّة",
+      "tr": "Ramazan hilali, hava açık",
+      "uz": "Ramazon hiloli, havo oçiq"
+    },
+    "right": {
+      "ar": "جمع كثير",
+      "tr": "Büyük bir topluluk",
+      "uz": "Katta jamoa"
+    },
+    "set": {
+      "ar": "🌙 الشهادة على الهلال",
+      "tr": "🌙 Hilal şahitliği",
+      "uz": "🌙 Hilol guvohligi"
+    }
+  },
+  {
+    "id": "fasting-matching-013",
+    "left": {
+      "ar": "هلال الفطر وبالسماء علّة",
+      "tr": "Fıtır hilali, hava kapalı",
+      "uz": "Fitr hiloli, havo yopiq"
+    },
+    "right": {
+      "ar": "رجلان أو رجل وامرأتان",
+      "tr": "İki erkek veya bir erkek ile iki kadın",
+      "uz": "Ikki erkak yoki bitta erkak va ikki ayol"
+    },
+    "set": {
+      "ar": "🌙 الشهادة على الهلال",
+      "tr": "🌙 Hilal şahitliği",
+      "uz": "🌙 Hilol guvohligi"
+    }
+  },
+  {
+    "id": "fasting-matching-014",
+    "left": {
+      "ar": "من رأى هلال رمضان وحده",
+      "tr": "Ramazan hilalini yalnız gören",
+      "uz": "Ramazon hilolini yolğiz körgan"
+    },
+    "right": {
+      "ar": "صام",
+      "tr": "Oruç tutar",
+      "uz": "Röza tutadi"
+    },
+    "set": {
+      "ar": "🌙 الشهادة على الهلال",
+      "tr": "🌙 Hilal şahitliği",
+      "uz": "🌙 Hilol guvohligi"
+    }
+  },
+  {
+    "id": "fasting-matching-015",
+    "left": {
+      "ar": "من رأى هلال الفطر وحده",
+      "tr": "Fıtır hilalini yalnız gören",
+      "uz": "Fitr hilolini yolğiz körgan"
+    },
+    "right": {
+      "ar": "لم يُفطر",
+      "tr": "Orucunu bozmaz",
+      "uz": "Rözasini oçmaydi"
+    },
+    "set": {
+      "ar": "🌙 الشهادة على الهلال",
+      "tr": "🌙 Hilal şahitliği",
+      "uz": "🌙 Hilol guvohligi"
+    }
+  },
+  {
+    "id": "fasting-matching-016",
+    "left": {
+      "ar": "إن غُمّ الهلال في التاسع والعشرين",
+      "tr": "Şaban 29'da hilal görülmezse",
+      "uz": "Şaʼbon 29 da hilol körinmasa"
+    },
+    "right": {
+      "ar": "أكملوا عدة شعبان ثلاثين",
+      "tr": "Şaban 30'a tamamlanır",
+      "uz": "Şaʼbon 30 ga töldiriladi"
+    },
+    "set": {
+      "ar": "🌙 الشهادة على الهلال",
+      "tr": "🌙 Hilal şahitliği",
+      "uz": "🌙 Hilol guvohligi"
+    }
+  },
+  {
+    "id": "fasting-matching-017",
+    "left": {
+      "ar": "المسافر الذي لا يستضرّ",
+      "tr": "Zarar görmeyen yolcu",
+      "uz": "Zarar körmaydigan musofir"
+    },
+    "right": {
+      "ar": "صومه أفضل، وإن أفطر قضى",
+      "tr": "Tutması faziletli; tutmazsa kaza",
+      "uz": "Tutgani afzal; tutmasa qazo"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  },
+  {
+    "id": "fasting-matching-018",
+    "left": {
+      "ar": "المريض يخاف زيادة المرض",
+      "tr": "Hastalığı artacak hasta",
+      "uz": "Kasalligi kuçayadigan bemor"
+    },
+    "right": {
+      "ar": "أفطر وقضى",
+      "tr": "Tutmaz, kaza eder",
+      "uz": "Tutmaydi, qazo qiladi"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  },
+  {
+    "id": "fasting-matching-019",
+    "left": {
+      "ar": "الحامل والمرضع تخافان على الولد",
+      "tr": "Çocuğu için korkan hamile/emzikli",
+      "uz": "Bolasi uçun qörqqan homilador/emizikli"
+    },
+    "right": {
+      "ar": "أفطرتا وقضتا ولا فدية",
+      "tr": "Tutmaz, kaza eder; fidye yok",
+      "uz": "Tutmaydi, qazo qiladi; fidya yöq"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  },
+  {
+    "id": "fasting-matching-020",
+    "left": {
+      "ar": "الشيخ الفاني",
+      "tr": "Pîr-i fânî",
+      "uz": "Şayx foniy"
+    },
+    "right": {
+      "ar": "يُفطر ويُطعم لكل يوم مسكينًا",
+      "tr": "Tutmaz, her gün için fidye verir",
+      "uz": "Tutmaydi, har kun uçun fidya beradi"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  },
+  {
+    "id": "fasting-matching-021",
+    "left": {
+      "ar": "من أخّر القضاء حتى دخل رمضان آخر",
+      "tr": "Kazayı yeni Ramazan'a bırakan",
+      "uz": "Qazoni yangi Ramazongaça qoldirgan"
+    },
+    "right": {
+      "ar": "صام الثاني وقضى الأول ولا فدية",
+      "tr": "Önce yeni Ramazan, sonra kaza; fidye yok",
+      "uz": "Avval yangi Ramazon, keyin qazo; fidya yöq"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  },
+  {
+    "id": "fasting-matching-022",
+    "left": {
+      "ar": "الصبي إذا بلغ",
+      "tr": "Bâliğ olan çocuk",
+      "uz": "Baloğatga yetgan bola"
+    },
+    "right": {
+      "ar": "أمسك بقية يومه ولم يقضِ ما مضى",
+      "tr": "Kalanını tutar, geçeni kaza etmez",
+      "uz": "Qolganini tutadi, ötganini qazo qilmaydi"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  },
+  {
+    "id": "fasting-matching-023",
+    "left": {
+      "ar": "من أُغمي عليه",
+      "tr": "Ramazan'da bayılan",
+      "uz": "Ramazonda huşdan ketgan"
+    },
+    "right": {
+      "ar": "لم يقضِ يوم الإغماء وقضى ما بعده",
+      "tr": "İlk günü kaza etmez, sonrasını eder",
+      "uz": "Birinçi kunni qazo qilmaydi, keyingisini qiladi"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  },
+  {
+    "id": "fasting-matching-024",
+    "left": {
+      "ar": "الحائض",
+      "tr": "Hayızlı kadın",
+      "uz": "Hayzli ayol"
+    },
+    "right": {
+      "ar": "أفطرت وقضت",
+      "tr": "Tutmaz, sonra kaza eder",
+      "uz": "Tutmaydi, keyin qazo qiladi"
+    },
+    "set": {
+      "ar": "🤒 أصحاب الأعذار",
+      "tr": "🤒 Kim ne yapar?",
+      "uz": "🤒 Kim nima qiladi?"
+    }
+  }
+]

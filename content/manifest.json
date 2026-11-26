@@ -1,5 +1,5 @@
 {
-  "contentVersion": "b9fb31c451892a2e",
+  "contentVersion": "b5e4e821af1cebd8",
   "counts": {
     "books.jawhara.chapters": 101,
     "books.jawhara.kitabs": 65,
@@ -10,17 +10,24 @@
     "books.quduri.chapters": 59,
     "books.quduri.kitabs": 56,
     "books.quduri.paragraphs": 2375,
+    "fiqh.fasting.flashcards": 36,
+    "fiqh.fasting.matching": 24,
+    "fiqh.fasting.questions": 36,
+    "fiqh.fasting.sorting": 59,
+    "fiqh.fasting.tables": 6,
     "fiqh.najasat.flashcards": 29,
     "fiqh.najasat.matching": 18,
     "fiqh.najasat.problems": 32,
     "fiqh.najasat.questions": 127,
     "fiqh.najasat.sorting": 42,
+    "fiqh.najasat.tables": 1,
     "fiqh.najasat.truefalse": 40,
     "fiqh.zakat.flashcards": 42,
     "fiqh.zakat.matching": 37,
     "fiqh.zakat.problems": 36,
     "fiqh.zakat.questions": 192,
     "fiqh.zakat.sorting": 49,
+    "fiqh.zakat.tables": 5,
     "fiqh.zakat.truefalse": 40,
     "pages.about.ar.images-skipped": 3,
     "pages.about.tr.images-skipped": 3,
@@ -61,6 +68,9 @@
     "resources/3 ARAPÇA ORJİNAL METİN/KUDURİ HAREKELİ TAM METNİ.docx": "739580ef5a52b56dfa95f8192e2f14632a341fc4740a71783ed76c0a6a97c589",
     "resources/4 KİTABIN ŞERHİ/الجوهرة النيرة.docx": "f1377465d2f52145ccc46d13a67523e4feafd280dafdc15d082c0ed4f1002724",
     "resources/4 KİTABIN ŞERHİ/اللباب في شرح الكتاب.docx": "03f67140af02df6c936dbba391ae08f028182c97f863c082e59c6585d83a86c8",
+    "resources/QUİZ uçun namuna/Necaset_Quiz_Uygulamasi.html": "cc6477ff579e04da28563c6cd72fa1345e11480c7960cbfcaa3b8748134bd599",
+    "resources/QUİZ uçun namuna/Oruc_Quiz_Uygulamasi.html": "acb716e5a0a840e33c2d0755d593d0c08d7b2521b8eb6460757790491511bf37",
+    "resources/QUİZ uçun namuna/Zekat_Quiz_Uygulamasi.html": "4ffde87f6863f2edd76daedf85664719af295f2fc18538c15a8912d4c6c96573",
     "scripts/content/config/access.json": "9d83e1cfdb0649b1046788702f4914034093a20413c41dae96e6837b66683ba2"
   }
 }

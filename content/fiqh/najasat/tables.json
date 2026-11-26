@@ -1,0 +1,461 @@
+{
+  "chapter": "najasat",
+  "intro": [
+    {
+      "ar": "المغلّظة: المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.\nالأمثلة: البول، الغائط، الدم المسفوح، خرء الكلب، خرء السبع، بول السنّور، خرء الفأر، خرء الدجاج، خرء البطّ.\nالصاحبان: ما ساغ الاجتهاد في طهارته فهو مخفّف.",
+      "tr": "Mugallaza: Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.\nÖrnekler: insan idrarı, dışkı (gaita), akan kan (dem-i mesfûh), köpek pisliği, yırtıcı hayvan pisliği, kedi sidiği, fare pisliği, tavuk pisliği, ördek pisliği.\nİmameyn: Temizliği hakkında içtihat caiz olan muhaffefedir.",
+      "uz": "Ğaliza: Ğaliza: najasligi haqida nass bor, pokligi haqida nass yöq najosat; dirham miqdori va undan kami afv qilinadi.\nMisollar: inson siydigi, axlat (najas), oqib çiqqan qon, it axlati, yirtqiç hayvon axlati, muşuk siydigi, siçqon qumaloği, tovuq göngi, ördak göngi.\nImomayn: pokligi haqida ijtihod joiz bölgan narsa xafifadir."
+    },
+    {
+      "ar": "المخفّفة: المخفّفة: ما ورد بنجاسته نصّ وبطهارته نصّ، ويُعفى عنها ما لم تبلغ ربع الثوب.\nمثالها: بول ما يؤكل لحمه (طاهر عند محمد).",
+      "tr": "Muhaffefe: Muhaffefe: hem necis hem tâhir olduğuna dair nass bulunandır; elbisenin dörtte birine ulaşmayan miktarı affedilir.\nÖrnek: eti yenen hayvanın sidiği (İmam Muhammed'e göre tâhir).",
+      "uz": "Xafifa: Xafifa: najasligi haqida ham, pokligi haqida ham nass bor najosat; kiyimning törtdan biriga yetmagan miqdori afv qilinadi.\nMisol: göşti yeyiladigan hayvon siydigi (Imom Muhammadga köra pok)."
+    }
+  ],
+  "tables": [
+    {
+      "header": [
+        {
+          "ar": "المسألة",
+          "tr": "Konu",
+          "uz": "Masala"
+        },
+        {
+          "ar": "أبو حنيفة",
+          "tr": "Ebû Hanîfe",
+          "uz": "Abu Hanifa"
+        },
+        {
+          "ar": "أبو يوسف",
+          "tr": "Ebû Yûsuf",
+          "uz": "Abu Yusuf"
+        },
+        {
+          "ar": "محمد",
+          "tr": "İmam Muhammed",
+          "uz": "Imom Muhammad"
+        },
+        {
+          "ar": "التعليل",
+          "tr": "Gerekçe",
+          "uz": "Asos"
+        }
+      ],
+      "id": "najasat-table-01",
+      "notes": [],
+      "rows": [
+        [
+          {
+            "ar": "🐑💧 بول ما يؤكل لحمه",
+            "tr": "🐑💧 Eti yenen hayvanın sidiği",
+            "uz": "🐑💧 Göşti yeyiladigan hayvon siydigi"
+          },
+          {
+            "ar": "نجس نجاسة مخففة",
+            "tr": "Necis – muhaffefe (hafif)",
+            "uz": "Najas – xafifa (yengil)"
+          },
+          {
+            "ar": "نجس نجاسة مخففة",
+            "tr": "Necis – muhaffefe (hafif)",
+            "uz": "Najas – xafifa (yengil)"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.",
+            "tr": "Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).",
+            "uz": "Kiyimning törtdan biriga yetmagunça afv qilinadi; çunki Uraniylarga tuya siydigini içişga ruxsat bergan nass bor."
+          }
+        ],
+        [
+          {
+            "ar": "🥩 دم اللحم بعد الذكاة",
+            "tr": "🥩 Kesimden sonra ette kalan kan",
+            "uz": "🥩 Söyilgandan keyin göştda qolgan qon"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "معفوّ عنه في الأكل لا في الثوب والبدن",
+            "tr": "Yemekte affedilir; elbise ve bedende değil",
+            "uz": "Ovqatda afv qilinadi; kiyim va badanda emas"
+          },
+          {
+            "ar": "معفوّ عنه في الأكل لا في الثوب والبدن",
+            "tr": "Yemekte affedilir; elbise ve bedende değil",
+            "uz": "Ovqatda afv qilinadi; kiyim va badanda emas"
+          },
+          {
+            "ar": "لأنه لا يمكن الاحتراز عنه في الأكل.",
+            "tr": "Yemek yerken ondan sakınmak mümkün değildir.",
+            "uz": "Ovqatlanişda undan saqlaniş mumkin emas."
+          }
+        ],
+        [
+          {
+            "ar": "🫀 دم الكبد والطحال (الدم الجامد في العضو)",
+            "tr": "🫀 Ciğer ve dalak kanı (organdaki donmuş kan)",
+            "uz": "🫀 Jigar va taloq qoni (a’zodagi qotgan qon)"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "لو طُلي به الخفّ لا يمنع الصلاة.",
+            "tr": "Mestine sürülse namaza mâni olmaz.",
+            "uz": "Mahsiga surtilsa ham namozga monelik qilmaydi."
+          }
+        ],
+        [
+          {
+            "ar": "🦟 دم البراغيث والقمّل والبقّ",
+            "tr": "🦟 Pire, bit ve tahtakurusu kanı",
+            "uz": "🦟 Burga, bit va kandala qoni"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "لأنه غير مسفوح.",
+            "tr": "Akıcı kan (dem-i mesfûh) değildir.",
+            "uz": "Oqib çiquvçi qon (dam masfuh) emas."
+          }
+        ],
+        [
+          {
+            "ar": "🐟 دم السمك",
+            "tr": "🐟 Balık kanı",
+            "uz": "🐟 Baliq qoni"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "نجس",
+            "tr": "Necis",
+            "uz": "Najas"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.",
+            "tr": "Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.",
+            "uz": "Qoni bilan yeyilişi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli söyilmaydi."
+          }
+        ],
+        [
+          {
+            "ar": "🩸 دم الشهيد (دمه على بدنه وثيابه)",
+            "tr": "🩸 Şehidin kanı (bedeni ve elbisesi üzerindeki)",
+            "uz": "🩸 Şahidning qoni (badani va kiyimidagi)"
+          },
+          {
+            "ar": "طاهر في حق نفسه، نجس في حق غيره",
+            "tr": "Kendisi hakkında tâhir, başkası hakkında necis",
+            "uz": "Özi haqida pok, boşqalar haqida najas"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "لا يُغسل عنه ما دام عليه، فإذا انفصل نَجُس.",
+            "tr": "Üzerinde olduğu sürece ondan yıkanmaz; ayrılınca necis olur.",
+            "uz": "Ustida ekan yuvilmaydi; ajralsa najas böladi."
+          }
+        ],
+        [
+          {
+            "ar": "🪱 الدودة الخارجة من السبيلين",
+            "tr": "🪱 İki yoldan (sebîleyn) çıkan kurt",
+            "uz": "🪱 Ikki yöldan (sabilayn) çiqqan qurt"
+          },
+          {
+            "ar": "نجس",
+            "tr": "Necis",
+            "uz": "Najas"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "لأنها متولّدة من محلّ النجاسة.",
+            "tr": "Necaset mahallinden oluşmuştur.",
+            "uz": "Najosat joyidan paydo bölgan."
+          }
+        ],
+        [
+          {
+            "ar": "🪱🩹 الدودة الخارجة من الجرح",
+            "tr": "🪱🩹 Yaradan çıkan kurt",
+            "uz": "🪱🩹 Yaradan çiqqan qurt"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "لأن أصلها من اللحم الطاهر.",
+            "tr": "Aslı temiz ettendir.",
+            "uz": "Asli pok göştdan."
+          }
+        ],
+        [
+          {
+            "ar": "🕊️ خرء الطيور المأكولة (كالحمام والعصافير)",
+            "tr": "🕊️ Eti yenen kuşların pisliği (güvercin, serçe)",
+            "uz": "🕊️ Göşti yeyiladigan quşlar axlati (kaptar, çumçuq)"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "لأن المسلمين لا يتجنّبونه في المساجد.",
+            "tr": "Müslümanlar mescidlerde ondan sakınmazlar.",
+            "uz": "Musulmonlar masjidlarda undan saqlanmaydilar."
+          }
+        ],
+        [
+          {
+            "ar": "🦅 خرء سباع الطير (كالغراب والحدأة والبازي)",
+            "tr": "🦅 Yırtıcı kuşların pisliği (karga, çaylak, doğan)",
+            "uz": "🦅 Yirtqiç quşlar axlati (qarğa, kalxat, loçin)"
+          },
+          {
+            "ar": "لا يمنع الصلاة حتى يفحش",
+            "tr": "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+            "uz": "Köp-fohiş bölmagunça namozga monelik qilmaydi"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "مغلّظ إذا زاد على قدر الدرهم",
+            "tr": "Dirhemi aşarsa mugallaza",
+            "uz": "Dirhamdan oşsa ğaliza"
+          },
+          {
+            "ar": "لاختلاف النظر في القياس.",
+            "tr": "Kıyasta görüşlerin farklı olmasından dolayı.",
+            "uz": "Qiyosda nazar turliça bölgani uçun."
+          }
+        ],
+        [
+          {
+            "ar": "🐎 بول الفرس",
+            "tr": "🐎 At sidiği",
+            "uz": "🐎 Ot siydigi"
+          },
+          {
+            "ar": "لا يمنع الصلاة حتى يفحش",
+            "tr": "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+            "uz": "Köp-fohiş bölmagunça namozga monelik qilmaydi"
+          },
+          {
+            "ar": "لا يمنع الصلاة حتى يفحش",
+            "tr": "Kesîr-i fâhiş olmadıkça namaza mâni değil",
+            "uz": "Köp-fohiş bölmagunça namozga monelik qilmaydi"
+          },
+          {
+            "ar": "طاهر وإن فحش",
+            "tr": "Fâhiş olsa da tâhir",
+            "uz": "Fohiş bölsa ham pok"
+          },
+          {
+            "ar": "لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.",
+            "tr": "İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).",
+            "uz": "Imom Muhammad: göşti yeyilgani uçun pok. Abu Hanifa: göşti harom (jihod ehtiyoji va otlar naslini saqlaş uçun)."
+          }
+        ],
+        [
+          {
+            "ar": "🥣🐑 سؤر الحيوان المأكول (ما تبقّى في الإناء)",
+            "tr": "🥣🐑 Eti yenen hayvanın artığı (kapta kalan su)",
+            "uz": "🥣🐑 Göşti yeyiladigan hayvon sarqiti (idişda qolgan suv)"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "بالإجماع.",
+            "tr": "İcmâ ile.",
+            "uz": "Ijmo’ bilan."
+          }
+        ],
+        [
+          {
+            "ar": "🫏 سؤر الحمار والبغل",
+            "tr": "🫏 Eşek ve katırın artığı",
+            "uz": "🫏 Eşak va xaçir sarqiti"
+          },
+          {
+            "ar": "مشكوك، لا ينجّس الطاهر",
+            "tr": "Meşkûk – temizi necis yapmaz",
+            "uz": "Maşkuk – pokni najas qilmaydi"
+          },
+          {
+            "ar": "مشكوك، لا ينجّس الطاهر",
+            "tr": "Meşkûk – temizi necis yapmaz",
+            "uz": "Maşkuk – pokni najas qilmaydi"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "للشكّ، فلا ينجّس الطاهر.",
+            "tr": "Şüphe sebebiyle; temiz olanı necis kılmaz.",
+            "uz": "Şubha sababli; pok narsani najas qilmaydi."
+          }
+        ],
+        [
+          {
+            "ar": "💧 رطوبة الفرج (رطوبة داخلية)",
+            "tr": "💧 Fercin rutûbeti (iç nemlilik)",
+            "uz": "💧 Farj namligi (içki namlik)"
+          },
+          {
+            "ar": "طاهر",
+            "tr": "Tâhir",
+            "uz": "Pok"
+          },
+          {
+            "ar": "نجس",
+            "tr": "Necis",
+            "uz": "Najas"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).",
+            "tr": "(Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.",
+            "uz": "(Abu Yusufga köra) najosat joyida paydo bölgani uçun."
+          }
+        ],
+        [
+          {
+            "ar": "🤢 القيء (إذا كان ملء الفم)",
+            "tr": "🤢 Kusmuk (ağız dolusu ise)",
+            "uz": "🤢 Qusuq (oğiz töla bölsa)"
+          },
+          {
+            "ar": "نجس",
+            "tr": "Necis",
+            "uz": "Najas"
+          },
+          {
+            "ar": "نجس",
+            "tr": "Necis",
+            "uz": "Najas"
+          },
+          {
+            "ar": "—",
+            "tr": "—",
+            "uz": "—"
+          },
+          {
+            "ar": "لأنه خارج معتاد من الجوف.",
+            "tr": "Cevften (içten) mutad olarak çıkan bir şeydir.",
+            "uz": "Içdan odatiy çiqadigan narsa."
+          }
+        ]
+      ],
+      "title": null
+    }
+  ],
+  "title": {
+    "ar": "أنواع النجاسات وأحكامها عند الحنفية",
+    "tr": "Necâsetler — özet tablo",
+    "uz": "Najosatlar — qisqa jadval"
+  }
+}

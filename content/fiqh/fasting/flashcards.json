@@ -1,0 +1,866 @@
+[
+  {
+    "back": {
+      "ar": "النَّفْلُ كُلُّهُ",
+      "tr": "Nafile oruçların hepsi",
+      "uz": "nafl rözaning hammasi"
+    },
+    "explanation": {
+      "ar": "وَالضَّرْبُ الثَّانِي: مَا يَثْبُتُ فِي الذِّمَّةِ، كَقَضَاءِ رَمَضَانَ، وَالنَّذْرِ الْمُطْلَقِ، وَالْكَفَّارَاتِ، فَلَا يَجُوزُ إِلَّا بِنِيَّةٍ مِنَ اللَّيْلِ. وَالنَّفْلُ كُلُّهُ يَجُوزُ بِنِيَّةٍ قَبْلَ الزَّوَالِ.",
+      "tr": "Kaza, mutlak nezir ve kefaretler zimmette sabit olduğundan ancak geceden niyetle caizdir; nafilenin hepsi zevalden önceki niyetle caizdir. «وَالضَّرْبُ الثَّانِي: مَا يَثْبُتُ فِي الذِّمَّةِ، كَقَضَاءِ رَمَضَانَ، وَالنَّذْرِ الْمُطْلَقِ، وَالْكَفَّارَاتِ، فَلَا يَجُوزُ إِلَّا بِنِيَّةٍ مِنَ اللَّيْلِ. وَالنَّفْلُ كُلُّهُ يَجُوزُ بِنِيَّةٍ قَبْلَ الزَّوَالِ.»",
+      "uz": "Qazo, mutlaq nazr va kafforatlar zimmada sobit bölgani uçun faqat keçadan niyat bilan joiz; nafl rözaning hammasi zavoldan oldingi niyat bilan joiz. «وَالضَّرْبُ الثَّانِي: مَا يَثْبُتُ فِي الذِّمَّةِ، كَقَضَاءِ رَمَضَانَ، وَالنَّذْرِ الْمُطْلَقِ، وَالْكَفَّارَاتِ، فَلَا يَجُوزُ إِلَّا بِنِيَّةٍ مِنَ اللَّيْلِ. وَالنَّفْلُ كُلُّهُ يَجُوزُ بِنِيَّةٍ قَبْلَ الزَّوَالِ.»"
+    },
+    "front": {
+      "ar": "أَيُّ الصِّيَامِ يَجُوزُ بِنِيَّةٍ قَبْلَ الزَّوَالِ؟",
+      "tr": "Hangi oruç zevalden önceki bir niyetle caiz olur?",
+      "uz": "Qaysi röza zavoldan oldingi niyat bilan joiz?"
+    },
+    "id": "fasting-flashcard-001",
+    "number": 1,
+    "topic": {
+      "ar": "النية والوقت",
+      "tr": "Niyet ve vakit",
+      "uz": "Niyat va vaqt"
+    }
+  },
+  {
+    "back": {
+      "ar": "أَكْمَلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ يَوْمًا ثُمَّ صَامُوا",
+      "tr": "Şaban'ı otuz güne tamamlar, sonra oruca başlarlar",
+      "uz": "şaʼbon sanoğini öttiz kunga töldirib, söngra röza tutadilar"
+    },
+    "explanation": {
+      "ar": "وَيَنْبَغِي لِلنَّاسِ أَنْ يَلْتَمِسُوا الْهِلَالَ فِي الْيَوْمِ التَّاسِعِ وَالْعِشْرِينَ مِنْ شَعْبَانَ، فَإِنْ رَأَوْهُ صَامُوا، وَإِنْ غُمَّ عَلَيْهِمْ أَكْمَلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ يَوْمًا ثُمَّ صَامُوا.",
+      "tr": "Hilal görülemezse Şaban otuz güne tamamlanır, sonra oruca başlanır. (Cevhere: hilali aramak vaciptir.) «وَيَنْبَغِي لِلنَّاسِ أَنْ يَلْتَمِسُوا الْهِلَالَ فِي الْيَوْمِ التَّاسِعِ وَالْعِشْرِينَ مِنْ شَعْبَانَ، فَإِنْ رَأَوْهُ صَامُوا، وَإِنْ غُمَّ عَلَيْهِمْ أَكْمَلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ يَوْمًا ثُمَّ صَامُوا.»",
+      "uz": "Hilol körinmasa, Şaʼbon öttiz kunga töldiriladi, keyin röza boşlanadi. «وَيَنْبَغِي لِلنَّاسِ أَنْ يَلْتَمِسُوا الْهِلَالَ فِي الْيَوْمِ التَّاسِعِ وَالْعِشْرِينَ مِنْ شَعْبَانَ، فَإِنْ رَأَوْهُ صَامُوا، وَإِنْ غُمَّ عَلَيْهِمْ أَكْمَلُوا عِدَّةَ شَعْبَانَ ثَلَاثِينَ يَوْمًا ثُمَّ صَامُوا.»"
+    },
+    "front": {
+      "ar": "إِذَا غُمَّ الْهِلَالُ عَلَى النَّاسِ فِي التَّاسِعِ وَالْعِشْرِينَ مِنْ شَعْبَانَ:",
+      "tr": "Şaban'ın yirmi dokuzunda hilal bulut sebebiyle görülemezse ne yapılır?",
+      "uz": "Agar şaʼbonning yigirma töqqizinçi kuni hilol odamlarga bulut sababli körinmay qolsa:"
+    },
+    "id": "fasting-flashcard-002",
+    "number": 2,
+    "topic": {
+      "ar": "الهلال والشهادة",
+      "tr": "Hilal ve şahitlik",
+      "uz": "Hilol va guvohlik"
+    }
+  },
+  {
+    "back": {
+      "ar": "صَامَ وَإِنْ لَمْ يَقْبَلِ الْإِمَامُ شَهَادَتَهُ",
+      "tr": "İmam şahitliğini kabul etmese de oruç tutar",
+      "uz": "imom uning guvohligini qabul qilmasa ham röza tutadi"
+    },
+    "explanation": {
+      "ar": "وَمَنْ رَأَى هِلَالَ رَمَضَانَ وَحْدَهُ صَامَ، وَإِنْ لَمْ يَقْبَلِ الْإِمَامُ شَهَادَتَهُ.",
+      "tr": "Hilali yalnız gören, imam şahitliğini kabul etmese de oruç tutar. (Cevhere: sonra bozarsa kaza gerekir; tercih edilen görüşe göre kefaret gerekmez.) «وَمَنْ رَأَى هِلَالَ رَمَضَانَ وَحْدَهُ صَامَ، وَإِنْ لَمْ يَقْبَلِ الْإِمَامُ شَهَادَتَهُ.»",
+      "uz": "Hilolni yolğiz körgan kişi imom guvohligini qabul qilmasa ham röza tutadi. «وَمَنْ رَأَى هِلَالَ رَمَضَانَ وَحْدَهُ صَامَ، وَإِنْ لَمْ يَقْبَلِ الْإِمَامُ شَهَادَتَهُ.»"
+    },
+    "front": {
+      "ar": "مَنْ رَأَى هِلَالَ رَمَضَانَ وَحْدَهُ:",
+      "tr": "Ramazan hilalini yalnız başına gören kişi ne yapar?",
+      "uz": "Ramazon hilolini yolğiz özi körgan kişi:"
+    },
+    "id": "fasting-flashcard-003",
+    "number": 3,
+    "topic": {
+      "ar": "الهلال والشهادة",
+      "tr": "Hilal ve şahitlik",
+      "uz": "Hilol va guvohlik"
+    }
+  },
+  {
+    "back": {
+      "ar": "شَهَادَةَ الْوَاحِدِ الْعَدْلِ رَجُلًا كَانَ أَوِ امْرَأَةً حُرًّا أَوْ عَبْدًا",
+      "tr": "Erkek veya kadın, hür veya köle olsun tek bir âdil kişinin şahitliğini",
+      "uz": "erkak yoki ayol, hur yoki qul bölsin, bitta adolatli kişining guvohligini"
+    },
+    "explanation": {
+      "ar": "وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ قَبِلَ الْإِمَامُ شَهَادَةَ الْوَاحِدِ الْعَدْلِ فِي رُؤْيَةِ الْهِلَالِ، رَجُلًا كَانَ أَوِ امْرَأَةً، حُرًّا كَانَ أَوْ عَبْدًا، فَإِنْ لَمْ يَكُنْ بِالسَّمَاءِ عِلَّةٌ لَمْ تُقْبَلْ شَهَادَتُهُ حَتَّى يَرَاهُ جَمْعٌ كَثِيرٌ يَقَعُ الْعِلْمُ بِخَبَرِهِمْ.",
+      "tr": "Havada engel varken Ramazan hilalinde tek âdil kişinin haberi yeterlidir; erkek-kadın, hür-köle farkı yoktur. Hava açıksa büyük bir topluluk gerekir. «وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ قَبِلَ الْإِمَامُ شَهَادَةَ الْوَاحِدِ الْعَدْلِ فِي رُؤْيَةِ الْهِلَالِ، رَجُلًا كَانَ أَوِ امْرَأَةً، حُرًّا كَانَ أَوْ عَبْدًا، فَإِنْ لَمْ يَكُنْ بِالسَّمَاءِ عِلَّةٌ لَمْ تُقْبَلْ شَهَادَتُهُ حَتَّى يَرَاهُ جَمْعٌ كَثِيرٌ يَقَعُ الْعِلْمُ بِخَبَرِهِمْ.»",
+      "uz": "Osmonda tösiq bölsa, Ramazon hilolida bitta odil kişining xabari kifoya: erkak yoki ayol, hur yoki qul. Havo oçiq bölsa, katta jamoa kerak. «وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ قَبِلَ الْإِمَامُ شَهَادَةَ الْوَاحِدِ الْعَدْلِ فِي رُؤْيَةِ الْهِلَالِ، رَجُلًا كَانَ أَوِ امْرَأَةً، حُرًّا كَانَ أَوْ عَبْدًا، فَإِنْ لَمْ يَكُنْ بِالسَّمَاءِ عِلَّةٌ لَمْ تُقْبَلْ شَهَادَتُهُ حَتَّى يَرَاهُ جَمْعٌ كَثِيرٌ يَقَعُ الْعِلْمُ بِخَبَرِهِمْ.»"
+    },
+    "front": {
+      "ar": "إِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ قَبِلَ الْإِمَامُ فِي رُؤْيَةِ هِلَالِ رَمَضَانَ:",
+      "tr": "Havada bir engel (bulut vb.) varsa imam Ramazan hilalinin görülmesinde kimin şahitliğini kabul eder?",
+      "uz": "Agar osmonda illat (bulut, çang kabi tösiq) bölsa, imom Ramazon hilolini körişda qabul qiladi:"
+    },
+    "id": "fasting-flashcard-004",
+    "number": 4,
+    "topic": {
+      "ar": "الهلال والشهادة",
+      "tr": "Hilal ve şahitlik",
+      "uz": "Hilol va guvohlik"
+    }
+  },
+  {
+    "back": {
+      "ar": "مِنْ طُلُوعِ الْفَجْرِ الثَّانِي إِلَى غُرُوبِ الشَّمْسِ",
+      "tr": "İkinci fecrin doğuşundan güneşin batışına kadar",
+      "uz": "ikkinçi tong otgandan quyoş botgunça"
+    },
+    "explanation": {
+      "ar": "وَوَقْتُ الصَّوْمِ مِنْ طُلُوعِ الْفَجْرِ الثَّانِي إِلَى غُرُوبِ الشَّمْسِ.",
+      "tr": "Oruç ikinci fecirden (fecr-i sâdık) güneşin batışına kadardır; delil Bakara 187. «وَوَقْتُ الصَّوْمِ مِنْ طُلُوعِ الْفَجْرِ الثَّانِي إِلَى غُرُوبِ الشَّمْسِ.»",
+      "uz": "Röza ikkinçi tongdan (subhi sodiq) quyoş botgunça; dalil – Baqara 187. «وَوَقْتُ الصَّوْمِ مِنْ طُلُوعِ الْفَجْرِ الثَّانِي إِلَى غُرُوبِ الشَّمْسِ.»"
+    },
+    "front": {
+      "ar": "وَقْتُ الصَّوْمِ:",
+      "tr": "Orucun vakti nedir?",
+      "uz": "Rözaning vaqti:"
+    },
+    "id": "fasting-flashcard-005",
+    "number": 5,
+    "topic": {
+      "ar": "النية والوقت",
+      "tr": "Niyet ve vakit",
+      "uz": "Niyat va vaqt"
+    }
+  },
+  {
+    "back": {
+      "ar": "الْإِنْزَالُ بِقُبْلَةٍ أَوْ لَمْسٍ",
+      "tr": "Öpmek veya dokunmak sebebiyle meni gelmesi",
+      "uz": "öpiş yoki uşlaş bilan maniy çiqişi"
+    },
+    "explanation": {
+      "ar": "وَإِنْ نَامَ فَاحْتَلَمَ، أَوْ نَظَرَ إِلَى امْرَأَةٍ فَأَنْزَلَ، أَوِ ادَّهَنَ، أَوِ احْتَجَمَ، أَوِ اكْتَحَلَ، أَوْ قَبَّلَ لَمْ يُفْطِرْ، فَإِنْ أَنْزَلَ بِقُبْلَةٍ أَوْ لَمْسٍ فَعَلَيْهِ الْقَضَاءُ.",
+      "tr": "İhtilam, sürme, hacamat, yağ sürünmek ve yalnız öpmek orucu bozmaz; öpme veya dokunmayla meni gelirse kaza gerekir. «وَإِنْ نَامَ فَاحْتَلَمَ، أَوْ نَظَرَ إِلَى امْرَأَةٍ فَأَنْزَلَ، أَوِ ادَّهَنَ، أَوِ احْتَجَمَ، أَوِ اكْتَحَلَ، أَوْ قَبَّلَ لَمْ يُفْطِرْ، فَإِنْ أَنْزَلَ بِقُبْلَةٍ أَوْ لَمْسٍ فَعَلَيْهِ الْقَضَاءُ.»",
+      "uz": "Ihtilom, surma, hijoma, yoğ surtiş va faqat öpiş rözani buzmaydi; öpiş yoki tegiş bilan inzol bölsa, qazo lozim. «وَإِنْ نَامَ فَاحْتَلَمَ، أَوْ نَظَرَ إِلَى امْرَأَةٍ فَأَنْزَلَ، أَوِ ادَّهَنَ، أَوِ احْتَجَمَ، أَوِ اكْتَحَلَ، أَوْ قَبَّلَ لَمْ يُفْطِرْ، فَإِنْ أَنْزَلَ بِقُبْلَةٍ أَوْ لَمْسٍ فَعَلَيْهِ الْقَضَاءُ.»"
+    },
+    "front": {
+      "ar": "أَيُّ الْآتِي يُوجِبُ الْقَضَاءَ عَلَى الصَّائِمِ؟",
+      "tr": "Aşağıdakilerden hangisi oruçluya kaza gerektirir?",
+      "uz": "Quyidagilardan qaysi biri rözadorga qazoni vojib qiladi?"
+    },
+    "id": "fasting-flashcard-006",
+    "number": 6,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "عَلَيْهِ الْقَضَاءُ",
+      "tr": "Kaza gerekir",
+      "uz": "unga qazo lozim"
+    },
+    "explanation": {
+      "ar": "وَإِنْ ذَرَعَهُ الْقَيْءُ لَمْ يُفْطِرْ، وَإِنِ اسْتَقَاءَ عَامِدًا مِلْءَ فِيهِ فَعَلَيْهِ الْقَضَاءُ.",
+      "tr": "Elde olmadan gelen kusma orucu bozmaz; kasten ağız dolusu kusan kaza eder. «وَإِنْ ذَرَعَهُ الْقَيْءُ لَمْ يُفْطِرْ، وَإِنِ اسْتَقَاءَ عَامِدًا مِلْءَ فِيهِ فَعَلَيْهِ الْقَضَاءُ.»",
+      "uz": "Ixtiyorsiz qusiş rözani buzmaydi; qasddan oğiz töla qusgan qazo qiladi. «وَإِنْ ذَرَعَهُ الْقَيْءُ لَمْ يُفْطِرْ، وَإِنِ اسْتَقَاءَ عَامِدًا مِلْءَ فِيهِ فَعَلَيْهِ الْقَضَاءُ.»"
+    },
+    "front": {
+      "ar": "مَنِ اسْتَقَاءَ عَامِدًا مِلْءَ فِيهِ:",
+      "tr": "Kasıtlı olarak ağız dolusu kusan kişinin hükmü nedir?",
+      "uz": "Qasddan oğiz töla qusgan kişi:"
+    },
+    "id": "fasting-flashcard-007",
+    "number": 7,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "عَلَيْهِ الْقَضَاءُ وَالْكَفَّارَةُ مِثْلُ كَفَّارَةِ الظِّهَارِ",
+      "tr": "Kaza ve zıhâr kefareti gibi kefaret gerekir",
+      "uz": "unga qazo va zihor kafforati kabi kafforat lozim"
+    },
+    "explanation": {
+      "ar": "وَمَنْ جَامَعَ عَامِدًا فِي أَحَدِ السَّبِيلَيْنِ، أَوْ أَكَلَ، أَوْ شَرِبَ مَا يَتَغَذَّى بِهِ أَوْ يَتَدَاوَى بِهِ فَعَلَيْهِ الْقَضَاءُ وَالْكَفَّارَةُ، مِثْلُ كَفَّارَةِ الظِّهَارِ.",
+      "tr": "Kasten cima ile gıda veya ilaç olarak yiyip içmek, kaza ve zıhâr kefareti gibi kefaret gerektirir. «وَمَنْ جَامَعَ عَامِدًا فِي أَحَدِ السَّبِيلَيْنِ، أَوْ أَكَلَ، أَوْ شَرِبَ مَا يَتَغَذَّى بِهِ أَوْ يَتَدَاوَى بِهِ فَعَلَيْهِ الْقَضَاءُ وَالْكَفَّارَةُ، مِثْلُ كَفَّارَةِ الظِّهَارِ.»",
+      "uz": "Qasddan jimo’, ozuqa yoki dori sifatida yeb-içiş qazo va zihor kafforati kabi kafforatni lozim qiladi. «وَمَنْ جَامَعَ عَامِدًا فِي أَحَدِ السَّبِيلَيْنِ، أَوْ أَكَلَ، أَوْ شَرِبَ مَا يَتَغَذَّى بِهِ أَوْ يَتَدَاوَى بِهِ فَعَلَيْهِ الْقَضَاءُ وَالْكَفَّارَةُ، مِثْلُ كَفَّارَةِ الظِّهَارِ.»"
+    },
+    "front": {
+      "ar": "مَنْ جَامَعَ عَامِدًا فِي أَحَدِ السَّبِيلَيْنِ فِي نَهَارِ رَمَضَانَ:",
+      "tr": "Ramazan gündüzü kasıtlı olarak iki yoldan biriyle cinsel ilişkide bulunan kişinin hükmü nedir?",
+      "uz": "Ramazon kunduzi ikki yöldan birida qasddan jinsiy aloqa qilgan kişi:"
+    },
+    "id": "fasting-flashcard-008",
+    "number": 8,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "لَمْ يُفْطِرْ عِنْدَ أَبِي حَنِيفَةَ وَقَالَ أَبُو يُوسُفَ يُفْطِرُ",
+      "tr": "Ebû Hanîfe'ye göre orucu bozulmaz; Ebû Yûsuf \"Bozulur\" demiştir",
+      "uz": "Abu Hanifa nazdida rözasi oçilmaydi; Abu Yusuf esa: oçiladi, dedi"
+    },
+    "explanation": {
+      "ar": "وَإِنْ أَقْطَرَ فِي إِحْلِيلِهِ لَمْ يُفْطِرْ عِنْدَ أَبِي حَنِيفَةَ، وَقَالَ أَبُو يُوسُفَ: يُفْطِرُ.",
+      "tr": "Ebû Hanîfe'ye göre bozulmaz; Ebû Yûsuf \"bozulur\" der. (Cevhere: ihtilaf su mesaneye ulaştığındadır.) «وَإِنْ أَقْطَرَ فِي إِحْلِيلِهِ لَمْ يُفْطِرْ عِنْدَ أَبِي حَنِيفَةَ، وَقَالَ أَبُو يُوسُفَ: يُفْطِرُ.»",
+      "uz": "Abu Hanifaga köra buzilmaydi; Abu Yusuf \"buziladi\" degan. «وَإِنْ أَقْطَرَ فِي إِحْلِيلِهِ لَمْ يُفْطِرْ عِنْدَ أَبِي حَنِيفَةَ، وَقَالَ أَبُو يُوسُفَ: يُفْطِرُ.»"
+    },
+    "front": {
+      "ar": "مَنْ أَقْطَرَ فِي إِحْلِيلِهِ:",
+      "tr": "İdrar yoluna damla damlatan kişinin hükmü nedir?",
+      "uz": "Siydik yöliga (dori) tomizgan kişi:"
+    },
+    "id": "fasting-flashcard-009",
+    "number": 9,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "لَمْ يُفْطِرْ وَيُكْرَهُ لَهُ ذَلِكَ",
+      "tr": "Orucu bozulmaz, fakat bu ona mekruhtur",
+      "uz": "rözasi oçilmaydi, lekin bu unga makruhdir"
+    },
+    "explanation": {
+      "ar": "وَمَنْ ذَاقَ شَيْئًا بِفَمِهِ لَمْ يُفْطِرْ، وَيُكْرَهُ لَهُ ذَلِكَ.",
+      "tr": "Tatmak orucu bozmaz ama mekruhtur, çünkü orucu bozulma tehlikesine atar. Sakız çiğnemek de böyledir. «وَمَنْ ذَاقَ شَيْئًا بِفَمِهِ لَمْ يُفْطِرْ، وَيُكْرَهُ لَهُ ذَلِكَ.»",
+      "uz": "Tatib köriş rözani buzmaydi, lekin makruh, çunki rözani buziliş xavfiga qöyadi. Saqiç çaynaş ham şunday. «وَمَنْ ذَاقَ شَيْئًا بِفَمِهِ لَمْ يُفْطِرْ، وَيُكْرَهُ لَهُ ذَلِكَ.»"
+    },
+    "front": {
+      "ar": "مَنْ ذَاقَ شَيْئًا بِفَمِهِ:",
+      "tr": "Ağzıyla bir şeyin tadına bakan kişinin hükmü nedir?",
+      "uz": "Oğzi bilan biror narsaning taʼmini totib körgan kişi:"
+    },
+    "id": "fasting-flashcard-010",
+    "number": 10,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "صَوْمُهُ أَفْضَلُ وَإِنْ أَفْطَرَ وَقَضَى جَازَ",
+      "tr": "Oruç tutması daha faziletlidir; tutmayıp kaza ederse de caizdir",
+      "uz": "röza tutişi afzal; agar oğiz oçiq yurib, (keyin) qazo qilsa, joiz"
+    },
+    "explanation": {
+      "ar": "وَإِنْ كَانَ مُسَافِرًا لَا يَسْتَضِرُّ بِالصَّوْمِ فَصَوْمُهُ أَفْضَلُ، وَإِنْ أَفْطَرَ وَقَضَى جَازَ.",
+      "tr": "Zarar görmeyen yolcu için oruç tutmak daha faziletlidir; tutmayıp kaza etmesi de caizdir. «وَإِنْ كَانَ مُسَافِرًا لَا يَسْتَضِرُّ بِالصَّوْمِ فَصَوْمُهُ أَفْضَلُ، وَإِنْ أَفْطَرَ وَقَضَى جَازَ.»",
+      "uz": "Zarar körmaydigan musofir uçun röza tutiş afzal; tutmay, keyin qazo qilişi ham joiz. «وَإِنْ كَانَ مُسَافِرًا لَا يَسْتَضِرُّ بِالصَّوْمِ فَصَوْمُهُ أَفْضَلُ، وَإِنْ أَفْطَرَ وَقَضَى جَازَ.»"
+    },
+    "front": {
+      "ar": "الْمُسَافِرُ الَّذِي لَا يَسْتَضِرُّ بِالصَّوْمِ:",
+      "tr": "Oruçtan zarar görmeyen yolcunun hükmü nedir?",
+      "uz": "Rözadan zarar körmaydigan musofir:"
+    },
+    "id": "fasting-flashcard-011",
+    "number": 11,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "لَمْ يَلْزَمْهُمَا الْقَضَاءُ",
+      "tr": "Kaza gerekmez",
+      "uz": "ularga qazo lozim bölmaydi"
+    },
+    "explanation": {
+      "ar": "وَإِنْ مَاتَ الْمَرِيضُ أَوِ الْمُسَافِرُ وَهُمَا عَلَى حَالِهِمَا لَمْ يَلْزَمْهُمَا الْقَضَاءُ، وَإِنْ صَحَّ الْمَرِيضُ أَوْ أَقَامَ الْمُسَافِرُ ثُمَّ مَاتَا لَزِمَهُمَا الْقَضَاءُ بِقَدْرِ الصِّحَّةِ وَالْإِقَامَةِ.",
+      "tr": "Hâli devam ederken ölen hasta ve yolcuya kaza lazım olmaz; iyileştiği veya ikamet ettiği gün kadar lazım olur. «وَإِنْ مَاتَ الْمَرِيضُ أَوِ الْمُسَافِرُ وَهُمَا عَلَى حَالِهِمَا لَمْ يَلْزَمْهُمَا الْقَضَاءُ، وَإِنْ صَحَّ الْمَرِيضُ أَوْ أَقَامَ الْمُسَافِرُ ثُمَّ مَاتَا لَزِمَهُمَا الْقَضَاءُ بِقَدْرِ الصِّحَّةِ وَالْإِقَامَةِ.»",
+      "uz": "Holi davom etayotganda vafot etgan bemor va musofirga qazo lozim emas; tuzalgan yoki muqim bölgan kunlari miqdorida lozim böladi. «وَإِنْ مَاتَ الْمَرِيضُ أَوِ الْمُسَافِرُ وَهُمَا عَلَى حَالِهِمَا لَمْ يَلْزَمْهُمَا الْقَضَاءُ، وَإِنْ صَحَّ الْمَرِيضُ أَوْ أَقَامَ الْمُسَافِرُ ثُمَّ مَاتَا لَزِمَهُمَا الْقَضَاءُ بِقَدْرِ الصِّحَّةِ وَالْإِقَامَةِ.»"
+    },
+    "front": {
+      "ar": "إِذَا مَاتَ الْمَرِيضُ أَوِ الْمُسَافِرُ وَهُمَا عَلَى حَالِهِمَا:",
+      "tr": "Hasta veya yolcu aynı hâl üzere iken ölürse hüküm nedir?",
+      "uz": "Agar bemor yoki musofir öşa hollarida vafot etsalar:"
+    },
+    "id": "fasting-flashcard-012",
+    "number": 12,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "صَامَ رَمَضَانَ الثَّانِيَ وَقَضَى الْأَوَّلَ بَعْدَهُ وَلَا فِدْيَةَ عَلَيْهِ",
+      "tr": "İkinci Ramazan'ı tutar, birinciyi ondan sonra kaza eder; fidye gerekmez",
+      "uz": "ikkinçi Ramazonning rözasini tutadi, birinçisini undan keyin qazo qiladi va unga fidya yöq"
+    },
+    "explanation": {
+      "ar": "فَإِنْ أَخَّرَهُ حَتَّى دَخَلَ رَمَضَانُ آخَرُ صَامَ رَمَضَانَ الثَّانِيَ، وَقَضَى الْأَوَّلَ بَعْدَهُ، وَلَا فِدْيَةَ عَلَيْهِ.",
+      "tr": "İkinci Ramazan'ı tutar, birinciyi ondan sonra kaza eder; fidye gerekmez. «فَإِنْ أَخَّرَهُ حَتَّى دَخَلَ رَمَضَانُ آخَرُ صَامَ رَمَضَانَ الثَّانِيَ، وَقَضَى الْأَوَّلَ بَعْدَهُ، وَلَا فِدْيَةَ عَلَيْهِ.»",
+      "uz": "Ikkinçi Ramazonni tutadi, birinçisini undan keyin qazo qiladi; fidya lozim emas. «فَإِنْ أَخَّرَهُ حَتَّى دَخَلَ رَمَضَانُ آخَرُ صَامَ رَمَضَانَ الثَّانِيَ، وَقَضَى الْأَوَّلَ بَعْدَهُ، وَلَا فِدْيَةَ عَلَيْهِ.»"
+    },
+    "front": {
+      "ar": "مَنْ أَخَّرَ قَضَاءَ رَمَضَانَ حَتَّى دَخَلَ رَمَضَانُ آخَرُ:",
+      "tr": "Ramazan kazasını başka bir Ramazan girinceye kadar erteleyen kişi ne yapar?",
+      "uz": "Ramazon qazosini boşqa Ramazon kirgunça keçiktirgan kişi:"
+    },
+    "id": "fasting-flashcard-013",
+    "number": 13,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "يُفْطِرُ وَيُطْعِمُ لِكُلِّ يَوْمٍ مِسْكِينًا",
+      "tr": "Oruç tutmaz ve her gün için bir fakiri doyurur",
+      "uz": "oğiz oçiq yuradi va har bir kun uçun bir miskinga taom beradi"
+    },
+    "explanation": {
+      "ar": "وَالشَّيْخُ الْفَانِي الَّذِي لَا يَقْدِرُ عَلَى الصِّيَامِ يُفْطِرُ، وَيُطْعِمُ لِكُلِّ يَوْمٍ مِسْكِينًا كَمَا يُطْعِمُ فِي الْكَفَّارَاتِ.",
+      "tr": "Pîr-i fânî oruç tutmaz; her gün için kefaretlerdeki gibi bir fakiri doyurur. «وَالشَّيْخُ الْفَانِي الَّذِي لَا يَقْدِرُ عَلَى الصِّيَامِ يُفْطِرُ، وَيُطْعِمُ لِكُلِّ يَوْمٍ مِسْكِينًا كَمَا يُطْعِمُ فِي الْكَفَّارَاتِ.»",
+      "uz": "Şayx foniy röza tutmaydi; har kun uçun kafforatlardagidek bitta miskinni töydiradi. «وَالشَّيْخُ الْفَانِي الَّذِي لَا يَقْدِرُ عَلَى الصِّيَامِ يُفْطِرُ، وَيُطْعِمُ لِكُلِّ يَوْمٍ مِسْكِينًا كَمَا يُطْعِمُ فِي الْكَفَّارَاتِ.»"
+    },
+    "front": {
+      "ar": "الشَّيْخُ الْفَانِي الَّذِي لَا يَقْدِرُ عَلَى الصِّيَامِ:",
+      "tr": "Oruç tutmaya gücü yetmeyen pîr-i fânî (çok yaşlı kişi) ne yapar?",
+      "uz": "Röza tutişga qodir bölmagan juda keksa çol:"
+    },
+    "id": "fasting-flashcard-014",
+    "number": 14,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "نِصْفَ صَاعٍ مِنْ بُرٍّ أَوْ صَاعًا مِنْ تَمْرٍ أَوْ صَاعًا مِنْ شَعِيرٍ",
+      "tr": "Yarım sâ' buğday veya bir sâ' hurma ya da bir sâ' arpa",
+      "uz": "buğdoydan yarim sö yoki xurmodan bir sö yoki arpadan bir sö"
+    },
+    "explanation": {
+      "ar": "وَمَنْ مَاتَ وَعَلَيْهِ قَضَاءُ رَمَضَانَ فَأَوْصَى بِهِ أَطْعَمَ عَنْهُ وَلِيُّهُ لِكُلِّ يَوْمٍ مِسْكِينًا نِصْفَ صَاعٍ مِنْ بُرٍّ، أَوْ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ شَعِيرٍ.",
+      "tr": "Her gün için yarım sâ' buğday ya da bir sâ' hurma veya arpa verilir. (Cevhere: vasiyet malın üçte birinden yerine getirilir.) «وَمَنْ مَاتَ وَعَلَيْهِ قَضَاءُ رَمَضَانَ فَأَوْصَى بِهِ أَطْعَمَ عَنْهُ وَلِيُّهُ لِكُلِّ يَوْمٍ مِسْكِينًا نِصْفَ صَاعٍ مِنْ بُرٍّ، أَوْ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ شَعِيرٍ.»",
+      "uz": "Har kun uçun yarim sö buğdoy yoki bir sö xurmo yoxud arpa beriladi. «وَمَنْ مَاتَ وَعَلَيْهِ قَضَاءُ رَمَضَانَ فَأَوْصَى بِهِ أَطْعَمَ عَنْهُ وَلِيُّهُ لِكُلِّ يَوْمٍ مِسْكِينًا نِصْفَ صَاعٍ مِنْ بُرٍّ، أَوْ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ شَعِيرٍ.»"
+    },
+    "front": {
+      "ar": "مَنْ مَاتَ وَعَلَيْهِ قَضَاءُ رَمَضَانَ فَأَوْصَى بِهِ، يُطْعِمُ عَنْهُ وَلِيُّهُ لِكُلِّ يَوْمٍ مِسْكِينًا:",
+      "tr": "Üzerinde Ramazan kazası varken ölen ve bunu vasiyet eden kişi adına velisi her gün için bir fakire ne verir?",
+      "uz": "Zimmasida Ramazon qazosi bölgan holda vafot etib, u haqda vasiyat qilgan kişi uçun valiysi har bir kunga bir miskinga taom beradi:"
+    },
+    "id": "fasting-flashcard-015",
+    "number": 15,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "أَمْسَكَا بَقِيَّةَ يَوْمِهِمَا وَصَامَا مَا بَعْدَهُ وَلَمْ يَقْضِيَا مَا مَضَى",
+      "tr": "Günün geri kalanında yemekten içmekten uzak dururlar, sonrasını tutarlar, geçen günleri kaza etmezler",
+      "uz": "kunlarining qolgan qismida (yeb-içişdan) tiyiladilar, undan keyingi kunlarni röza tutadilar va ötgan kunlarni qazo qilmaydilar"
+    },
+    "explanation": {
+      "ar": "وَإِذَا بَلَغَ الصَّبِيُّ أَوْ أَسْلَمَ الْكَافِرُ فِي رَمَضَانَ أَمْسَكَا بَقِيَّةَ يَوْمِهِمَا، وَصَامَا مَا بَعْدَهُ، وَلَمْ يَقْضِيَا مَا مَضَى.",
+      "tr": "Günün kalanında imsak ederler, sonrasını tutarlar, geçen günleri kaza etmezler. «وَإِذَا بَلَغَ الصَّبِيُّ أَوْ أَسْلَمَ الْكَافِرُ فِي رَمَضَانَ أَمْسَكَا بَقِيَّةَ يَوْمِهِمَا، وَصَامَا مَا بَعْدَهُ، وَلَمْ يَقْضِيَا مَا مَضَى.»",
+      "uz": "Kunning qolgan qismida tiyiladilar, keyingisini tutadilar, ötgan kunlarni qazo qilmaydilar. «وَإِذَا بَلَغَ الصَّبِيُّ أَوْ أَسْلَمَ الْكَافِرُ فِي رَمَضَانَ أَمْسَكَا بَقِيَّةَ يَوْمِهِمَا، وَصَامَا مَا بَعْدَهُ، وَلَمْ يَقْضِيَا مَا مَضَى.»"
+    },
+    "front": {
+      "ar": "إِذَا بَلَغَ الصَّبِيُّ أَوْ أَسْلَمَ الْكَافِرُ فِي رَمَضَانَ:",
+      "tr": "Çocuk Ramazan'da ergenliğe ulaşır veya kâfir Müslüman olursa hüküm nedir?",
+      "uz": "Agar Ramazonda bola baloğatga yetsa yoki kofir musulmon bölsa:"
+    },
+    "id": "fasting-flashcard-016",
+    "number": 16,
+    "topic": {
+      "ar": "مسائل القضاء",
+      "tr": "Kaza meseleleri",
+      "uz": "Qazo masalalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "لَمْ يَقْضِ الْيَوْمَ الَّذِي حَدَثَ فِيهِ الْإِغْمَاءُ وَقَضَى مَا بَعْدَهُ",
+      "tr": "Baygınlığın başladığı günü kaza etmez, sonrasını kaza eder",
+      "uz": "behuşlik yuz bergan kunni qazo qilmaydi, undan keyingilarni qazo qiladi"
+    },
+    "explanation": {
+      "ar": "وَمَنْ أُغْمِيَ عَلَيْهِ فِي رَمَضَانَ لَمْ يَقْضِ الْيَوْمَ الَّذِي حَدَثَ فِيهِ الْإِغْمَاءُ، وَقَضَى مَا بَعْدَهُ.",
+      "tr": "Bayıldığı günü kaza etmez (o günün niyeti var kabul edilir), sonraki günleri kaza eder. «وَمَنْ أُغْمِيَ عَلَيْهِ فِي رَمَضَانَ لَمْ يَقْضِ الْيَوْمَ الَّذِي حَدَثَ فِيهِ الْإِغْمَاءُ، وَقَضَى مَا بَعْدَهُ.»",
+      "uz": "Huşdan ketgan kunni qazo qilmaydi (öşa kunning niyati bor deb hisoblanadi), keyingi kunlarni qazo qiladi. «وَمَنْ أُغْمِيَ عَلَيْهِ فِي رَمَضَانَ لَمْ يَقْضِ الْيَوْمَ الَّذِي حَدَثَ فِيهِ الْإِغْمَاءُ، وَقَضَى مَا بَعْدَهُ.»"
+    },
+    "front": {
+      "ar": "مَنْ أُغْمِيَ عَلَيْهِ فِي رَمَضَانَ:",
+      "tr": "Ramazan'da bayılan kişinin hükmü nedir?",
+      "uz": "Ramazonda huşidan ketgan kişi:"
+    },
+    "id": "fasting-flashcard-017",
+    "number": 17,
+    "topic": {
+      "ar": "مسائل القضاء",
+      "tr": "Kaza meseleleri",
+      "uz": "Qazo masalalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "قَضَى ذَلِكَ الْيَوْمَ وَلَا كَفَّارَةَ عَلَيْهِ",
+      "tr": "O günü kaza eder, kefaret gerekmez",
+      "uz": "öşa kunni qazo qiladi va unga kafforat yöq"
+    },
+    "explanation": {
+      "ar": "وَمَنْ تَسَحَّرَ وَهُوَ يَظُنُّ أَنَّ الْفَجْرَ لَمْ يَطْلُعْ، أَوْ أَفْطَرَ وَهُوَ يَرَى أَنَّ الشَّمْسَ قَدْ غَرَبَتْ، ثُمَّ تَبَيَّنَ أَنَّ الْفَجْرَ كَانَ قَدْ طَلَعَ، أَوْ أَنَّ الشَّمْسَ لَمْ تَغْرُبْ، قَضَى ذَلِكَ الْيَوْمَ، وَلَا كَفَّارَةَ عَلَيْهِ.",
+      "tr": "O günü kaza eder; kasıt olmadığı için kefaret gerekmez. «وَمَنْ تَسَحَّرَ وَهُوَ يَظُنُّ أَنَّ الْفَجْرَ لَمْ يَطْلُعْ، أَوْ أَفْطَرَ وَهُوَ يَرَى أَنَّ الشَّمْسَ قَدْ غَرَبَتْ، ثُمَّ تَبَيَّنَ أَنَّ الْفَجْرَ كَانَ قَدْ طَلَعَ، أَوْ أَنَّ الشَّمْسَ لَمْ تَغْرُبْ، قَضَى ذَلِكَ الْيَوْمَ، وَلَا كَفَّارَةَ عَلَيْهِ.»",
+      "uz": "Öşa kunni qazo qiladi; qasd bölmagani uçun kafforat lozim emas. «وَمَنْ تَسَحَّرَ وَهُوَ يَظُنُّ أَنَّ الْفَجْرَ لَمْ يَطْلُعْ، أَوْ أَفْطَرَ وَهُوَ يَرَى أَنَّ الشَّمْسَ قَدْ غَرَبَتْ، ثُمَّ تَبَيَّنَ أَنَّ الْفَجْرَ كَانَ قَدْ طَلَعَ، أَوْ أَنَّ الشَّمْسَ لَمْ تَغْرُبْ، قَضَى ذَلِكَ الْيَوْمَ، وَلَا كَفَّارَةَ عَلَيْهِ.»"
+    },
+    "front": {
+      "ar": "مَنْ تَسَحَّرَ وَهُوَ يَظُنُّ أَنَّ الْفَجْرَ لَمْ يَطْلُعْ ثُمَّ تَبَيَّنَ أَنَّهُ قَدْ طَلَعَ:",
+      "tr": "Fecrin doğmadığını zannederek sahur yapan, sonra fecrin doğmuş olduğu ortaya çıkan kişinin hükmü nedir?",
+      "uz": "Tong otmagan deb gumon qilib saharlik qilgan, söngra tong otgani maʼlum bölgan kişi:"
+    },
+    "id": "fasting-flashcard-018",
+    "number": 18,
+    "topic": {
+      "ar": "مسائل القضاء",
+      "tr": "Kaza meseleleri",
+      "uz": "Qazo masalalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "رَجُلَيْنِ أَوْ رَجُلٍ وَامْرَأَتَيْنِ",
+      "tr": "İki erkeğin veya bir erkek ile iki kadının",
+      "uz": "ikki erkakning yoki bir erkak va ikki ayolning"
+    },
+    "explanation": {
+      "ar": "وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ لَمْ تُقْبَلْ فِي هِلَالِ الْفِطْرِ إِلَّا شَهَادَةُ رَجُلَيْنِ، أَوْ رَجُلٍ وَامْرَأَتَيْنِ.",
+      "tr": "Fıtır hilalinde havada engel varsa iki erkek veya bir erkek ile iki kadının şahitliği gerekir. «وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ لَمْ تُقْبَلْ فِي هِلَالِ الْفِطْرِ إِلَّا شَهَادَةُ رَجُلَيْنِ، أَوْ رَجُلٍ وَامْرَأَتَيْنِ.»",
+      "uz": "Fitr hilolida osmonda tösiq bölsa, ikki erkak yoki bitta erkak va ikki ayolning guvohligi kerak. «وَإِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ لَمْ تُقْبَلْ فِي هِلَالِ الْفِطْرِ إِلَّا شَهَادَةُ رَجُلَيْنِ، أَوْ رَجُلٍ وَامْرَأَتَيْنِ.»"
+    },
+    "front": {
+      "ar": "إِذَا كَانَ بِالسَّمَاءِ عِلَّةٌ لَمْ تُقْبَلْ فِي هِلَالِ الْفِطْرِ إِلَّا شَهَادَةُ:",
+      "tr": "Havada bir engel varsa Ramazan bayramı hilalinde ancak kimin şahitliği kabul edilir?",
+      "uz": "Agar osmonda illat bölsa, Ramazon hayiti hilolida faqat (quyidagilarning) guvohligi qabul qilinadi:"
+    },
+    "id": "fasting-flashcard-019",
+    "number": 19,
+    "topic": {
+      "ar": "الهلال والشهادة",
+      "tr": "Hilal ve şahitlik",
+      "uz": "Hilol va guvohlik"
+    }
+  },
+  {
+    "back": {
+      "ar": "اللُّبْثُ فِي الْمَسْجِدِ مَعَ الصَّوْمِ وَنِيَّةِ الِاعْتِكَافِ",
+      "tr": "Oruç ve itikâf niyetiyle mescitte kalmak",
+      "uz": "röza va eʼtikof niyati bilan masjidda turiş"
+    },
+    "explanation": {
+      "ar": "الِاعْتِكَافُ مُسْتَحَبٌّ، وَهُوَ اللُّبْثُ فِي الْمَسْجِدِ مَعَ الصَّوْمِ وَنِيَّةِ الِاعْتِكَافِ.",
+      "tr": "İtikâf, oruç ve itikâf niyetiyle mescitte kalmaktır; müstehaptır. «الِاعْتِكَافُ مُسْتَحَبٌّ، وَهُوَ اللُّبْثُ فِي الْمَسْجِدِ مَعَ الصَّوْمِ وَنِيَّةِ الِاعْتِكَافِ.»",
+      "uz": "Eʼtikof – röza va eʼtikof niyati bilan masjidda turiş; mustahab. «الِاعْتِكَافُ مُسْتَحَبٌّ، وَهُوَ اللُّبْثُ فِي الْمَسْجِدِ مَعَ الصَّوْمِ وَنِيَّةِ الِاعْتِكَافِ.»"
+    },
+    "front": {
+      "ar": "الِاعْتِكَافُ:",
+      "tr": "İtikâf nedir?",
+      "uz": "Eʼtikof:"
+    },
+    "id": "fasting-flashcard-020",
+    "number": 20,
+    "topic": {
+      "ar": "الاعتكاف",
+      "tr": "İtikâf",
+      "uz": "Eʼtikof"
+    }
+  },
+  {
+    "back": {
+      "ar": "الْبَيْعُ وَالشِّرَاءُ فِي الْمَسْجِدِ مِنْ غَيْرِ أَنْ يُحْضِرَ السِّلَعَ",
+      "tr": "Malları getirmeksizin mescitte alışveriş yapmak",
+      "uz": "mollarni hozir qilmagan holda masjidda oldi-sotti qiliş"
+    },
+    "explanation": {
+      "ar": "وَيَحْرُمُ عَلَى الْمُعْتَكِفِ الْوَطْءُ، وَاللَّمْسُ، وَالْقُبْلَةُ ... وَلَا بَأْسَ بِأَنْ يَبِيعَ وَيَبْتَاعَ فِي الْمَسْجِدِ مِنْ غَيْرِ أَنْ يُحْضِرَ السِّلْعَةَ.",
+      "tr": "Malı getirmeden mescitte alım-satım caizdir; cinsel ilişki, şehvetle dokunma ve öpme haramdır. «وَيَحْرُمُ عَلَى الْمُعْتَكِفِ الْوَطْءُ، وَاللَّمْسُ، وَالْقُبْلَةُ ... وَلَا بَأْسَ بِأَنْ يَبِيعَ وَيَبْتَاعَ فِي الْمَسْجِدِ مِنْ غَيْرِ أَنْ يُحْضِرَ السِّلْعَةَ.»",
+      "uz": "Molni keltirmasdan masjidda oldi-sotdi joiz; jinsiy aloqa, şahvat bilan tegiş va öpiş harom. «وَيَحْرُمُ عَلَى الْمُعْتَكِفِ الْوَطْءُ، وَاللَّمْسُ، وَالْقُبْلَةُ ... وَلَا بَأْسَ بِأَنْ يَبِيعَ وَيَبْتَاعَ فِي الْمَسْجِدِ مِنْ غَيْرِ أَنْ يُحْضِرَ السِّلْعَةَ.»"
+    },
+    "front": {
+      "ar": "أَيُّ الْآتِي لَا يَحْرُمُ عَلَى الْمُعْتَكِفِ؟",
+      "tr": "Aşağıdakilerden hangisi itikâftaki kişiye haram değildir?",
+      "uz": "Quyidagilardan qaysi biri eʼtikofdagi kişiga harom emas?"
+    },
+    "id": "fasting-flashcard-021",
+    "number": 21,
+    "topic": {
+      "ar": "الاعتكاف",
+      "tr": "İtikâf",
+      "uz": "Eʼtikof"
+    }
+  },
+  {
+    "back": {
+      "ar": "قَضَاهُ",
+      "tr": "Kaza eder",
+      "uz": "uni qazo qiladi"
+    },
+    "explanation": {
+      "ar": "وَمَنْ دَخَلَ فِي صَوْمِ التَّطَوُّعِ أَوْ صَلَاةِ التَّطَوُّعِ ثُمَّ أَفْسَدَهُ قَضَاهُ.",
+      "tr": "Başlanan nafile oruç veya namaz bozulursa kazası gerekir. «وَمَنْ دَخَلَ فِي صَوْمِ التَّطَوُّعِ أَوْ صَلَاةِ التَّطَوُّعِ ثُمَّ أَفْسَدَهُ قَضَاهُ.»",
+      "uz": "Boşlangan nafl röza yoki namoz buzilsa, qazosi lozim. «وَمَنْ دَخَلَ فِي صَوْمِ التَّطَوُّعِ أَوْ صَلَاةِ التَّطَوُّعِ ثُمَّ أَفْسَدَهُ قَضَاهُ.»"
+    },
+    "front": {
+      "ar": "مَنْ دَخَلَ فِي صَوْمِ التَّطَوُّعِ ثُمَّ أَفْسَدَهُ:",
+      "tr": "Nafile oruca başlayıp sonra bozan kişinin hükmü nedir?",
+      "uz": "Nafl rözaga kirib, söngra uni buzgan kişi:"
+    },
+    "id": "fasting-flashcard-022",
+    "number": 22,
+    "topic": {
+      "ar": "مسائل القضاء",
+      "tr": "Kaza meseleleri",
+      "uz": "Qazo masalalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "ما بينه وبين الزوال",
+      "tr": "Zevale (öğle vaktine) kadar",
+      "uz": "Zavolgaça (peşin vaqtigaça)"
+    },
+    "explanation": {
+      "ar": "فإن لم ينوِ حتى أصبح أجزأته النية ما بينه وبين الزوال.",
+      "tr": "«فَإِنْ لَمْ يَنْوِ حَتَّى أَصْبَحَ أَجْزَأَتْهُ النِّيَّةُ مَا بَيْنَهُ وَبَيْنَ الزَّوَالِ» Belirli bir zamana bağlı oruçta niyet zevalden önce yapılırsa yeterlidir.",
+      "uz": "Muayyan vaqtga boğliq rözada niyat zavoldan oldin qilinsa kifoya."
+    },
+    "front": {
+      "ar": "إلى متى تجزئ النية في صوم رمضان لمن لم ينوِ من الليل؟",
+      "tr": "Ramazan orucuna geceden niyet etmeyen kimse ne zamana kadar niyet edebilir?",
+      "uz": "Ramazon rözasiga keçadan niyat qilmagan kişi qaçongaça niyat qila oladi?"
+    },
+    "id": "fasting-flashcard-023",
+    "number": 23,
+    "topic": {
+      "ar": "النية والوقت",
+      "tr": "Niyet ve vakit",
+      "uz": "Niyat va vaqt"
+    }
+  },
+  {
+    "back": {
+      "ar": "في اليوم التاسع والعشرين",
+      "tr": "Yirmi dokuzuncu günü",
+      "uz": "Yigirma töqqizinçi kunida"
+    },
+    "explanation": {
+      "ar": "ينبغي للناس أن يلتمسوا الهلال في اليوم التاسع والعشرين من شعبان.",
+      "tr": "«وَيَنْبَغِي لِلنَّاسِ أَنْ يَلْتَمِسُوا الْهِلَالَ فِي الْيَوْمِ التَّاسِعِ وَالْعِشْرِينَ مِنْ شَعْبَانَ»",
+      "uz": "Odamlar Şaʼbonning yigirma töqqizinçi kunida hilolni izlaşlari lozim."
+    },
+    "front": {
+      "ar": "في أي يوم من شعبان ينبغي التماس الهلال؟",
+      "tr": "Hilal görüleceği gün olan Şaban'ın kaçıncı gününde hilal aranmalıdır?",
+      "uz": "Şaʼbonning qaysi kunida hilol izlanişi kerak?"
+    },
+    "id": "fasting-flashcard-024",
+    "number": 24,
+    "topic": {
+      "ar": "الهلال والشهادة",
+      "tr": "Hilal ve şahitlik",
+      "uz": "Hilol va guvohlik"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا يُفطر",
+      "tr": "Orucunu bozmaz",
+      "uz": "Rözasini buzmaydi"
+    },
+    "explanation": {
+      "ar": "ومن رأى هلال الفطر وحده لم يُفطر.",
+      "tr": "«وَمَنْ رَأَى هِلَالَ الْفِطْرِ وَحْدَهُ لَمْ يُفْطِرْ» İhtiyat için orucuna devam eder.",
+      "uz": "Fitr hilolini yolğiz körgan kişi rözasini oçmaydi (ehtiyot uçun)."
+    },
+    "front": {
+      "ar": "من رأى هلال الفطر وحده ماذا يفعل؟",
+      "tr": "Ramazan Bayramı hilalini yalnız başına gören kimse ne yapar?",
+      "uz": "Ramazon hayiti hilolini yolğiz özi körgan kişi nima qiladi?"
+    },
+    "id": "fasting-flashcard-025",
+    "number": 25,
+    "topic": {
+      "ar": "الهلال والشهادة",
+      "tr": "Hilal ve şahitlik",
+      "uz": "Hilol va guvohlik"
+    }
+  },
+  {
+    "back": {
+      "ar": "مثل كفارة الظهار: عتق رقبة، فإن لم يجد فصيام شهرين متتابعين، فإن لم يستطع فإطعام ستين مسكينًا",
+      "tr": "Zıhâr kefareti gibi: köle azadı, yoksa iki ay peş peşe oruç, gücü yetmezse 60 fakiri doyurmak",
+      "uz": "Zihor kafforati kabi: qul ozod qiliş, bölmasa ikki oy ketma-ket röza, qodir bölmasa 60 miskinni töydiriş"
+    },
+    "explanation": {
+      "ar": "فعليه القضاء والكفارة مثل كفارة الظهار.",
+      "tr": "«فَعَلَيْهِ الْقَضَاءُ وَالْكَفَّارَةُ، مِثْلُ كَفَّارَةِ الظِّهَارِ»",
+      "uz": "Qazo va zihor kafforati kabi kafforat lozim."
+    },
+    "front": {
+      "ar": "ما كفارة من أفسد صوم رمضان عمدًا؟",
+      "tr": "Ramazan orucunu kasten bozanın kefareti nasıldır?",
+      "uz": "Ramazon rözasini qasddan buzganning kafforati qanday?"
+    },
+    "id": "fasting-flashcard-026",
+    "number": 26,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "لا كفارة فيه",
+      "tr": "Yoktur; yalnız kaza gerekir",
+      "uz": "Yöq; faqat qazo lozim"
+    },
+    "explanation": {
+      "ar": "وليس في إفساد الصوم في غير رمضان كفارة.",
+      "tr": "«وَلَيْسَ فِي إِفْسَادِ الصَّوْمِ فِي غَيْرِ رَمَضَانَ كَفَّارَةٌ»",
+      "uz": "Ramazondan boşqa rözani buzişda kafforat yöq."
+    },
+    "front": {
+      "ar": "هل في إفساد الصوم في غير رمضان كفارة؟",
+      "tr": "Ramazan dışında (mesela kaza veya nafile) orucu bozmanın kefareti var mıdır?",
+      "uz": "Ramazondan taşqari rözani buzişning kafforati bormi?"
+    },
+    "id": "fasting-flashcard-027",
+    "number": 27,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "سبقه بغير صنعه",
+      "tr": "Kusmanın kişinin elinde olmadan gelmesi",
+      "uz": "Qusuqning ixtiyorsiz kelişi"
+    },
+    "explanation": {
+      "ar": "ذرعه القيء: سبقه بغير صنعه، ولا يُفطر.",
+      "tr": "Cevhere: سبقه بغير صنعه – kendi fiili olmadan gelmesi; orucu bozmaz.",
+      "uz": "Javhara: öz işisiz kelişi; rözani buzmaydi."
+    },
+    "front": {
+      "ar": "ما معنى «ذرعه القيء»؟",
+      "tr": "ذَرَعَهُ الْقَيْءُ ne demektir?",
+      "uz": "ذَرَعَهُ الْقَيْءُ nimani anglatadi?"
+    },
+    "id": "fasting-flashcard-028",
+    "number": 28,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "الجائفة ما وصلت إلى الجوف، والآمّة ما وصلت إلى أمّ الدماغ",
+      "tr": "Câife karın boşluğuna, âmme beyin zarına ulaşan yaradır",
+      "uz": "Joifa – qorin böşliğigaça, omma – miya pardasigaça yetgan yara"
+    },
+    "explanation": {
+      "ar": "إذا وصل الدواء منهما إلى الجوف أو الدماغ أفطر.",
+      "tr": "Bu yaralara konan ilaç içeri (cevf veya dimağ) ulaşırsa oruç bozulur.",
+      "uz": "Bu yaralarga qöyilgan dori içkariga (javf yoki miyaga) yetsa, röza buziladi."
+    },
+    "front": {
+      "ar": "ما الجائفة وما الآمّة؟",
+      "tr": "جَائِفَة ve آمَّة nedir?",
+      "uz": "جَائِفَة va آمَّة nima?"
+    },
+    "id": "fasting-flashcard-029",
+    "number": 29,
+    "topic": {
+      "ar": "المفطرات وغيرها",
+      "tr": "Bozanlar / bozmayanlar",
+      "uz": "Buzuvçi va buzmaydiganlar"
+    }
+  },
+  {
+    "back": {
+      "ar": "أفطرتا وقضتا، ولا فدية عليهما",
+      "tr": "Oruç tutmaz, sonra kaza eder; fidye gerekmez",
+      "uz": "Röza tutmaydi, keyin qazo qiladi; fidya lozim emas"
+    },
+    "explanation": {
+      "ar": "والحامل والمرضع إذا خافتا على ولديهما أفطرتا وقضتا ولا فدية عليهما.",
+      "tr": "«وَالْحَامِلُ وَالْمُرْضِعُ إِذَا خَافَتَا عَلَى وَلَدَيْهِمَا أَفْطَرَتَا وَقَضَتَا، وَلَا فِدْيَةَ عَلَيْهِمَا»",
+      "uz": "Homilador va emizikli ayol bolasi uçun qörqsa, röza tutmaydi va qazo qiladi; fidya yöq."
+    },
+    "front": {
+      "ar": "ما حكم الحامل والمرضع إذا خافتا على ولديهما؟",
+      "tr": "Hamile veya emzikli kadın çocuğu için korkarsa ne yapar?",
+      "uz": "Homilador yoki emizikli ayol bolasi uçun qörqsa nima qiladi?"
+    },
+    "id": "fasting-flashcard-030",
+    "number": 30,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "إذا خاف إن صام زاد مرضه",
+      "tr": "Oruç tutarsa hastalığının artmasından korkarsa",
+      "uz": "Röza tutsa kasalligi kuçayişidan qörqsa"
+    },
+    "explanation": {
+      "ar": "ومن كان مريضًا في رمضان فخاف إن صام زاد مرضه أفطر وقضى.",
+      "tr": "«وَمَنْ كَانَ مَرِيضًا فِي رَمَضَانَ فَخَافَ إِنْ صَامَ زَادَ مَرَضُهُ، أَفْطَرَ وَقَضَى»",
+      "uz": "Ramazonda bemor röza tutsa kasalligi ziyoda bölişidan qörqsa, tutmaydi va qazo qiladi."
+    },
+    "front": {
+      "ar": "متى يجوز للمريض الفطر؟",
+      "tr": "Hasta kimse hangi durumda oruç tutmayabilir?",
+      "uz": "Bemor qaysi holatda röza tutmasligi mumkin?"
+    },
+    "id": "fasting-flashcard-031",
+    "number": 31,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "إن شاء فرّقه وإن شاء تابعه",
+      "tr": "Dilerse ayrı ayrı, dilerse peş peşe",
+      "uz": "Xohlasa ajratib, xohlasa ketma-ket"
+    },
+    "explanation": {
+      "ar": "وقضاء رمضان إن شاء فرّقه، وإن شاء تابعه.",
+      "tr": "«وَقَضَاءُ رَمَضَانَ إِنْ شَاءَ فَرَّقَهُ، وَإِنْ شَاءَ تَابَعَهُ»",
+      "uz": "Ramazon qazosini xohlasa ajratib, xohlasa ketma-ket tutadi."
+    },
+    "front": {
+      "ar": "كيف يُقضى رمضان؟",
+      "tr": "Ramazan kazası nasıl tutulur?",
+      "uz": "Ramazon qazosi qanday tutiladi?"
+    },
+    "id": "fasting-flashcard-032",
+    "number": 32,
+    "topic": {
+      "ar": "أصحاب الأعذار",
+      "tr": "Özür sahipleri",
+      "uz": "Uzr egalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "أمسكا عن الطعام والشراب بقية يومهما",
+      "tr": "Günün kalanında yemekten içmekten uzak durur",
+      "uz": "Kunning qolgan qismida yeb-içişdan tiyiladi"
+    },
+    "explanation": {
+      "ar": "وإذا قدم المسافر أو طهرت الحائض في بعض النهار أمسكا عن الطعام والشراب بقية يومهما.",
+      "tr": "«أَمْسَكَا عَنِ الطَّعَامِ وَالشَّرَابِ بَقِيَّةَ يَوْمِهِمَا»",
+      "uz": "Kunning qolgan qismida yeb-içişdan tiyiladilar."
+    },
+    "front": {
+      "ar": "إذا قدم المسافر أو طهرت الحائض في بعض النهار؟",
+      "tr": "Yolcu gündüz memleketine dönerse veya hayızlı kadın gündüz temizlenirse ne yapar?",
+      "uz": "Musofir kunduzi yurtiga qaytsa yoki hayzli ayol kunduzi pok bölsa nima qiladi?"
+    },
+    "id": "fasting-flashcard-033",
+    "number": 33,
+    "topic": {
+      "ar": "مسائل القضاء",
+      "tr": "Kaza meseleleri",
+      "uz": "Qazo masalalari"
+    }
+  },
+  {
+    "back": {
+      "ar": "لحاجة الإنسان أو الجمعة",
+      "tr": "İnsanî ihtiyaç (tuvalet vb.) ve cuma için",
+      "uz": "Inson ehtiyoji (hojat) va juma uçun"
+    },
+    "explanation": {
+      "ar": "ولا يخرج من المسجد إلا لحاجة الإنسان أو الجمعة.",
+      "tr": "«وَلَا يَخْرُجُ مِنَ الْمَسْجِدِ إِلَّا لِحَاجَةِ الْإِنْسَانِ أَوِ الْجُمُعَةِ»",
+      "uz": "Masjiddan faqat inson ehtiyoji yoki juma uçun çiqadi."
+    },
+    "front": {
+      "ar": "متى يخرج المعتكف من المسجد؟",
+      "tr": "İtikâftaki kimse mescitten hangi durumlarda çıkabilir?",
+      "uz": "Eʼtikofdagi kişi masjiddan qaçon çiqişi mumkin?"
+    },
+    "id": "fasting-flashcard-034",
+    "number": 34,
+    "topic": {
+      "ar": "الاعتكاف",
+      "tr": "İtikâf",
+      "uz": "Eʼtikof"
+    }
+  },
+  {
+    "back": {
+      "ar": "مكروه",
+      "tr": "Mekruhtur",
+      "uz": "Makruh"
+    },
+    "explanation": {
+      "ar": "ولا يتكلّم إلا بخير، ويُكره له الصمت.",
+      "tr": "«وَلَا يَتَكَلَّمُ إِلَّا بِخَيْرٍ، وَيُكْرَهُ لَهُ الصَّمْتُ»",
+      "uz": "Faqat yaxşi söz gapiradi; jim turiş makruh."
+    },
+    "front": {
+      "ar": "ما حكم صمت المعتكف؟",
+      "tr": "İtikâftaki kimsenin hiç konuşmayıp susmasının hükmü nedir?",
+      "uz": "Eʼtikofdagi kişining umuman gapirmay jim turişining hukmi qanday?"
+    },
+    "id": "fasting-flashcard-035",
+    "number": 35,
+    "topic": {
+      "ar": "الاعتكاف",
+      "tr": "İtikâf",
+      "uz": "Eʼtikof"
+    }
+  },
+  {
+    "back": {
+      "ar": "مستحب",
+      "tr": "Müstehaptır",
+      "uz": "Mustahab"
+    },
+    "explanation": {
+      "ar": "الاعتكاف مستحب.",
+      "tr": "«الِاعْتِكَافُ مُسْتَحَبٌّ» Adanırsa vâcip olur.",
+      "uz": "Eʼtikof mustahab; nazr qilinsa vojib böladi."
+    },
+    "front": {
+      "ar": "ما حكم الاعتكاف عند القدوري؟",
+      "tr": "İtikâfın hükmü (Kudûrî'ye göre) nedir?",
+      "uz": "Quduriyga köra eʼtikofning hukmi qanday?"
+    },
+    "id": "fasting-flashcard-036",
+    "number": 36,
+    "topic": {
+      "ar": "الاعتكاف",
+      "tr": "İtikâf",
+      "uz": "Eʼtikof"
+    }
+  }
+]
