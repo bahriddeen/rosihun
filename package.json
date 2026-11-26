@@ -12,7 +12,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "jest",
-    "doctor": "expo-doctor",
+    "doctor": "npx expo-doctor",
     "content:check": "node scripts/content-check.mjs"
   },
   "dependencies": {
