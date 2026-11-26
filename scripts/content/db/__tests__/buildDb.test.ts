@@ -6,7 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 import { normalizeArabic } from '../../../../src/content/text/arabic';
 import { buildDb } from '../buildDb';
-import { FIXTURE_CONTENT_VERSION, writeFixtureContent } from '../fixture';
+import { writeFixtureContent } from '../fixture';
 
 function fixture(): string {
   const dir = join(mkdtempSync(join(tmpdir(), 'rosihun-db-')), 'content');
@@ -42,13 +42,13 @@ describe('buildDb', () => {
       documents: count('documents'),
       pages: count('pages'),
     }).toEqual({
-      books: 2,
-      chapters: 2,
-      paragraphs: 4,
+      books: 3,
+      chapters: 3,
+      paragraphs: 5,
       topics: 1,
       questions: 1,
-      fiqh_items: 2,
-      fiqh_tables: 1,
+      fiqh_items: 6,
+      fiqh_tables: 3,
       documents: 2,
       pages: 3,
     });
@@ -57,7 +57,7 @@ describe('buildDb', () => {
   it('keeps the books in their fixed order', () => {
     expect(
       query<{ id: string }>(file, 'SELECT id FROM books ORDER BY ord').map((r) => r.id),
-    ).toEqual(['quduri', 'lubab']);
+    ).toEqual(['quduri', 'jawhara', 'lubab']);
   });
 
   it('stores every paragraph once, as its own HTML, in chapter order', () => {
@@ -107,7 +107,12 @@ describe('buildDb', () => {
     expect(
       query<{ key: string; value: string }>(file, 'SELECT key, value FROM meta ORDER BY key'),
     ).toEqual([
-      { key: 'contentVersion', value: FIXTURE_CONTENT_VERSION },
+      {
+        key: 'contentVersion',
+        value: (
+          JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')) as { contentVersion: string }
+        ).contentVersion,
+      },
       { key: 'schemaVersion', value: '1' },
     ]);
   });

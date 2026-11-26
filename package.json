@@ -13,7 +13,7 @@
     "format:check": "prettier --check .",
     "test": "jest",
     "doctor": "npx expo-doctor",
-    "content:check": "node scripts/content-check.mjs",
+    "content:check": "tsx scripts/content/check/cli.ts",
     "content:build": "tsx scripts/content/build.ts",
     "content:db": "tsx scripts/content/db/buildDb.ts"
   },
