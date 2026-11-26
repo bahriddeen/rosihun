@@ -13,6 +13,7 @@ import { type BuildContext, createContext, LOCK_FILE } from './context';
 import { findStaleFiles, sha256File, writeManifest } from './lib/manifest';
 import { buildPages } from './pages/buildPages';
 import { CONTENT_DIR, ROOT, SOURCES } from './paths';
+import { buildTests } from './tests/buildTests';
 
 export type BuildStep = { name: string; run(ctx: BuildContext): Promise<void> | void };
 
@@ -31,6 +32,7 @@ const STEPS: BuildStep[] = [
   accessStep,
   { name: 'books', run: buildBooks },
   { name: 'pages', run: buildPages },
+  { name: 'tests', run: buildTests },
 ];
 
 export async function build(contentDir: string = CONTENT_DIR): Promise<void> {

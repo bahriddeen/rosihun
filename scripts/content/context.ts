@@ -24,6 +24,8 @@ export type BuildReports = {
   ids: IdReport[];
   uzbekChanges: { where: string; from: string; to: string }[];
   uzbekDoubts: { where: string; word: string }[];
+  /** Other findings that do not stop the build but a person should check. */
+  notes: string[];
 };
 
 export const LOCK_FILE = 'ids.lock.json';
@@ -37,7 +39,7 @@ export function readLock(contentDir: string): IdsLock {
 
 export function createContext(contentDir: string): BuildContext & { sources: ReadonlySet<string> } {
   const sources = new Set<string>();
-  const reports: BuildReports = { ids: [], uzbekChanges: [], uzbekDoubts: [] };
+  const reports: BuildReports = { ids: [], uzbekChanges: [], uzbekDoubts: [], notes: [] };
   return {
     writer: createWriter(contentDir),
     lock: readLock(contentDir),
