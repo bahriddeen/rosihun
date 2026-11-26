@@ -11,6 +11,7 @@ import { IdsLockSchema } from '../../src/content/schema/idsLock';
 import { buildBooks } from './books/buildBooks';
 import { type BuildContext, createContext, LOCK_FILE } from './context';
 import { buildFiqhExcel } from './fiqh/buildFiqhExcel';
+import { buildFiqhHtml } from './fiqh/buildFiqhHtml';
 import { findStaleFiles, sha256File, writeManifest } from './lib/manifest';
 import { buildPages } from './pages/buildPages';
 import { CONTENT_DIR, ROOT, SOURCES } from './paths';
@@ -35,6 +36,7 @@ const STEPS: BuildStep[] = [
   { name: 'pages', run: buildPages },
   { name: 'tests', run: buildTests },
   { name: 'fiqh (spreadsheets)', run: buildFiqhExcel },
+  { name: 'fiqh (quiz apps)', run: buildFiqhHtml },
 ];
 
 export async function build(contentDir: string = CONTENT_DIR): Promise<void> {

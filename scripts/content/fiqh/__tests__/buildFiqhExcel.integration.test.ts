@@ -2,7 +2,12 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { FIQH_FILES, FIQH_ITEM_SCHEMAS, type FiqhKind } from '../../../../src/content/schema/fiqh';
+import {
+  FIQH_FILES,
+  FIQH_ITEM_SCHEMAS,
+  type FiqhItem,
+  type FiqhKind,
+} from '../../../../src/content/schema/fiqh';
 import { createContext } from '../../context';
 import { SOURCES } from '../../paths';
 import { buildFiqhExcel } from '../buildFiqhExcel';
@@ -32,12 +37,12 @@ describeIfResources('readSheets on the client files', () => {
 
 describeIfResources('Zakat and Najasat from the real spreadsheets', () => {
   const dir = join(mkdtempSync(join(tmpdir(), 'rosihun-fiqh-')), 'content');
-  const read = (chapter: string, kind: FiqhKind) =>
+  const read = <K extends FiqhKind>(chapter: string, kind: K): FiqhItem<K>[] =>
     FIQH_ITEM_SCHEMAS[kind]
       .array()
       .parse(
         JSON.parse(readFileSync(join(dir, 'fiqh', chapter, `${FIQH_FILES[kind]}.json`), 'utf8')),
-      );
+      ) as FiqhItem<K>[];
 
   beforeAll(async () => {
     await buildFiqhExcel(createContext(dir));

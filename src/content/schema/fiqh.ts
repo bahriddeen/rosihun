@@ -101,3 +101,35 @@ export const FIQH_FILES: Record<FiqhKind, string> = {
   truefalse: 'truefalse',
   flashcard: 'flashcards',
 };
+
+/** A table cell in three languages. Unlike other text it may be empty (a blank corner cell), in every language. */
+const CellSchema = z.object({ uz: z.string(), tr: z.string(), ar: z.string() });
+
+/** One reference table ("summary tables" in the quiz apps), with its notes. */
+export const FiqhTableSchema = z.object({
+  id: IdSchema,
+  /** null for a table without its own heading (Najasat's single rulings table). */
+  title: LocalizedSchema.nullable(),
+  header: z.array(CellSchema).nullable(),
+  rows: z.array(z.array(CellSchema)).min(1),
+  notes: z.array(LocalizedSchema),
+});
+export type FiqhTable = z.infer<typeof FiqhTableSchema>;
+
+/** `content/fiqh/<chapter>/tables.json`: a chapter's reference page. */
+export const FiqhTablesSchema = z.object({
+  chapter: FiqhChapterSchema,
+  title: LocalizedSchema,
+  intro: z.array(LocalizedSchema),
+  tables: z.array(FiqhTableSchema).min(1),
+});
+export type FiqhTables = z.infer<typeof FiqhTablesSchema>;
+
+/** `content/resources-tab.json`: what the Resources tab lists (docs/PLAN.md Q4). */
+export const ResourcesTabSchema = z.object({
+  flashcardDecks: z.array(
+    z.object({ chapter: FiqhChapterSchema, count: z.number().int().positive() }),
+  ),
+  tables: z.array(z.object({ chapter: FiqhChapterSchema, tableId: IdSchema })),
+});
+export type ResourcesTab = z.infer<typeof ResourcesTabSchema>;
