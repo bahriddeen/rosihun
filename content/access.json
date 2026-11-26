@@ -1,0 +1,18 @@
+{
+  "books": {
+    "jawhara": "premium",
+    "lubab": "premium",
+    "quduri": "free"
+  },
+  "fiqh": {
+    "fasting": "premium",
+    "najasat": "premium",
+    "zakat": "free"
+  },
+  "testVolumes": {
+    "1": "free",
+    "2": "premium",
+    "3": "premium",
+    "4": "premium"
+  }
+}
