@@ -1,0 +1,24 @@
+{
+  "tabs": {
+    "home": "Boş sahifa",
+    "books": "Kitoblar",
+    "tests": "Testlar",
+    "resources": "Manbalar",
+    "profile": "Profil"
+  },
+  "placeholder": {
+    "comingSoon": "Bu bölim tez orada tayyor böladi"
+  },
+  "settings": {
+    "language": "Til",
+    "theme": "Ilova mavzusi",
+    "themeSystem": "Tizim",
+    "themeLight": "Yoruğ",
+    "themeDark": "Töq"
+  },
+  "languages": {
+    "uz": "Özbekça",
+    "tr": "Türkçe",
+    "ar": "العربية"
+  }
+}

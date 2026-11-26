@@ -69,6 +69,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     experiments: {
       typedRoutes: true,
     },
-    plugins: ['expo-router', 'expo-status-bar'],
+    plugins: [
+      'expo-router',
+      'expo-status-bar',
+      // Arabic UI is right-to-left; the app sets the direction itself from the chosen language.
+      ['expo-localization', { supportsRTL: true, forcesRTL: false }],
+    ],
   };
 };

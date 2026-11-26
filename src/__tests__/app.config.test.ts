@@ -79,6 +79,13 @@ describe('app config shared settings', () => {
     expect(config.experiments?.typedRoutes).toBe(true);
   });
 
+  test('allows right-to-left layout for Arabic without forcing it', () => {
+    expect(configFor('production').plugins).toContainEqual([
+      'expo-localization',
+      { supportsRTL: true, forcesRTL: false },
+    ]);
+  });
+
   test('supports tablets, rotation and dark mode', () => {
     const config = configFor('production');
     expect(config.ios?.supportsTablet).toBe(true);

@@ -1,5 +1,13 @@
+import { useTranslation } from 'react-i18next';
+import { Text } from 'react-native';
+
 import { PlaceholderScreen } from '@/components/PlaceholderScreen';
 
 export default function HomeScreen() {
-  return <PlaceholderScreen title="Home" />;
+  const { t } = useTranslation();
+  return (
+    <PlaceholderScreen title={t('tabs.home')}>
+      <Text className="text-center text-base text-ink2">{t('placeholder.comingSoon')}</Text>
+    </PlaceholderScreen>
+  );
 }

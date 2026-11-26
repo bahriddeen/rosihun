@@ -6,11 +6,15 @@ import { useColorScheme, vars } from 'nativewind';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { bootstrap } from '@/lib/bootstrap';
 import { navigationThemeFor } from '@/theme/navigationTheme';
 import { themeVariables, type ColorScheme } from '@/theme/tokens';
 
+// Language, saved app theme and layout direction are set before the first render.
+bootstrap();
+
 export default function RootLayout() {
-  // NativeWind's colour scheme follows the device until the app-theme setting overrides it (Task 6).
+  // Follows the app-theme setting (System / Light / Dark), applied in bootstrap().
   const { colorScheme } = useColorScheme();
   const scheme: ColorScheme = colorScheme === 'dark' ? 'dark' : 'light';
 

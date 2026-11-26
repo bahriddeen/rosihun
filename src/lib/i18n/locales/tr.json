@@ -1,0 +1,24 @@
+{
+  "tabs": {
+    "home": "Ana Sayfa",
+    "books": "Kitaplar",
+    "tests": "Testler",
+    "resources": "Kaynaklar",
+    "profile": "Profil"
+  },
+  "placeholder": {
+    "comingSoon": "Bu bölüm yakında hazır olacak"
+  },
+  "settings": {
+    "language": "Dil",
+    "theme": "Uygulama teması",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu"
+  },
+  "languages": {
+    "uz": "Özbekça",
+    "tr": "Türkçe",
+    "ar": "العربية"
+  }
+}
