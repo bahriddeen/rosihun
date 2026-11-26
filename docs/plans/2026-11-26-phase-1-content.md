@@ -257,7 +257,7 @@ The owner chose to reuse the quiz apps' own question makers instead of rewriting
 - [x] Engines copied byte for byte (checked); `content:check` passes with them; the build stays byte-identical.
 - [x] Tests: same seed → same question; never `Math.random`; no HTML and no old Uzbek letters reach the screens (all categories × 3 languages × 25 seeds); unknown category throws.
 - [x] Parity: copies vs the original HTML apps (in `node:vm`) with the same seeds — all 17 categories × 3 languages × 100 seeds, plus `concepts`, `matchSets`, `sortSets`, `matrixSets` × 20 seeds: identical.
-- [ ] On the Android emulator (Task 15/17 device check): a generated question's numbers format the Turkish way (`toLocaleString('tr-TR')` under Hermes), e.g. 2.400.000 / 2 400 000 / ٢٬٤٠٠٬٠٠٠.
+- [x] On the Android emulator (Task 15/17 device check): a generated question's numbers format the Turkish way (`toLocaleString('tr-TR')` under Hermes), e.g. 2.400.000 / 2 400 000 / ٢٬٤٠٠٬٠٠٠.
 
 ### Task 14: `content:check`
 
@@ -287,7 +287,7 @@ The owner chose to reuse the quiz apps' own question makers instead of rewriting
 
 - [x] Tests: queries against a fixture `content.db` (built by `buildDb`) through `nodeContentDb`; "file name changes with contentVersion"; cleanup rules.
 - [x] `expo export` for Android and iOS bundles the 24 MB database.
-- [ ] Device check moves to Task 17: expo-sqlite and expo-file-system are new native modules, so it needs a new development build.
+- [x] Device check moves to Task 17 (done: content loads on the emulator): expo-sqlite and expo-file-system are new native modules, so it needs a new development build.
 
 ### Task 16: Review pages and reports
 

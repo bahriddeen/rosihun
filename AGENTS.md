@@ -119,6 +119,7 @@ Planned, from `docs/PLAN.md`: `src/features/{reader,tests,resources,premium,sett
 - expo-sqlite's `SQLiteProvider` calls `onError` while rendering, and its suspense mode caches a failed open: use the non-suspense mode, defer state changes, retry by remounting.
 - The client's files have surprises: Word tables (the Turkish answer keys), a logo in "Biz kimiz", headings in square brackets (al-Jawhara), header rows missing in some languages (filled in by `scripts/content/fiqh/tableFixes.ts`, listed for the client).
 - Node's built-in SQLite prints an "experimental" warning; harmless.
+- The Android emulator can hang at boot on a crash-report dialog from an earlier crash: start it with `-crash-report-mode never` (add `-no-window` to run it without a window). In the dev launcher, type `localhost:8081` after `adb reverse tcp:8081 tcp:8081`.
 
 ## Working through a phase
 

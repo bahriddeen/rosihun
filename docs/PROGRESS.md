@@ -95,3 +95,19 @@ Task plan: `docs/plans/2026-11-26-phase-1-content.md`. One command, `npm run con
 - Uzbek: *mash* (wiping) and its forms keep their spelling; the 15 words with ʼ after o or g stay as written.
 - New for Phase 4: a "Report a problem" button on every question screen that opens the phone's email app with the question's details (admin address to be confirmed).
 - Still open for Phase 2: 82 emoji are used in the fiqh chapters; a few recent ones (such as 🫏) show as boxes on older Android phones and get icons.
+
+### Device check — Android emulator (Android 17), development build, 26 Nov 2026
+
+Build: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b47b8c8d-714b-4323-953a-3a2c93288303> (new native modules expo-sqlite and expo-file-system).
+
+| Check | Result |
+|---|---|
+| App opens with content | ✅ 3 books and 1,171 questions read from `content.db` |
+| Search on the phone | ✅ «مسح» finds the same first paragraph as on the Mac |
+| Generated questions under Hermes | ✅ "80.000 TL" (TR), "80 000 söm" (UZ), "٨٠٬٠٠٠ درهم" (AR), the same as in Node |
+| Database location | ✅ one 23 MB copy in the cache folder (`cache/content/content-<version>.db`), no leftover temporary copy |
+
+### Checks at the end of Phase 1
+
+- 390 tests pass; typecheck and lint are clean; `content:check` passes; the build is byte-identical on a second run.
+- `expo-doctor`: 19 of 20. Expo released SDK 58 patch updates on 26 Nov (e.g. `expo` 58.1.0); updating them needs a new build, so it waits for the owner's OK.

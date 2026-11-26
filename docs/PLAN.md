@@ -592,7 +592,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 1 — Content pipeline
 
-**Status: in progress (branch `phase-1-content`).** Task plan: `docs/plans/2026-11-26-phase-1-content.md`.
+**Status: ✅ built 26 Nov 2026, waiting for your review (branch `phase-1-content`).** Task plan: `docs/plans/2026-11-26-phase-1-content.md`.
 
 **Tasks:**
 - `scripts/content/`: Word → Markdown for the 3 books (heading fixes, al-Jawhara chapter detection, paragraph IDs, footnotes, Quran brackets).
