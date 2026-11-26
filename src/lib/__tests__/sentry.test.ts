@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/react-native';
 
 import { reportError } from '../reportError';
-import { buildSentryOptions } from '../sentry';
+import { buildSentryOptions, sentryDsn } from '../sentry';
 
 // @sentry/react-native is replaced by __mocks__/@sentry/react-native.ts in all tests.
 
@@ -16,6 +16,18 @@ describe('buildSentryOptions', () => {
     expect(options.enabled).toBe(true);
     expect(options.sendDefaultPii).toBe(false);
     expect(options.environment).toBe('production');
+  });
+});
+
+describe('sentryDsn', () => {
+  test("uses the rosihun project's DSN by default", () => {
+    expect(sentryDsn(undefined)).toBe(
+      'https://9345f4767194820ecd5d60701e9e9eac@o4512496489005056.ingest.us.sentry.io/4512496503488512',
+    );
+  });
+
+  test('an empty EXPO_PUBLIC_SENTRY_DSN turns Sentry off (local runs, CI)', () => {
+    expect(buildSentryOptions(sentryDsn(''), 'development').enabled).toBe(false);
   });
 });
 
