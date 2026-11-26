@@ -103,6 +103,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           disableAutoUpload: !process.env.SENTRY_AUTH_TOKEN,
         },
       ],
+      // The read-only content database (content.db) ships with the app; its search index needs FTS5.
+      ['expo-sqlite', { enableFTS: true }],
     ],
   };
 };

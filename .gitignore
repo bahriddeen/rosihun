@@ -47,3 +47,7 @@ design/_unused/
 
 # plan-execution scratch space
 .superpowers/
+
+# Built from content/ by `npm run content:build` / `content:db`; review pages are regenerated each build
+content/content.db
+content/_review/

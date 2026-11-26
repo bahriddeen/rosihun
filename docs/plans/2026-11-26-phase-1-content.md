@@ -66,16 +66,18 @@
 
 **Files:**
 - Modify: `package.json` (scripts, deps), `metro.config.js` (`assetExts` += `db`), `.gitignore` (`content/content.db`, `content/_review/`), `.easignore` (`content/_review/`), `tsconfig.json` only if `scripts/` needs it.
-- Create: `scripts/content/build.ts`, `scripts/content/paths.ts`, `scripts/content/lib/writeOutput.ts`, `src/content/schema/common.ts`, `src/content/schema/manifest.ts`, `src/content/schema/access.ts`, `content/access.json`
-- Move: `scripts/content-check.mjs` → `_unused/scripts/content-check.mjs` (replaced in Task 14).
-- Test: `src/content/schema/__tests__/common.test.ts`, `scripts/content/lib/__tests__/writeOutput.test.ts`
+- Create: `scripts/content/build.ts`, `scripts/content/paths.ts`, `scripts/content/lib/writeOutput.ts`, `scripts/content/lib/manifest.ts`, `src/content/schema/common.ts`, `src/content/schema/manifest.ts`, `src/content/schema/access.ts`, `scripts/content/config/access.json` (hand-edited; the build validates it and writes `content/access.json`)
+- The `content:check` stub stays until Task 14 replaces it; `content:db` is added in Task 10.
+- Test: `src/content/schema/__tests__/common.test.ts`, `scripts/content/lib/__tests__/writeOutput.test.ts`, `scripts/content/lib/__tests__/manifest.test.ts`
 
 **Interfaces — produces:**
 - npm scripts: `content:build` (`tsx scripts/content/build.ts`, Stage 1 then Stage 2), `content:db` (`tsx scripts/content/db/buildDb.ts`, Stage 2 only), `content:check` (`tsx scripts/content/check/cli.ts`).
 - `Lang = 'uz' | 'tr' | 'ar'`; `LocalizedSchema` = `z.object({ uz, tr, ar })` of non-empty strings; `IdSchema` = `/^[a-z0-9]+(-[a-z0-9]+)*$/`.
 - `ManifestSchema`: `{ schemaVersion: 1, contentVersion: string (first 16 hex of sha256 over all content files, sorted by path), sources: Record<path, sha256>, counts: Record<string, number> }`.
 - `AccessSchema`: `{ books: Record<bookId, Tier>, testVolumes: Record<'1'|'2'|'3'|'4', Tier>, fiqh: Record<'zakat'|'najasat'|'fasting', Tier> }`, `Tier = 'free' | 'premium'`, values as in Global Constraints.
-- `writeJson(path, value)` (sorted object keys, 2 spaces, trailing newline), `writeText(path, text)` (LF, trailing newline); both create folders and write only under `content/`.
+- `createWriter(contentDir): ContentWriter` with `writeJson(path, value)` (sorted object keys, 2 spaces, trailing newline), `writeText(path, text)` (LF, one trailing newline) and `written` (paths written so far); paths are relative to `contentDir` and anything outside it throws.
+- `BuildStep = { name; run(ctx: BuildContext) }`, `BuildContext = { writer, counts, useSource(path) }` in `build.ts`; each later task adds its step to `STEPS`. The build fails if `content/` holds files the run did not write (`findStaleFiles`), instead of deleting them.
+- `computeContentVersion(contentDir)`, `writeManifest(writer, sources, counts)`, `sha256File(path)` in `scripts/content/lib/manifest.ts` (Task 10 uses them).
 - `paths.ts`: absolute paths of every source file used (folder names keep Turkish characters and spaces; the Uzbek question books are named "ARAPÇA …" but sit in `TEST SORULARI ÖZBEKÇE/` — the folder decides the language).
 
 - [ ] **Step 1:** Install (exact current versions, checked on npm the same day): dev — `tsx`, `mammoth`, `exceljs`, `markdown-it`, `markdown-it-footnote`, `markdown-it-attrs`, `@types/markdown-it`; app — `npx expo install expo-sqlite expo-file-system`, `npx expo install zod`. Add the `expo-sqlite` plugin to `app.config.ts` by hand (FTS stays on, its default). Run `npm run doctor` → all checks pass.
@@ -228,7 +230,7 @@ Matching, in this order:
   - `documents(key PRIMARY KEY, data)` — access, resources tab, about pages (HTML per language)
   - `search` — FTS5 (`body, ref UNINDEXED, kind UNINDEXED, lang UNINDEXED`, `tokenize='unicode61 remove_diacritics 2'`); one row per book paragraph (`normalizeArabic(text)`, lang `ar`) and per question per language (Arabic normalized; UZ/TR lower-cased)
   - Indexes on `chapters(book_id, ord)`, `paragraphs(chapter_id, ord)`, `questions(topic_id)`, `fiqh_items(chapter, kind)`.
-- `writeManifest(contentDir)`: `contentVersion` and `counts` (books, chapters, paragraphs, questions per volume, fiqh items per chapter and kind); `sources` = sha256 of each file in `paths.ts`. `meta.contentVersion` equals the manifest's.
+- `writeManifest` (Task 2) is called with `counts` (books, chapters, paragraphs, questions per volume, fiqh items per chapter and kind); `sources` = sha256 of each file in `paths.ts`. `meta.contentVersion` equals the manifest's.
 - Every `data` JSON is validated with its schema before insert.
 
 - [ ] **Step 1: Failing tests:** the fixture builds; row counts match the fixture; `search MATCH 'مسح'` finds the paragraph containing `مَسْحِ`; `meta.contentVersion` equals the manifest; two builds give the same sha256 of the file.
