@@ -35,17 +35,29 @@ Checks:
 
 - ✅ **Expo:** logged in. Project `@bahriddenn/rosihun` created and linked (project ID and update URL in `app.config.ts`).
 - ✅ **Android first** (owner, 26 Nov): iPhone testing and the Apple account come later. CI builds the iOS bundle on every push in the meantime.
-- ⏳ **Android development build** on EAS (cloud) → install on the emulator and on the owner's phone.
+- ✅ **Android development build** (EAS, 26 Nov): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/4de01e86-f1dd-45f5-9d9a-701fc8273b98>. Signing key created and stored by EAS. Installed on the emulator (Android 17, arm64).
+- ✅ **Sentry (sentry.io):** organization `neco-uz`, project `rosihun` (US region). The DSN is the default in `src/lib/sentry.ts`; `EXPO_PUBLIC_SENTRY_DSN=""` turns Sentry off. Source-map upload waits for the owner to add `SENTRY_AUTH_TOKEN` as an EAS secret.
 - ⏳ **GitHub:** waiting for the owner's OK to create a private repository and push.
-- ⏳ **Sentry (sentry.io):** waiting for the owner to create the project and send the DSN, organization slug and project slug. Optional for the first build; crash reporting stays off until then.
 
-### Still to check on a real device (after the first build)
+Development-build note: on first launch, the development launcher (not the store app) asks for "nearby devices" access to find dev servers on the network. "Don't allow" is fine.
 
-- NativeWind on SDK 58 at runtime (colours, dark mode).
-- Right-to-left switch: one restart, layout mirrored.
-- Fonts per language.
-- Where MMKV and SQLite actually store their files on Android and iOS. They must not be in the cache folder; I'll record the paths here.
-- A Sentry test event arriving.
+### Device check — Android emulator (Android 17, arm64), development build, 26 Nov 2026
+
+| Check | Result |
+|---|---|
+| NativeWind on SDK 58 at runtime | ✅ Design colours render (paper background, ink, primary green) |
+| Dark mode | ✅ Dark tokens everywhere, including the tab bar; the setting survives a restart |
+| Fonts | ✅ Inter for Uzbek, IBM Plex Sans Arabic for Arabic |
+| Switch to Arabic | ✅ Exactly one restart; tab bar and button rows mirrored (right-to-left) |
+| Switch back to Uzbek | ✅ Exactly one restart; left-to-right again |
+| Settings storage (MMKV) | ✅ `/data/user/0/app.rosihun.dev/files/mmkv/rosihun`: the permanent files folder, not the cache, and included in Android Auto Backup |
+| Database storage (SQLite) | ⏳ Checked in Phase 3, when expo-sqlite arrives |
+| Sentry | ✅ Test event "Rosihun: Sentry test error (Phase 0)" arrived in neco-uz / rosihun |
+| iOS | ⏳ Later (Android first); CI builds the iOS bundle on every push |
+
+Expected for now:
+- Tab icons are placeholder boxes until Phase 2.
+- The blue gear button is the development menu and only exists in development builds.
 
 ### Known harmless warnings
 
