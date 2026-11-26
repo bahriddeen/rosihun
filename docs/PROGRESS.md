@@ -14,12 +14,12 @@ Task plan: `docs/plans/2026-11-26-phase-0-setup.md`.
 | 4. Design system | All light + dark colour tokens from the design board in `src/theme/colors.json`, as NativeWind classes; navigation themed; System / Light / Dark app theme |
 | 5. Fonts | Inter (UZ/TR) and IBM Plex Sans Arabic (AR), 4 weights each; `AppText`; splash screen until fonts load; client's Uthman Taha fonts in `assets/fonts/` |
 | 6. Languages | UZ / TR / AR UI strings (Uzbek in the new letters); device-language detection; settings saved in MMKV; right-to-left for Arabic with one guarded restart |
-| 7. Sentry | Crash reporting wired; off until a DSN is set; no personal data |
+| 7. Sentry | Crash reporting wired to neco-uz / rosihun; no personal data |
 | 8. EAS | Profiles `development`, `development-simulator`, `preview`, `production`; IDs `app.rosihun.dev` / `.preview` / `app.rosihun`; update channels with fingerprint runtime |
 | 9. CI + docs | GitHub Actions workflow (typecheck, lint, tests, content check, expo-doctor); `AGENTS.md`, `CLAUDE.md` |
 
 Checks:
-- 61 unit tests pass
+- 68 unit tests pass (locally and in GitHub CI)
 - typecheck and lint are clean
 - `expo-doctor` passes 20 of 20 checks
 - the JavaScript bundle builds for iOS and Android
@@ -37,7 +37,7 @@ Checks:
 - ✅ **Android first** (owner, 26 Nov): iPhone testing and the Apple account come later. CI builds the iOS bundle on every push in the meantime.
 - ✅ **Android development build** (EAS, 26 Nov): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/4de01e86-f1dd-45f5-9d9a-701fc8273b98>. Signing key created and stored by EAS. Installed on the emulator (Android 17, arm64).
 - ✅ **Sentry (sentry.io):** organization `neco-uz`, project `rosihun` (US region). The DSN is the default in `src/lib/sentry.ts`; `EXPO_PUBLIC_SENTRY_DSN=""` turns Sentry off. Source-map upload waits for the owner to add `SENTRY_AUTH_TOKEN` as an EAS secret.
-- ⏳ **GitHub:** waiting for the owner's OK to create a private repository and push.
+- ✅ **GitHub** (owner's OK, 26 Nov): private repository <https://github.com/bahriddeen/rosihun>, with `main` and `phase-0-setup` pushed. The first CI run on `phase-0-setup` passed every step: typecheck, lint, tests, content check, iOS + Android bundles, expo-doctor.
 
 Development-build note: on first launch, the development launcher (not the store app) asks for "nearby devices" access to find dev servers on the network. "Don't allow" is fine.
 
