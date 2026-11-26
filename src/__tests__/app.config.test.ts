@@ -73,6 +73,12 @@ describe('app config shared settings', () => {
     expect(configFor('preview').extra?.appVariant).toBe('preview');
   });
 
+  test('registers the router plugin with typed routes', () => {
+    const config = configFor('production');
+    expect(config.plugins).toEqual(expect.arrayContaining(['expo-router', 'expo-status-bar']));
+    expect(config.experiments?.typedRoutes).toBe(true);
+  });
+
   test('supports tablets, rotation and dark mode', () => {
     const config = configFor('production');
     expect(config.ios?.supportsTablet).toBe(true);

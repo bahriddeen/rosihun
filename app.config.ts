@@ -66,6 +66,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     extra: {
       appVariant: variant,
     },
-    plugins: [],
+    experiments: {
+      typedRoutes: true,
+    },
+    plugins: ['expo-router', 'expo-status-bar'],
   };
 };
