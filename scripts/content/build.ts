@@ -1,10 +1,11 @@
 /**
- * `npm run content:build` — turns the client's files in resources/ into content/.
+ * `npm run content:build` — turns the client's files in resources/ into content/ (Stage 1),
+ * then builds content/content.db from content/ (Stage 2, also `npm run content:db`).
  * Safe to re-run: it only reads resources/ and scripts/content/config/, only writes content/,
  * and gives byte-identical output for the same input. See docs/PLAN.md §5.
  */
 import { readFileSync } from 'node:fs';
-import { relative, sep } from 'node:path';
+import { join, relative, sep } from 'node:path';
 
 import { AccessSchema } from '../../src/content/schema/access';
 import { IdsLockSchema } from '../../src/content/schema/idsLock';
@@ -12,6 +13,7 @@ import { buildBooks } from './books/buildBooks';
 import { type BuildContext, createContext, LOCK_FILE } from './context';
 import { buildFiqhExcel } from './fiqh/buildFiqhExcel';
 import { buildFiqhHtml } from './fiqh/buildFiqhHtml';
+import { buildDb } from './db/buildDb';
 import { findStaleFiles, sha256File, writeManifest } from './lib/manifest';
 import { buildPages } from './pages/buildPages';
 import { CONTENT_DIR, ROOT, SOURCES } from './paths';
@@ -66,7 +68,11 @@ export async function build(contentDir: string = CONTENT_DIR): Promise<void> {
       .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
   );
   const manifest = writeManifest(writer, sourceHashes, counts);
-  console.log(`content:build — done, contentVersion ${manifest.contentVersion}`);
+  console.log(`content:build — manifest written, contentVersion ${manifest.contentVersion}`);
+
+  // Stage 2: content.db, from content/ only.
+  const db = buildDb(writer.dir, join(writer.dir, 'content.db'));
+  console.log(`content:build — content.db ${(db.bytes / 1024 / 1024).toFixed(1)} MB`);
 }
 
 if (require.main === module) {

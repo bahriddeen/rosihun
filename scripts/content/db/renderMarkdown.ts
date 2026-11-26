@@ -14,10 +14,15 @@ import type { BlockKind } from '../books/structure';
  * `{…}` after bold text as attributes, which would swallow text such as the Quduri's braced hadith).
  */
 
+export type RenderedParagraph = { id: string; kind: BlockKind; text: string; html: string };
 export type RenderedChapter = {
   frontMatter: { id: string; title: string };
+  /** The whole chapter: every block's HTML in order, then the footnotes. */
   html: string;
-  paragraphs: { id: string; kind: BlockKind; text: string }[];
+  /** Every heading and paragraph: its ID, plain text, and own HTML (e.g. `<p id="…">…</p>`). */
+  paragraphs: RenderedParagraph[];
+  /** The footnotes section, or null when the chapter has none. */
+  notesHtml: string | null;
 };
 
 const BLOCK_ID = /[ \t]*\{#([a-z0-9]+(?:-[a-z0-9]+)*)\}$/;
@@ -57,6 +62,8 @@ function inlineText(children: readonly Token[]): string {
 
 const QURAN = /﴿([^﴿﴾<]*)﴾/g;
 
+const wrapQuran = (html: string) => html.replace(QURAN, '<span class="quran">﴿$1﴾</span>');
+
 export function renderChapter(markdown: string): RenderedChapter {
   const front = /^---\nid: ([a-z0-9-]+)\ntitle: (".*")\n---\n/.exec(markdown);
   if (front === null) throw new Error('chapter Markdown has no front matter');
@@ -65,25 +72,48 @@ export function renderChapter(markdown: string): RenderedChapter {
 
   const env = {};
   const tokens = md.parse(body, env);
-  const paragraphs: RenderedChapter['paragraphs'] = [];
-  let insideFootnotes = 0;
-  tokens.forEach((token, index) => {
-    if (token.type === 'footnote_block_open') insideFootnotes++;
-    if (token.type === 'footnote_block_close') insideFootnotes--;
-    if (insideFootnotes > 0 || (token.type !== 'heading_open' && token.type !== 'paragraph_open'))
-      return;
-    const rawId = token.attrGet('id');
-    const id = rawId === null ? null : String(rawId);
-    if (id === null)
-      throw new Error(
-        `${frontMatter.id}: a block without an ID near "${tokens[index + 1]?.content.slice(0, 40) ?? ''}"`,
-      );
-    const kind: BlockKind = token.type === 'paragraph_open' ? 'p' : (token.tag as BlockKind);
-    paragraphs.push({ id, kind, text: inlineText(tokens[index + 1]?.children ?? []) });
-  });
+  const render = (from: number, to: number) =>
+    wrapQuran(md.renderer.render(tokens.slice(from, to + 1), md.options, env));
+  const paragraphs: RenderedParagraph[] = [];
+  let notesHtml: string | null = null;
 
-  const html = md.renderer
-    .render(tokens, md.options, env)
-    .replace(QURAN, '<span class="quran">﴿$1﴾</span>');
-  return { frontMatter, html, paragraphs };
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i];
+    if (token === undefined) continue;
+    if (token.type === 'footnote_block_open') {
+      const close = tokens.findIndex((t, j) => j > i && t.type === 'footnote_block_close');
+      if (close === -1) throw new Error(`${frontMatter.id}: unclosed footnotes`);
+      notesHtml = render(i, close);
+      i = close;
+      continue;
+    }
+    if (token.type !== 'heading_open' && token.type !== 'paragraph_open') {
+      throw new Error(
+        `${frontMatter.id}: unexpected Markdown block "${token.type}" near "${tokens[i + 1]?.content.slice(0, 40) ?? ''}"`,
+      );
+    }
+    const inline = tokens[i + 1];
+    const rawId = token.attrGet('id');
+    if (rawId === null) {
+      throw new Error(
+        `${frontMatter.id}: a block without an ID near "${inline?.content.slice(0, 40) ?? ''}"`,
+      );
+    }
+    const kind: BlockKind = token.type === 'paragraph_open' ? 'p' : (token.tag as BlockKind);
+    paragraphs.push({
+      id: String(rawId),
+      kind,
+      text: inlineText(inline?.children ?? []),
+      html: render(i, i + 2),
+    });
+    i += 2;
+  }
+
+  const html = paragraphs.map((p) => p.html).join('') + (notesHtml ?? '');
+  return { frontMatter, html, paragraphs, notesHtml };
+}
+
+/** A simple page (the About pages): HTML only, no IDs needed. */
+export function renderPage(markdown: string): string {
+  return wrapQuran(md.render(markdown));
 }

@@ -99,6 +99,35 @@ describe('renderChapter', () => {
     expect(paragraphs[0]?.text).toBe('وَ(يَعِيشُ فِي الْمَاءِ)، أَيْ');
   });
 
+  it('gives each block its own HTML, and the footnotes separately; together they are the chapter', () => {
+    const md = chapterMarkdown({
+      id: 'l-k01-1',
+      title: 't',
+      blocks: [
+        { id: 'l-k01-p0001', kind: 'h1', inlines: [text('كتاب')] },
+        { id: 'l-k01-p0002', kind: 'p', inlines: [text('نص'), { kind: 'note', text: 'حاشية' }] },
+        { id: 'l-k01-p0003', kind: 'p', inlines: [text('﴿آية﴾')] },
+      ],
+    });
+    const { html, paragraphs, notesHtml } = renderChapter(md);
+    expect(paragraphs.map((p) => p.html.split('>')[0])).toEqual([
+      '<h1 id="l-k01-p0001"',
+      '<p id="l-k01-p0002"',
+      '<p id="l-k01-p0003"',
+    ]);
+    expect(paragraphs[1]?.html).toMatch(/footnote-ref/);
+    expect(paragraphs[2]?.html).toContain('<span class="quran">﴿آية﴾</span>');
+    expect(notesHtml).toMatch(/^<hr class="footnotes-sep">/);
+    expect(notesHtml).toContain('حاشية');
+    expect(html.replace(/\n/g, '')).toBe(
+      (paragraphs.map((p) => p.html).join('') + (notesHtml ?? '')).replace(/\n/g, ''),
+    );
+  });
+
+  it('has no notes HTML for a chapter without footnotes', () => {
+    expect(roundTrip('نص').notesHtml).toBeNull();
+  });
+
   it('marks Quran quotes for the Quran font', () => {
     const { html } = roundTrip('قَالَ تَعَالَى ﴿قُوا أَنْفُسَكُمْ﴾ [التحريم: 6]');
     expect(html).toContain('<span class="quran">﴿قُوا أَنْفُسَكُمْ﴾</span>');

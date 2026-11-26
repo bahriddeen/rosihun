@@ -218,22 +218,21 @@ Matching, in this order:
 
 **Interfaces:**
 - Consumes: everything in `content/`, `renderChapter` (Task 9), schemas (Tasks 2–8), `normalizeArabic`.
-- `buildDb(contentDir: string, outFile: string): void` (`node:sqlite`, one transaction, ends with `VACUUM`). Tables:
+- `buildDb(contentDir, outFile): { file, bytes, counts }` (`node:sqlite`, one transaction, `VACUUM`, written to a temp file then renamed). Layout in `scripts/content/db/schema.sql`:
   - `meta(key PRIMARY KEY, value)` — `schemaVersion`, `contentVersion`
   - `books(id PRIMARY KEY, ord, data)` — `data` = the book JSON
-  - `chapters(id PRIMARY KEY, book_id, ord, kitab_index, part, title, html)`
-  - `paragraphs(id PRIMARY KEY, chapter_id, ord, kind, text)`
-  - `topics(id PRIMARY KEY, ord, volume, data)`
-  - `questions(id PRIMARY KEY, volume, number, topic_id, section_id, data)`
-  - `fiqh_items(id PRIMARY KEY, chapter, kind, ord, data)`
-  - `fiqh_tables(id PRIMARY KEY, chapter, ord, data)`
-  - `documents(key PRIMARY KEY, data)` — access, resources tab, about pages (HTML per language)
-  - `search` — FTS5 (`body, ref UNINDEXED, kind UNINDEXED, lang UNINDEXED`, `tokenize='unicode61 remove_diacritics 2'`); one row per book paragraph (`normalizeArabic(text)`, lang `ar`) and per question per language (Arabic normalized; UZ/TR lower-cased)
-  - Indexes on `chapters(book_id, ord)`, `paragraphs(chapter_id, ord)`, `questions(topic_id)`, `fiqh_items(chapter, kind)`.
-- `writeManifest` (Task 2) is called with `counts` (books, chapters, paragraphs, questions per volume, fiqh items per chapter and kind); `sources` = sha256 of each file in `paths.ts`. `meta.contentVersion` equals the manifest's.
+  - `chapters(id PRIMARY KEY, book_id, ord, kitab_id, kitab_index, part, part_count, title, subtitle, notes_html)` — no text: a chapter is its paragraphs in order, then `notes_html` (footnotes)
+  - `paragraphs(seq INTEGER PRIMARY KEY, id UNIQUE, book_id, chapter_id, ord, kind, html)` — every block once, as its own HTML (`renderChapter` now returns `html` per paragraph and `notesHtml`)
+  - `topics(id PRIMARY KEY, ord, volume, data)`, `questions(seq INTEGER PRIMARY KEY, id UNIQUE, volume, number, topic_id, section_id, data)`
+  - `fiqh_items(id PRIMARY KEY, chapter, kind, ord, data)`, `fiqh_tables(chapter PRIMARY KEY, data)` (the chapter's whole tables page)
+  - `documents(key PRIMARY KEY, data)` — `access`, `resources-tab`; `pages(id PRIMARY KEY, html)` — `about-uz|tr|ar`
+  - `search_paragraphs` FTS5 (`body`, contentless, rowid = `paragraphs.seq`, Arabic normalized) and `search_questions` FTS5 (`uz, tr, ar`, contentless, rowid = `questions.seq`), `tokenize='unicode61 remove_diacritics 2'`. Explicit `seq` columns because `VACUUM` may renumber implicit rowids.
+  - Indexes on `chapters(book_id, ord)`, `paragraphs(chapter_id, ord)`, `paragraphs(book_id)`, `questions(topic_id, number)`, `questions(volume, number)`, `fiqh_items(chapter, kind, ord)`.
+- First version stored chapter HTML, paragraph text and a full-text copy in the index: 39.7 MB. One copy of the text + contentless indexes: **22.7 MB (5.4 MB compressed)**.
+- `content:build` runs `buildDb` after the manifest (Stage 2); `npm run content:db` runs it alone. `meta.contentVersion` equals the manifest's.
 - Every `data` JSON is validated with its schema before insert.
 
-- [ ] **Step 1: Failing tests:** the fixture builds; row counts match the fixture; `search MATCH 'مسح'` finds the paragraph containing `مَسْحِ`; `meta.contentVersion` equals the manifest; two builds give the same sha256 of the file.
+- [ ] **Step 1: Failing tests** (`scripts/content/db/fixture.ts` writes a small complete content folder, reused by Task 15): row counts; book order; one HTML block per paragraph; `search_paragraphs MATCH 'مسح'` finds the paragraph with `مَسْحِ`; `search_questions` finds by `uz :`/`tr :`/`ar :` words; no `*_content` tables; `meta.contentVersion`; About pages; byte-identical second build; a broken record stops the build naming its file. Plus a real-content test: counts equal the manifest, size < 30 MB, a known search hit.
 - [ ] **Step 2–4:** run → FAIL; implement; run → PASS. Run `npm run content:build` on the real content; note the `content.db` size in the ledger.
 - [ ] **Step 5: Commit** `feat(content): content.db with search index`.
 
