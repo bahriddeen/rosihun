@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zakot bobi — Natija</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div style="padding:12px 8px 0;display:flex;align-items:center;height:44px">
+    <a href="Q-Test.dc.html" aria-label="Yopiş" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#1F2421"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div style="flex:1;text-align:center;font-size:16px;font-weight:600;margin-right:44px">Natija</div>
+  </div>
+  <div class="scr" style="position:absolute;left:0;right:0;top:56px;bottom:96px;overflow-y:auto;padding:8px 20px 20px;box-sizing:border-box">
+    <div style="background:#FFFFFF;border:1px solid #E2DCCD;border-radius:20px;padding:18px 16px 16px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="position:relative;width:88px;height:88px;flex:0 0 88px"><svg width="88" height="88" viewBox="0 0 96 96" role="img" aria-label="80 foiz töğri"><circle cx="48" cy="48" r="41" fill="none" stroke="#EDE7DA" stroke-width="9"></circle><circle cx="48" cy="48" r="41" fill="none" stroke="#0E5A47" stroke-width="9" stroke-linecap="round" stroke-dasharray="206.1 257.6" transform="rotate(-90 48 48)"></circle></svg><div style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600">80%</div></div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:20px;font-weight:600">Juda yaxşi!</div>
+          <div style="font-size:13px;color:#5A615C;margin-top:4px;line-height:1.45">20 ta savoldan 16 tasiga töğri javob berdingiz. Xatolarni körib çiqing.</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:3px;height:8px" role="img" aria-label="16 töğri, 4 xato"><span style="flex:16;background:#0E5A47;border-radius:4px 2px 2px 4px"></span><span style="flex:4;background:#C8513F;border-radius:2px 4px 4px 2px"></span></div>
+      <div style="margin-top:10px;display:flex;gap:16px;font-size:13px;color:#5A615C">
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:4px;background:#0E5A47"></span><strong style="font-weight:600;color:#1F2421">16</strong>töğri</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:4px;background:#C8513F"></span><strong style="font-weight:600;color:#1F2421">4</strong>xato</span>
+      </div>
+    </div>
+    <div style="margin-top:20px;font-size:13px;font-weight:600;color:#5A615C">Mavzular böyiça</div>
+    <div style="margin-top:8px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:2px 14px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+        <div style="padding:10px 0;border-bottom:{{r.sep}}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:15px">{{r.ic}}</span><span style="font-size:14px;font-weight:500">{{r.name}}</span>
+            <sc-if value="{{r.weak}}" hint-placeholder-val="{{ false }}"><a href="Q-Jadval.dc.html" style="font-size:11px;font-weight:600;color:#7A5C1F;background:#F3EFE5;padding:2px 7px;border-radius:7px;text-decoration:none;white-space:nowrap">Jadvalni takrorlang</a></sc-if>
+            <span style="flex:1"></span><span style="font-size:13px;font-weight:600;white-space:nowrap">{{r.score}}</span>
+          </div>
+          <div style="margin-top:6px;height:6px;border-radius:3px;background:#EDE7DA;overflow:hidden"><div style="height:100%;width:{{r.pct}}%;background:#0E5A47;border-radius:3px"></div></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:20px;font-size:13px;font-weight:600;color:#5A615C">Xato javoblar · 4</div>
+    <sc-for list="{{wrongs}}" as="w" hint-placeholder-count="2">
+      <div style="margin-top:8px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:14px">
+        <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#4E5752;background:#F3EFE5;border-radius:10px;padding:2px 8px"><span>{{w.ic}}</span><span>{{w.cat}}</span></span>
+        <div dir="ltr" style="margin-top:8px;font-size:15px;font-weight:500;line-height:1.45">{{w.q}}</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+          <div style="display:flex;align-items:flex-start;gap:8px;color:#9A2A1E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:2px"><path d="M6 6l12 12M18 6L6 18"></path></svg><span><span style="color:#5A615C">Sizning javobingiz: </span>{{w.yours}}</span></div>
+          <div style="display:flex;align-items:flex-start;gap:8px;color:#3F5C0E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:2px"><path d="M5 12.5l4.5 4.5L19 7"></path></svg><span><span style="color:#5A615C">Töğri javob: </span><strong style="font-weight:600">{{w.right}}</strong></span></div>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F0EBE0;font-size:13px;line-height:1.5;color:#4E5752">{{w.e}}</div>
+      </div>
+    </sc-for>
+    <button style="margin-top:8px;width:100%;height:44px;border:0;background:none;font:600 14px Inter,sans-serif;color:#0E5A47;cursor:pointer">Yana 2 ta xatoni körsatiş</button>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:#FAF7F0;border-top:1px solid #E2DCCD;display:flex;gap:10px">
+    <a href="Q-Test.dc.html" style="height:54px;padding:0 18px;border-radius:16px;border:1px solid #D9D2C3;background:#FFFFFF;display:flex;align-items:center;font:600 15px Inter,sans-serif;color:#1F2421;text-decoration:none;box-sizing:border-box">Sozlamalar</a>
+    <a href="Q-Savol.dc.html" style="flex:1;height:54px;border-radius:16px;background:#0E5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"></path></svg>Yangi savollar bilan</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [['🐪', 'Tuya', 2, 4], ['🐄', 'Sigir', 3, 3], ['🐑', 'Qöy', 4, 5], ['🌾', 'Ekin / Asal', 2, 2], ['🪙', 'Pul / Oltin', 3, 3], ['🌙', 'Fitr sadaqasi', 1, 2], ['🤲', 'Kimlarga beriladi', 1, 1]];
+    return {
+      rows: raw.map(function (r, i) {
+        const pct = Math.round(r[2] / r[3] * 100);
+        return { ic: r[0], name: r[1], score: r[2] + '/' + r[3], pct: pct, weak: pct < 70, sep: i === raw.length - 1 ? '0' : '1px solid #F0EBE0' };
+      }),
+      wrongs: [
+        { ic: '🐪', cat: 'Tuya', q: 'جذعة (Jaza’a) neçta tuyaga beriladi?', yours: '76–90 ta tuyaga', right: '61–75 ta tuyaga', e: '61–75 ta tuyaga 4 yoşga tölgan bitta Jaza’a beriladi.' },
+        { ic: '🐑', cat: 'Qöy', q: 'Soima va ustidan bir yil ötgan 204 ta qöy/eçkining zakoti neça qöy?', yours: '5 ta qöy', right: '3 ta qöy', e: '201–399 ta qöy uçun 3 ta qöy beriladi.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

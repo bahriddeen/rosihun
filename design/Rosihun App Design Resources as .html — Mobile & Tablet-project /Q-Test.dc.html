@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zakot bobi — Test</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QHead" title="Zakot bobi" ar="كتاب الزكاة" tab="test" hint-size="390px,106px"></dc-import>
+  <div class="scr" style="position:absolute;left:0;right:0;top:106px;bottom:96px;overflow-y:auto;padding:16px 20px 20px;box-sizing:border-box">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font-size:13px;font-weight:600;color:#5A615C">Mavzular · {{selCount}} / 7</div>
+      <button onClick="{{toggleAll}}" style="height:32px;border:0;background:none;padding:0 2px;font:600 13px Inter,sans-serif;color:#0E5A47;cursor:pointer">{{allLabel}}</button>
+    </div>
+    <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{topics}}" as="t" hint-placeholder-count="7">
+        <button aria-pressed="{{t.aria}}" onClick="{{t.toggle}}" style="grid-column:{{t.span}};display:flex;align-items:center;gap:10px;height:52px;padding:0 10px;border-radius:14px;border:{{t.border}};background:{{t.bg}};cursor:pointer;font:500 14px Inter,sans-serif;color:#1F2421;text-align:left;box-sizing:border-box">
+          <span style="width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:{{t.icBg}};display:flex;align-items:center;justify-content:center;font-size:17px">{{t.ic}}</span>
+          <span style="flex:1;min-width:0">{{t.name}}</span>
+          <sc-if value="{{t.on}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E5A47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:flex-start;background:#F3EFE5;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#4E5752">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E5A47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:2px"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"></path></svg><span>Hisob savollari har safar boşqa sonlar bilan qayta tuziladi. Bilim savollari bobning hammasidan tanlanadi.</span>
+    </div>
+    <div style="margin-top:20px;font-size:13px;font-weight:600;color:#5A615C">Savollar soni</div>
+    <div role="radiogroup" aria-label="Savollar soni" style="margin-top:8px;display:flex;gap:2px;background:#EEEAE0;border-radius:12px;padding:3px">
+      <sc-for list="{{counts}}" as="n" hint-placeholder-count="4">
+        <button role="radio" aria-checked="{{n.aria}}" onClick="{{n.pick}}" style="flex:1;height:38px;border:0;border-radius:9px;background:{{n.bg}};box-shadow:{{n.shadow}};font:{{n.weight}} 15px Inter,sans-serif;color:{{n.fg}};cursor:pointer">{{n.label}}</button>
+      </sc-for>
+    </div>
+    <a href="Q-Natija.dc.html" style="margin-top:20px;display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit">
+      <span style="width:40px;height:40px;flex:0 0 40px;border-radius:20px;background:#E4EFEA;color:#0E5A47;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">80%</span>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:12px;color:#5A615C">Oxirgi natija · keça</span><span style="display:block;font-size:15px;font-weight:600;margin-top:1px">16 / 20 töğri · 4 xato</span></span>
+      <span style="font-size:13px;font-weight:600;color:#0E5A47">Köriş</span>
+    </a>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:#FAF7F0;border-top:1px solid #E2DCCD">
+    <a href="{{startHref}}" aria-disabled="{{disabled}}" style="height:54px;border-radius:16px;background:{{startBg}};color:{{startFg}};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none">{{startLabel}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: { tuya: true, sigir: true, qoy: true, ekin: true, pul: true, fitr: true, kim: true }, n: 20 };
+  }
+  renderVals() {
+    const self = this, sel = this.state.sel;
+    const raw = [['tuya', '🐪', 'Tuya'], ['sigir', '🐄', 'Sigir'], ['qoy', '🐑', 'Qöy'], ['ekin', '🌾', 'Ekin / Asal'], ['pul', '🪙', 'Pul / Oltin'], ['fitr', '🌙', 'Fitr sadaqasi'], ['kim', '🤲', 'Kimlarga beriladi']];
+    const count = raw.filter(function (r) { return sel[r[0]]; }).length;
+    const n = this.state.n;
+    return {
+      selCount: String(count),
+      allLabel: count === raw.length ? 'Hammasini olib taşlaş' : 'Hammasini tanlaş',
+      toggleAll: function () { const v = count !== raw.length, s = {}; raw.forEach(function (r) { s[r[0]] = v; }); self.setState({ sel: s }); },
+      topics: raw.map(function (r, i) {
+        const on = !!sel[r[0]];
+        return { ic: r[1], name: r[2], on: on, aria: on ? 'true' : 'false', span: i === raw.length - 1 ? '1 / -1' : 'auto',
+          border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', icBg: on ? '#FFFFFF' : '#F3EFE5',
+          toggle: function () { const s = Object.assign({}, sel); s[r[0]] = !on; self.setState({ sel: s }); } };
+      }),
+      counts: [10, 20, 30, 50].map(function (v) {
+        const on = v === n;
+        return { label: String(v), aria: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 2px rgba(31,36,33,0.08)' : 'none', weight: on ? '600' : '500', fg: on ? '#1F2421' : '#5A615C', pick: function () { self.setState({ n: v }); } };
+      }),
+      disabled: count ? 'false' : 'true',
+      startHref: count ? 'Q-Savol.dc.html' : '#',
+      startBg: count ? '#0E5A47' : '#E2DCCD', startFg: count ? '#FFFFFF' : '#5A615C',
+      startLabel: count ? 'Boşlaş · ' + n + ' savol' : 'Kamida bitta mavzu tanlang'
+    };
+  }
+}
+</script>
+</body>
+</html>

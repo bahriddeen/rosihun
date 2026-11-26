@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Planşet — Imtihon rejimi</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:1194px;height:834px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;display:flex;flex-direction:column;overflow:hidden">
+  <header style="height:68px;flex:0 0 68px;display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid #E2DCCD;background:#FFFFFF">
+    <a href="Tab-Tests.dc.html" aria-label="Çiqiş" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#1F2421"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div style="flex:1"><div style="font-size:16px;font-weight:600">Imtihon · Nahv + Sarf</div><div style="font-size:13px;color:#5A615C">5 mavzu · 20 savol</div></div>
+    <div style="height:40px;padding:0 14px;border-radius:20px;background:#F3EFE5;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E5A47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg>12:48</div>
+    <a href="Result.dc.html" style="height:44px;padding:0 18px;border-radius:12px;background:#0E5A47;color:#FFFFFF;display:flex;align-items:center;font-size:15px;font-weight:600;text-decoration:none">Yakunlaş</a>
+  </header>
+  <div style="flex:1;display:flex;min-height:0">
+    <main style="flex:1;min-width:0;padding:36px 56px;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:14px;font-weight:600;color:#7A5C1F">8-savol</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:#F3EFE5;font-size:12px;font-weight:600;color:#4E5752"><span style="width:8px;height:8px;border-radius:4px;background:#0E5A47"></span>Nahv · Kalima va uning turlari</span>
+        <div style="flex:1"></div>
+        <button aria-pressed="false" style="height:36px;padding:0 12px;border-radius:18px;border:1px solid #D9D2C3;background:#FFFFFF;display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#4E5752"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"></path></svg>Keyinroq qaytiş</button>
+      </div>
+      <h1 style="margin:22px 0 0;font-size:26px;font-weight:600;line-height:1.4">«<bdi dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:32px;font-weight:600;color:#0E5A47">مِنَ الْمَسْجِدِ</bdi>» birikmasidagi «<bdi dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:32px;font-weight:600;color:#0E5A47">مِنْ</bdi>» sözi kalimaning qaysi turiga kiradi?</h1>
+      <div role="radiogroup" aria-label="Javob variantlari" style="margin-top:28px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px">
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+          <button role="radio" aria-checked="{{o.aria}}" onClick="{{o.pick}}" style="display:flex;align-items:center;gap:14px;height:76px;padding:0 18px;border-radius:18px;border:{{o.border}};background:{{o.bg}};cursor:pointer;text-align:left;font-family:Inter,sans-serif;color:#1F2421;box-sizing:border-box">
+            <span style="width:36px;height:36px;flex:0 0 36px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;background:{{o.badgeBg}};color:{{o.badgeFg}}">{{o.letter}}</span>
+            <span style="font-size:18px;font-weight:500">{{o.text}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="font-size:13px;color:#5A615C;margin-top:14px">Imtihon rejimida töğri javob test oxirida körsatiladi.</div>
+      <div style="flex:1"></div>
+      <div style="display:flex;justify-content:space-between">
+        <button style="height:52px;padding:0 20px;border-radius:14px;border:1px solid #D9D2C3;background:#FFFFFF;display:flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;color:#1F2421"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Oldingi</button>
+        <button style="height:52px;padding:0 24px;border-radius:14px;border:0;background:#0E5A47;display:flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;color:#FFFFFF">Keyingi<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      </div>
+    </main>
+    <aside aria-label="Savollar xaritasi" style="width:320px;flex:0 0 320px;box-sizing:border-box;background:#FFFFFF;border-left:1px solid #E2DCCD;padding:24px 22px;display:flex;flex-direction:column">
+      <h2 style="margin:0;font-size:16px;font-weight:600">Savollar</h2>
+      <div style="font-size:13px;color:#5A615C;margin-top:2px">{{answeredN}} / 20 javob berildi</div>
+      <div style="margin-top:12px;height:6px;border-radius:3px;background:#EDE7DA;overflow:hidden"><div style="height:100%;width:{{answeredPct}}%;background:#0E5A47"></div></div>
+      <div style="margin-top:18px;display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:10px">
+        <sc-for list="{{nav}}" as="n" hint-placeholder-count="20">
+          <button aria-label="{{n.label}}" style="height:46px;border-radius:12px;border:{{n.border}};background:{{n.bg}};color:{{n.fg}};font:600 15px Inter,sans-serif;position:relative;padding:0;box-sizing:border-box">{{n.num}}<sc-if value="{{n.flag}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:6px;background:#7A5C1F;border:2px solid #FFFFFF"></span></sc-if></button>
+        </sc-for>
+      </div>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#4E5752">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:5px;background:#E4EFEA;border:1px solid #8DB8A8"></span>Javob berilgan</div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:5px;background:#0E5A47"></span>Joriy savol</div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:16px;height:16px;border-radius:5px;background:#FFFFFF;border:1px solid #D9D2C3;position:relative"></span>Javobsiz</div>
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:6px;background:#7A5C1F;margin:0 2px"></span>Keyinroq qaytiş uçun belgilangan</div>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: 'c' };
+  }
+  renderVals() {
+    const self = this, picked = this.state.picked;
+    const opts = [
+      { id: 'a', letter: 'A', text: 'Ism' },
+      { id: 'b', letter: 'B', text: 'Fe’l' },
+      { id: 'c', letter: 'C', text: 'Harf' },
+      { id: 'd', letter: 'D', text: 'Jumla' }
+    ].map(function (o) {
+      const on = o.id === picked;
+      return Object.assign({}, o, {
+        aria: on ? 'true' : 'false',
+        border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD',
+        bg: on ? '#E4EFEA' : '#FFFFFF',
+        badgeBg: on ? '#0E5A47' : '#F3EFE5',
+        badgeFg: on ? '#FFFFFF' : '#4E5752',
+        pick: function () { self.setState({ picked: o.id }); }
+      });
+    });
+    const answered = [1, 2, 3, 4, 5, 6, 7, 10];
+    const flagged = [4, 12];
+    const nav = [];
+    for (let i = 1; i <= 20; i++) {
+      const cur = i === 8;
+      const ans = answered.indexOf(i) >= 0 || (cur && !!picked);
+      const flag = flagged.indexOf(i) >= 0;
+      nav.push({
+        num: i, flag: flag,
+        label: i + '-savol' + (cur ? ', joriy' : '') + (ans ? ', javob berilgan' : ', javobsiz') + (flag ? ', belgilangan' : ''),
+        bg: cur ? '#0E5A47' : (ans ? '#E4EFEA' : '#FFFFFF'),
+        fg: cur ? '#FFFFFF' : (ans ? '#0E5A47' : '#4E5752'),
+        border: cur ? '0' : (ans ? '1px solid #8DB8A8' : '1px solid #D9D2C3')
+      });
+    }
+    const answeredN = answered.length + (picked ? 1 : 0);
+    return { opts: opts, nav: nav, answeredN: answeredN, answeredPct: Math.round(answeredN / 20 * 100) };
+  }
+}
+</script>
+</body>
+</html>

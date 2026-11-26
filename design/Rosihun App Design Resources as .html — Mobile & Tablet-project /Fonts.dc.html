@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Sozlamalar — Şriftlar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}
+.rng{width:100%;accent-color:#0E5A47;margin:0;height:26px}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div style="padding:12px 8px 0;display:flex;align-items:center;height:44px">
+    <a href="Profile.dc.html" aria-label="Orqaga" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#1F2421"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <h1 style="margin:0;font-size:17px;font-weight:600">Şriftlar</h1>
+  </div>
+  <div style="padding:8px 20px 0">
+    <div style="background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:14px 16px">
+      <div style="font-size:12px;color:#5A615C">Namuna</div>
+      <div dir="rtl" lang="ar" style="font-family:{{arFont}};font-size:{{arSize}}px;line-height:1.9;color:#0E5A47;margin-top:4px">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</div>
+      <div style="font-family:{{latFont}};font-size:{{latSize}}px;line-height:1.6;color:#1F2421">Ilm talab qiliş har bir musulmonga farzdir.</div>
+    </div>
+
+    <div style="margin-top:16px;font-size:13px;font-weight:600;color:#5A615C">Arabça matn</div>
+    <div role="radiogroup" aria-label="Arabça matn şrifti" style="margin-top:8px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:0 14px">
+      <sc-for list="{{ar}}" as="f" hint-placeholder-count="4">
+        <button role="radio" aria-checked="{{f.aria}}" onClick="{{f.pick}}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:62px;border:0;border-bottom:{{f.sep}};background:none;padding:0;cursor:pointer;text-align:left;color:#1F2421">
+          <span style="width:22px;height:22px;flex:0 0 22px;border-radius:11px;box-sizing:border-box;border:{{f.ring}};display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:5px;background:{{f.dot}}"></span></span>
+          <span style="flex:1;min-width:0">
+            <span style="display:flex;align-items:center;gap:6px"><span style="font:500 15px Inter,sans-serif">{{f.name}}</span><sc-if value="{{f.isDefault}}" hint-placeholder-val="{{ false }}"><span style="font:600 11px Inter,sans-serif;color:#0E5A47;background:#E4EFEA;padding:2px 6px;border-radius:6px">Standart</span></sc-if></span>
+            <span style="display:block;font:400 12px Inter,sans-serif;color:#5A615C;margin-top:2px">{{f.note}}</span>
+          </span>
+          <span dir="rtl" lang="ar" style="font-family:{{f.family}};font-size:22px;line-height:1.6;color:#1F2421">بِسْمِ ٱللَّهِ</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:16px;font-size:13px;font-weight:600;color:#5A615C">Lotin matn</div>
+    <div role="radiogroup" aria-label="Lotin matn şrifti" style="margin-top:8px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{lat}}" as="f" hint-placeholder-count="2">
+        <button role="radio" aria-checked="{{f.aria}}" onClick="{{f.pick}}" style="height:64px;border-radius:14px;border:{{f.border}};background:{{f.bg}};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1F2421">
+          <span style="font-family:{{f.family}};font-size:20px">Aa Öö Şş</span>
+          <span style="font:500 12px Inter,sans-serif;color:{{f.labelColor}}">{{f.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:16px">
+      <label for="size" style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#5A615C"><span>Standart ölçam</span><span style="color:#1F2421">{{sizeLabel}}</span></label>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+        <span aria-hidden="true" style="font-size:13px;color:#5A615C">A</span>
+        <input id="size" class="rng" type="range" min="0" max="5" step="1" value="{{sizeIdx}}" onChange="{{onSize}}">
+        <span aria-hidden="true" style="font-size:22px;color:#5A615C">A</span>
+      </div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;font-size:12px;line-height:1.5;color:#5A615C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A615C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:1px"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01"></path></svg>Bu barça kitoblar uçun standart. Har bir kitobda «Kitob vositalari → Aa» orqali alohida özgartiriş mumkin.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ar: 'uthman', lat: 'serif', size: 1 };
+  }
+  renderVals() {
+    const self = this, st = this.state;
+    const AR = [
+      { id: 'uthman', name: 'Usmon Toha', note: 'Qur’oniy naskh · oyatlar va matn', family: "'KFGQPC Uthman Taha Naskh',serif" },
+      { id: 'naskh', name: 'Noto Naskh Arabic', note: 'Kitob matni uçun aniq naskh', family: "'Noto Naskh Arabic',serif" },
+      { id: 'amiri', name: 'Amiri', note: 'Klassik bosma uslub', family: 'Amiri,serif' },
+      { id: 'plex', name: 'IBM Plex Sans Arabic', note: 'Zamonaviy, harakatsiz öqiş', family: "'IBM Plex Sans Arabic',sans-serif" }
+    ];
+    const LAT = [
+      { id: 'serif', name: 'Noto Serif', family: "'Noto Serif',Georgia,serif" },
+      { id: 'sans', name: 'Inter', family: 'Inter,sans-serif' }
+    ];
+    const LS = [15, 17, 18, 20, 23, 26], AS = [18, 20, 22, 24, 28, 32];
+    const a = AR.filter(function (f) { return f.id === st.ar; })[0];
+    const l = LAT.filter(function (f) { return f.id === st.lat; })[0];
+    return {
+      arFont: a.family, latFont: l.family, arSize: AS[st.size], latSize: LS[st.size], sizeIdx: st.size,
+      sizeLabel: LS[st.size] + ' · arabça ' + AS[st.size],
+      onSize: function (e) { self.setState({ size: Number(e.target.value) }); },
+      ar: AR.map(function (f, i) {
+        const on = f.id === st.ar;
+        return Object.assign({}, f, { isDefault: f.id === 'uthman', aria: on ? 'true' : 'false', ring: on ? '2px solid #0E5A47' : '1.5px solid #8F978F', dot: on ? '#0E5A47' : 'transparent', sep: i === AR.length - 1 ? '0' : '1px solid #ECE6D8', pick: function () { self.setState({ ar: f.id }); } });
+      }),
+      lat: LAT.map(function (f) {
+        const on = f.id === st.lat;
+        return Object.assign({}, f, { aria: on ? 'true' : 'false', border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', labelColor: on ? '#0E5A47' : '#5A615C', pick: function () { self.setState({ lat: f.id }); } });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

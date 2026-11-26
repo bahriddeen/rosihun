@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الإعدادات</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}
+.swr{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:#C9C3B5;position:relative;margin:0;cursor:pointer;flex:0 0 50px}
+.swr::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:12px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.25);transition:right .15s}
+.swr:checked{background:#0E5A47}
+.swr:checked::after{right:23px}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div dir="rtl" lang="ar" style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:'IBM Plex Sans Arabic',sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div class="scr" style="position:absolute;left:0;right:0;top:0;bottom:84px;overflow-y:auto;padding:16px 20px 24px;box-sizing:border-box">
+    <h1 style="margin:0;font-size:26px;font-weight:600;line-height:44px">الإعدادات</h1>
+    <a href="Paywall.dc.html" style="margin-top:8px;display:flex;align-items:center;gap:12px;background:#F3EFE5;border:1px solid #E2DCCD;border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit">
+      <span style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#F3EFE5;color:#7A5C1F;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg></span>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">انتقل إلى بريميوم</span><span style="display:block;font-size:13px;color:#5A615C">3 كتب إضافية وجميع الاختبارات</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A5C1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </a>
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <div style="margin-top:16px;font-size:14px;font-weight:600;color:#5A615C">{{g.title}}</div>
+      <div style="margin-top:8px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:0 12px">
+        <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+          <sc-if value="{{r.isLink}}" hint-placeholder-val="{{ true }}">
+            <a href="{{r.href}}" style="display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:{{r.sep}};text-decoration:none;color:#1F2421">
+              <span style="width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:{{r.tint}};color:{{r.fg}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+              <span style="flex:1;font-size:16px">{{r.label}}</span>
+              <span style="font-size:15px;color:#5A615C;font-family:{{r.valueFont}}"><bdi>{{r.value}}</bdi></span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8F978F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+            </a>
+          </sc-if>
+          <sc-if value="{{r.isToggle}}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:{{r.sep}}">
+              <span style="width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:{{r.tint}};color:{{r.fg}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="{{r.d}}"></path></svg></span>
+              <label for="arSound" style="flex:1;min-width:0;cursor:pointer"><span style="display:block;font-size:16px">{{r.label}}</span><span style="display:block;font-size:13px;color:#5A615C">{{r.value}}</span></label>
+              <button aria-label="استماع إلى الصوت" style="height:32px;padding:0 10px;border-radius:16px;border:1px solid #E2DCCD;background:#FFFFFF;display:flex;align-items:center;gap:4px;font:500 13px 'IBM Plex Sans Arabic',sans-serif;color:#0E5A47;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>استماع</button>
+              <input id="arSound" class="swr" type="checkbox" role="switch" checked="{{soundOn}}" onChange="{{toggleSound}}">
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+  <div style="position:absolute;left:0;bottom:0">
+    <dc-import name="TabBar" active="me" lang="ar" hint-size="390px,84px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { soundOn: true };
+  }
+  renderVals() {
+    const self = this;
+    const T = { g: ['#E4EFEA', '#0E5A47'], b: ['#E8EDF4', '#1F3A5F'], o: ['#F3EFE5', '#7A5C1F'], r: ['#F6E8E6', '#7A2E2A'] };
+    const AR = "'IBM Plex Sans Arabic',sans-serif";
+    const mk = function (rows) {
+      return rows.map(function (r, i) {
+        return { label: r[0], value: r[1], d: r[2], tint: T[r[3]][0], fg: T[r[3]][1], href: r[4] || '#', isToggle: r[4] === 'toggle', isLink: r[4] !== 'toggle', valueFont: r[5] || AR, sep: i === rows.length - 1 ? '0' : '1px solid #ECE6D8' };
+      });
+    };
+    return {
+      soundOn: this.state.soundOn,
+      toggleSound: function () { self.setState({ soundOn: !self.state.soundOn }); },
+      groups: [
+        { title: 'التطبيق', rows: mk([
+          ['اللغة', 'العربية', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', 'b', 'Main.dc.html'],
+          ['الخطوط', 'عثمان طه', 'M4 7V5h16v2M9 19h6M12 5v14', 'g', 'Fonts.dc.html', "'KFGQPC Uthman Taha Naskh',serif"],
+          ['صوت الافتتاح', 'نغمة عند فتح التطبيق', 'M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12', 'o', 'toggle'],
+          ['التذكير اليومي', '20:00', 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', 'o', '#', 'Inter,sans-serif'],
+          ['مظهر التطبيق', 'النظام', 'M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z', 'g']
+        ]) },
+        { title: 'البيانات', rows: mk([
+          ['نسخة احتياطية (ملف)', '', 'M12 4v11M7 10l5 5 5-5M5 20h14', 'g'],
+          ['استعادة المشتريات', '', 'M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4', 'o']
+        ]) },
+        { title: 'عنّا', rows: mk([
+          ['مَن نحن؟', '', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01', 'b', 'AR-About.dc.html'],
+          ['البريد', 'rosihun.app@gmail.com', 'M3 6h18v12H3zM3 7l9 6 9-6', 'g', 'mailto:rosihun.app@gmail.com', 'Inter,sans-serif'],
+          ['إنستغرام', '@irshodmadrasasi', 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01', 'r', 'https://instagram.com/irshodmadrasasi', 'Inter,sans-serif']
+        ]) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

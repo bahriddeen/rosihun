@@ -1,0 +1,509 @@
+{
+  "artboards": [
+    {
+      "file": "Brand.dc.html",
+      "x": 0,
+      "y": 260,
+      "w": 1400,
+      "h": 900,
+      "title": "Brand — logos, colours, type"
+    },
+    {
+      "file": "Cover.dc.html",
+      "x": 1480,
+      "y": 260,
+      "w": 160,
+      "h": 224,
+      "title": "Component — Book cover"
+    },
+    {
+      "file": "TabBar.dc.html",
+      "x": 1720,
+      "y": 260,
+      "w": 390,
+      "h": 84,
+      "title": "Component — Phone tab bar",
+      "is_interactive": true
+    },
+    {
+      "file": "Rail.dc.html",
+      "x": 2190,
+      "y": 260,
+      "w": 96,
+      "h": 834,
+      "title": "Component — Tablet rail",
+      "is_interactive": true
+    },
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "title": "01 Welcome",
+      "is_interactive": true
+    },
+    {
+      "file": "Home.dc.html",
+      "x": 470,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "title": "02 Home",
+      "is_interactive": true
+    },
+    {
+      "file": "Library.dc.html",
+      "x": 940,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "title": "03 Library — free & premium",
+      "is_interactive": true
+    },
+    {
+      "file": "BookDetail.dc.html",
+      "x": 1410,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "title": "04 Book — lessons = test topics",
+      "is_interactive": true
+    },
+    {
+      "file": "Reader.dc.html",
+      "x": 1880,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "title": "05 Reader — highlight & comment",
+      "is_interactive": true
+    },
+    {
+      "file": "ReaderSettings.dc.html",
+      "x": 2350,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "title": "06 Reader — display settings",
+      "is_interactive": true
+    },
+    {
+      "file": "Notes.dc.html",
+      "x": 2820,
+      "y": 1680,
+      "w": 390,
+      "h": 844,
+      "title": "07 Notes & highlights",
+      "is_interactive": true
+    },
+    {
+      "file": "TestBuilder.dc.html",
+      "x": 0,
+      "y": 3024,
+      "w": 390,
+      "h": 844,
+      "title": "08 Test builder — books → topics",
+      "is_interactive": true
+    },
+    {
+      "file": "Question.dc.html",
+      "x": 470,
+      "y": 3024,
+      "w": 390,
+      "h": 844,
+      "title": "09 Question — practice mode",
+      "is_interactive": true
+    },
+    {
+      "file": "Result.dc.html",
+      "x": 940,
+      "y": 3024,
+      "w": 390,
+      "h": 844,
+      "title": "10 Result — by topic",
+      "is_interactive": true
+    },
+    {
+      "file": "Paywall.dc.html",
+      "x": 1410,
+      "y": 3024,
+      "w": 390,
+      "h": 844,
+      "title": "11 Premium paywall",
+      "is_interactive": true
+    },
+    {
+      "file": "Resources.dc.html",
+      "x": 1880,
+      "y": 3024,
+      "w": 390,
+      "h": 844,
+      "title": "12 Resources",
+      "is_interactive": true
+    },
+    {
+      "file": "Profile.dc.html",
+      "x": 2350,
+      "y": 3024,
+      "w": 390,
+      "h": 844,
+      "title": "13 Profile & progress",
+      "is_interactive": true
+    },
+    {
+      "file": "Tab-Home.dc.html",
+      "x": 0,
+      "y": 4368,
+      "w": 1194,
+      "h": 834,
+      "title": "T1 Tablet — Home",
+      "is_interactive": true
+    },
+    {
+      "file": "Tab-Library.dc.html",
+      "x": 1274,
+      "y": 4368,
+      "w": 1194,
+      "h": 834,
+      "title": "T2 Tablet — Library split view",
+      "is_interactive": true
+    },
+    {
+      "file": "Tab-Reader.dc.html",
+      "x": 2548,
+      "y": 4368,
+      "w": 1194,
+      "h": 834,
+      "title": "T3 Tablet — Reader + notes panel",
+      "is_interactive": true
+    },
+    {
+      "file": "Tab-Tests.dc.html",
+      "x": 0,
+      "y": 5322,
+      "w": 1194,
+      "h": 834,
+      "title": "T4 Tablet — Test builder",
+      "is_interactive": true
+    },
+    {
+      "file": "Tab-Question.dc.html",
+      "x": 1274,
+      "y": 5322,
+      "w": 1194,
+      "h": 834,
+      "title": "T5 Tablet — Exam mode",
+      "is_interactive": true
+    },
+    {
+      "file": "Fonts.dc.html",
+      "x": 2820,
+      "y": 3024,
+      "w": 390,
+      "h": 844,
+      "title": "14 Settings — default fonts",
+      "is_interactive": true
+    },
+    {
+      "file": "AR-Home.dc.html",
+      "x": 0,
+      "y": 6660,
+      "w": 390,
+      "h": 844,
+      "title": "AR1 Arabic UI — Home",
+      "is_interactive": true
+    },
+    {
+      "file": "AR-TestBuilder.dc.html",
+      "x": 470,
+      "y": 6660,
+      "w": 390,
+      "h": 844,
+      "title": "AR2 Arabic UI — Test builder",
+      "is_interactive": true
+    },
+    {
+      "file": "AR-Reader.dc.html",
+      "x": 940,
+      "y": 6660,
+      "w": 390,
+      "h": 844,
+      "title": "AR3 Arabic UI — Reader + note",
+      "is_interactive": true
+    },
+    {
+      "file": "AR-Question.dc.html",
+      "x": 1410,
+      "y": 6660,
+      "w": 390,
+      "h": 844,
+      "title": "AR4 Arabic UI — Answer feedback",
+      "is_interactive": true
+    },
+    {
+      "file": "AR-Settings.dc.html",
+      "x": 1880,
+      "y": 6660,
+      "w": 390,
+      "h": 844,
+      "title": "AR5 Arabic UI — Settings",
+      "is_interactive": true
+    },
+    {
+      "file": "Tokens.dc.html",
+      "x": 0,
+      "y": 8004,
+      "w": 1900,
+      "h": 1860,
+      "title": "System — Colour tokens"
+    },
+    {
+      "file": "Typography.dc.html",
+      "x": 1980,
+      "y": 8004,
+      "w": 1880,
+      "h": 1560,
+      "title": "System — Typography, layout & direction"
+    },
+    {
+      "file": "About.dc.html",
+      "x": 0,
+      "y": 10360,
+      "w": 390,
+      "h": 4140,
+      "title": "15 Biz kimmiz? — Özbekça",
+      "is_interactive": true
+    },
+    {
+      "file": "About-TR.dc.html",
+      "x": 470,
+      "y": 10360,
+      "w": 390,
+      "h": 4140,
+      "title": "15b Biz Kimiz? — Türkçe",
+      "is_interactive": true
+    },
+    {
+      "file": "AR-About.dc.html",
+      "x": 940,
+      "y": 10360,
+      "w": 390,
+      "h": 4140,
+      "title": "AR6 مَن نحن؟ — Arabic",
+      "is_interactive": true
+    },
+    {
+      "file": "QHead.dc.html",
+      "x": 2370,
+      "y": 260,
+      "w": 390,
+      "h": 106,
+      "title": "Component — Bob sarlavhasi",
+      "is_interactive": true
+    },
+    {
+      "file": "QExHead.dc.html",
+      "x": 2370,
+      "y": 446,
+      "w": 390,
+      "h": 60,
+      "title": "Component — Maşq sarlavhasi",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Boblar.dc.html",
+      "x": 0,
+      "y": 15020,
+      "w": 390,
+      "h": 844,
+      "title": "Q1 Testlar → Fiqh boblari",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Test.dc.html",
+      "x": 470,
+      "y": 15020,
+      "w": 390,
+      "h": 844,
+      "title": "Q2 Bob · Test sozlamalari",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Savol.dc.html",
+      "x": 940,
+      "y": 15020,
+      "w": 390,
+      "h": 844,
+      "title": "Q3 Bob testi · javob tekşirildi",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Natija.dc.html",
+      "x": 1410,
+      "y": 15020,
+      "w": 390,
+      "h": 844,
+      "title": "Q4 Bob testi · natija",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Mashqlar.dc.html",
+      "x": 1880,
+      "y": 15020,
+      "w": 390,
+      "h": 844,
+      "title": "Q5 Bob · Maşqlar",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Jadval.dc.html",
+      "x": 2350,
+      "y": 15020,
+      "w": 390,
+      "h": 844,
+      "title": "Q6 Bob · Qisqa jadvallar",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Hisob.dc.html",
+      "x": 0,
+      "y": 16364,
+      "w": 390,
+      "h": 844,
+      "title": "Q7 Hisob ustaxonasi (Zakot)",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Hukm.dc.html",
+      "x": 470,
+      "y": 16364,
+      "w": 390,
+      "h": 844,
+      "title": "Q8 Hukmlar jadvali (Najosatlar)",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Moslash.dc.html",
+      "x": 940,
+      "y": 16364,
+      "w": 390,
+      "h": 844,
+      "title": "Q9 Moslaştiriş",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Saralash.dc.html",
+      "x": 1410,
+      "y": 16364,
+      "w": 390,
+      "h": 844,
+      "title": "Q10 Saralaş",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-TF.dc.html",
+      "x": 1880,
+      "y": 16364,
+      "w": 390,
+      "h": 844,
+      "title": "Q11 Töğrimi, notöğrimi? (Röza)",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Karta.dc.html",
+      "x": 2350,
+      "y": 16364,
+      "w": 390,
+      "h": 844,
+      "title": "Q12 Yodlaş kartalari (Röza)",
+      "is_interactive": true
+    },
+    {
+      "file": "Q-Musobaqa.dc.html",
+      "x": 2820,
+      "y": 16364,
+      "w": 390,
+      "h": 844,
+      "title": "Q13 Sinf musobaqasi",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "n_brand",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 2290,
+      "text": "Brand & components",
+      "kind": "title1"
+    },
+    {
+      "id": "n_read",
+      "x": 0,
+      "y": 1420,
+      "w": 240,
+      "maxW": 3210,
+      "text": "Phone — library & reading",
+      "kind": "title1"
+    },
+    {
+      "id": "n_test",
+      "x": 0,
+      "y": 2764,
+      "w": 240,
+      "maxW": 3210,
+      "text": "Phone — tests, premium & more",
+      "kind": "title1"
+    },
+    {
+      "id": "n_tab",
+      "x": 0,
+      "y": 4108,
+      "w": 240,
+      "maxW": 3742,
+      "text": "Tablet — 1194 × 834 landscape",
+      "kind": "title1"
+    },
+    {
+      "id": "n_ar",
+      "x": 0,
+      "y": 6400,
+      "w": 240,
+      "maxW": 2270,
+      "text": "Arabic UI — right-to-left",
+      "kind": "title1"
+    },
+    {
+      "id": "n_sys",
+      "x": 0,
+      "y": 7744,
+      "w": 240,
+      "maxW": 3860,
+      "text": "Design system — colour, type, direction",
+      "kind": "title1"
+    },
+    {
+      "id": "n_about",
+      "x": 0,
+      "y": 10100,
+      "w": 240,
+      "maxW": 1330,
+      "text": "Profile → Biz kimmiz? (full-length scroll · UZ · TR · AR)",
+      "kind": "title1"
+    },
+    {
+      "id": "n_quiz",
+      "x": 0,
+      "y": 14760,
+      "w": 240,
+      "maxW": 3210,
+      "text": "Testlar → Fiqh boblari: Zakot · Röza · Najosatlar (test, maşqlar, jadvallar)",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

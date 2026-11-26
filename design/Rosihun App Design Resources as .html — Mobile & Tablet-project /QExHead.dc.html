@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Maşq sarlavhasi</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:60px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421">
+  <div style="padding:12px 8px 0 8px;height:44px;display:flex;align-items:center;gap:2px">
+    <a href="Q-Mashqlar.dc.html" aria-label="Maşqlar" style="width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;color:#1F2421"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;color:#5A615C;line-height:1.3">{{sub}}</div>
+      <div style="font-size:17px;font-weight:600;line-height:1.3">{{title}}</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"Hisob ustaxonasi"},"bob":{"editor":"text","default":"Zakot bobi"},"$preview":{"width":390,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { title: this.props.title ?? 'Hisob ustaxonasi', sub: (this.props.bob ?? 'Zakot bobi') + ' · Maşqlar' };
+  }
+}
+</script>
+</body>
+</html>

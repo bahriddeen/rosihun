@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Najosatlar — Hukmlar jadvali</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QExHead" title="Hukmlar jadvali" bob="Najosatlar bobi" hint-size="390px,60px"></dc-import>
+  <div class="hs" style="position:absolute;left:0;right:0;top:60px;height:56px;display:flex;align-items:center;gap:8px;padding:0 20px;overflow-x:auto;box-sizing:border-box">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+      <button aria-pressed="{{c.aria}}" style="flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:{{c.weight}} 14px Inter,sans-serif;white-space:nowrap;cursor:pointer">{{c.t}}</button>
+    </sc-for>
+  </div>
+  <div class="scr" style="position:absolute;left:0;right:0;top:116px;bottom:96px;overflow-y:auto;padding:4px 20px 20px;box-sizing:border-box">
+    <div style="font-size:13px;line-height:1.5;color:#5A615C">Har bir imom uçun töğri hukmni tanlang.</div>
+    <div style="margin-top:12px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:18px;padding:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;font-weight:600;color:#5A615C">1-masala</span><span style="font-size:12px;color:#5A615C">{{doneLabel}}</span></div>
+      <div style="margin-top:6px;font-size:18px;font-weight:600;line-height:1.35">Söyilgandan keyin göştda qolgan qon</div>
+      <sc-for list="{{imams}}" as="m" hint-placeholder-count="3">
+        <div style="margin-top:14px;display:flex;align-items:center;gap:8px"><span style="font-size:13px;font-weight:600">{{m.name}}</span><sc-if value="{{m.status}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:{{m.statusFg}};background:{{m.statusBg}};border-radius:6px;padding:1px 6px">{{m.status}}</span></sc-if></div>
+        <div style="margin-top:6px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px">
+          <sc-for list="{{m.opts}}" as="o" hint-placeholder-count="4">
+            <button onClick="{{o.pick}}" style="min-height:48px;padding:7px 10px;border-radius:12px;border:{{o.border}};background:{{o.bg}};color:{{o.fg}};font:{{o.weight}} 13px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;box-sizing:border-box">{{o.t}}</button>
+          </sc-for>
+        </div>
+      </sc-for>
+      <button onClick="{{toggleWhy}}" style="margin-top:14px;height:36px;border:0;background:none;padding:0;display:flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#0E5A47;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg>{{whyLabel}}</button>
+      <sc-if value="{{why}}" hint-placeholder-val="{{ true }}"><div style="margin-top:4px;background:#F3EFE5;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;color:#4E5752"><strong style="font-weight:600;color:#1F2421">Asos: </strong>Ovqatlanişda undan saqlaniş mumkin emas.</div></sc-if>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:#FAF7F0;border-top:1px solid #E2DCCD">
+    <button style="width:100%;height:54px;border:0;border-radius:16px;background:#0E5A47;color:#FFFFFF;font:600 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">Keyingi masala<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pick: { ah: 2, ay: 1 }, why: true };
+  }
+  renderVals() {
+    const self = this, pick = this.state.pick;
+    const OF = 'Ovqatda afv qilinadi; kiyim va badanda emas', MK = 'Maşkuk – pokni najas qilmaydi', OZ = 'Özi haqida pok, boşqalar haqida najas', GD = 'Dirhamdan oşsa ğaliza';
+    const data = [
+      ['ah', 'Abu Hanifa', ['Najas – xafifa (yengil)', MK, 'Pok', OZ], 2],
+      ['ay', 'Abu Yusuf', [OF, GD, 'Fohiş bölsa ham pok', 'Pok'], 0],
+      ['m', 'Imom Muhammad', [GD, MK, OZ, OF], 3]
+    ];
+    const done = data.filter(function (d) { return pick[d[0]] !== undefined; }).length;
+    return {
+      chips: ['🩸 Qonlar', '🐾 Hayvonlar', '💧 Boşqalar'].map(function (t, i) { const on = i === 0; return { t: t, aria: on ? 'true' : 'false', border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', fg: on ? '#0E5A47' : '#1F2421', weight: on ? '600' : '500' }; }),
+      doneLabel: done + ' / 3 belgilandi',
+      imams: data.map(function (d) {
+        const p = pick[d[0]], ans = p !== undefined, right = p === d[3];
+        return {
+          name: d[1], status: ans ? (right ? 'Töğri' : 'Xato') : '', statusFg: right ? '#3F5C0E' : '#9A2A1E', statusBg: right ? '#EEF6D9' : '#FBE9E7',
+          opts: d[2].map(function (t, i) {
+            const isC = ans && i === d[3], isW = ans && i === p && !isC;
+            return { t: t, border: isC ? '1.5px solid #6A9422' : (isW ? '1.5px solid #C8513F' : '1px solid #E2DCCD'), bg: isC ? '#EEF6D9' : (isW ? '#FBE9E7' : '#FFFFFF'),
+              fg: isC ? '#3F5C0E' : (isW ? '#9A2A1E' : '#1F2421'), weight: (isC || isW) ? '600' : '400',
+              pick: function () { if (ans) return; const n = Object.assign({}, pick); n[d[0]] = i; self.setState({ pick: n }); } };
+          })
+        };
+      }),
+      why: this.state.why, whyLabel: this.state.why ? 'Asosni yaşiriş' : 'Asosni körsatiş',
+      toggleWhy: function () { self.setState({ why: !self.state.why }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Röza — Töğrimi, notöğrimi?</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QExHead" title="Töğrimi, notöğrimi?" bob="Röza bobi" hint-size="390px,60px"></dc-import>
+  <div style="position:absolute;left:0;right:0;top:60px;bottom:0;padding:8px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:14px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:18px;padding:12px 14px">
+      <div style="position:relative;width:64px;height:64px;flex:0 0 64px"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="42 soniya qoldi"><circle cx="32" cy="32" r="27" fill="none" stroke="#EDE7DA" stroke-width="6"></circle><circle cx="32" cy="32" r="27" fill="none" stroke="#0E5A47" stroke-width="6" stroke-linecap="round" stroke-dasharray="118.8 169.6" transform="rotate(-90 32 32)"></circle></svg><div style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><span style="font-size:19px;font-weight:600;font-variant-numeric:tabular-nums">42</span><span style="font-size:10px;color:#5A615C;margin-top:2px">soniya</span></div></div>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));text-align:center">
+        <div><div style="font-size:19px;font-weight:600">{{score}}</div><div style="font-size:11px;color:#5A615C">Ball</div></div>
+        <div style="border-left:1px solid #F0EBE0;border-right:1px solid #F0EBE0"><div style="font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:3px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7A5C1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg>{{streak}}</div><div style="font-size:11px;color:#5A615C">Seriya</div></div>
+        <div><div style="font-size:19px;font-weight:600">5</div><div style="font-size:11px;color:#5A615C">Eng uzun</div></div>
+      </div>
+    </div>
+    <div style="margin-top:14px;flex:1;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:20px;padding:16px;display:flex;flex-direction:column">
+      <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:#F3EFE5;font-size:12px;font-weight:600;color:#4E5752"><span>🌙</span>Hilol va guvohlik</span>
+      <p style="margin:12px 0 0;font-size:16px;line-height:1.55">Havo oçiq, heç qanday tösiq yöq. Ramazon hilolini ikki odil erkak körganini xabar berdi. Imom bu guvohlikni qabul qiladimi?</p>
+      <div style="margin-top:auto;padding-top:16px">
+        <div style="font-size:12px;font-weight:600;color:#5A615C">Taklif qilingan javob</div>
+        <div style="margin-top:6px;border-radius:14px;padding:14px;background:#E4EFEA;border:1px dashed #0E5A47;font-size:17px;font-weight:600;color:#0E5A47">Qabul qilinadi</div>
+      </div>
+    </div>
+    <sc-if value="{{fb}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:10px;border-radius:14px;padding:10px 14px;background:{{fbBg}};color:{{fbFg}};font-size:13px;line-height:1.5"><strong style="font-weight:600">{{fbTitle}}</strong><span>Havo oçiq bölsa, katta jamoa körmagunça guvohlik qabul qilinmaydi.</span></div>
+    </sc-if>
+    <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button onClick="{{sayTrue}}" style="height:64px;border-radius:16px;border:1.5px solid #6A9422;background:#EEF6D9;color:#3F5C0E;font:600 17px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Töğri</button>
+      <button onClick="{{sayFalse}}" style="height:64px;border-radius:16px;border:1.5px solid #C8513F;background:#FBE9E7;color:#9A2A1E;font:600 17px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Notöğri</button>
+    </div>
+    <div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#5A615C"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"></path></svg>Xato javob uçun 3 soniya jarima</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fb: '', score: 7, streak: 3 };
+  }
+  renderVals() {
+    const self = this, st = this.state;
+    return {
+      score: String(st.score), streak: String(st.streak), fb: st.fb,
+      fbBg: st.fb === 'ok' ? '#EEF6D9' : '#FBE9E7', fbFg: st.fb === 'ok' ? '#3F5C0E' : '#9A2A1E',
+      fbTitle: st.fb === 'ok' ? 'Töğri! +1 ball. ' : 'Xato, −3 soniya. ',
+      sayTrue: function () { self.setState({ fb: 'bad', streak: 0 }); },
+      sayFalse: function () { self.setState({ fb: 'ok', score: st.score + 1, streak: st.streak + 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

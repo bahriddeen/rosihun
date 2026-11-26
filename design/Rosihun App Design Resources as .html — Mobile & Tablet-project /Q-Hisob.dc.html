@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zakot — Hisob ustaxonasi</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QExHead" title="Hisob ustaxonasi" bob="Zakot bobi" hint-size="390px,60px"></dc-import>
+  <div class="hs" style="position:absolute;left:0;right:0;top:60px;height:56px;display:flex;align-items:center;gap:8px;padding:0 20px;overflow-x:auto;box-sizing:border-box">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+      <button aria-pressed="{{c.aria}}" style="flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:{{c.weight}} 14px Inter,sans-serif;white-space:nowrap;cursor:pointer">{{c.t}}</button>
+    </sc-for>
+  </div>
+  <div class="scr" style="position:absolute;left:0;right:0;top:116px;bottom:0;overflow-y:auto;padding:4px 20px 28px;box-sizing:border-box">
+    <div style="background:#FFFFFF;border:1px solid #E2DCCD;border-radius:18px;padding:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;font-weight:600;color:#5A615C">Masala</span><button style="height:28px;border:0;background:none;padding:0;display:flex;align-items:center;gap:5px;font:600 13px Inter,sans-serif;color:#0E5A47;cursor:pointer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"></path></svg>Yangi masala</button></div>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.55">Soima (yilning köp qismida yaylovda boqiladigan) va ustidan bir yil ötgan <strong style="font-weight:600;color:#0E5A47">184 ta tuyaning</strong> zakoti qança?</p>
+    </div>
+    <div style="margin-top:16px;font-size:13px;font-weight:600;color:#5A615C">Javobingiz</div>
+    <div style="margin-top:8px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:0 14px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div style="display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:{{r.sep}}">
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:500">{{r.name}}</span><span style="display:block;font-size:12px;color:#5A615C">{{r.age}}</span></span>
+          <button aria-label="Kamaytiriş" onClick="{{r.dec}}" style="width:36px;height:36px;border-radius:18px;border:1px solid #D9D2C3;background:#FFFFFF;color:#1F2421;font:500 20px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0">−</button>
+          <output style="min-width:28px;text-align:center;font-size:17px;font-weight:600;color:{{r.valColor}};font-variant-numeric:tabular-nums">{{r.v}}</output>
+          <button aria-label="Köpaytiriş" onClick="{{r.inc}}" style="width:36px;height:36px;border-radius:18px;border:1px solid #0E5A47;background:#E4EFEA;color:#0E5A47;font:500 20px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0">+</button>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{checked}}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:12px;border-radius:14px;padding:12px 14px;background:{{fbBg}};border:1px solid {{fbBorder}};color:{{fbFg}};font-size:14px;line-height:1.5"><strong style="font-weight:600">{{fbTitle}}</strong><span>{{fbText}}</span></div>
+    </sc-if>
+    <sc-if value="{{hintOn}}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:flex-start;background:#F3EFE5;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#4E5752"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A5C1F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:2px"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg><span>Avval son qaysi oraliqda ekaniga qarang. 120 dan keyin farz qaytadan boşlanadi; 150 dan keyin har 50 taga 1 Hiqqa.</span></div>
+    </sc-if>
+    <button onClick="{{check}}" style="margin-top:14px;width:100%;height:52px;border:0;border-radius:14px;background:#0E5A47;color:#FFFFFF;font:600 16px Inter,sans-serif;cursor:pointer">Tekşiriş</button>
+    <div style="margin-top:8px;display:flex;gap:8px">
+      <button onClick="{{toggleHint}}" style="flex:1;height:44px;border-radius:12px;border:1px solid #D9D2C3;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px Inter,sans-serif;color:#1F2421;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg>Maslahat</button>
+      <button onClick="{{solve}}" style="flex:1;height:44px;border-radius:12px;border:1px solid #D9D2C3;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:6px;font:600 14px Inter,sans-serif;color:#1F2421;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg>Yeçimni körsatiş</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { v: { jz: 0, hq: 3, bl: 0, bm: 1, qy: 0 }, checked: true, hint: false };
+  }
+  renderVals() {
+    const self = this, v = this.state.v;
+    const ans = { jz: 0, hq: 3, bl: 0, bm: 1, qy: 0 };
+    const raw = [['jz', 'Jaza’a', '4 yoşli tuya'], ['hq', 'Hiqqa', '3 yoşli tuya'], ['bl', 'Bint labun', '2 yoşli tuya'], ['bm', 'Bint maxoz', '1 yoşli tuya'], ['qy', 'Qöy', 'qöy yoki eçki']];
+    const ok = raw.every(function (r) { return v[r[0]] === ans[r[0]]; });
+    const set = function (k, d) { const n = Object.assign({}, v); n[k] = Math.max(0, n[k] + d); self.setState({ v: n, checked: false }); };
+    return {
+      chips: ['🐪 Tuya', '🐄 Sigir', '🐑 Qöy', '🌾 Ekin / Asal', '🪙 Pul / Oltin', '🌙 Fitr'].map(function (t, i) { const on = i === 0; return { t: t, aria: on ? 'true' : 'false', border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', fg: on ? '#0E5A47' : '#1F2421', weight: on ? '600' : '500' }; }),
+      rows: raw.map(function (r, i) {
+        return { name: r[1], age: r[2], v: String(v[r[0]]), valColor: v[r[0]] ? '#0E5A47' : '#8F978F', sep: i === raw.length - 1 ? '0' : '1px solid #F0EBE0',
+          dec: function () { set(r[0], -1); }, inc: function () { set(r[0], 1); } };
+      }),
+      checked: this.state.checked, hintOn: this.state.hint,
+      fbBg: ok ? '#EEF6D9' : '#FBE9E7', fbBorder: ok ? '#6A9422' : '#C8513F', fbFg: ok ? '#3F5C0E' : '#9A2A1E',
+      fbTitle: ok ? 'Töğri! ' : 'Hali töğri emas. ', fbText: ok ? '175–185 ta tuyaga 3 Hiqqa va bitta Bint maxoz beriladi.' : 'Jadvaldagi 150 dan keyingi qatorlarga qarab, yana urinib köring.',
+      check: function () { self.setState({ checked: true }); },
+      toggleHint: function () { self.setState({ hint: !self.state.hint }); },
+      solve: function () { self.setState({ v: Object.assign({}, ans), checked: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

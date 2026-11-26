@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Najosatlar — Sinf musobaqasi</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QExHead" title="Sinf musobaqasi" bob="Najosatlar bobi" hint-size="390px,60px"></dc-import>
+  <div class="scr" style="position:absolute;left:0;right:0;top:60px;bottom:96px;overflow-y:auto;padding:8px 20px 20px;box-sizing:border-box">
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{teams}}" as="t" hint-placeholder-count="3">
+        <div style="border-radius:16px;padding:10px 8px;text-align:center;background:{{t.bg}};color:{{t.fg}};border:{{t.border}};box-sizing:border-box">
+          <div style="font-size:12px;font-weight:600">{{t.name}}</div>
+          <div style="font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums">{{t.pts}}</div>
+          <div style="font-size:11px;opacity:.8">ball</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between">
+      <span style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600"><span style="width:10px;height:10px;border-radius:5px;background:#1F3A5F"></span>Navbat: 2-jamoa</span>
+      <span style="font-size:13px;color:#5A615C">Savol 7 / 15</span>
+    </div>
+    <div style="margin-top:10px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:18px;padding:16px">
+      <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:#F3EFE5;font-size:12px;font-weight:600;color:#4E5752"><span>🐾</span>Hayvonlar</span>
+      <div style="margin-top:10px;font-size:17px;font-weight:600;line-height:1.45">Göşti yeyiladigan hayvon siydigi Abu Hanifaga köra qanday?</div>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+          <button onClick="{{o.pick}}" style="display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:14px;border:{{o.border}};background:{{o.bg}};cursor:pointer;text-align:left;font:500 15px Inter,sans-serif;color:#1F2421;box-sizing:border-box;width:100%">
+            <span style="width:28px;height:28px;flex:0 0 28px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:{{o.badgeBg}};color:{{o.badgeFg}}">{{o.letter}}</span><span style="flex:1">{{o.t}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <sc-if value="{{answered}}" hint-placeholder-val="{{ false }}"><div style="margin-top:12px;font-size:13px;line-height:1.5;color:{{fbFg}}"><strong style="font-weight:600">{{fbTitle}}</strong> Kiyimning törtdan biriga yetmagunça afv qilinadi.</div></sc-if>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:#FAF7F0;border-top:1px solid #E2DCCD">
+    <button style="width:100%;height:54px;border:0;border-radius:16px;background:{{nextBg}};color:{{nextFg}};font:600 16px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">3-jamoaga ötiş<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: '' };
+  }
+  renderVals() {
+    const self = this, p = this.state.picked, correct = 1, ans = p !== '';
+    const right = ans && p === correct;
+    const teams = [['1-jamoa', 3, '#0E5A47'], ['2-jamoa', 2 + (right ? 1 : 0), '#1F3A5F'], ['3-jamoa', 2, '#7A2E2A']];
+    const raw = ['Pok', 'Najas – xafifa (yengil)', 'Dirhamdan oşsa ğaliza', 'Maşkuk – pokni najas qilmaydi'];
+    return {
+      teams: teams.map(function (t, i) { const cur = i === 1; return { name: t[0], pts: String(t[1]), bg: cur ? t[2] : '#FFFFFF', fg: cur ? '#FFFFFF' : t[2], border: cur ? '1.5px solid ' + t[2] : '1px solid #E2DCCD' }; }),
+      answered: ans, fbTitle: right ? 'Töğri! 2-jamoaga +1 ball.' : 'Xato. Töğri javob: Najas – xafifa.', fbFg: right ? '#3F5C0E' : '#9A2A1E',
+      nextBg: ans ? '#0E5A47' : '#E2DCCD', nextFg: ans ? '#FFFFFF' : '#5A615C',
+      opts: raw.map(function (t, i) {
+        const isC = ans && i === correct, isW = ans && i === p && !isC;
+        return { t: t, letter: 'ABCD'[i], border: isC ? '1.5px solid #6A9422' : (isW ? '1.5px solid #C8513F' : '1px solid #E2DCCD'), bg: isC ? '#EEF6D9' : (isW ? '#FBE9E7' : '#FFFFFF'),
+          badgeBg: isC ? '#3F5C0E' : (isW ? '#9A2A1E' : '#F3EFE5'), badgeFg: (isC || isW) ? '#FFFFFF' : '#4E5752',
+          pick: function () { if (!ans) self.setState({ picked: i }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

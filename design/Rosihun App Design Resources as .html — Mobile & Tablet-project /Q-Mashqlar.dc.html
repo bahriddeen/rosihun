@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zakot bobi — Maşqlar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QHead" title="Zakot bobi" ar="كتاب الزكاة" tab="mashq" hint-size="390px,106px"></dc-import>
+  <div class="scr" style="position:absolute;left:0;right:0;top:106px;bottom:0;overflow-y:auto;padding:16px 20px 28px;box-sizing:border-box">
+    <p style="margin:0;font-size:14px;line-height:1.5;color:#5A615C">Test yeçişdan taşqari bobni boşqa yöllar bilan mustahkamlang.</p>
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+      <sc-for list="{{ex}}" as="x" hint-placeholder-count="6">
+        <a href="{{x.href}}" style="display:flex;flex-direction:column;min-height:148px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:18px;padding:14px;text-decoration:none;color:inherit;box-sizing:border-box">
+          <span style="width:40px;height:40px;border-radius:12px;background:{{x.tint}};color:{{x.fg}};display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.d}}"></path></svg></span>
+          <span style="margin-top:12px;font-size:15px;font-weight:600;line-height:1.3">{{x.t}}</span>
+          <span style="margin-top:4px;font-size:12px;line-height:1.45;color:#5A615C">{{x.s}}</span>
+        </a>
+      </sc-for>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;align-items:flex-start;background:#F3EFE5;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#4E5752">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E5A47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:2px"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01"></path></svg><span>Najosatlar bobida yana bitta maşq bor: uç imomning hukmlari jadvali.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      ex: [
+        { t: 'Hisob ustaxonasi', s: 'Zakotni özingiz hisoblang va tekşiring', d: 'M6 3h12v18H6zM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M9 17h.01M12 17h3', tint: '#E4EFEA', fg: '#0E5A47', href: 'Q-Hisob.dc.html' },
+        { t: 'Moslaştiriş', s: 'Atamalar, nisbatlar va sonlarni moslang', d: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5', tint: '#E8EDF4', fg: '#1F3A5F', href: 'Q-Moslash.dc.html' },
+        { t: 'Saralaş', s: 'Har bir kartani töğri guruhga joylang', d: 'M3 7h7l2 2h9v10H3zM3 7V5h6', tint: '#F6E8E6', fg: '#7A2E2A', href: 'Q-Saralash.dc.html' },
+        { t: 'Töğrimi, notöğrimi?', s: '60 soniyalik tezkor bosqiç', d: 'M13 3L5 14h6l-1 7 8-11h-6z', tint: '#F3EFE5', fg: '#7A5C1F', href: 'Q-TF.dc.html' },
+        { t: 'Yodlaş kartalari', s: 'Kartani aylantiring, javobni köring', d: 'M8 3h11a1 1 0 0 1 1 1v13M4 7h11a1 1 0 0 1 1 1v12H5a1 1 0 0 1-1-1z', tint: '#E8EDF4', fg: '#1F3A5F', href: 'Q-Karta.dc.html' },
+        { t: 'Sinf musobaqasi', s: '2–4 jamoa, bitta qurilmada', d: 'M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z', tint: '#E4EFEA', fg: '#0E5A47', href: 'Q-Musobaqa.dc.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

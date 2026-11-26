@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Color: semantic tokens</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:1900px;height:1860px;box-sizing:border-box;background:#EAE5DA;font-family:Inter,system-ui,sans-serif;color:#1F2421;padding:56px 64px">
+  <h1 style="margin:0;font-size:40px;font-weight:700">Color: semantic tokens</h1>
+  <p style="margin:10px 0 0;max-width:1100px;font-size:18px;line-height:1.5;color:#5A615C">Every ratio below is text or icon on its paired background, calculated from the hex values. App themes: System, Light, Dark. Sepia defines reader tokens only. The logo keeps its own gold #B18722 and teal #03393C; the UI uses the tokens below.</p>
+
+  <div style="margin-top:36px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;align-items:start">
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0 0 14px;font-size:22px;font-weight:600">Light</h2>
+      <sc-for list="{{light}}" as="t" hint-placeholder-count="26">
+        <div style="display:flex;align-items:center;gap:14px;height:44px;border-bottom:1px solid #EFEBE2">
+          <span style="width:34px;height:28px;border-radius:7px;background:{{t.hex}};border:1px solid rgba(31,36,33,0.1);flex:0 0 34px"></span>
+          <span style="flex:1;font:400 14px 'IBM Plex Mono',ui-monospace,Menlo,monospace">{{t.name}}</span>
+          <span style="width:90px;font:400 13px ui-monospace,Menlo,monospace;color:#5A615C">{{t.hex}}</span>
+          <span style="width:110px;text-align:right;font-size:13px;font-weight:600;color:{{t.noteColor}}">{{t.note}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <section style="background:#111514;border-radius:20px;padding:28px;color:#E6E2D8">
+      <h2 style="margin:0 0 14px;font-size:22px;font-weight:600">Dark</h2>
+      <sc-for list="{{dark}}" as="t" hint-placeholder-count="26">
+        <div style="display:flex;align-items:center;gap:14px;height:44px;border-bottom:1px solid #222826">
+          <span style="width:34px;height:28px;border-radius:7px;background:{{t.hex}};border:1px solid rgba(255,255,255,0.08);flex:0 0 34px"></span>
+          <span style="flex:1;font:400 14px ui-monospace,Menlo,monospace">{{t.name}}</span>
+          <span style="width:90px;font:400 13px ui-monospace,Menlo,monospace;color:#A9A79F">{{t.hex}}</span>
+          <span style="width:110px;text-align:right;font-size:13px;font-weight:600;color:{{t.noteColor}}">{{t.note}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+        <h2 style="margin:0;font-size:22px;font-weight:600">Emerald vs correct green</h2>
+        <p style="margin:10px 0 0;font-size:15px;line-height:1.55;color:#5A615C">Primary is only ever a solid fill. Correct is only ever a tint + border + check icon + label, in a lighter, yellower green. Both on one screen:</p>
+        <div style="margin-top:16px;background:#FAF7F0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid #6A9422;background:#EEF6D9">
+            <span style="width:22px;height:22px;border-radius:11px;background:#6A9422;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
+            <span style="flex:1;font-size:16px">Ixlos bilan ilm talab qiliş</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;background:#FFFFFF;color:#3F5C0E;font-size:12px;font-weight:600">Töğri</span>
+          </div>
+          <div style="height:50px;border-radius:12px;background:#0E5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">Keyingi</div>
+        </div>
+        <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Hue: primary ≈165° (blue-green) vs correct ≈82° (yellow-green). Primary is always a fill; Correct is always a tint + outline.</p>
+      </section>
+      <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+        <h2 style="margin:0;font-size:22px;font-weight:600">Gold is an accent, never body text</h2>
+        <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span style="height:24px;padding:0 8px;border-radius:6px;background:#F5ECD8;color:#7A5C1F;font-size:12px;font-weight:600;display:inline-flex;align-items:center">Premium</span>
+          <span style="width:64px;height:6px;border-radius:3px;background:#B08A3E"></span>
+          <span style="font-size:13px;color:#9A2A1E;font-weight:500">#B08A3E text on paper: {{goldRatio}} · fails</span>
+        </div>
+        <div style="margin-top:12px;font-size:15px;font-weight:600;color:#7A5C1F">accent-ink #7A5C1F: {{inkRatio}} · use when gold must carry words</div>
+      </section>
+      <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+        <h2 style="margin:0;font-size:22px;font-weight:600">Sepia (reader only)</h2>
+        <div style="margin-top:14px;background:#F3E9D2;border-radius:14px;padding:16px 18px;color:#4A3B2A">
+          <div style="font-family:'Noto Serif',serif;font-size:17px">bg #F3E9D2 · text #4A3B2A <strong>{{sepiaRatio}}</strong></div>
+          <div style="margin-top:6px;font-size:13px;color:#6B563D">text-secondary #6B563D {{sepia2Ratio}} · surface #EADFC4 · border #D8C8A4</div>
+        </div>
+      </section>
+      <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+        <h2 style="margin:0;font-size:22px;font-weight:600">Logo colours (brand only)</h2>
+        <div style="margin-top:14px;display:flex;gap:14px">
+          <div style="flex:1"><div style="height:44px;border-radius:10px;background:#B18722"></div><div style="font-size:13px;margin-top:6px">Logo gold · #B18722</div></div>
+          <div style="flex:1"><div style="height:44px;border-radius:10px;background:#03393C"></div><div style="font-size:13px;margin-top:6px">Logo teal · #03393C</div></div>
+          <div style="flex:1"><div style="height:44px;border-radius:10px;background:#C10000"></div><div style="font-size:13px;margin-top:6px">Irşod red · #C10000</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0;font-size:22px;font-weight:600">State colours: colour + icon + label, always</h2>
+      <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:#FAF7F0;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{statesL}}" as="s" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:8px;background:{{s.bg}};color:{{s.fg}};font-size:13px;font-weight:500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>{{s.label}}</div>
+          </sc-for>
+        </div>
+        <div style="background:#111514;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{statesD}}" as="s" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:8px;background:{{s.bg}};color:{{s.fg}};font-size:13px;font-weight:500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>{{s.label}}</div>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Borders (non-text UI, 3:1 min): correct #6A9422 · wrong #C8513F · missed #B07400 · neutral #8A938E on white. Missed also uses a dashed border, so it differs from Wrong without colour.</p>
+    </section>
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0;font-size:22px;font-weight:600">Note highlights in all three reader themes</h2>
+      <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px">
+        <sc-for list="{{hl}}" as="h" hint-placeholder-count="3">
+          <div style="border-radius:14px;padding:14px;background:{{h.bg}};border:1px solid {{h.border}};color:{{h.ink}}">
+            <div style="font-size:12px;opacity:0.8">{{h.name}}</div>
+            <sc-for list="{{h.items}}" as="i" hint-placeholder-count="4">
+              <div style="margin-top:8px;font-family:'Noto Serif',serif;font-size:16px"><span style="background:{{i.c}};padding:1px 3px;border-radius:3px">{{i.label}}</span> {{i.ratio}}</div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Each highlight is redefined per reader theme, so a note keeps its identity (yellow, green, blue, rose) while text stays above 6.5 : 1.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1900,"height":1860}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const lum = function (h) {
+      const c = [1, 3, 5].map(function (i) { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const cr = function (a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const fmt = function (a, b) { return cr(a, b).toFixed(2); };
+    const build = function (rows, okColor, warnColor) {
+      return rows.map(function (r) {
+        let note = r[2], color = okColor;
+        if (r[2] && r[2].charAt(0) === '#') {
+          const v = cr(r[1], r[2]);
+          note = v.toFixed(2) + (r[3] ? ' ' + r[3] : '');
+          color = v >= (r[3] === 'UI' ? 3 : 4.5) ? okColor : warnColor;
+        } else { color = '#8A938E'; }
+        return { name: r[0], hex: r[1], note: note, noteColor: color };
+      });
+    };
+    const L = [
+      ['bg', '#FAF7F0', 'decor'], ['surface', '#FFFFFF', 'decor'], ['surface-2', '#F3EFE5', 'decor'],
+      ['text-primary', '#1F2421', '#FAF7F0'], ['text-secondary', '#5A615C', '#FAF7F0'],
+      ['border', '#E2DCCD', 'decor'], ['border-strong', '#8F978F', '#FFFFFF', 'UI'],
+      ['primary', '#0E5A47', '#FAF7F0'], ['on-primary', '#FFFFFF', '#0E5A47'], ['primary-tint', '#E4EFEA', '#0E5A47'],
+      ['accent (gold)', '#B08A3E', 'accents only'], ['accent-ink', '#7A5C1F', '#FAF7F0'],
+      ['state-correct-bg', '#EEF6D9', 'decor'], ['state-correct-fg', '#3F5C0E', '#EEF6D9'], ['state-correct-border', '#6A9422', '#FFFFFF', 'UI'],
+      ['state-wrong-bg', '#FBE9E7', 'decor'], ['state-wrong-fg', '#9A2A1E', '#FBE9E7'], ['state-wrong-border', '#C8513F', '#FFFFFF', 'UI'],
+      ['state-missed-bg', '#FDF1D8', 'decor'], ['state-missed-fg', '#7A4F00', '#FDF1D8'], ['state-missed-border', '#B07400', '#FFFFFF', 'UI'],
+      ['state-neutral-bg', '#EEF0EF', 'decor'], ['state-neutral-fg', '#4E5752', '#EEF0EF'], ['state-neutral-border', '#8A938E', '#FFFFFF', 'UI'],
+      ['focus', '#1F6FD1', 'ring 2px']
+    ];
+    const D = [
+      ['bg', '#111514', 'decor'], ['surface', '#1A1F1D', 'decor'], ['surface-2', '#222826', 'decor'],
+      ['text-primary', '#E6E2D8', '#111514'], ['text-secondary', '#A9A79F', '#1A1F1D'],
+      ['border', '#2E3532', 'decor'], ['border-strong', '#6B7570', '#111514', 'UI'],
+      ['primary', '#4DB08F', '#111514'], ['on-primary', '#06231B', '#4DB08F'], ['primary-tint', '#173A30', 'decor'],
+      ['accent (gold)', '#D1AE62', '#111514'], ['accent-ink', '#D1AE62', '#111514'],
+      ['state-correct-bg', '#22301A', 'decor'], ['state-correct-fg', '#C6E38A', '#22301A'], ['state-correct-border', '#9BC24A', '#1A1F1D', 'UI'],
+      ['state-wrong-bg', '#3A1F1C', 'decor'], ['state-wrong-fg', '#F2B3A9', '#3A1F1C'], ['state-wrong-border', '#E07A6C', '#1A1F1D', 'UI'],
+      ['state-missed-bg', '#3A2D14', 'decor'], ['state-missed-fg', '#F2CE85', '#3A2D14'], ['state-missed-border', '#E0A93A', '#1A1F1D', 'UI'],
+      ['state-neutral-bg', '#252B29', 'decor'], ['state-neutral-fg', '#B4BBB7', '#252B29'], ['state-neutral-border', '#6B7570', '#1A1F1D', 'UI'],
+      ['focus', '#6FA8F0', 'ring 2px']
+    ];
+    const IC = { ok: 'M5 12.5l4.5 4.5L19 7', x: 'M6 6l12 12M18 6L6 18', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', warn: 'M12 4l9 16H3zM12 10v4M12 17h.01', lock: 'M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3' };
+    const st = function (rows) { return rows.map(function (r) { return { label: r[0] + ' · ' + fmt(r[2], r[1]) + ' : 1', bg: r[1], fg: r[2], icon: IC[r[3]] }; }); };
+    const hlSet = function (name, bg, ink, border, cs) {
+      const labels = ['highlight-1', 'highlight-2', 'highlight-3', 'highlight-4'];
+      return { name: name, bg: bg, ink: ink, border: border, items: cs.map(function (c, i) { return { c: c, label: labels[i], ratio: fmt(ink, c) }; }) };
+    };
+    return {
+      light: build(L, '#3F5C0E', '#9A2A1E'),
+      dark: build(D, '#C6E38A', '#F2B3A9'),
+      goldRatio: fmt('#B08A3E', '#FAF7F0') + ' : 1', inkRatio: fmt('#7A5C1F', '#FAF7F0') + ' : 1',
+      sepiaRatio: fmt('#4A3B2A', '#F3E9D2') + ' : 1', sepia2Ratio: fmt('#6B563D', '#F3E9D2') + ' : 1',
+      statesL: st([['Correct', '#EEF6D9', '#3F5C0E', 'ok'], ['Wrong', '#FBE9E7', '#9A2A1E', 'x'], ['Timed out', '#FBE9E7', '#9A2A1E', 'clock'], ['Missed / attention', '#FDF1D8', '#7A4F00', 'warn'], ['Locked / queued', '#EEF0EF', '#4E5752', 'lock']]),
+      statesD: st([['Correct', '#22301A', '#C6E38A', 'ok'], ['Wrong', '#3A1F1C', '#F2B3A9', 'x'], ['Timed out', '#3A1F1C', '#F2B3A9', 'clock'], ['Missed / attention', '#3A2D14', '#F2CE85', 'warn'], ['Locked / queued', '#252B29', '#B4BBB7', 'lock']]),
+      hl: [
+        hlSet('Light', '#FFFFFF', '#1F2421', '#E2DCCD', ['#F8E3A0', '#D6EBC8', '#D3E3F5', '#F6D5DC']),
+        hlSet('Sepia', '#F3E9D2', '#4A3B2A', '#E6D9BA', ['#EBD08A', '#CFDDB0', '#C9D7E4', '#E8C7C9']),
+        hlSet('Dark', '#111514', '#E6E2D8', '#111514', ['#5A4818', '#2C4728', '#24395A', '#57303B'])
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

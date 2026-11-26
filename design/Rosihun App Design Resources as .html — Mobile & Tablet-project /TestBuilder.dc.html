@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Test tuziş</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div style="padding:16px 20px 0">
+    <h1 style="margin:0;font-size:24px;font-weight:600;line-height:1.2">Testlar</h1>
+    <div role="tablist" aria-label="Test turi" style="margin-top:8px;display:flex;gap:2px;background:#EEEAE0;border-radius:12px;padding:3px"><a role="tab" aria-selected="true" href="TestBuilder.dc.html" style="flex:1;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;background:#FFFFFF;color:#1F2421;font-weight:600;box-shadow:0 1px 2px rgba(31,36,33,0.08)">Kitoblar</a><a role="tab" aria-selected="false" href="Q-Boblar.dc.html" style="flex:1;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;color:#5A615C;font-weight:500">Fiqh boblari</a></div>
+  </div>
+  <div style="margin-top:14px;padding:0 20px;font-size:12px;font-weight:600;color:#5A615C">1 · Kitoblar</div>
+  <div style="display:flex;gap:8px;padding:8px 20px 0;overflow:hidden">
+    <button aria-pressed="true" style="height:40px;padding:0 10px 0 6px;border-radius:12px;border:1.5px solid #0E5A47;background:#E4EFEA;display:flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:#0E5A47;white-space:nowrap;flex:0 0 auto"><span style="width:20px;height:28px;border-radius:3px;background:#0E5A47"></span>Nahv<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></button>
+    <button aria-pressed="true" style="height:40px;padding:0 10px 0 6px;border-radius:12px;border:1.5px solid #0E5A47;background:#E4EFEA;display:flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:#0E5A47;white-space:nowrap;flex:0 0 auto"><span style="width:20px;height:28px;border-radius:3px;background:#7A2E2A"></span>Sarf<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></button>
+    <button aria-pressed="false" style="height:40px;padding:0 12px 0 6px;border-radius:12px;border:1px solid #E2DCCD;background:#FFFFFF;display:flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:#1F2421;white-space:nowrap;flex:0 0 auto"><span style="width:20px;height:28px;border-radius:3px;background:#1F3A5F"></span>Tajvid</button>
+    <a href="Paywall.dc.html" style="height:40px;padding:0 12px 0 6px;border-radius:12px;border:1px solid #E2DCCD;background:#F3EFE5;display:flex;align-items:center;gap:8px;font:500 14px Inter,sans-serif;color:#7A5C1F;white-space:nowrap;flex:0 0 auto;text-decoration:none;box-sizing:border-box"><span style="width:20px;height:28px;border-radius:3px;background:#5B3A6B"></span>Aqida<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></a>
+  </div>
+  <div style="margin-top:16px;padding:0 20px;display:flex;align-items:center;justify-content:space-between">
+    <div style="font-size:12px;font-weight:600;color:#5A615C">2 · Mavzular</div>
+    <button aria-pressed="{{unsolvedAria}}" onClick="{{toggleUnsolved}}" style="height:30px;padding:0 10px;border-radius:15px;border:1px solid {{unsolvedBorder}};background:{{unsolvedBg}};color:{{unsolvedFg}};font:600 12px Inter,sans-serif;display:flex;align-items:center;gap:5px;cursor:pointer">
+      <sc-if value="{{unsolved}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+      Faqat yeçilmaganlar
+    </button>
+  </div>
+  <div style="margin:8px 20px 0;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="width:22px;height:30px;border-radius:3px;background:#0E5A47"></span>
+        <div><div style="font-weight:600;font-size:15px">Nahv asoslari</div><div style="font-size:12px;color:#5A615C">{{nahvLabel}}</div></div>
+      </div>
+      <button onClick="{{toggleAll}}" style="height:32px;border:0;background:none;color:#0E5A47;font:600 13px Inter,sans-serif;cursor:pointer;padding:0 4px">{{allLabel}}</button>
+    </div>
+    <sc-for list="{{topics}}" as="t" hint-placeholder-count="6">
+      <label style="display:flex;align-items:center;gap:12px;padding:9px 14px;border-top:1px solid #F0EBE0;cursor:pointer">
+        <input type="checkbox" checked="{{t.on}}" onChange="{{t.toggle}}" style="width:20px;height:20px;margin:0;accent-color:#0E5A47;flex:0 0 20px">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:500">{{t.name}}</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px">
+            <div style="flex:1;height:4px;border-radius:2px;background:#EDE7DA;overflow:hidden"><div style="height:100%;width:{{t.pct}}%;background:{{t.bar}}"></div></div>
+            <span style="font-size:11px;color:#5A615C;white-space:nowrap">{{t.solvedLabel}}</span>
+          </div>
+        </div>
+        <span style="font-size:13px;font-weight:600;white-space:nowrap;min-width:40px;text-align:right;color:{{t.countColor}}">{{t.availLabel}}</span>
+      </label>
+    </sc-for>
+  </div>
+  <div style="margin:8px 20px 0;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:22px;height:30px;border-radius:3px;background:#7A2E2A"></span>
+      <div><div style="font-weight:600;font-size:15px">Sarf asoslari</div><div style="font-size:12px;color:#5A615C">2 / 8 mavzu tanlandi</div></div>
+    </div>
+    <button aria-label="Sarf mavzularini oçiş" style="width:36px;height:36px;border:0;background:none;color:#1F2421;display:flex;align-items:center;justify-content:center;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:84px;background:#FFFFFF;border-top:1px solid #E2DCCD;padding:10px 20px 12px;box-shadow:0 -8px 20px rgba(27,30,26,0.07)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div>
+        <div style="font-size:12px;color:#5A615C;white-space:nowrap">{{nTopicsLabel}}</div>
+        <div style="font-size:15px;font-weight:600;white-space:nowrap">{{nQLabel}}</div>
+      </div>
+      <div role="radiogroup" aria-label="Savollar soni" style="display:flex;background:#F3EFE5;border-radius:10px;padding:3px;gap:2px">
+        <sc-for list="{{counts}}" as="c" hint-placeholder-count="4">
+          <button role="radio" aria-checked="{{c.aria}}" onClick="{{c.pick}}" style="height:32px;min-width:40px;padding:0 8px;border:0;border-radius:8px;background:{{c.bg}};color:{{c.fg}};font:600 13px Inter,sans-serif;box-shadow:{{c.shadow}};cursor:pointer">{{c.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button style="height:50px;padding:0 12px;border-radius:14px;border:1px solid #D9D2C3;background:#FFFFFF;display:flex;align-items:center;gap:6px;font:600 14px Inter,sans-serif;color:#1F2421"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E5A47" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20"></path></svg>Maşq<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <a href="{{startHref}}" style="flex:1;height:50px;border-radius:14px;background:{{startBg}};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-decoration:none">{{startLabel}}</a>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;bottom:0">
+    <dc-import name="TabBar" active="tests" hint-size="390px,84px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: { t2: true, t3: true, t4: true }, count: 20, unsolved: true };
+  }
+  renderVals() {
+    const self = this;
+    const st = this.state;
+    const raw = [
+      { id: 't1', name: 'Kalom va uning qismlari', q: 14, solved: 14 },
+      { id: 't2', name: 'Kalima va uning turlari', q: 18, solved: 12 },
+      { id: 't3', name: 'Ismning belgilari', q: 16, solved: 4 },
+      { id: 't4', name: 'Fe’lning turlari', q: 20, solved: 0 },
+      { id: 't5', name: 'I’rob va bino', q: 14, solved: 0 },
+      { id: 't6', name: 'Mubtado va xabar', q: 18, solved: 0 }
+    ];
+    // Sarf: 2 topics selected (Fe’l boblari 14 q / 6 solved, Moziy fe’l 12 q / 0 solved)
+    let nahvSel = 0, nQ = st.unsolved ? 20 : 26;
+    const topics = raw.map(function (t) {
+      const on = !!st.sel[t.id];
+      const avail = st.unsolved ? t.q - t.solved : t.q;
+      if (on) { nahvSel += 1; nQ += avail; }
+      const done = t.solved === t.q;
+      return {
+        name: t.name, on: on, avail: avail, availLabel: avail + ' ta',
+        pct: Math.round(t.solved / t.q * 100),
+        bar: done ? '#6A9422' : '#0E5A47',
+        solvedLabel: done ? 'Tugallangan' : t.solved + '/' + t.q + ' yeçilgan',
+        countColor: avail === 0 ? '#8A8D85' : '#1F2421',
+        toggle: function () { const s = Object.assign({}, self.state.sel); s[t.id] = !s[t.id]; self.setState({ sel: s }); }
+      };
+    });
+    const all = nahvSel === raw.length;
+    const counts = [10, 20, 30, 'all'].map(function (c) {
+      const on = st.count === c;
+      return { label: c === 'all' ? 'Hammasi' : String(c), aria: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1F2421' : '#4E5752', shadow: on ? '0 1px 2px rgba(0,0,0,0.1)' : 'none', pick: function () { self.setState({ count: c }); } };
+    });
+    const startN = st.count === 'all' ? nQ : Math.min(st.count, nQ);
+    return {
+      topics: topics, nahvSel: nahvSel, nTopics: nahvSel + 2, nQ: nQ,
+      nahvLabel: nahvSel + ' / 6 mavzu tanlandi',
+      nTopicsLabel: (nahvSel + 2) + ' mavzu tanlandi',
+      nQLabel: nQ + ' ta savol mavjud',
+      startN: startN,
+      startLabel: startN > 0 ? 'Boşlaş · ' + startN + ' savol' : 'Mavzu tanlang',
+      startHref: startN > 0 ? 'Question.dc.html' : '#',
+      startBg: startN > 0 ? '#0E5A47' : '#9FB3AB',
+      allLabel: all ? 'Bekor qiliş' : 'Hammasini tanlaş',
+      toggleAll: function () { const s = {}; if (!all) raw.forEach(function (t) { s[t.id] = true; }); self.setState({ sel: s }); },
+      counts: counts,
+      unsolved: st.unsolved, unsolvedAria: st.unsolved ? 'true' : 'false',
+      unsolvedBg: st.unsolved ? '#E4EFEA' : '#FFFFFF', unsolvedFg: st.unsolved ? '#0E5A47' : '#4E5752', unsolvedBorder: st.unsolved ? '#0E5A47' : '#D9D2C3',
+      toggleUnsolved: function () { self.setState({ unsolved: !self.state.unsolved }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

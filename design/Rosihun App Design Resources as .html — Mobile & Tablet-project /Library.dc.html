@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kitoblar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div style="padding:16px 20px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:44px">
+      <h1 style="margin:0;font-size:24px;font-weight:600">Kitoblar</h1>
+      <button aria-label="Qidiriş" style="width:44px;height:44px;border-radius:22px;border:1px solid #E2DCCD;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#1F2421;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"></path></svg></button>
+    </div>
+    <div style="margin-top:18px;font-size:12px;font-weight:600;color:#5A615C">Bepul</div>
+    <sc-for list="{{free}}" as="b" hint-placeholder-count="3">
+      <a href="BookDetail.dc.html" style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #EDE7DA;text-decoration:none;color:inherit">
+        <dc-import name="Cover" bg="{{b.bg}}" ar="{{b.ar}}" tr="{{b.short}}" w="50" hint-size="50px,70px"></dc-import>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600">{{b.title}}</div>
+          <div style="font-size:13px;color:#5A615C;margin-top:2px">{{b.meta}}</div>
+          <sc-if value="{{b.started}}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+              <div style="flex:1;height:4px;border-radius:2px;background:#EDE7DA;overflow:hidden"><div style="height:100%;width:{{b.pct}}%;background:#0E5A47"></div></div>
+              <span style="font-size:12px;color:#5A615C;min-width:30px;text-align:right">{{b.pctLabel}}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{b.notStarted}}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:6px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:#0E5A47;background:#E4EFEA;padding:3px 8px;border-radius:8px">Boşlanmagan</div>
+          </sc-if>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8D85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+    <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#7A5C1F"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>Premium</div>
+      <a href="Paywall.dc.html" style="font-size:13px;font-weight:600;color:#7A5C1F;text-decoration:none">Hammasini oçiş</a>
+    </div>
+    <sc-for list="{{paid}}" as="b" hint-placeholder-count="3">
+      <a href="Paywall.dc.html" style="display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #EDE7DA;text-decoration:none;color:inherit">
+        <div style="position:relative;width:50px;height:70px">
+          <dc-import name="Cover" bg="{{b.bg}}" ar="{{b.ar}}" tr="{{b.short}}" w="50" hint-size="50px,70px"></dc-import>
+          <div style="position:absolute;left:0;top:0;right:0;bottom:0;border-radius:3px;background:rgba(27,30,26,0.28)"></div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:16px;font-weight:600">{{b.title}}</div>
+          <div style="font-size:13px;color:#5A615C;margin-top:2px">{{b.meta}}</div>
+          <div style="margin-top:8px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#7A5C1F;background:#F3EFE5;padding:3px 8px;border-radius:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg>Premium bilan oçiladi</div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8D85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+  </div>
+  <div style="position:absolute;left:0;bottom:0">
+    <dc-import name="TabBar" active="books" hint-size="390px,84px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      free: [
+        { title: 'Nahv asoslari', short: 'Nahv', ar: 'النحو', bg: '#0E5A47', meta: 'Arab tili sintaksisi · 6 dars', pct: 42 },
+        { title: 'Sarf asoslari', short: 'Sarf', ar: 'الصرف', bg: '#7A2E2A', meta: 'Arab tili morfologiyasi · 8 dars', pct: 18 },
+        { title: 'Tajvid', short: 'Tajvid', ar: 'التجويد', bg: '#1F3A5F', meta: 'Qiroat qoidalari · 7 dars', pct: 0 }
+      ].map(function (b) { return Object.assign({}, b, { started: b.pct > 0, notStarted: b.pct === 0, pctLabel: b.pct + '%' }); }),
+      paid: [
+        { title: 'Aqida', short: 'Aqida', ar: 'العقيدة', bg: '#5B3A6B', meta: 'E’tiqod asoslari · 10 dars' },
+        { title: 'Fiqh', short: 'Fiqh', ar: 'الفقه', bg: '#7D5420', meta: 'Ibodat ahkomlari · 12 dars' },
+        { title: 'Siyrat', short: 'Siyrat', ar: 'السيرة', bg: '#2E5E5A', meta: 'Payğambar (s.a.v.) hayoti · 9 dars' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

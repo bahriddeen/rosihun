@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Pastki menyu</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<nav aria-label="{{navLabel}}" dir="{{dir}}" style="width:390px;height:84px;box-sizing:border-box;background:#FFFFFF;border-top:1px solid #E2DCCD;display:flex;padding:8px 6px 20px;font-family:Inter,system-ui,sans-serif">
+  <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+    <a href="{{t.href}}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:{{t.color}};font-size:{{fs}};font-weight:{{t.weight}};font-family:{{font}}">
+      <span style="display:flex;align-items:center;justify-content:center;width:56px;height:30px;border-radius:15px;background:{{t.pill}}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>
+      </span>
+      <span>{{t.label}}</span>
+    </a>
+  </sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","books","tests","res","me"],"default":"home"},"lang":{"editor":"enum","options":["uz","ar"],"default":"uz"},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const icons = {
+      home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+      books: 'M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20',
+      tests: 'M9 3h6v3H9zM15 4.5h3v16.5H6V4.5h3M9 13l2 2 4-4',
+      res: 'M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5',
+      me: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6'
+    };
+    const defs = [
+      ['home', 'Boş sahifa', 'Home.dc.html'],
+      ['books', 'Kitoblar', 'Library.dc.html'],
+      ['tests', 'Testlar', 'TestBuilder.dc.html'],
+      ['res', 'Manbalar', 'Resources.dc.html'],
+      ['me', 'Profil', 'Profile.dc.html']
+    ];
+    const ar = (this.props.lang ?? 'uz') === 'ar';
+    if (ar) {
+      defs[0][1] = 'الرئيسية'; defs[0][2] = 'AR-Home.dc.html';
+      defs[1][1] = 'الكتب'; defs[1][2] = 'AR-Home.dc.html';
+      defs[2][1] = 'الاختبارات'; defs[2][2] = 'AR-TestBuilder.dc.html';
+      defs[3][1] = 'المصادر'; defs[3][2] = 'AR-Home.dc.html';
+      defs[4][1] = 'الإعدادات'; defs[4][2] = 'AR-Settings.dc.html';
+    }
+    const a = this.props.active ?? 'home';
+    return {
+      dir: ar ? 'rtl' : 'ltr', navLabel: ar ? 'القائمة الرئيسية' : 'Asosiy menyu',
+      font: ar ? "'IBM Plex Sans Arabic',sans-serif" : 'Inter,sans-serif', fs: ar ? '12px' : '11px',
+      tabs: defs.map(function (x) {
+        const on = x[0] === a;
+        return { label: x[1], href: x[2], d: icons[x[0]], color: on ? '#0E5A47' : '#5A615C', pill: on ? '#E4EFEA' : 'transparent', weight: on ? '600' : '500' };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

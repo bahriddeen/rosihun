@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typography, layout and direction</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:1880px;height:1560px;box-sizing:border-box;background:#EAE5DA;font-family:Inter,system-ui,sans-serif;color:#1F2421;padding:56px 64px">
+  <h1 style="margin:0;font-size:40px;font-weight:700">Typography, layout and direction</h1>
+  <p style="margin:10px 0 0;max-width:1120px;font-size:18px;line-height:1.5;color:#5A615C">One scale, two scripts. Arabic steps are 2 px larger with taller line height. All specs use start/end, never left/right. No italics, letter-spacing or case transforms in the UI; emphasis is weight or colour.</p>
+
+  <div style="margin-top:36px;display:grid;grid-template-columns:1.12fr 1fr;gap:28px;align-items:start">
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0;font-size:22px;font-weight:600">Type scale</h2>
+      <div style="margin-top:16px;display:grid;grid-template-columns:110px 110px 1fr 100px 1fr;font-size:13px;color:#5A615C;padding-bottom:8px;border-bottom:1px solid #E2DCCD">
+        <span>Step</span><span>Latin size/lh</span><span>Inter</span><span>Arabic size/lh</span><span style="text-align:right">IBM Plex Sans Arabic</span>
+      </div>
+      <sc-for list="{{scale}}" as="r" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:110px 110px 1fr 100px 1fr;align-items:center;min-height:62px;border-bottom:1px solid #EFEBE2">
+          <span style="font:400 14px ui-monospace,Menlo,monospace">{{r.step}}</span>
+          <span style="font:400 13px ui-monospace,Menlo,monospace;color:#5A615C">{{r.lat}}</span>
+          <span style="font-size:{{r.ls}}px;line-height:{{r.llh}}px;font-weight:{{r.w}}">Nahv asoslari</span>
+          <span style="font:400 13px ui-monospace,Menlo,monospace;color:#5A615C">{{r.ar}}</span>
+          <span dir="rtl" lang="ar" style="text-align:right;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:{{r.as}}px;line-height:{{r.alh}}px;font-weight:{{r.w}}">أساسيات النحو</span>
+        </div>
+      </sc-for>
+      <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Weights: 400 body · 500 labels · 600 titles · 700 display and scores. Arabic UI line height 1.5–1.6; Arabic reading 1.8–2.0 so harakat never clip. Arabic is never placed in a fixed-height box.</p>
+    </section>
+
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0;font-size:22px;font-weight:600">Families</h2>
+      <sc-for list="{{families}}" as="f" hint-placeholder-count="6">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;border-bottom:1px solid #EFEBE2">
+          <div><div style="font-size:16px;font-weight:600">{{f.name}}</div><div style="font-size:12px;color:#5A615C;margin-top:2px">{{f.role}}</div></div>
+          <div dir="{{f.dir}}" lang="{{f.lang}}" style="font-family:{{f.family}};font-size:{{f.size}}px;line-height:1.7;text-align:right">{{f.sample}}</div>
+        </div>
+      </sc-for>
+      <h3 style="margin:18px 0 0;font-size:17px;font-weight:600">Reader controls (user-selectable)</h3>
+      <div style="margin-top:8px;display:grid;grid-template-columns:120px repeat(6, minmax(0, 1fr));row-gap:6px;font:400 13px ui-monospace,Menlo,monospace">
+        <span style="font-family:Inter;color:#5A615C">Size (Latin)</span><span>15</span><span>17</span><span>18</span><span>20</span><span>23</span><span>26</span>
+        <span style="font-family:Inter;color:#5A615C">Size (Arabic)</span><span>18</span><span>20</span><span>22</span><span>24</span><span>28</span><span>32</span>
+        <span style="font-family:Inter;color:#5A615C">Line height</span><span>Compact</span><span>Normal</span><span>Relaxed</span><span></span><span></span><span></span>
+        <span style="font-family:Inter;color:#5A615C">Latin</span><span>1.5</span><span>1.65</span><span>1.8</span><span></span><span></span><span></span>
+        <span style="font-family:Inter;color:#5A615C">Arabic</span><span>1.8</span><span>1.9</span><span>2.0</span><span></span><span></span><span></span>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Arabic font: Usmon Toha (default), Noto Naskh Arabic, Amiri, IBM Plex Sans Arabic. Latin font: Noto Serif (default), Inter. Default in Settings → Şriftlar; per book in Kitob vositalari → Aa.</p>
+    </section>
+  </div>
+
+  <div style="margin-top:28px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;align-items:start">
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0;font-size:22px;font-weight:600">Three direction layers on one screen</h2>
+      <div style="margin-top:16px;border:2px solid #0E5A47;border-radius:14px;padding:12px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#0E5A47"><span>1 · Chrome follows UI language</span><span>LTR →</span></div>
+        <div style="margin-top:10px;border:1.5px dashed #B07400;border-radius:10px;padding:10px 12px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#7A4F00"><span>← RTL</span><span>2 · Content block follows its language</span></div>
+          <div dir="rtl" lang="ar" style="margin-top:6px;font-family:'Noto Naskh Arabic',serif;font-size:18px;line-height:1.8">سؤال باللغة العربية داخل واجهة أوزبكية</div>
+        </div>
+        <div style="margin-top:10px;border:1.5px dashed #8A938E;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#4E5752"><span>3 · Book paging follows book language</span><span>← pages turn right-to-left</span></div>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Each block sets dir and lang on its own container; screen readers switch voice per block.</p>
+    </section>
+
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0;font-size:22px;font-weight:600">Mirror in RTL · keep as is</h2>
+      <div style="margin-top:14px;display:grid;grid-template-columns:60px repeat(6, minmax(0, 1fr));row-gap:14px;align-items:center;color:#1F2421">
+        <span style="font-size:13px;color:#5A615C">LTR</span>
+        <sc-for list="{{mirror}}" as="m" hint-placeholder-count="6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m}}"></path></svg></sc-for>
+        <span style="font-size:13px;color:#5A615C">RTL</span>
+        <sc-for list="{{mirror}}" as="m" hint-placeholder-count="6"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="{{m}}"></path></svg></sc-for>
+        <span style="font-size:13px;color:#5A615C">Keep</span>
+        <sc-for list="{{keep}}" as="m" hint-placeholder-count="5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m}}"></path></svg></sc-for>
+        <span style="font-size:14px;font-weight:600">70%</span>
+      </div>
+      <div style="margin-top:16px;display:grid;grid-template-columns:60px 1fr;row-gap:10px;align-items:center">
+        <span style="font-size:13px;color:#5A615C">LTR</span><div style="height:6px;border-radius:3px;background:#E9E3D5"><div style="width:35%;height:100%;border-radius:3px;background:#0E5A47"></div></div>
+        <span style="font-size:13px;color:#5A615C">RTL</span><div style="height:6px;border-radius:3px;background:#E9E3D5;display:flex;justify-content:flex-end"><div style="width:35%;height:100%;border-radius:3px;background:#0E5A47"></div></div>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Progress, timer fill, sliders, steppers, swipe actions and tab order mirror. Checkmarks, clock, search, media controls and Western digits 0–9 do not.</p>
+    </section>
+
+    <section style="background:#FFFFFF;border-radius:20px;padding:28px">
+      <h2 style="margin:0;font-size:22px;font-weight:600">Bidi isolation and search</h2>
+      <div dir="rtl" lang="ar" style="margin-top:14px;background:#F3EFE5;border-radius:12px;padding:12px 14px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:17px">نتيجتك <bdi>14 / 20</bdi> في كتاب <bdi dir="ltr">Nahv asoslari (2-qism)</bdi>.</div>
+      <p style="margin:8px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Latin runs, numbers and punctuation inside Arabic (and the reverse) sit in &lt;bdi&gt;. Names and notes use dir="auto".</p>
+      <div style="margin-top:12px;display:grid;grid-template-columns:110px 1fr;row-gap:8px;font-size:14px">
+        <span style="font-size:12px;font-weight:600">Query</span><span style="font-size:12px;font-weight:600">Also matches</span>
+        <span style="font-family:ui-monospace,Menlo,monospace">öqiş</span><span>o‘qish · o'qish · oqish (eski yozuv)</span>
+        <span style="font-family:ui-monospace,Menlo,monospace">istanbul</span><span>İstanbul · ISTANBUL · ıstanbul</span>
+        <span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif;text-align:right">علم</span><span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif">عِلْم · عَلَّمَ</span>
+        <span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif;text-align:right">اسلام</span><span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif">إسلام · أسلام · آسلام</span>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;line-height:1.5;color:#5A615C">Search ignores harakat, alef forms and apostrophe variants, and maps old Uzbek spellings (o‘ g‘ sh ch) to the 2026 letters (ö ğ ş ç); matches are highlighted with highlight-1 on the original text.</p>
+    </section>
+  </div>
+
+  <section style="margin-top:28px;background:#FFFFFF;border-radius:20px;padding:28px;display:grid;grid-template-columns:1.2fr 1fr 1.1fr;gap:40px">
+    <div>
+      <h2 style="margin:0;font-size:22px;font-weight:600">Spacing · 4 pt grid</h2>
+      <div style="margin-top:16px;display:flex;align-items:flex-end;gap:14px">
+        <sc-for list="{{spaces}}" as="s" hint-placeholder-count="9">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:{{s.px}};height:{{s.px}};background:#2F7563;border-radius:2px"></span><span style="font:400 12px ui-monospace,Menlo,monospace">{{s.v}}</span></div>
+        </sc-for>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;color:#5A615C">Screen padding-inline 20 · card padding 16 · list row min 52 · tap target min 44 × 44.</p>
+    </div>
+    <div>
+      <h2 style="margin:0;font-size:22px;font-weight:600">Radius</h2>
+      <div style="margin-top:16px;display:flex;gap:14px;align-items:flex-end">
+        <div style="text-align:center"><div style="width:54px;height:54px;border:2px solid #0E5A47;border-radius:6px"></div><div style="font:400 12px ui-monospace,Menlo,monospace;margin-top:6px">sm 6</div></div>
+        <div style="text-align:center"><div style="width:54px;height:54px;border:2px solid #0E5A47;border-radius:10px"></div><div style="font:400 12px ui-monospace,Menlo,monospace;margin-top:6px">md 10</div></div>
+        <div style="text-align:center"><div style="width:54px;height:54px;border:2px solid #0E5A47;border-radius:16px"></div><div style="font:400 12px ui-monospace,Menlo,monospace;margin-top:6px">lg 16</div></div>
+        <div style="text-align:center"><div style="width:54px;height:54px;border:2px solid #0E5A47;border-radius:24px 24px 0 0"></div><div style="font:400 12px ui-monospace,Menlo,monospace;margin-top:6px">sheet 24</div></div>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;color:#5A615C">sm: tags · md: buttons, inputs, options · lg: cards · sheet: bottom sheets (top corners).</p>
+    </div>
+    <div>
+      <h2 style="margin:0;font-size:22px;font-weight:600">Elevation · two levels</h2>
+      <div style="margin-top:16px;display:flex;gap:14px">
+        <div style="flex:1;height:56px;border:1px solid #E2DCCD;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px">0 · border</div>
+        <div style="flex:1;height:56px;border-radius:12px;background:#FFFFFF;box-shadow:0 1px 3px rgba(31,36,33,0.10);display:flex;align-items:center;justify-content:center;font-size:13px">1 · raised</div>
+        <div style="flex:1;height:56px;border-radius:12px;background:#FFFFFF;box-shadow:0 10px 30px rgba(31,36,33,0.14);display:flex;align-items:center;justify-content:center;font-size:13px">2 · overlay</div>
+      </div>
+      <p style="margin:12px 0 0;font-size:12px;color:#5A615C">Default is border + tonal surface. Level 2 only for sheets, dialogs, toasts. Dark theme replaces shadow with a 4% light hairline.</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1880,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sc = [['display', 32, 40, 34, 52, 700], ['headline', 24, 32, 26, 40, 600], ['title', 20, 28, 22, 34, 600], ['body-large', 17, 26, 19, 30, 400], ['body', 15, 22, 17, 27, 400], ['caption', 12, 16, 14, 22, 400]];
+    return {
+      scale: sc.map(function (r) { return { step: r[0], lat: r[1] + ' / ' + r[2], ar: r[3] + ' / ' + r[4], ls: r[1], llh: r[2], as: r[3], alh: r[4], w: r[5] }; }),
+      families: [
+        { name: 'Inter', role: 'Latin UI (Özbekça, Türkçe)', family: 'Inter,sans-serif', size: 18, sample: 'Özbekça ö ğ ş ç ma’no · Türkçe ç ğ ı İ ö ş ü', dir: 'ltr', lang: 'uz' },
+        { name: 'Noto Serif', role: 'Latin reading (default)', family: "'Noto Serif',serif", size: 18, sample: 'Ilm örganiş odobi · Öğrenmenin âdâbı', dir: 'ltr', lang: 'uz' },
+        { name: 'IBM Plex Sans Arabic', role: 'Arabic UI', family: "'IBM Plex Sans Arabic',sans-serif", size: 20, sample: 'الإعدادات · الاختبارات', dir: 'rtl', lang: 'ar' },
+        { name: 'Noto Naskh Arabic', role: 'Arabic reading, questions', family: "'Noto Naskh Arabic',serif", size: 22, sample: 'طَلَبُ العِلْمِ فَرِيضَةٌ', dir: 'rtl', lang: 'ar' },
+        { name: 'KFGQPC Uthman Taha Naskh', role: 'Qur’anic verses · client font, Regular + Bold', family: "'KFGQPC Uthman Taha Naskh',serif", size: 26, sample: 'وَقُل رَّبِّ زِدْنِي عِلْمًا', dir: 'rtl', lang: 'ar' },
+        { name: 'Amiri', role: 'Book covers, optional reading font', family: 'Amiri,serif', size: 22, sample: 'النحو · الصرف · التجويد', dir: 'rtl', lang: 'ar' }
+      ],
+      mirror: ['M15 18l-6-6 6-6', 'M9 6l6 6-6 6', 'M5 12h14M13 6l6 6-6 6', 'M10 17l5-5-5-5M15 12H3M21 4v16', 'M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3', 'M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01'],
+      keep: ['M5 12.5l4.5 4.5L19 7', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4', 'M7 4.5v15l13-7.5z', 'M8 5v14M16 5v14'],
+      spaces: [4, 8, 12, 16, 20, 24, 32, 48, 64].map(function (v) { return { v: v, px: v + 'px' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

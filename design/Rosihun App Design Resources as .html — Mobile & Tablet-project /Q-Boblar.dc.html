@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Fiqh boblari</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div class="scr" style="position:absolute;left:0;right:0;top:0;bottom:84px;overflow-y:auto;padding:16px 20px 24px;box-sizing:border-box">
+    <h1 style="margin:0;font-size:24px;font-weight:600;line-height:1.2">Testlar</h1>
+    <div style="margin-top:8px"><div role="tablist" aria-label="Test turi" style="display:flex;gap:2px;background:#EEEAE0;border-radius:12px;padding:3px"><a role="tab" aria-selected="false" href="TestBuilder.dc.html" style="flex:1;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;color:#5A615C;font-weight:500">Kitoblar</a><a role="tab" aria-selected="true" href="Q-Boblar.dc.html" style="flex:1;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;background:#FFFFFF;color:#1F2421;font-weight:600;box-shadow:0 1px 2px rgba(31,36,33,0.08)">Fiqh boblari</a></div></div>
+    <p style="margin:14px 0 0;font-size:14px;line-height:1.5;color:#5A615C">Har bir bob uçun test, maşqlar va qisqa jadvallar. Savollar har safar yangidan tuziladi.</p>
+    <sc-for list="{{chapters}}" as="c" hint-placeholder-count="3">
+      <a href="Q-Test.dc.html" style="margin-top:12px;display:block;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:20px;padding:16px;text-decoration:none;color:inherit">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span dir="rtl" lang="ar" style="width:56px;height:56px;flex:0 0 56px;border-radius:16px;background:{{c.tint}};color:{{c.fg}};display:flex;align-items:center;justify-content:center;font-family:'Noto Naskh Arabic',serif;font-size:{{c.arSize}};font-weight:600">{{c.ar}}</span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:17px;font-weight:600">{{c.name}}</span><span style="display:block;font-size:13px;color:#5A615C;margin-top:2px">{{c.meta}}</span></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8F978F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </div>
+        <div style="margin-top:14px;display:flex;align-items:center;gap:10px">
+          <span style="flex:1;height:6px;border-radius:3px;background:#EDE7DA;overflow:hidden"><span style="display:block;height:100%;width:{{c.pct}}%;background:#0E5A47;border-radius:3px"></span></span>
+          <span style="font-size:12px;color:#5A615C;white-space:nowrap">{{c.progLabel}}</span>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{c.modes}}" as="m" hint-placeholder-count="3">
+            <span style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:8px;background:#F3EFE5;color:#4E5752;font-size:12px;font-weight:500"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}"></path></svg><span>{{m.t}}</span></span>
+          </sc-for>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+  <div style="position:absolute;left:0;bottom:0">
+    <dc-import name="TabBar" active="tests" hint-size="390px,84px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const modes = function (n) { return [{ t: 'Test', d: 'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 13l2 2 4-4' }, { t: n + ' maşq', d: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13v7M13 16.5h7' }, { t: 'Jadvallar', d: 'M4 4h16v16H4zM4 10h16M10 4v16' }]; };
+    return {
+      chapters: [
+        { name: 'Zakot bobi', ar: 'الزكاة', arSize: '18px', meta: '7 mavzu · hisob ustaxonasi bilan', tint: '#E4EFEA', fg: '#0E5A47', pct: 80, progLabel: 'Eng yaxşi natija 80%', modes: modes(6) },
+        { name: 'Röza bobi', ar: 'الصوم', arSize: '18px', meta: '6 mavzu · qazo va fidya hisobi', tint: '#E8EDF4', fg: '#1F3A5F', pct: 0, progLabel: 'Hali boşlanmagan', modes: modes(6) },
+        { name: 'Najosatlar bobi', ar: 'النجاسات', arSize: '13px', meta: '5 mavzu · uç imom hukmlari', tint: '#F6E8E6', fg: '#7A2E2A', pct: 65, progLabel: 'Eng yaxşi natija 65%', modes: modes(6) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

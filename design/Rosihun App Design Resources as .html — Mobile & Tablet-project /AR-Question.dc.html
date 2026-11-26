@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نتيجة الإجابة — اختيار متعدد</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div dir="rtl" lang="ar" style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:'IBM Plex Sans Arabic',sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div style="padding:12px 8px 0;display:flex;align-items:center;height:44px">
+    <a href="AR-TestBuilder.dc.html" aria-label="إغلاق الاختبار" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#1F2421"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div style="flex:1;text-align:center;font:600 17px Inter,sans-serif"><bdi>12 / 20</bdi></div>
+    <span style="width:44px"></span>
+  </div>
+  <div style="margin-top:6px;height:4px;background:#E9E3D5;display:flex;justify-content:flex-start"><div style="width:60%;height:100%;background:#0E5A47"></div></div>
+  <div style="margin:14px 16px 0;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:14px">
+    <span style="display:inline-flex;height:24px;align-items:center;padding:0 8px;border-radius:6px;background:#EEF0EF;color:#4E5752;font-size:12px;font-weight:500">اختيار متعدد</span>
+    <h1 style="margin:10px 0 0;font-family:'Noto Naskh Arabic',serif;font-size:21px;font-weight:600;line-height:1.8">أيٌّ من التالي من علامات الاسم؟</h1>
+    <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;border-radius:12px;border:{{o.border}};background:{{o.bg}};box-sizing:border-box">
+          <span style="width:22px;height:22px;flex:0 0 22px;border-radius:5px;box-sizing:border-box;border:{{o.boxBorder}};background:{{o.boxBg}};display:flex;align-items:center;justify-content:center;color:#FFFFFF">
+            <sc-if value="{{o.checked}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.mark}}"></path></svg></sc-if>
+          </span>
+          <span style="flex:1;font-family:'Noto Naskh Arabic',serif;font-size:19px;line-height:1.7">{{o.text}}</span>
+          <sc-if value="{{o.hasTag}}" hint-placeholder-val="{{ false }}">
+            <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;background:#FFFFFF;color:{{o.tagFg}};font-size:12px;font-weight:600;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.tagIcon}}"></path></svg>{{o.tag}}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <section aria-label="النتيجة" style="position:absolute;left:0;right:0;bottom:0;background:#FBE9E7;border-top:1px solid #F1C9C2;padding:16px 20px 28px">
+    <div style="display:flex;align-items:center;gap:8px;color:#9A2A1E;font-size:18px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>خطأ</div>
+    <p style="margin:8px 0 0;font-family:'Noto Naskh Arabic',serif;font-size:17px;line-height:1.85;color:#2B2E2B">من علامات الاسم: قبول التنوين، ودخول حروف الجرّ. أمّا «قد» وتاء التأنيث الساكنة فمن علامات الفعل.</p>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <a href="Result.dc.html" style="flex:1;height:50px;border-radius:12px;background:#0E5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;text-decoration:none">التالي</a>
+      <a href="AR-Reader.dc.html" style="flex:1;height:50px;border-radius:12px;background:#FFFFFF;border:1px solid #D6CFBF;color:#0E5A47;display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;font-weight:600;text-decoration:none;box-sizing:border-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"></path></svg>افتح في الكتاب</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const CHECK = 'M5 12.5l4.5 4.5L19 7', X = 'M6 6l12 12M18 6L6 18', WARN = 'M12 4l9 16H3zM12 10v4M12 17h.01';
+    const S = {
+      correct: { border: '1.5px solid #6A9422', bg: '#EEF6D9', boxBorder: '0', boxBg: '#6A9422', checked: true, mark: CHECK, hasTag: true, tag: 'صحيح', tagFg: '#3F5C0E', tagIcon: CHECK },
+      wrong: { border: '1.5px solid #C8513F', bg: '#FBE9E7', boxBorder: '0', boxBg: '#C8513F', checked: true, mark: X, hasTag: true, tag: 'خطأ', tagFg: '#9A2A1E', tagIcon: X },
+      missed: { border: '1.5px dashed #B07400', bg: '#FDF1D8', boxBorder: '1.5px solid #B07400', boxBg: '#FFFFFF', checked: false, mark: CHECK, hasTag: true, tag: 'فاتك', tagFg: '#7A4F00', tagIcon: WARN },
+      neutral: { border: '1px solid #E2DCCD', bg: '#FFFFFF', boxBorder: '1.5px solid #8A938E', boxBg: '#FFFFFF', checked: false, mark: CHECK, hasTag: false, tag: '', tagFg: '#4E5752', tagIcon: CHECK }
+    };
+    return {
+      opts: [
+        Object.assign({ text: 'قبول التنوين' }, S.correct),
+        Object.assign({ text: 'دخول «قد» عليه' }, S.wrong),
+        Object.assign({ text: 'دخول حروف الجرّ' }, S.missed),
+        Object.assign({ text: 'تاء التأنيث الساكنة' }, S.neutral)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

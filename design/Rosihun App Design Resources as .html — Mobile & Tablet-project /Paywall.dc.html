@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Rosihun Premium</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div style="background:#0E5A47;padding:12px 20px 22px;color:#FAF7F0;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+      <button style="font:600 14px Inter,sans-serif;color:rgba(250,247,240,0.85);background:none;border:0;padding:0;height:44px;display:flex;align-items:center;cursor:pointer">Xaridni tiklaş</button>
+      <a href="Home.dc.html" aria-label="Yopiş" style="width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#FAF7F0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:6px;background:rgba(255,255,255,0.1);border-radius:12px;padding:8px 10px">
+      <dc-import name="Cover" bg="#5B3A6B" ar="العقيدة" tr="Aqida" w="30" hint-size="30px,42px"></dc-import>
+      <div style="font-size:13px;line-height:1.4"><strong style="font-weight:600">«Aqida»</strong> kitobi va uning testlari Premium tarkibida</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:18px;color:#E9C977"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg><span style="font-size:13px;font-weight:600">Rosihun Premium</span></div>
+    <h1 style="margin:6px 0 0;font-size:24px;font-weight:600;line-height:1.2">Barça kitob va testlarni oçing</h1>
+  </div>
+  <div style="padding:16px 20px 0">
+    <sc-for list="{{perks}}" as="p" hint-placeholder-count="4">
+      <div style="display:flex;align-items:center;gap:12px;padding:6px 0">
+        <span style="width:28px;height:28px;flex:0 0 28px;border-radius:14px;background:#F3EFE5;color:#7A5C1F;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>
+        <span style="font-size:15px">{{p}}</span>
+      </div>
+    </sc-for>
+    <div role="radiogroup" aria-label="Tarif" style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{plans}}" as="pl" hint-placeholder-count="3">
+        <button role="radio" aria-checked="{{pl.aria}}" onClick="{{pl.pick}}" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:16px;border:{{pl.border}};background:{{pl.bg}};cursor:pointer;text-align:left;font-family:Inter,sans-serif;color:#1F2421;width:100%;box-sizing:border-box">
+          <span style="width:22px;height:22px;flex:0 0 22px;border-radius:11px;border:{{pl.ring}};box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:5px;background:{{pl.dot}}"></span></span>
+          <span style="flex:1">
+            <span style="display:flex;align-items:center;gap:8px"><span style="font-size:15px;font-weight:600">{{pl.name}}</span><sc-if value="{{pl.badge}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:#7A5C1F;background:#F3EFE5;padding:2px 7px;border-radius:6px">{{pl.badge}}</span></sc-if></span>
+            <span style="display:block;font-size:12px;color:#5A615C;margin-top:2px">{{pl.note}}</span>
+          </span>
+          <span style="font-size:15px;font-weight:600;white-space:nowrap">{{pl.price}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 24px;background:#FAF7F0">
+    <a href="Home.dc.html" style="height:56px;border-radius:16px;background:#0E5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C977" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg>{{cta}}</a>
+    <div style="font-size:11px;line-height:1.5;color:#5A615C;text-align:center;margin-top:10px">Tölov App Store / Google Play orqali. Obunani istalgan vaqtda dökon sozlamalarida bekor qiliş mumkin.</div>
+    <div style="display:flex;justify-content:center;gap:18px;margin-top:6px"><a href="#" style="font-size:12px;color:#4E5752">Şartlar</a><a href="#" style="font-size:12px;color:#4E5752">Maxfiylik</a></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { plan: 'year' };
+  }
+  renderVals() {
+    const self = this;
+    const raw = [
+      { id: 'month', name: 'Oylik', note: 'Har oy yangilanadi', price: '[narx] / oy', badge: '' },
+      { id: 'year', name: 'Yillik', note: 'Oylikka nisbatan arzonroq', price: '[narx] / yil', badge: 'Eng foydali' },
+      { id: 'life', name: 'Umrbod', note: 'Bir marta tölov, obunasiz', price: '[narx]', badge: '' }
+    ];
+    const plan = this.state.plan;
+    return {
+      perks: [
+        '6 ta kitobning barçasi',
+        'Barça mavzular böyiça testlar',
+        'Barça xulosa va jadvallar',
+        'Internetsiz — hammasi qurilmada'
+      ],
+      plans: raw.map(function (p) {
+        const on = p.id === plan;
+        return Object.assign({}, p, {
+          aria: on ? 'true' : 'false',
+          border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD',
+          bg: on ? '#FFFFFF' : '#FFFFFF',
+          ring: on ? '1.5px solid #0E5A47' : '1.5px solid #8F978F',
+          dot: on ? '#0E5A47' : 'transparent',
+          pick: function () { self.setState({ plan: p.id }); }
+        });
+      }),
+      cta: plan === 'life' ? 'Umrbod oçiş' : 'Premiumni boşlaş'
+    };
+  }
+}
+</script>
+</body>
+</html>

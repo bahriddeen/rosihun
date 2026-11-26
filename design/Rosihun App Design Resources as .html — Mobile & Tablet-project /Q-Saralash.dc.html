@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Najosatlar — Saralaş</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QExHead" title="Saralaş" bob="Najosatlar bobi" hint-size="390px,60px"></dc-import>
+  <div class="hs" style="position:absolute;left:0;right:0;top:60px;height:56px;display:flex;align-items:center;gap:8px;padding:0 20px;overflow-x:auto;box-sizing:border-box">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+      <button aria-pressed="{{c.aria}}" style="flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:{{c.weight}} 14px Inter,sans-serif;white-space:nowrap;cursor:pointer">{{c.t}}</button>
+    </sc-for>
+  </div>
+  <div class="scr" style="position:absolute;left:0;right:0;top:116px;bottom:0;overflow-y:auto;padding:4px 20px 28px;box-sizing:border-box">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#5A615C"><span>Abu Hanifaga köra · <strong style="font-weight:600;color:#3F5C0E">✓ {{ok}}</strong> · <strong style="font-weight:600;color:#9A2A1E">✗ {{bad}}</strong></span><span>Qoldi: {{left}}</span></div>
+    <div style="position:relative;margin-top:14px;height:150px">
+      <div style="position:absolute;left:16px;right:16px;top:14px;bottom:-10px;border-radius:20px;background:#EFEADF;border:1px solid #E2DCCD"></div>
+      <div style="position:absolute;left:8px;right:8px;top:7px;bottom:-5px;border-radius:20px;background:#F6F2EA;border:1px solid #E2DCCD"></div>
+      <div style="position:absolute;left:0;right:0;top:0;bottom:0;border-radius:20px;background:#FFFFFF;border:1px solid #D9D2C3;box-shadow:0 6px 16px rgba(31,36,33,0.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+        <span style="font-size:12px;color:#5A615C">Bu qaysi guruhga kiradi?</span>
+        <span style="font-size:22px;font-weight:600">{{card}}</span>
+      </div>
+    </div>
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <sc-for list="{{bins}}" as="b" hint-placeholder-count="2">
+        <button onClick="{{b.put}}" style="height:68px;border-radius:16px;border:1.5px solid #0E5A47;background:#E4EFEA;color:#0E5A47;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:Inter,sans-serif"><span style="font-size:16px;font-weight:600">{{b.t}}</span><span style="font-size:12px;color:#4E5752">{{b.s}}</span></button>
+      </sc-for>
+    </div>
+    <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <sc-for list="{{bins}}" as="b" hint-placeholder-count="2">
+        <div style="background:#FFFFFF;border:1px solid #E2DCCD;border-radius:14px;padding:10px 12px;min-height:110px">
+          <div style="font-size:12px;font-weight:600;color:#5A615C">{{b.t}}</div>
+          <sc-for list="{{b.log}}" as="l" hint-placeholder-count="2">
+            <div style="margin-top:6px;display:flex;align-items:flex-start;gap:6px;font-size:13px;line-height:1.35;color:{{l.fg}}"><span style="font-weight:700">{{l.mk}}</span><span>{{l.t}}</span></div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0, log: [['Odam siydigi', 0, true], ['Tovuq axlati', 0, true], ['Qöy siydigi', 1, true], ['Oqar qon', 1, false]] };
+  }
+  renderVals() {
+    const self = this, st = this.state;
+    const queue = [['Sigir siydigi', 1], ['Eçki siydigi', 1], ['It axlati', 0]];
+    const total = 12, cur = queue[st.i];
+    const okN = st.log.filter(function (l) { return l[2]; }).length;
+    const defs = [['Ğaliza', 'oğir najosat'], ['Xafifa', 'yengil najosat']];
+    return {
+      chips: ['🧪 Ğalizami, xafifami?', '✨ Pokmi, najasmi?', '👕 Namozga monelikmi?'].map(function (t, i) { const on = i === 0; return { t: t, aria: on ? 'true' : 'false', border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', fg: on ? '#0E5A47' : '#1F2421', weight: on ? '600' : '500' }; }),
+      ok: String(okN), bad: String(st.log.length - okN), left: String(total - st.log.length),
+      card: cur ? cur[0] : 'Tugadi!',
+      bins: defs.map(function (d, bi) {
+        return { t: d[0], s: d[1],
+          log: st.log.filter(function (l) { return l[1] === bi; }).map(function (l) { return { t: l[0], mk: l[2] ? '✓' : '✗', fg: l[2] ? '#3F5C0E' : '#9A2A1E' }; }),
+          put: function () { if (!cur) return; self.setState({ i: st.i + 1, log: st.log.concat([[cur[0], bi, cur[1] === bi]]) }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Planşet — Kitoblar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:1194px;height:834px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;display:flex;overflow:hidden">
+  <dc-import name="Rail" active="books" hint-size="96px,834px"></dc-import>
+  <section style="width:380px;flex:0 0 380px;box-sizing:border-box;border-right:1px solid #E2DCCD;padding:28px 20px;display:flex;flex-direction:column;background:#F3EFE5">
+    <h1 style="margin:0;font-size:26px;font-weight:600">Kitoblar</h1>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:4px">
+      <sc-for list="{{books}}" as="b" hint-placeholder-count="6">
+        <a href="{{b.href}}" style="display:flex;align-items:center;gap:14px;padding:10px;border-radius:16px;background:{{b.rowBg}};border:{{b.rowBorder}};text-decoration:none;color:inherit">
+          <div style="position:relative;width:52px;height:73px">
+            <dc-import name="Cover" bg="{{b.bg}}" ar="{{b.ar}}" tr="{{b.short}}" w="52" hint-size="52px,73px"></dc-import>
+            <sc-if value="{{b.locked}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;top:0;right:0;bottom:0;border-radius:3px;background:rgba(27,30,26,0.28)"></div></sc-if>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:16px;font-weight:600">{{b.title}}</div>
+            <div style="font-size:13px;color:#5A615C;margin-top:2px">{{b.meta}}</div>
+            <sc-if value="{{b.locked}}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#7A5C1F;background:#F3EFE5;padding:3px 8px;border-radius:8px">Premium</div></sc-if>
+            <sc-if value="{{b.started}}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;gap:8px;margin-top:8px"><div style="flex:1;height:4px;border-radius:2px;background:#E4DDCD;overflow:hidden"><div style="height:100%;width:{{b.pct}}%;background:#0E5A47"></div></div><span style="font-size:12px;color:#5A615C">{{b.pctLabel}}</span></div></sc-if>
+            <sc-if value="{{b.notStarted}}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:#0E5A47;background:#E4EFEA;padding:3px 8px;border-radius:8px">Boşlanmagan</div></sc-if>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+  <main style="flex:1;min-width:0;padding:28px 40px;display:flex;flex-direction:column">
+    <div style="display:flex;gap:28px">
+      <dc-import name="Cover" bg="#0E5A47" ar="النحو" tr="Nahv asoslari" w="150" hint-size="150px,210px"></dc-import>
+      <div style="flex:1;display:flex;flex-direction:column">
+        <div style="align-self:flex-start;font-size:11px;font-weight:600;color:#0E5A47;background:#E4EFEA;padding:4px 8px;border-radius:6px">Bepul</div>
+        <h2 style="margin:10px 0 0;font-size:28px;font-weight:600;line-height:1.1">Nahv asoslari</h2>
+        <div style="font-size:16px;color:#5A615C;margin-top:6px">Arab tili sintaksisi — kalom, kalima, i’rob va jumla tuzilişi</div>
+        <div style="display:flex;gap:18px;margin-top:12px;font-size:14px;color:#4E5752"><span><strong>6</strong> dars</span><span><strong>100</strong> savol</span><span><strong>11</strong> izoh</span><span><strong>3</strong> xatçöp</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:14px;max-width:420px"><div style="flex:1;height:8px;border-radius:4px;background:#EDE7DA;overflow:hidden"><div style="width:42%;height:100%;background:#0E5A47"></div></div><span style="font-size:13px;font-weight:600">42% öqildi</span></div>
+        <div style="flex:1"></div>
+        <div style="display:flex;gap:10px">
+          <a href="Tab-Reader.dc.html" style="height:50px;padding:0 22px;border-radius:14px;background:#0E5A47;color:#FFFFFF;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none">Öqişni davom ettiriş</a>
+          <a href="Tab-Tests.dc.html" style="height:50px;padding:0 20px;border-radius:14px;border:1.5px solid #0E5A47;color:#0E5A47;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none;box-sizing:border-box">Butun kitob böyiça test</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:26px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #E2DCCD;padding-bottom:10px">
+      <h3 style="margin:0;font-size:18px;font-weight:600">Darslar</h3>
+      <span style="font-size:13px;color:#5A615C">Har bir dars — alohida test mavzusi</span>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{lessons}}" as="l" hint-placeholder-count="6">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EDE7DA">
+          <div style="width:32px;height:32px;border-radius:16px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:{{l.dotBg}};color:{{l.dotFg}};border:{{l.dotBorder}};box-sizing:border-box">{{l.mark}}</div>
+          <a href="Tab-Reader.dc.html" style="flex:1;min-width:0;text-decoration:none;color:inherit"><div style="font-size:15px;font-weight:{{l.weight}}">{{l.title}}</div><div style="font-size:12px;color:#5A615C;margin-top:2px">{{l.meta}}</div></a>
+          <a href="Tab-Tests.dc.html" style="height:32px;padding:0 12px;border-radius:16px;border:1px solid #D9D2C3;display:flex;align-items:center;font-size:13px;font-weight:600;color:#0E5A47;text-decoration:none;white-space:nowrap">{{l.qLabel}}</a>
+        </div>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1194,"height":834}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const books = [
+      { title: 'Nahv asoslari', short: 'Nahv', ar: 'النحو', bg: '#0E5A47', meta: 'Arab tili sintaksisi · 6 dars', pct: 42, locked: false, sel: true },
+      { title: 'Sarf asoslari', short: 'Sarf', ar: 'الصرف', bg: '#7A2E2A', meta: 'Arab tili morfologiyasi · 8 dars', pct: 18, locked: false },
+      { title: 'Tajvid', short: 'Tajvid', ar: 'التجويد', bg: '#1F3A5F', meta: 'Qiroat qoidalari · 7 dars', pct: 0, locked: false },
+      { title: 'Aqida', short: 'Aqida', ar: 'العقيدة', bg: '#5B3A6B', meta: 'E’tiqod asoslari · 10 dars', locked: true },
+      { title: 'Fiqh', short: 'Fiqh', ar: 'الفقه', bg: '#7D5420', meta: 'Ibodat ahkomlari · 12 dars', locked: true },
+      { title: 'Siyrat', short: 'Siyrat', ar: 'السيرة', bg: '#2E5E5A', meta: 'Payğambar (s.a.v.) hayoti · 9 dars', locked: true }
+    ].map(function (b) {
+      return Object.assign({}, b, { started: !b.locked && b.pct > 0, notStarted: !b.locked && b.pct === 0, pctLabel: b.pct + '%', href: b.locked ? 'Paywall.dc.html' : 'Tab-Library.dc.html', rowBg: b.sel ? '#FFFFFF' : 'transparent', rowBorder: b.sel ? '1.5px solid #0E5A47' : '1.5px solid transparent' });
+    });
+    const raw = [
+      { title: 'Kalom va uning qismlari', q: 14, solved: 14, state: 'done' },
+      { title: 'Kalima va uning turlari', q: 18, solved: 12, state: 'current' },
+      { title: 'Ismning belgilari', q: 16, solved: 4, state: 'todo' },
+      { title: 'Fe’lning turlari', q: 20, solved: 0, state: 'todo' },
+      { title: 'I’rob va bino', q: 14, solved: 0, state: 'todo' },
+      { title: 'Mubtado va xabar', q: 18, solved: 0, state: 'todo' }
+    ];
+    const lessons = raw.map(function (l, i) {
+      const done = l.state === 'done', cur = l.state === 'current';
+      return {
+        title: l.title, q: l.q, qLabel: l.q + ' savol', mark: done ? '✓' : String(i + 1),
+        meta: done ? 'Öqildi · ' + l.solved + '/' + l.q + ' yeçilgan' : (cur ? 'Hozir öqilmoqda · ' + l.solved + '/' + l.q + ' yeçilgan' : (l.solved ? l.solved + '/' + l.q + ' yeçilgan' : 'Hali boşlanmagan')),
+        dotBg: done ? '#0E5A47' : '#FFFFFF', dotFg: done ? '#FFFFFF' : (cur ? '#0E5A47' : '#5A615C'),
+        dotBorder: done ? '0' : (cur ? '1.5px solid #0E5A47' : '1px solid #D9D2C3'), weight: cur ? '600' : '500'
+      };
+    });
+    return { books: books, lessons: lessons };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Najosatlar — Moslaştiriş</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QExHead" title="Moslaştiriş" bob="Najosatlar bobi" hint-size="390px,60px"></dc-import>
+  <div class="hs" style="position:absolute;left:0;right:0;top:60px;height:56px;display:flex;align-items:center;gap:8px;padding:0 20px;overflow-x:auto;box-sizing:border-box">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+      <button aria-pressed="{{c.aria}}" style="flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:{{c.weight}} 14px Inter,sans-serif;white-space:nowrap;cursor:pointer">{{c.t}}</button>
+    </sc-for>
+  </div>
+  <div class="scr" style="position:absolute;left:0;right:0;top:116px;bottom:96px;overflow-y:auto;padding:4px 20px 20px;box-sizing:border-box">
+    <div style="font-size:13px;line-height:1.5;color:#5A615C">Avval çapdan atamani, keyin öngdan uning ma’nosini tanlang.</div>
+    <div style="margin-top:12px;display:flex;align-items:center;gap:10px">
+      <span style="flex:1;height:6px;border-radius:3px;background:#EDE7DA;overflow:hidden"><span style="display:block;height:100%;width:{{pct}}%;background:#0E5A47"></span></span>
+      <span style="font-size:12px;color:#5A615C;white-space:nowrap">{{progress}}</span>
+    </div>
+    <div style="margin-top:12px;display:grid;grid-template-columns:minmax(0, 0.8fr) minmax(0, 1.2fr);gap:8px">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{left}}" as="c" hint-placeholder-count="6">
+          <button onClick="{{c.tap}}" style="flex:1;min-height:58px;padding:8px 10px;border-radius:12px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:600 14px/1.3 Inter,sans-serif;text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;box-sizing:border-box"><span style="flex:1">{{c.t}}</span><sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if></button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{right}}" as="c" hint-placeholder-count="6">
+          <button onClick="{{c.tap}}" style="flex:1;min-height:58px;padding:8px 10px;border-radius:12px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:400 13px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;box-sizing:border-box">{{c.t}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:#FAF7F0;border-top:1px solid #E2DCCD">
+    <button onClick="{{reset}}" style="width:100%;height:54px;border-radius:16px;border:1px solid #D9D2C3;background:#FFFFFF;color:#1F2421;font:600 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.5 0 2.7-1.4 3.7-3M14 9.5C15 8 16 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg>Aralaştirib qayta</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: [0, 2], sel: 4, bad: 1, flash: -1 };
+  }
+  renderVals() {
+    const self = this, st = this.state;
+    const pairs = [['Ğaliza', 'Najasligiga nass bor, pokligiga yöq'], ['Xafifa', 'Ham najasligiga, ham pokligiga nass bor'], ['Dam masfuh', 'Oqib çiqadigan qon'], ['Sarqit (su’r)', 'Idişda qolgan qoldiq'], ['Köp-fohiş', 'Kiyimning törtdan biri'], ['Dirham', 'Ğalizada afv qilinadigan miqdor']];
+    const L = [2, 0, 4, 1, 5, 3], R = [3, 1, 5, 0, 2, 4];
+    const isDone = function (i) { return st.done.indexOf(i) >= 0; };
+    const cell = function (i, side) {
+      const d = isDone(i), s = side === 'l' && st.sel === i, f = side === 'r' && st.flash === i;
+      return { t: pairs[i][side === 'l' ? 0 : 1], done: d,
+        border: d ? '1.5px solid #6A9422' : (s ? '1.5px solid #0E5A47' : (f ? '1.5px solid #C8513F' : '1px solid #E2DCCD')),
+        bg: d ? '#EEF6D9' : (s ? '#E4EFEA' : (f ? '#FBE9E7' : '#FFFFFF')), fg: d ? '#3F5C0E' : (s ? '#0E5A47' : '#1F2421'),
+        tap: function () {
+          if (d) return;
+          if (side === 'l') { self.setState({ sel: i, flash: -1 }); return; }
+          if (st.sel === null) return;
+          if (st.sel === i) self.setState({ done: st.done.concat([i]), sel: null, flash: -1 });
+          else self.setState({ bad: st.bad + 1, flash: i });
+        } };
+    };
+    return {
+      chips: ['🔎 Hukm ↔ asos', '📖 Atamalar', '🐾 Hayvon ↔ hukm'].map(function (t, i) { const on = i === 1; return { t: t, aria: on ? 'true' : 'false', border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', fg: on ? '#0E5A47' : '#1F2421', weight: on ? '600' : '500' }; }),
+      pct: Math.round(st.done.length / pairs.length * 100),
+      progress: st.done.length + ' / ' + pairs.length + ' mos keldi · ' + st.bad + ' xato',
+      left: L.map(function (i) { return cell(i, 'l'); }), right: R.map(function (i) { return cell(i, 'r'); }),
+      reset: function () { self.setState({ done: [], sel: null, bad: 0, flash: -1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

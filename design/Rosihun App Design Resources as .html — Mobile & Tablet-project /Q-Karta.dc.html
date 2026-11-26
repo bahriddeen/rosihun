@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Röza — Yodlaş kartalari</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QExHead" title="Yodlaş kartalari" bob="Röza bobi" hint-size="390px,60px"></dc-import>
+  <div class="hs" style="position:absolute;left:0;right:0;top:60px;height:56px;display:flex;align-items:center;gap:8px;padding:0 20px;overflow-x:auto;box-sizing:border-box">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+      <button aria-pressed="{{c.aria}}" style="flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:{{c.weight}} 14px Inter,sans-serif;white-space:nowrap;cursor:pointer">{{c.t}}</button>
+    </sc-for>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:116px;bottom:0;padding:4px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="flex:1;height:6px;border-radius:3px;background:#EDE7DA;overflow:hidden"><span style="display:block;height:100%;width:33%;background:#0E5A47"></span></span>
+      <span style="font-size:12px;color:#5A615C;white-space:nowrap">12 / 36 · <strong style="font-weight:600;color:#3F5C0E">{{known}} bilaman</strong></span>
+    </div>
+    <button onClick="{{flip}}" aria-label="Kartani aylantiriş" style="margin-top:14px;flex:1;border-radius:24px;border:{{cardBorder}};background:{{cardBg}};box-shadow:0 6px 16px rgba(31,36,33,0.06);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-family:Inter,sans-serif;color:#1F2421">
+      <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;background:{{tagBg}};font-size:12px;font-weight:600;color:#4E5752"><span>🤒</span>Uzr egalari</span>
+      <span style="margin-top:16px;font-size:{{qSize}};font-weight:600;line-height:1.4;color:{{qColor}}">Bemor qaysi holatda röza tutmasligi mumkin?</span>
+      <sc-if value="{{flipped}}" hint-placeholder-val="{{ true }}">
+        <span style="margin-top:14px;width:40px;height:2px;border-radius:1px;background:#8DB8A8"></span>
+        <span style="margin-top:14px;font-size:20px;font-weight:600;line-height:1.4;color:#0E5A47">Röza tutsa kasalligi kuçayişidan qörqsa</span>
+        <span style="margin-top:10px;font-size:14px;line-height:1.55;color:#4E5752">Ramazonda bemor röza tutsa kasalligi ziyoda bölişidan qörqsa, tutmaydi va keyin qazo qiladi.</span>
+      </sc-if>
+      <span style="margin-top:18px;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#5A615C"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"></path></svg>{{flipHint}}</span>
+    </button>
+    <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button onClick="{{again}}" style="height:54px;border-radius:16px;border:1px solid #D9D2C3;background:#FFFFFF;color:#1F2421;font:600 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"></path></svg>Takrorlaş</button>
+      <button onClick="{{know}}" style="height:54px;border:0;border-radius:16px;background:#0E5A47;color:#FFFFFF;font:600 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Bilaman</button>
+    </div>
+    <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between">
+      <button aria-label="Oldingi karta" style="width:44px;height:44px;border-radius:22px;border:1px solid #E2DCCD;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#1F2421;cursor:pointer;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <button style="height:44px;border:0;background:none;display:flex;align-items:center;gap:6px;font:600 14px Inter,sans-serif;color:#0E5A47;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.5 0 2.7-1.4 3.7-3M14 9.5C15 8 16 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg>Aralaştiriş</button>
+      <button aria-label="Keyingi karta" style="width:44px;height:44px;border-radius:22px;border:1px solid #E2DCCD;background:#FFFFFF;display:flex;align-items:center;justify-content:center;color:#1F2421;cursor:pointer;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { flipped: true, known: 9 };
+  }
+  renderVals() {
+    const self = this, f = this.state.flipped;
+    return {
+      chips: ['🤒 Uzr egalari', '🕛 Niyat va vaqt', '🌙 Hilol va guvohlik', '🍽️ Buzuvçilar', '📅 Qazo', '🕌 E’tikof'].map(function (t, i) { const on = i === 0; return { t: t, aria: on ? 'true' : 'false', border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', fg: on ? '#0E5A47' : '#1F2421', weight: on ? '600' : '500' }; }),
+      flipped: f, known: String(this.state.known),
+      cardBg: f ? '#F4F8F5' : '#FFFFFF', cardBorder: f ? '1.5px solid #8DB8A8' : '1px solid #E2DCCD', tagBg: f ? '#FFFFFF' : '#F3EFE5',
+      qSize: f ? '15px' : '21px', qColor: f ? '#5A615C' : '#1F2421',
+      flipHint: f ? 'Savolga qaytiş uçun bosing' : 'Javobni köriş uçun bosing',
+      flip: function () { self.setState({ flipped: !f }); },
+      know: function () { self.setState({ known: self.state.known + 1, flipped: false }); },
+      again: function () { self.setState({ flipped: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

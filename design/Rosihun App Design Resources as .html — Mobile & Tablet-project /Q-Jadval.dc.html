@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zakot bobi — Jadvallar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <dc-import name="QHead" title="Zakot bobi" ar="كتاب الزكاة" tab="jadval" hint-size="390px,106px"></dc-import>
+  <div class="hs" style="position:absolute;left:0;right:0;top:106px;height:60px;display:flex;align-items:center;gap:8px;padding:0 20px;overflow-x:auto;box-sizing:border-box">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+      <button aria-pressed="{{c.aria}}" style="flex:0 0 auto;height:36px;padding:0 14px;border-radius:18px;border:{{c.border}};background:{{c.bg}};color:{{c.fg}};font:{{c.weight}} 14px Inter,sans-serif;white-space:nowrap;cursor:pointer">{{c.t}}</button>
+    </sc-for>
+  </div>
+  <div class="scr" style="position:absolute;left:0;right:0;top:166px;bottom:0;overflow-y:auto;padding:0 20px 28px;box-sizing:border-box">
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#F3EFE5;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#4E5752">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E5A47" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 16px;margin-top:2px"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01"></path></svg><span>Hayvon zakotining şarti: <strong style="font-weight:600;color:#1F2421">soima</strong> (yilning köp qismida yaylovda boqiladigan) bölişi va ustidan bir yil ötişi. <span dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:15px">السائمة + حولان الحول</span></span>
+    </div>
+    <div style="margin-top:14px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #E2DCCD">
+        <span style="font-size:16px;font-weight:600">Tuya</span><span dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:19px;color:#0E5A47">الإبل</span>
+      </div>
+      <div style="display:grid;grid-template-columns:96px 1fr;background:#F3EFE5;font-size:12px;font-weight:600;color:#5A615C"><span style="padding:8px 14px">Soni</span><span style="padding:8px 14px">Beriladi</span></div>
+      <sc-for list="{{camel}}" as="r" hint-placeholder-count="20">
+        <div style="display:grid;grid-template-columns:96px 1fr;font-size:14px;border-top:1px solid #F0EBE0;background:{{r.bg}}">
+          <span style="padding:9px 14px;font-weight:600;font-variant-numeric:tabular-nums">{{r.n}}</span>
+          <span style="padding:9px 14px">{{r.v}}<span style="color:#5A615C">{{r.age}}</span></span>
+        </div>
+      </sc-for>
+      <div style="padding:12px 14px;border-top:1px solid #E2DCCD;font-size:13px;line-height:1.55;color:#4E5752">200 dan keyin farz 150 dan keyingidek qaytadan boşlanadi: har 50 taga 1 Hiqqa; qoldiq uçun har 5 taga 1 qöy, 25 da Bint maxoz, 36 da Bint labun. Masalan, 271 = 5 Hiqqa + 4 qöy.</div>
+    </div>
+    <div style="margin-top:14px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #E2DCCD">
+        <span style="font-size:16px;font-weight:600">Qöy</span><span dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:19px;color:#0E5A47">الغنم</span>
+      </div>
+      <sc-for list="{{sheep}}" as="r" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:96px 1fr;font-size:14px;border-top:{{r.sep}}">
+          <span style="padding:9px 14px;font-weight:600;font-variant-numeric:tabular-nums">{{r.n}}</span><span style="padding:9px 14px">{{r.v}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const chips = ['🐪 Tuya', '🐄 Sigir', '🐑 Qöy', '🌾 Ekinlar', '🪙 Pul / Oltin', '🌙 Fitr'];
+    const camel = [['5–9', '1 ta qöy'], ['10–14', '2 ta qöy'], ['15–19', '3 ta qöy'], ['20–24', '4 ta qöy'], ['25–35', 'Bint maxoz', ' · 1 yoşli'], ['36–45', 'Bint labun', ' · 2 yoşli'], ['46–60', 'Hiqqa', ' · 3 yoşli'], ['61–75', 'Jaza’a', ' · 4 yoşli'], ['76–90', '2 Bint labun'], ['91–120', '2 Hiqqa'],
+      ['125', '2 Hiqqa + 1 qöy'], ['130', '2 Hiqqa + 2 qöy'], ['135', '2 Hiqqa + 3 qöy'], ['140', '2 Hiqqa + 4 qöy'], ['145', '2 Hiqqa + Bint maxoz'], ['150', '3 Hiqqa'], ['155–170', '3 Hiqqa + 1…4 qöy'], ['175–185', '3 Hiqqa + Bint maxoz'], ['186–195', '3 Hiqqa + Bint labun'], ['196–200', '4 Hiqqa']];
+    const sheep = [['40–120', '1 ta qöy'], ['121–200', '2 ta qöy'], ['201–399', '3 ta qöy'], ['400+', '4 ta; keyin har 100 taga 1']];
+    return {
+      chips: chips.map(function (t, i) { const on = i === 0; return { t: t, aria: on ? 'true' : 'false', border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF', fg: on ? '#0E5A47' : '#1F2421', weight: on ? '600' : '500' }; }),
+      camel: camel.map(function (r, i) { return { n: r[0], v: r[1], age: r[2] || '', bg: i === 10 ? '#FAF7F0' : '#FFFFFF' }; }),
+      sheep: sheep.map(function (r, i) { return { n: r[0], v: r[1], sep: i ? '1px solid #F0EBE0' : '0' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

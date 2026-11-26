@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Bob sarlavhasi</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:106px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421">
+  <div style="padding:12px 8px 0 8px;height:44px;display:flex;align-items:center;gap:2px">
+    <a href="Q-Boblar.dc.html" aria-label="Fiqh boblari" style="width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;color:#1F2421"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <div style="flex:1;min-width:0;font-size:18px;font-weight:600">{{title}}</div>
+    <span dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:18px;color:#5A615C;padding:0 12px">{{ar}}</span>
+  </div>
+  <div role="tablist" style="margin-top:6px;padding:0 20px;display:flex;gap:4px;border-bottom:1px solid #E2DCCD">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+      <a role="tab" aria-selected="{{t.aria}}" href="{{t.href}}" style="flex:1;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:14px;font-weight:{{t.weight}};color:{{t.color}};border-bottom:2px solid {{t.line}};margin-bottom:-1px;box-sizing:border-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg><span>{{t.label}}</span></a>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"Zakot bobi"},"ar":{"editor":"text","default":"كتاب الزكاة"},"tab":{"editor":"enum","options":["test","mashq","jadval"],"default":"test"},"$preview":{"width":390,"height":106}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tab = this.props.tab ?? 'test';
+    const defs = [['test', 'Test', 'Q-Test.dc.html', 'M9 4h6v3H9zM7 5.5H5V21h14V5.5h-2M9 13l2 2 4-4'], ['mashq', 'Maşqlar', 'Q-Mashqlar.dc.html', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM16.5 13v7M13 16.5h7'], ['jadval', 'Jadvallar', 'Q-Jadval.dc.html', 'M4 4h16v16H4zM4 10h16M10 4v16']];
+    return {
+      title: this.props.title ?? 'Zakot bobi', ar: this.props.ar ?? 'كتاب الزكاة',
+      tabs: defs.map(function (d) { const on = d[0] === tab; return { label: d[1], href: d[2], d: d[3], aria: on ? 'true' : 'false', weight: on ? '600' : '500', color: on ? '#0E5A47' : '#5A615C', line: on ? '#0E5A47' : 'transparent' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

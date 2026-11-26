@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kitob muqovasi</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:{{w}}px;height:{{h}}px;background:{{bg}};border-radius:{{r}}px {{r2}}px {{r2}}px {{r}}px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(27,30,26,0.14),0 4px 12px rgba(27,30,26,0.08);font-family:Inter,system-ui,sans-serif;color:#F1DFAE">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:6%;background:rgba(0,0,0,0.22)"></div>
+  <div style="position:absolute;left:{{i1}}px;top:{{i1}}px;right:{{i1}}px;bottom:{{i1}}px;border:1px solid rgba(217,184,106,0.6);border-radius:2px"></div>
+  <div style="position:absolute;left:{{i2}}px;top:{{i2}}px;right:{{i2}}px;bottom:{{i2}}px;border:1px solid rgba(217,184,106,0.28)"></div>
+  <div style="position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:{{gap}}px;padding:0 14%;text-align:center">
+    <svg width="{{star}}" height="{{star}}" viewBox="54 0.2 24 24" aria-hidden="true"><path d="M64.88 1.59A10.61 10.61 0 1 0 76.64 17.99A10.86 10.86 0 0 1 64.88 1.59Z" fill="#D9B86A"></path></svg>
+    <div dir="rtl" lang="ar" style="font-family:Amiri,serif;font-weight:600;font-size:{{fa}}px;line-height:1.25;color:#F1DFAE">{{ar}}</div>
+    <sc-if value="{{showTr}}" hint-placeholder-val="{{ true }}"><div style="font-weight:600;font-size:{{fl}}px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(241,223,174,0.85)">{{tr}}</div></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bg":{"editor":"color","default":"#0E5A47"},"ar":{"editor":"text","default":"النحو"},"tr":{"editor":"text","default":"Nahv asoslari"},"w":{"editor":"int","default":160,"min":40,"max":400},"$preview":{"width":160,"height":224}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = Number(this.props.w ?? 160);
+    const h = Math.round(w * 1.4);
+    const r = Math.max(3, Math.round(w * 0.035));
+    return {
+      w: w, h: h, r: r, r2: Math.round(r * 1.8),
+      bg: this.props.bg ?? '#0E5A47',
+      ar: this.props.ar ?? 'النحو',
+      tr: this.props.tr ?? 'Nahv asoslari',
+      i1: Math.round(w * 0.08), i2: Math.round(w * 0.105),
+      star: Math.max(8, Math.round(w * 0.14)),
+      fa: Math.round(w * 0.2),
+      fl: Math.max(6, Math.round(w * 0.065)),
+      gap: Math.round(w * 0.05),
+      showTr: w >= 70
+    };
+  }
+}
+</script>
+</body>
+</html>

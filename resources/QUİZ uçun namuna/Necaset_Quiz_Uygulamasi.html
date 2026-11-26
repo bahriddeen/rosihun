@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Necâsetler Bahsi Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1f2a24;--muted:#6b7068;--line:#e4dccb;--acc:#1f6b4f;--acc2:#c8963e;--ok:#1f8a56;--okbg:#e6f4ec;--bad:#b4442f;--badbg:#fbe9e5;--tint:#eef5f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+html[dir=rtl] body{font-family:Amiri,Inter,serif;font-size:1.12rem}
+.ar{font-family:Amiri,serif;font-size:1.15em;direction:rtl;unicode-bidi:isolate}
+header{background:var(--acc);color:#fff;padding:16px 16px 0}
+.wrap{max-width:860px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+h1{font-family:Fraunces,serif;font-weight:700;margin:0;font-size:1.6rem}
+html[dir=rtl] h1,html[dir=rtl] h2{font-family:Amiri,serif}
+h1 small{display:block;font-family:Amiri,serif;font-weight:400;font-size:1.05rem;opacity:.85}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
+.langs button{background:transparent;border:0;color:#e5f0e9;font:600 .85rem Inter;padding:6px 10px;border-radius:8px;cursor:pointer}
+.langs button.on{background:#fff;color:var(--acc)}
+nav{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#d9eadf;font:600 .95rem Inter;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer}
+html[dir=rtl] nav button{font-family:Amiri,serif;font-size:1.1rem}
+nav button.on{background:var(--bg);color:var(--acc)}
+main{padding:20px 14px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{font-family:Fraunces,serif;font-size:1.25rem;margin:0 0 12px}
+h3{font-size:1rem;margin:22px 0 8px;color:var(--acc)}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.92rem;font-weight:500;color:var(--ink)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.gold{background:var(--acc2)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--acc2);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted)}
+.tag{display:inline-block;background:#efe6d2;color:#7a5a1e;font-weight:600;font-size:.78rem;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.q{font-size:1.12rem;font-weight:500;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:.85rem}
+.opt.ok,.cell.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad,.cell.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad b{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;padding:12px 16px;border-radius:12px;background:#f3efe4;border-inline-start:4px solid var(--acc2);font-size:.95rem}
+.exp strong.ok{color:var(--ok)} .exp strong.bad{color:var(--bad)}
+.score{font-family:Fraunces,serif;font-size:3rem;color:var(--acc);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.stat span{display:block;font-weight:700;font-size:1.15rem}
+.wrong{border-top:1px solid var(--line);padding:14px 0}
+.wrong .q{font-size:1rem;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:8px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start;vertical-align:top}
+th{background:#f1ead9;font-weight:600}
+.note{font-size:.9rem;background:#f3efe4;border-radius:10px;padding:10px 12px;margin:8px 0}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.excard{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;text-align:start;cursor:pointer;font:inherit;color:inherit}
+.excard:hover{border-color:var(--acc);background:var(--tint)}
+.excard .ic{font-size:1.7rem}
+.excard b{display:block;font-size:1.05rem;margin:4px 0 2px}
+.excard small{color:var(--muted)}
+/* match */
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cell{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;text-align:start;width:100%;margin-bottom:8px;transition:background .15s}
+.cell.sel{border-color:var(--acc2);background:#fbf3e2}
+.cell:disabled{cursor:default}
+/* sort */
+.bigcard{background:#fff;border:2px solid var(--acc2);border-radius:16px;padding:26px 18px;text-align:center;font-size:1.2rem;font-weight:600;margin:12px 0 16px;min-height:96px;display:grid;place-items:center}
+.bins{display:grid;gap:10px}
+.binb{background:var(--tint);border:1.5px solid var(--acc);color:var(--acc);border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}
+.binb:hover{background:var(--acc);color:#fff}
+.flash-ok{animation:fo .5s}.flash-bad{animation:fb .5s}
+@keyframes fo{0%{background:var(--okbg);border-color:var(--ok)}}
+@keyframes fb{0%,40%{background:var(--badbg);border-color:var(--bad);transform:translateX(4px)}}
+.binlist{display:grid;gap:10px;margin-top:16px}
+.binlist div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem}
+/* calc */
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.stepper .ctl{display:flex;align-items:center;gap:8px}
+.stepper button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-size:1.2rem;cursor:pointer}
+.stepper output{min-width:28px;text-align:center;font-weight:700;font-size:1.1rem}
+input.num{font:inherit;font-size:1.1rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;width:200px;background:#fff}
+.hintbox{background:#fbf3e2;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.92rem}
+/* tf */
+.timer{font-family:Fraunces,serif;font-size:2rem;color:var(--acc)}
+.tfq{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.tfq .prop{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--tint);font-weight:600}
+.tfbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfbtns .btn{padding:16px;font-size:1.1rem}
+.btn.red{background:var(--bad)}
+/* flash cards */
+.fcard{perspective:1000px;cursor:pointer;margin:12px 0}
+.fin{position:relative;min-height:220px;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--line);background:#fff;overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--tint);border-color:var(--acc)}
+.face .big{font-size:1.15rem;font-weight:600}
+.face .small{font-size:.9rem;color:var(--muted);margin-top:10px}
+/* race */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px}
+.tm{border-radius:12px;padding:10px;text-align:center;color:#fff;font-weight:700}
+.tm.cur{outline:3px solid var(--acc2);outline-offset:2px}
+.tm span{display:block;font-size:1.5rem}
+select{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff}
+.hidden{display:none}
+.stain{height:22px;border:2px solid #9aa79f;border-radius:6px;background:repeating-linear-gradient(90deg,#fff 0 calc(25% - 1px),#c9d3cc calc(25% - 1px) 25%);margin:4px 0 12px;overflow:hidden;max-width:360px}
+.stain i{display:block;height:100%;background:#b0894a;opacity:.85}
+.mxitem{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.mxw{font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.mxl{font-size:.85rem;color:var(--muted);font-weight:600;margin:6px 0 4px}
+.mxo{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.mxo .cell{margin:0;font-size:.9rem}
+.qic{font-size:2.6rem;line-height:1.1;margin:2px 0 8px;letter-spacing:4px}
+.fam{font-size:1.8rem;letter-spacing:2px;margin:4px 0 8px;line-height:1.3}
+.face .qic{font-size:2.4rem}
+.kbd{font-size:.8rem;color:var(--muted);margin-top:14px}
+@media (max-width:560px){h1{font-size:1.3rem}.card{padding:16px}.q{font-size:1.02rem}.mcols{gap:6px}.cell{padding:8px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <h1 id="h1"></h1>
+    <div class="langs" id="langs"><button data-l="tr">TR</button><button data-l="ar">عربي</button><button data-l="uz">UZ</button></div>
+  </div>
+  <nav id="nav"><button data-t="quiz"></button><button data-t="ex"></button><button data-t="ref"></button></nav>
+</div></header>
+<main class="wrap"><section class="card" id="view"></section></main>
+
+<script>
+/* Necâsetler Bahsi — içerik ve soru üreticileri (TR / AR / UZ) */
+var ZK=(function(){
+let R=Math.random,L='tr';
+const setRng=f=>{R=f;},setLang=l=>{L=l;},getLang=()=>L;
+const rnd=(a,b)=>Math.floor(R()*(b-a+1))+a;
+const pick=a=>a[Math.floor(R()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const AD='٠١٢٣٤٥٦٧٨٩';
+function fmt(x,d=2){let s=Number(x).toLocaleString('tr-TR',{maximumFractionDigits:d});if(L==='uz')s=s.replace(/\./g,' ');if(L==='ar')s=s.replace(/\./g,'٬').replace(/,/g,'٫').replace(/[0-9]/g,c=>AD[c]);return s;}
+const T3=(tr,ar,uz)=>({tr,ar,uz})[L];
+const fr=(a,b)=>`${fmt(a)}/${fmt(b)}`;
+
+/* ---------- hüküm kodları ---------- */
+const HK={
+ T:{tr:'Tâhir',ar:'طاهر',uz:'Pok'},
+ N:{tr:'Necis',ar:'نجس',uz:'Najas'},
+ NH:{tr:'Necis – muhaffefe (hafif)',ar:'نجس نجاسة مخففة',uz:'Najas – xafifa (yengil)'},
+ MF:{tr:'Yemekte affedilir; elbise ve bedende değil',ar:'معفوّ عنه في الأكل لا في الثوب والبدن',uz:'Ovqatda afv qilinadi; kiyim va badanda emas'},
+ MS:{tr:'Meşkûk – temizi necis yapmaz',ar:'مشكوك، لا ينجّس الطاهر',uz:'Mashkuk – pokni najas qilmaydi'},
+ FH:{tr:'Kesîr-i fâhiş olmadıkça namaza mâni değil',ar:'لا يمنع الصلاة حتى يفحش',uz:'Ko‘p-fohish bo‘lmaguncha namozga monelik qilmaydi'},
+ TF:{tr:'Fâhiş olsa da tâhir',ar:'طاهر وإن فحش',uz:'Fohish bo‘lsa ham pok'},
+ GD:{tr:'Dirhemi aşarsa mugallaza',ar:'مغلّظ إذا زاد على قدر الدرهم',uz:'Dirhamdan oshsa g‘aliza'},
+ SH:{tr:'Kendisi hakkında tâhir, başkası hakkında necis',ar:'طاهر في حق نفسه، نجس في حق غيره',uz:'O‘zi haqida pok, boshqalar haqida najas'}
+};
+const hk=c=>HK[c][L];
+const IM={AH:{tr:'Ebû Hanîfe',ar:'أبو حنيفة',uz:'Abu Hanifa'},AY:{tr:'Ebû Yûsuf',ar:'أبو يوسف',uz:'Abu Yusuf'},M:{tr:'İmam Muhammed',ar:'محمد',uz:'Imom Muhammad'}};
+const IMG={AH:{tr:"Ebû Hanîfe'ye göre",ar:'عند أبي حنيفة',uz:'Abu Hanifaga ko‘ra'},AY:{tr:"Ebû Yûsuf'a göre",ar:'عند أبي يوسف',uz:'Abu Yusufga ko‘ra'},M:{tr:"İmam Muhammed'e göre",ar:'عند محمد',uz:'Imom Muhammadga ko‘ra'}};
+const imn=k=>IM[k][L], img=k=>IMG[k][L];
+
+/* ---------- tablo: [id, kategori, ikon, ad{}, AH, AY, M, gerekçe{}] ---------- */
+const ITEMS=[
+ ['bevl','hayvan','🐑💧',{tr:'Eti yenen hayvanın sidiği',ar:'بول ما يؤكل لحمه',uz:'Go‘shti yeyiladigan hayvon siydigi'},'NH','NH','T',
+   {tr:'Elbisenin dörtte birine ulaşmadıkça affedilir; çünkü Ureynîlere deve sidiği içmeleri için ruhsat veren nass vardır (necis ve tâhir oluşuna dair iki nass).',ar:'يُعفى عنه ما لم يبلغ ربع الثوب، لورود نصٍّ في الترخيص بشرب أبوال الإبل للعُرَنيّين.',uz:'Kiyimning to‘rtdan biriga yetmaguncha afv qilinadi; chunki Uraniylarga tuya siydigini ichishga ruxsat bergan nass bor.'}],
+ ['etkan','kan','🥩',{tr:'Kesimden sonra ette kalan kan',ar:'دم اللحم بعد الذكاة',uz:'So‘yilgandan keyin go‘shtda qolgan qon'},'T','MF','MF',
+   {tr:'Yemek yerken ondan sakınmak mümkün değildir.',ar:'لأنه لا يمكن الاحتراز عنه في الأكل.',uz:'Ovqatlanishda undan saqlanish mumkin emas.'}],
+ ['ciger','kan','🫀',{tr:'Ciğer ve dalak kanı (organdaki donmuş kan)',ar:'دم الكبد والطحال (الدم الجامد في العضو)',uz:'Jigar va taloq qoni (a’zodagi qotgan qon)'},'T','T','T',
+   {tr:'Mestine sürülse namaza mâni olmaz.',ar:'لو طُلي به الخفّ لا يمنع الصلاة.',uz:'Mahsiga surtilsa ham namozga monelik qilmaydi.'}],
+ ['pire','kan','🦟',{tr:'Pire, bit ve tahtakurusu kanı',ar:'دم البراغيث والقمّل والبقّ',uz:'Burga, bit va kandala qoni'},'T','T','T',
+   {tr:'Akıcı kan (dem-i mesfûh) değildir.',ar:'لأنه غير مسفوح.',uz:'Oqib chiquvchi qon (dam masfuh) emas.'}],
+ ['balik','kan','🐟',{tr:'Balık kanı',ar:'دم السمك',uz:'Baliq qoni'},'T','N','T',
+   {tr:'Kanıyla birlikte yenmesi mubah kılınmıştır; bu, temiz olduğunu gösterir. Ayrıca kanından dolayı kesilmez.',ar:'أُبيح أكلُه بدمه فدلّ على طهارته، ولأنه لا يُذكّى لأجل دمه.',uz:'Qoni bilan yeyilishi muboh qilingan, bu uning pokligiga dalolat qiladi; qoni sababli so‘yilmaydi.'}],
+ ['sehid','kan','🩸',{tr:'Şehidin kanı (bedeni ve elbisesi üzerindeki)',ar:'دم الشهيد (دمه على بدنه وثيابه)',uz:'Shahidning qoni (badani va kiyimidagi)'},'SH',null,null,
+   {tr:'Üzerinde olduğu sürece ondan yıkanmaz; ayrılınca necis olur.',ar:'لا يُغسل عنه ما دام عليه، فإذا انفصل نَجُس.',uz:'Ustida ekan yuvilmaydi; ajralsa najas bo‘ladi.'}],
+ ['kurt1','diger','🪱',{tr:'İki yoldan (sebîleyn) çıkan kurt',ar:'الدودة الخارجة من السبيلين',uz:'Ikki yo‘ldan (sabilayn) chiqqan qurt'},'N',null,null,
+   {tr:'Necaset mahallinden oluşmuştur.',ar:'لأنها متولّدة من محلّ النجاسة.',uz:'Najosat joyidan paydo bo‘lgan.'}],
+ ['kurt2','diger','🪱🩹',{tr:'Yaradan çıkan kurt',ar:'الدودة الخارجة من الجرح',uz:'Yaradan chiqqan qurt'},'T',null,null,
+   {tr:'Aslı temiz ettendir.',ar:'لأن أصلها من اللحم الطاهر.',uz:'Asli pok go‘shtdan.'}],
+ ['kus1','hayvan','🕊️',{tr:'Eti yenen kuşların pisliği (güvercin, serçe)',ar:'خرء الطيور المأكولة (كالحمام والعصافير)',uz:'Go‘shti yeyiladigan qushlar axlati (kaptar, chumchuq)'},'T','T','T',
+   {tr:'Müslümanlar mescidlerde ondan sakınmazlar.',ar:'لأن المسلمين لا يتجنّبونه في المساجد.',uz:'Musulmonlar masjidlarda undan saqlanmaydilar.'}],
+ ['kus2','hayvan','🦅',{tr:'Yırtıcı kuşların pisliği (karga, çaylak, doğan)',ar:'خرء سباع الطير (كالغراب والحدأة والبازي)',uz:'Yirtqich qushlar axlati (qarg‘a, kalxat, lochin)'},'FH',null,'GD',
+   {tr:'Kıyasta görüşlerin farklı olmasından dolayı.',ar:'لاختلاف النظر في القياس.',uz:'Qiyosda nazar turlicha bo‘lgani uchun.'}],
+ ['at','hayvan','🐎',{tr:'At sidiği',ar:'بول الفرس',uz:'Ot siydigi'},'FH','FH','TF',
+   {tr:'İmam Muhammed: eti yendiği için tâhirdir. Ebû Hanîfe: eti haramdır (cihad ihtiyacı ve atların neslinin korunması için).',ar:'لأنه يؤكل لحمه (عند محمد). وعند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.',uz:'Imom Muhammad: go‘shti yeyilgani uchun pok. Abu Hanifa: go‘shti harom (jihod ehtiyoji va otlar naslini saqlash uchun).'}],
+ ['sur1','hayvan','🥣🐑',{tr:'Eti yenen hayvanın artığı (kapta kalan su)',ar:'سؤر الحيوان المأكول (ما تبقّى في الإناء)',uz:'Go‘shti yeyiladigan hayvon sarqiti (idishda qolgan suv)'},'T','T',null,
+   {tr:'İcmâ ile.',ar:'بالإجماع.',uz:'Ijmo’ bilan.'}],
+ ['sur2','hayvan','🫏',{tr:'Eşek ve katırın artığı',ar:'سؤر الحمار والبغل',uz:'Eshak va xachir sarqiti'},'MS','MS',null,
+   {tr:'Şüphe sebebiyle; temiz olanı necis kılmaz.',ar:'للشكّ، فلا ينجّس الطاهر.',uz:'Shubha sababli; pok narsani najas qilmaydi.'}],
+ ['rutubet','diger','💧',{tr:'Fercin rutûbeti (iç nemlilik)',ar:'رطوبة الفرج (رطوبة داخلية)',uz:'Farj namligi (ichki namlik)'},'T','N',null,
+   {tr:`(Ebû Yûsuf'a göre) necaset mahallinde oluştuğu için.`,ar:'لأنها متولّدة في محلّ النجاسة (عند أبي يوسف).',uz:'(Abu Yusufga ko‘ra) najosat joyida paydo bo‘lgani uchun.'}],
+ ['kusmuk','diger','🤢',{tr:'Kusmuk (ağız dolusu ise)',ar:'القيء (إذا كان ملء الفم)',uz:'Qusuq (og‘iz to‘la bo‘lsa)'},'N','N',null,
+   {tr:'Cevften (içten) mutad olarak çıkan bir şeydir.',ar:'لأنه خارج معتاد من الجوف.',uz:'Ichdan odatiy chiqadigan narsa.'}],
+];
+const IT=ITEMS.map(([id,cat,ic,name,AH,AY,M,why])=>({id,cat,ic,name,v:{AH,AY,M},why}));
+const nm=it=>it.name[L], wy=it=>it.why[L];
+function rowTxt(it){return ['AH','AY','M'].filter(k=>it.v[k]).map(k=>`${imn(k)}: ${hk(it.v[k])}`).join(' · ')+T3('. Gerekçe: ','. التعليل: ','. Asos: ')+wy(it);}
+
+/* ---------- örnekler ---------- */
+const MUG={tr:['insan idrarı','dışkı (gaita)','akan kan (dem-i mesfûh)','köpek pisliği','yırtıcı hayvan pisliği','kedi sidiği','fare pisliği','tavuk pisliği','ördek pisliği'],
+ ar:['البول','الغائط','الدم المسفوح','خرء الكلب','خرء السبع','بول السنّور','خرء الفأر','خرء الدجاج','خرء البطّ'],
+ uz:['inson siydigi','axlat (najas)','oqib chiqqan qon','it axlati','yirtqich hayvon axlati','mushuk siydigi','sichqon qumalog‘i','tovuq go‘ngi','o‘rdak go‘ngi']};
+const MUG_IC=['🚽','🚽','🩸','🐕','🦁','🐈','🐁','🐔','🦆'];
+const MUH={tr:['koyun sidiği','deve sidiği','inek sidiği','keçi sidiği'],ar:['بول الغنم','بول الإبل','بول البقر','بول المعز'],uz:['qo‘y siydigi','tuya siydigi','sigir siydigi','echki siydigi']};
+const MUH_IC=['🐑','🐪','🐄','🐐'];
+const TYP={MUG:{tr:'Mugallaza (ağır necaset)',ar:'نجاسة مغلّظة',uz:'G‘aliza (og‘ir najosat)'},MUH:{tr:'Muhaffefe (hafif necaset)',ar:'نجاسة مخفّفة',uz:'Xafifa (yengil najosat)'},T:{tr:'Tâhir (temiz)',ar:'طاهر',uz:'Pok'},MS:{tr:'Meşkûk',ar:'مشكوك',uz:'Mashkuk'}};
+const DEF_MUG=()=>T3('Mugallaza: necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayandır; dirhem kadarı ve azı affedilir.','المغلّظة: ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ، ويُعفى عن قدر الدرهم منها.','G‘aliza: najasligi haqida nass bor, pokligi haqida nass yo‘q najosat; dirham miqdori va undan kami afv qilinadi.');
+const DEF_MUH=()=>T3('Muhaffefe: hem necis hem tâhir olduğuna dair nass bulunandır; elbisenin dörtte birine ulaşmayan miktarı affedilir.','المخفّفة: ما ورد بنجاسته نصّ وبطهارته نصّ، ويُعفى عنها ما لم تبلغ ربع الثوب.','Xafifa: najasligi haqida ham, pokligi haqida ham nass bor najosat; kiyimning to‘rtdan biriga yetmagan miqdori afv qilinadi.');
+
+/* ---------- üreticiler ---------- */
+function mk(cat,q,correct,wrongs,e,ic){
+  const seen=new Set([correct]);const w=[];
+  for(const x of wrongs){if(x!=null&&!seen.has(x)){seen.add(x);w.push(x);}if(w.length===3)break;}
+  return {cat,q,o:[correct,...w],e,ic};
+}
+const CODES=['T','N','NH','MF','MS','FH','TF','GD','SH'];
+function genHukm(cat,it,k){
+  if(!it){const pool=IT.filter(x=>!cat||x.cat===cat);it=pick(pool);}
+  if(!k){const ks=['AH','AY','M'].filter(x=>it.v[x]);k=pick(ks);}
+  const c=it.v[k];
+  const near=shuffle(CODES.filter(x=>x!==c));
+  const others=['AH','AY','M'].map(x=>it.v[x]).filter(x=>x&&x!==c);
+  return mk(it.cat,T3(`<b>${nm(it)}</b> hakkında <b>${img(k)}</b> hüküm nedir?`,`ما حكم <b>${nm(it)}</b> <b>${img(k)}</b>؟`,`<b>${img(k)}</b>: <b>${nm(it)}</b> – hukmi qanday?`),
+    hk(c),[...others.map(hk),...near.map(hk)],rowTxt(it),it.ic);
+}
+const WHO=()=>[imn('AH'),imn('AY'),imn('M'),T3('Üçü de','ثلاثتهم','Uchalasi ham')];
+function whoCands(){
+  const out=[];
+  for(const it of IT){const ks=['AH','AY','M'].filter(x=>it.v[x]);
+    if(ks.length===3&&ks.every(x=>it.v[x]===it.v.AH)){out.push([it,it.v.AH,3]);continue;}
+    for(const k of ks){const same=ks.filter(x=>it.v[x]===it.v[k]);if(same.length===1&&ks.length>=2)out.push([it,it.v[k],['AH','AY','M'].indexOf(k)]);}}
+  return out;
+}
+function genWho(cat,cand){
+  if(!cand){const cs=whoCands().filter(x=>!cat||x[0].cat===cat);if(!cs.length)return null;cand=pick(cs);}
+  const [it,c,idx]=cand,W=WHO();
+  return mk(it.cat,T3(`<b>${nm(it)}</b> için “${hk(c)}” diyen kimdir?`,`مَن القائل في <b>${nm(it)}</b>: «${hk(c)}»؟`,`<b>${nm(it)}</b> haqida “${hk(c)}” degan kim?`),
+    W[idx],W.filter((x,i)=>i!==idx),rowTxt(it),it.ic);
+}
+function genReason(cat,it){
+  if(!it)it=pick(IT.filter(x=>!cat||x.cat===cat));
+  const wr=shuffle(IT.filter(x=>x!==it)).map(wy);
+  return mk(it.cat,T3(`<b>${nm(it)}</b> hükmünün gerekçesi (ta‘lîli) nedir?`,`ما تعليل الحكم في <b>${nm(it)}</b>؟`,`<b>${nm(it)}</b> hukmining asosi (ta’lili) nima?`),
+    wy(it),wr,rowTxt(it),it.ic);
+}
+function genType(ti){
+  const all=[...MUG[L].map((x,i)=>['MUG',i]),...MUH[L].map((x,i)=>['MUH',i])];
+  const [t,i]=ti!=null?all[ti]:pick(all);
+  const ex=(t==='MUG'?MUG:MUH)[L][i],ic=(t==='MUG'?MUG_IC:MUH_IC)[i];
+  const opts=[TYP.MUG[L],TYP.MUH[L],TYP.T[L],TYP.MS[L]];const c=t==='MUG'?0:1;
+  return mk('tur',T3(`Ebû Hanîfe'ye göre <b>${ex}</b> hangi tür necasettir?`,`ما نوع <b>${ex}</b> عند أبي حنيفة؟`,`Abu Hanifaga ko‘ra <b>${ex}</b> qaysi turdagi najosat?`),
+    opts[c],opts.filter((x,j)=>j!==c),(t==='MUG'?DEF_MUG():DEF_MUH()+' '+T3("İmam Muhammed'e göre ise eti yenen hayvanın sidiği tâhirdir.",'وعند محمد بول ما يؤكل لحمه طاهر.','Imom Muhammadga ko‘ra esa go‘shti yeyiladigan hayvon siydigi pok.')),ic);
+}
+/* miktar */
+const VER=()=>({A:T3('Affedilir – namaz sahihtir','معفوّ عنه – الصلاة صحيحة','Afv qilinadi – namoz durust'),M:T3('Namaza mânidir – yıkanmalıdır','يمنع الصلاة – يجب غسله','Namozga monelik qiladi – yuvish lozim'),T:T3('Tâhirdir – miktarı önemsizdir','طاهر – لا عبرة بمقداره','Pok – miqdori ahamiyatsiz'),F:T3('Yalnız yemekte affedilir','معفوّ عنه في الأكل فقط','Faqat ovqatda afv qilinadi')});
+const FRS=[[1,10],[1,8],[1,6],[1,5],[1,4],[1,3],[1,2],[3,4]];
+const cap=s=>s.charAt(0).toLocaleUpperCase(L==='uz'?'en':'tr')+s.slice(1);
+const stain=(a,b)=>`<div class="stain" title="${a}/${b}"><i style="width:${a/b*100}%"></i></div>`;
+const DIR=[0.5,1,1.5,2,3,5];
+const dirT=d=>T3(`${fmt(d)} dirhem`,`${fmt(d)} درهم`,`${fmt(d)} dirham`);
+function genAmount(kind){
+  const V=VER();kind=kind||pick(['A','B','B','C','D']);
+  const vlist=k=>[V[k],...['A','M','T','F'].filter(x=>x!==k).map(x=>V[x])];
+  if(kind==='A'){
+    const i=rnd(0,MUG[L].length-1),ex=MUG[L][i],d=pick(DIR),ok=d<=1;
+    return {...mk('miktar',T3(`Namaz kılan birinin elbisesinde <b>${dirT(d)} kadar ${ex}</b> var. <b>Ebû Hanîfe'ye göre</b> hüküm nedir?`,`على ثوب المصلّي <b>قدرُ ${dirT(d)} من ${ex}</b>. ما الحكم <b>عند أبي حنيفة</b>؟`,`Namoz o‘qiyotgan kishining kiyimida <b>${dirT(d)} miqdorida ${ex}</b> bor. <b>Abu Hanifaga ko‘ra</b> hukm qanday?`),
+      ok?V.A:V.M,ok?vlist('A').slice(1):vlist('M').slice(1),
+      T3(`${cap(ex)} mugallaza necasettir; dirhem kadarı ve azı affedilir, fazlası namaza mânidir. ${dirT(d)} → ${ok?'affedilir':'dirhemi aştığı için mânidir'}.`,`${ex} نجاسة مغلّظة، يُعفى عن قدر الدرهم فما دونه، وما زاد يمنع الصلاة. ${dirT(d)} ← ${ok?'معفوّ عنه':'زاد على الدرهم فيمنع'}.`,`${cap(ex)} – g‘aliza najosat; dirham miqdori va undan kami afv qilinadi, ortig‘i namozga monelik qiladi. ${dirT(d)} → ${ok?'afv qilinadi':'dirhamdan oshgani uchun monelik qiladi'}.`),MUG_IC[i]+'👕'),
+      ans:ok?'A':'M'};
+  }
+  if(kind==='B'||kind==='C'){
+    const horse=kind==='C';const i=rnd(0,3);
+    const ex=horse?T3('at sidiği','بول الفرس','ot siydigi'):MUH[L][i];const [a,b]=pick(FRS);const k=pick(['AH','AY','M']);
+    const small=a/b<0.25;let ans,why;
+    if(k==='M'){ans='T';why=horse?T3("İmam Muhammed'e göre at sidiği fâhiş olsa da tâhirdir (eti yenir).",'عند محمد بول الفرس طاهر وإن فحش لأنه يؤكل لحمه.','Imom Muhammadga ko‘ra ot siydigi fohish bo‘lsa ham pok (go‘shti yeyiladi).'):T3("İmam Muhammed'e göre eti yenen hayvanın sidiği tâhirdir; miktarı namaza mâni değildir.",'عند محمد بول ما يؤكل لحمه طاهر، فلا يمنع الصلاة مهما كان مقداره.','Imom Muhammadga ko‘ra go‘shti yeyiladigan hayvon siydigi pok; miqdori namozga monelik qilmaydi.');}
+    else{ans=small?'A':'M';why=T3(`${img(k)} ${ex} ${horse?'kesîr-i fâhiş olmadıkça namaza mâni değildir':'muhaffefe necasettir'}; ölçü elbisenin dörtte biridir. ${fr(a,b)} ${small?'dörtte birden az olduğu için affedilir':'dörtte bire ulaştığı için namaza mânidir'}.`,
+      `${img(k)} ${ex} ${horse?'لا يمنع الصلاة حتى يفحش':'نجاسة مخفّفة'}، والحدّ ربع الثوب. ${fr(a,b)} ← ${small?'دون الربع فيُعفى عنه':'بلغ الربع فيمنع الصلاة'}.`,
+      `${img(k)} ${ex} ${horse?'ko‘p-fohish bo‘lmaguncha namozga monelik qilmaydi':'xafifa najosat'}; o‘lchov – kiyimning to‘rtdan biri. ${fr(a,b)} → ${small?'to‘rtdan birdan kam, afv qilinadi':'to‘rtdan birga yetgani uchun monelik qiladi'}.`);}
+    return {...mk('miktar',stain(a,b)+T3(`Elbisenin <b>${fr(a,b)}</b> kadar kısmına <b>${ex}</b> bulaştı. <b>${img(k)}</b> hüküm nedir?`,`أصاب <b>${ex}</b> ما يعادل <b>${fr(a,b)}</b> الثوب. ما الحكم <b>${img(k)}</b>؟`,`Kiyimning <b>${fr(a,b)}</b> qismiga <b>${ex}</b> tegdi. <b>${img(k)}</b> hukm qanday?`),
+      V[ans],vlist(ans).slice(1),why,(horse?'🐎':MUH_IC[i])+'👕'),ans};
+  }
+  // D: yırtıcı kuş
+  const k=pick(['AH','M']);const useFr=R()<.4;const d=pick([0.5,1,2,3]);const f=pick([[1,4],[1,3],[1,2]]);
+  const amt=useFr?null:dirT(d);
+  let ans;if(k==='AH')ans=useFr?'M':'A';else ans=(useFr||d>1)?'M':'A';
+  const why=k==='AH'?T3(`Ebû Hanîfe'ye göre yırtıcı kuş pisliği kesîr-i fâhiş (dörtte bir) olmadıkça namaza mâni değildir → ${ans==='A'?'affedilir':'mânidir'}.`,`عند أبي حنيفة خرء سباع الطير لا يمنع الصلاة ما لم يكن كثيرًا فاحشًا ← ${ans==='A'?'معفوّ عنه':'يمنع'}.`,`Abu Hanifaga ko‘ra yirtqich qush axlati ko‘p-fohish (to‘rtdan bir) bo‘lmaguncha namozga monelik qilmaydi → ${ans==='A'?'afv qilinadi':'monelik qiladi'}.`)
+    :T3(`İmam Muhammed'e göre dirhemi aşarsa mugallazadır → ${ans==='A'?'dirhemi aşmadığı için affedilir':'dirhemi aştığı için mânidir'}.`,`عند محمد مغلّظ إذا زاد على قدر الدرهم ← ${ans==='A'?'لم يزد فيُعفى عنه':'زاد فيمنع'}.`,`Imom Muhammadga ko‘ra dirhamdan oshsa g‘aliza → ${ans==='A'?'oshmagani uchun afv qilinadi':'oshgani uchun monelik qiladi'}.`);
+  const qx=useFr?T3(`Elbisenin <b>${fr(f[0],f[1])}</b> kadar kısmına (kesîr-i fâhiş) <b>karga pisliği</b> bulaştı. <b>${img(k)}</b> hüküm nedir?`,`أصاب خرءُ الغراب ما يعادل <b>${fr(f[0],f[1])}</b> الثوب (كثير فاحش). ما الحكم <b>${img(k)}</b>؟`,`Kiyimning <b>${fr(f[0],f[1])}</b> qismiga (ko‘p-fohish) <b>qarg‘a axlati</b> tegdi. <b>${img(k)}</b> hukm qanday?`)
+    :T3(`Elbiseye <b>${amt} kadar karga pisliği</b> bulaştı. <b>${img(k)}</b> hüküm nedir?`,`أصاب الثوبَ <b>قدرُ ${amt} من خرء الغراب</b>. ما الحكم <b>${img(k)}</b>؟`,`Kiyimga <b>${amt} miqdorida qarg‘a axlati</b> tegdi. <b>${img(k)}</b> hukm qanday?`);
+  return {...mk('miktar',(useFr?stain(f[0],f[1]):'')+qx,
+    V[ans],vlist(ans).slice(1),why,'🐦‍⬛👕'),ans};
+}
+function genMix(cat){
+  if(cat==='tur') return genType();
+  if(cat==='miktar') return genAmount();
+  const z=R();
+  if(z<.5) return genHukm(cat);
+  if(z<.75){const w=genWho(cat);if(w)return w;}
+  return genReason(cat);
+}
+const GENS={tur:()=>genMix('tur'),kan:()=>genMix('kan'),hayvan:()=>genMix('hayvan'),diger:()=>genMix('diger'),miktar:()=>genMix('miktar')};
+const CAT_IC={tur:'🧪',kan:'🩸',hayvan:'🐾',diger:'💧',miktar:'📏'};
+
+/* ---------- bilgi soruları ---------- */
+const CONCEPT=[
+['tur',{tr:[`Ebû Hanîfe'ye göre <b>mugallaza</b> necaset nedir?`,`Necis olduğuna dair nass bulunup temiz olduğuna dair nass bulunmayan`,`Hem necis hem temiz olduğuna dair nass bulunan`,`Temizliği hakkında içtihat caiz olan`,`Sadece hayvanlardan çıkan pislik`,`Mugallaza: ما ورد بنجاستها نصّ ولم يرد بطهارتها نصّ.`],
+ ar:[`ما النجاسة <b>المغلّظة</b> عند أبي حنيفة؟`,`ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ`,`ما ورد بنجاسته نصّ وبطهارته نصّ`,`ما ساغ الاجتهاد في طهارته`,`ما خرج من الحيوان فقط`,`المغلّظة ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ.`],
+ uz:[`Abu Hanifaga ko‘ra <b>g‘aliza</b> najosat nima?`,`Najasligi haqida nass bor, pokligi haqida nass yo‘q najosat`,`Ham najasligi, ham pokligi haqida nass bor najosat`,`Pokligi haqida ijtihod joiz bo‘lgan najosat`,`Faqat hayvonlardan chiqadigan najosat`,`G‘aliza – najasligi haqida nass bo‘lib, pokligi haqida nass bo‘lmagan najosat.`]}],
+['tur',{tr:[`<b>Muhaffefe</b> necaset nedir?`,`Hem necis hem temiz olduğuna dair nass bulunan`,`Necis olduğuna dair nass bulunup temizliğine dair nass bulunmayan`,`Hiç nass bulunmayan`,`Sadece kan türleri`,`Muhaffefe: ما ورد بنجاستها نصّ وبطهارتها نصّ.`],
+ ar:[`ما النجاسة <b>المخفّفة</b>؟`,`ما ورد بنجاسته نصّ وبطهارته نصّ`,`ما ورد بنجاسته نصّ ولم يرد بطهارته نصّ`,`ما لم يرد فيه نصّ أصلًا`,`أنواع الدم فقط`,`المخفّفة ما ورد بنجاسته نصّ وبطهارته نصّ.`],
+ uz:[`<b>Xafifa</b> najosat nima?`,`Ham najasligi, ham pokligi haqida nass bor najosat`,`Najasligi haqida nass bor, pokligi haqida yo‘q najosat`,`Umuman nass yo‘q narsa`,`Faqat qon turlari`,`Xafifa – najasligi haqida ham, pokligi haqida ham nass bor najosat.`]}],
+['tur',{tr:[`İmameyn'e (Ebû Yûsuf ve Muhammed) göre mugallaza ile muhaffefeyi ayıran ölçü nedir?`,`Temizliği hakkında içtihat caiz olan muhaffefedir`,`Nass olan her şey mugallazadır`,`Rengi ve kokusu olan mugallazadır`,`Hayvandan çıkan her şey muhaffefedir`,`İmameyn: ما ساغ الاجتهاد في طهارته فهو مخفّف.`],
+ ar:[`ما ضابط التفريق بين المغلّظة والمخفّفة عند الصاحبين؟`,`ما ساغ الاجتهاد في طهارته فهو مخفّف`,`كل ما ورد فيه نصّ فهو مغلّظ`,`ما له لون ورائحة فهو مغلّظ`,`كل ما خرج من الحيوان مخفّف`,`عند أبي يوسف ومحمد: ما ساغ الاجتهاد في طهارته فهو مخفّف.`],
+ uz:[`Imomaynga (Abu Yusuf va Imom Muhammad) ko‘ra g‘aliza va xafifani ajratuvchi o‘lchov nima?`,`Pokligi haqida ijtihod joiz bo‘lgani xafifa`,`Nass bor har narsa g‘aliza`,`Rangi va hidi bor narsa g‘aliza`,`Hayvondan chiqqan har narsa xafifa`,`Imomayn: pokligi haqida ijtihod joiz bo‘lgan narsa xafifadir.`]}],
+['tur',{tr:[`Mugallaza necasetten affedilen miktar nedir?`,`Dirhem kadarı ve azı`,`Elbisenin dörtte biri`,`Elbisenin yarısı`,`Hiçbir miktarı affedilmez`,`Mugallazanın azı (dirhem miktarı) affedilir; fazlası namaza mânidir.`],
+ ar:[`ما القدر المعفوّ عنه من النجاسة المغلّظة؟`,`قدر الدرهم فما دونه`,`ربع الثوب`,`نصف الثوب`,`لا يُعفى عن شيء منها`,`اليسير من المغلّظة يُعفى عنه قدر الدرهم.`],
+ uz:[`G‘aliza najosatdan afv qilinadigan miqdor qancha?`,`Dirham miqdori va undan kami`,`Kiyimning to‘rtdan biri`,`Kiyimning yarmi`,`Hech miqdori afv qilinmaydi`,`G‘alizaning ozi (dirham miqdori) afv qilinadi; ortig‘i namozga monelik qiladi.`]}],
+['tur',{tr:[`Muhaffefe necasetten affedilen miktar nedir?`,`Elbisenin dörtte birine ulaşmayan miktar`,`Dirhem kadarı`,`Elbisenin yarısına kadar`,`Hiçbir miktarı affedilmez`,`Muhaffefe, elbisenin dörtte birine ulaşmadıkça affedilir.`],
+ ar:[`ما القدر المعفوّ عنه من النجاسة المخفّفة؟`,`ما لم يبلغ ربع الثوب`,`قدر الدرهم`,`إلى نصف الثوب`,`لا يُعفى عن شيء منها`,`يُعفى عن المخفّفة ما لم تبلغ ربع الثوب.`],
+ uz:[`Xafifa najosatdan afv qilinadigan miqdor qancha?`,`Kiyimning to‘rtdan biriga yetmagan miqdor`,`Dirham miqdori`,`Kiyimning yarmigacha`,`Hech miqdori afv qilinmaydi`,`Xafifa kiyimning to‘rtdan biriga yetmaguncha afv qilinadi.`]}],
+['tur',{tr:[`Eti yenen hayvanın sidiğinin muhaffefe sayılmasının nassı nedir?`,`Ureynîlere deve sidiği içmeleri için verilen ruhsat`,`Güvercinlerin mescidde bulunması`,`Balığın kanıyla yenmesi`,`Şehidin kanıyla defnedilmesi`,`Necis olduğuna dair nassın yanında, Ureynîlere deve sidiği içme ruhsatı veren nass da vardır.`],
+ ar:[`ما النصّ الذي جعل بول ما يؤكل لحمه مخفّفًا؟`,`الترخيص للعُرَنيّين بشرب أبوال الإبل`,`وجود الحمام في المساجد`,`إباحة أكل السمك بدمه`,`دفن الشهيد بدمه`,`ورد نصّ في الترخيص بشرب أبوال الإبل للعرنيّين.`],
+ uz:[`Go‘shti yeyiladigan hayvon siydigi xafifa sanalishining nassi nima?`,`Uraniylarga tuya siydigini ichishga berilgan ruxsat`,`Kaptarlarning masjidda bo‘lishi`,`Baliqning qoni bilan yeyilishi`,`Shahidning qoni bilan dafn qilinishi`,`Najasligi haqidagi nass bilan birga Uraniylarga tuya siydigini ichishga ruxsat bergan nass ham bor.`]}],
+['kan',{tr:[`Aşağıdaki kanlardan hangisi <b>mugallaza</b> necasettir?`,`Akan kan (dem-i mesfûh)`,`Balık kanı (Ebû Hanîfe)`,`Pire kanı`,`Ciğer kanı`,`Dem-i mesfûh mugallazadır; pire, ciğer ve (Ebû Hanîfe'ye göre) balık kanı tâhirdir.`],
+ ar:[`أيّ الدماء الآتية نجاسة <b>مغلّظة</b>؟`,`الدم المسفوح`,`دم السمك (عند أبي حنيفة)`,`دم البراغيث`,`دم الكبد`,`الدم المسفوح مغلّظ، ودم البراغيث والكبد والسمك (عند أبي حنيفة) طاهر.`],
+ uz:[`Quyidagi qonlardan qaysi biri <b>g‘aliza</b> najosat?`,`Oqib chiqqan qon (dam masfuh)`,`Baliq qoni (Abu Hanifa)`,`Burga qoni`,`Jigar qoni`,`Oqib chiqqan qon g‘aliza; burga, jigar va (Abu Hanifaga ko‘ra) baliq qoni pok.`]}],
+['kan',{tr:[`Şehidin kanı neden yıkanmaz?`,`Üzerinde olduğu sürece kendisi hakkında tâhirdir`,`Her durumda tâhirdir`,`Necistir ama yıkamak haramdır`,`Mugallaza olduğu için`,`Şehidin kanı kendisi hakkında tâhir, başkası hakkında necistir; ayrılınca necis olur.`],
+ ar:[`لماذا لا يُغسل دم الشهيد؟`,`لأنه طاهر في حقّه ما دام عليه`,`لأنه طاهر مطلقًا`,`لأنه نجس لكن يحرم غسله`,`لأنه مغلّظ`,`دم الشهيد طاهر في حق نفسه نجس في حق غيره، فإذا انفصل نجس.`],
+ uz:[`Shahidning qoni nima uchun yuvilmaydi?`,`Ustida ekan o‘zi haqida pok bo‘lgani uchun`,`Har holda pok bo‘lgani uchun`,`Najas, ammo yuvish harom`,`G‘aliza bo‘lgani uchun`,`Shahid qoni o‘zi haqida pok, boshqalar haqida najas; ajralsa najas bo‘ladi.`]}],
+['kan',{tr:[`Mestine ciğer kanı sürülen kimsenin namazı?`,`Geçerlidir, mâni olmaz`,`Geçersizdir`,`Dirhemi aşarsa geçersizdir`,`Mekruh tahrîmendir`,`Ciğer ve dalak kanı organda donmuş kandır; tâhirdir.`],
+ ar:[`من طُلي خُفُّه بدم الكبد، ما حكم صلاته؟`,`صحيحة، لا يمنع`,`باطلة`,`تبطل إن زاد على الدرهم`,`مكروهة تحريمًا`,`دم الكبد والطحال دم جامد في العضو، وهو طاهر.`],
+ uz:[`Mahsiga jigar qoni surtilgan kishining namozi qanday?`,`Durust, monelik qilmaydi`,`Botil`,`Dirhamdan oshsa botil`,`Makruhi tahrimiy`,`Jigar va taloq qoni a’zoda qotgan qon; pok.`]}],
+['hayvan',{tr:[`Aşağıdakilerden hangisinin pisliği <b>tâhirdir</b>?`,`Güvercin`,`Tavuk`,`Ördek`,`Fare`,`Eti yenen kuşların (güvercin, serçe) pisliği tâhirdir; tavuk, ördek ve fare pisliği mugallazadır.`],
+ ar:[`خرءُ أيٍّ مما يأتي <b>طاهر</b>؟`,`الحمام`,`الدجاج`,`البطّ`,`الفأر`,`خرء الطيور المأكولة كالحمام والعصافير طاهر، وخرء الدجاج والبطّ والفأر مغلّظ.`],
+ uz:[`Quyidagilardan qaysi birining axlati <b>pok</b>?`,`Kaptar`,`Tovuq`,`O‘rdak`,`Sichqon`,`Go‘shti yeyiladigan qushlar (kaptar, chumchuq) axlati pok; tovuq, o‘rdak va sichqon axlati g‘aliza.`]}],
+['hayvan',{tr:[`Ebû Hanîfe'ye göre at etinin hükmü nedir?`,`Haramdır; cihad ihtiyacı ve atların neslinin devamı için`,`Helaldir`,`Mekruh tenzîhîdir`,`Sadece savaşta helaldir`,`Belgede: حرام لحمه، لحاجة الجهاد وبقاء ظهور الخيل.`],
+ ar:[`ما حكم لحم الفرس عند أبي حنيفة؟`,`حرام، لحاجة الجهاد وبقاء ظهور الخيل`,`حلال`,`مكروه تنزيهًا`,`حلال في الحرب فقط`,`عند أبي حنيفة: حرام لحمه لحاجة الجهاد وبقاء ظهور الخيل.`],
+ uz:[`Abu Hanifaga ko‘ra ot go‘shtining hukmi qanday?`,`Harom; jihod ehtiyoji va otlar nasli saqlanishi uchun`,`Halol`,`Makruhi tanzihiy`,`Faqat urushda halol`,`Abu Hanifaga ko‘ra: go‘shti harom – jihod ehtiyoji va otlar naslini saqlash uchun.`]}],
+['hayvan',{tr:[`<b>Sü'r</b> ne demektir?`,`Hayvanın içtikten sonra kapta kalan artığı`,`Hayvanın sidiği`,`Hayvanın teri`,`Hayvanın tükürüğü kurumuş hâli`,`Sü'r: kapta kalan artık (ما تبقّى في الإناء).`],
+ ar:[`ما <b>السؤر</b>؟`,`ما تبقّى في الإناء بعد شرب الحيوان`,`بول الحيوان`,`عرق الحيوان`,`لعاب الحيوان إذا جفّ`,`السؤر ما تبقّى في الإناء.`],
+ uz:[`<b>Sarqit (su’r)</b> nima?`,`Hayvon ichgandan keyin idishda qolgan qoldiq`,`Hayvon siydigi`,`Hayvon teri`,`Hayvonning qurigan so‘lagi`,`Sarqit – idishda qolgan qoldiq.`]}],
+['diger',{tr:[`Kusmuk hangi durumda necistir?`,`Ağız dolusu olduğunda`,`Her durumda`,`Hiçbir durumda`,`Sadece kanlı ise`,`Ağız dolusu kusmuk necistir; çünkü cevften mutad çıkan bir şeydir.`],
+ ar:[`متى يكون القيء نجسًا؟`,`إذا كان ملء الفم`,`مطلقًا`,`لا يكون نجسًا أبدًا`,`إذا كان فيه دم فقط`,`القيء ملء الفم نجس لأنه خارج معتاد من الجوف.`],
+ uz:[`Qusuq qachon najas?`,`Og‘iz to‘la bo‘lganda`,`Har doim`,`Hech qachon`,`Faqat qonli bo‘lsa`,`Og‘iz to‘la qusuq najas; chunki ichdan odatiy chiqadigan narsa.`]}],
+['diger',{tr:[`İki yoldan çıkan kurt ile yaradan çıkan kurt arasındaki fark nedir?`,`Birincisi necis, ikincisi tâhirdir`,`İkisi de necistir`,`İkisi de tâhirdir`,`Birincisi tâhir, ikincisi necistir`,`Sebîleyn kurdu necaset mahallinden, yara kurdu temiz etten oluşur.`],
+ ar:[`ما الفرق بين الدودة الخارجة من السبيلين والخارجة من الجرح؟`,`الأولى نجسة والثانية طاهرة`,`كلتاهما نجسة`,`كلتاهما طاهرة`,`الأولى طاهرة والثانية نجسة`,`الأولى متولّدة من محلّ النجاسة، والثانية أصلها من اللحم الطاهر.`],
+ uz:[`Ikki yo‘ldan chiqqan qurt bilan yaradan chiqqan qurt farqi nima?`,`Birinchisi najas, ikkinchisi pok`,`Ikkalasi ham najas`,`Ikkalasi ham pok`,`Birinchisi pok, ikkinchisi najas`,`Sabilayn qurti najosat joyidan, yara qurti esa pok go‘shtdan paydo bo‘ladi.`]}],
+];
+function concepts(){return CONCEPT.map(([cat,o],i)=>{const a=o[L];return {cat,id:'c'+i,q:a[0],o:[a[1],a[2],a[3],a[4]],e:a[5],ic:CAT_IC[cat]};});}
+
+/* ---------- hüküm tablosu (matris) ---------- */
+function matrixSets(){
+  const sets=[['kan',T3('🩸 Kanlar','🩸 الدماء','🩸 Qonlar')],['hayvan',T3('🐾 Hayvanlar','🐾 الحيوانات','🐾 Hayvonlar')],['diger',T3('💧 Diğer','💧 أخرى','💧 Boshqalar')]];
+  return sets.map(([c,name])=>({name,items:IT.filter(x=>x.cat===c).map(it=>({word:nm(it),ic:it.ic,why:rowTxt(it),
+    groups:['AH','AY','M'].filter(k=>it.v[k]).map(k=>{const cor=it.v[k];const opts=shuffle([cor,...shuffle(CODES.filter(x=>x!==cor)).slice(0,3)]);return {l:imn(k),o:opts.map(hk),a:opts.indexOf(cor)};})}))}));
+}
+
+/* ---------- eşleştirme ---------- */
+function matchSets(){
+  const out=[];
+  const p1=shuffle(IT).slice(0,6).map(it=>[it.ic+' '+nm(it),wy(it)]);
+  out.push({name:T3('🔎 Hüküm ↔ gerekçe','🔎 الحكم ↔ التعليل','🔎 Hukm ↔ asos'),pairs:p1,gen:true});
+  out.push({name:T3('📖 Terimler','📖 المصطلحات','📖 Atamalar'),pairs:T3(
+   [['Mugallaza','Necisliğine nass var, temizliğine yok'],['Muhaffefe','Hem necisliğine hem temizliğine nass var'],['Dem-i mesfûh','Akan kan'],['Sü\'r','Kapta kalan artık'],['Kesîr-i fâhiş','Elbisenin dörtte biri'],['Dirhem','Mugallazada affedilen miktar']],
+   [['المغلّظة','ورد بنجاستها نصّ ولم يرد بطهارتها'],['المخفّفة','ورد بنجاستها نصّ وبطهارتها نصّ'],['الدم المسفوح','الدم السائل'],['السؤر','ما تبقّى في الإناء'],['الكثير الفاحش','ربع الثوب'],['الدرهم','القدر المعفوّ عنه من المغلّظة']],
+   [['G‘aliza','Najasligiga nass bor, pokligiga yo‘q'],['Xafifa','Ham najasligiga, ham pokligiga nass bor'],['Dam masfuh','Oqib chiqadigan qon'],['Sarqit (su’r)','Idishda qolgan qoldiq'],['Ko‘p-fohish','Kiyimning to‘rtdan biri'],['Dirham','G‘alizada afv qilinadigan miqdor']])});
+  out.push({name:T3('🐾 Hayvan ↔ hüküm','🐾 الحيوان ↔ الحكم','🐾 Hayvon ↔ hukm'),pairs:T3(
+   [['🕊️ Güvercin pisliği','Tâhir'],['🐔 Tavuk pisliği','Mugallaza'],['🐑 Koyun sidiği (Ebû Hanîfe)','Muhaffefe'],['🦅 Karga pisliği (Ebû Hanîfe)','Fâhiş olmadıkça mâni değil'],['🫏 Eşek artığı','Meşkûk'],['🐎 At sidiği (Muhammed)','Fâhiş olsa da tâhir']],
+   [['🕊️ خرء الحمام','طاهر'],['🐔 خرء الدجاج','مغلّظ'],['🐑 بول الغنم (عند أبي حنيفة)','مخفّف'],['🦅 خرء الغراب (عند أبي حنيفة)','لا يمنع حتى يفحش'],['🫏 سؤر الحمار','مشكوك'],['🐎 بول الفرس (عند محمد)','طاهر وإن فحش']],
+   [['🕊️ Kaptar axlati','Pok'],['🐔 Tovuq go‘ngi','G‘aliza'],['🐑 Qo‘y siydigi (Abu Hanifa)','Xafifa'],['🦅 Qarg‘a axlati (Abu Hanifa)','Fohish bo‘lmaguncha monelik qilmaydi'],['🫏 Eshak sarqiti','Mashkuk'],['🐎 Ot siydigi (Muhammad)','Fohish bo‘lsa ham pok']])});
+  return out;
+}
+
+/* ---------- sınıflandırma ---------- */
+function sortSets(){
+  const s1={name:T3("🧪 Mugallaza mı, muhaffefe mi? (Ebû Hanîfe)",'🧪 مغلّظة أم مخفّفة؟ (عند أبي حنيفة)','🧪 G‘alizami, xafifami? (Abu Hanifa)'),bins:[TYP.MUG[L],TYP.MUH[L]],
+    items:[...MUG[L].map((x,i)=>[MUG_IC[i]+' '+x,0]),...MUH[L].map((x,i)=>[MUH_IC[i]+' '+x,1]),[`🐎 ${T3('at sidiği','بول الفرس','ot siydigi')}`,1]]};
+  const s2={name:T3("✨ Ebû Hanîfe'ye göre tâhir mi, necis mi?",'✨ طاهر أم نجس عند أبي حنيفة؟','✨ Abu Hanifaga ko‘ra pokmi, najasmi?'),bins:[TYP.T[L],T3('Necis','نجس','Najas')],
+    items:[...IT.filter(it=>['T','N','NH'].includes(it.v.AH)).map(it=>[it.ic+' '+nm(it),it.v.AH==='T'?0:1]),...MUG[L].slice(0,5).map((x,i)=>[MUG_IC[i]+' '+x,1])]};
+  const V=VER();
+  const s3={name:T3("👕 Namaza mâni mi? (Ebû Hanîfe)",'👕 هل يمنع الصلاة؟ (عند أبي حنيفة)','👕 Namozga monelik qiladimi? (Abu Hanifa)'),bins:[T3('Mâni değil','لا يمنع','Monelik qilmaydi'),T3('Mânidir','يمنع','Monelik qiladi')],
+    items:T3(
+     [['Elbisede 1 dirhem kadar akan kan',0],['Elbisede 3 dirhem insan idrarı',1],['Elbisenin 1/5\'i kadar koyun sidiği',0],['Elbisenin 1/3\'ü kadar deve sidiği',1],['Mestte ciğer kanı',0],['Elbisede bolca pire kanı',0],['Elbisede 2 dirhem karga pisliği',0],['Elbisenin yarısına karga pisliği',1],['Elbisede yarım dirhem tavuk pisliği',0],['Elbisede 5 dirhem köpek pisliği',1],['Elbisenin 1/8\'i kadar at sidiği',0],['Elbisenin dörtte biri kadar inek sidiği',1]],
+     [['على الثوب قدر درهم من الدم المسفوح',0],['على الثوب ثلاثة دراهم من البول',1],['خُمس الثوب من بول الغنم',0],['ثلث الثوب من بول الإبل',1],['دم الكبد على الخفّ',0],['دم البراغيث الكثير على الثوب',0],['درهمان من خرء الغراب',0],['نصف الثوب من خرء الغراب',1],['نصف درهم من خرء الدجاج',0],['خمسة دراهم من خرء الكلب',1],['ثُمن الثوب من بول الفرس',0],['ربع الثوب من بول البقر',1]],
+     [['Kiyimda 1 dirham miqdorida oqib chiqqan qon',0],['Kiyimda 3 dirham inson siydigi',1],['Kiyimning 1/5 qismida qo‘y siydigi',0],['Kiyimning 1/3 qismida tuya siydigi',1],['Mahsida jigar qoni',0],['Kiyimda ko‘p burga qoni',0],['Kiyimda 2 dirham qarg‘a axlati',0],['Kiyimning yarmida qarg‘a axlati',1],['Kiyimda yarim dirham tovuq go‘ngi',0],['Kiyimda 5 dirham it axlati',1],['Kiyimning 1/8 qismida ot siydigi',0],['Kiyimning to‘rtdan birida sigir siydigi',1]])};
+  return [s1,s2,s3];
+}
+
+/* ---------- özet tablo HTML ---------- */
+function refHTML(){
+  const h=T3(['Konu','Ebû Hanîfe','Ebû Yûsuf','İmam Muhammed','Gerekçe'],['المسألة','أبو حنيفة','أبو يوسف','محمد','التعليل'],['Masala','Abu Hanifa','Abu Yusuf','Imom Muhammad','Asos']);
+  const top=T3(`<h2>Necâsetler — özet tablo</h2><div class="note"><b>Mugallaza:</b> ${DEF_MUG()}<br>Örnekler: ${MUG.tr.join(', ')}.<br><b>İmameyn:</b> Temizliği hakkında içtihat caiz olan muhaffefedir.</div><div class="note"><b>Muhaffefe:</b> ${DEF_MUH()}<br>Örnek: eti yenen hayvanın sidiği (İmam Muhammed'e göre tâhir).</div>`,
+   `<h2>أنواع النجاسات وأحكامها عند الحنفية</h2><div class="note"><b>المغلّظة:</b> ${DEF_MUG()}<br>الأمثلة: ${MUG.ar.join('، ')}.<br><b>الصاحبان:</b> ما ساغ الاجتهاد في طهارته فهو مخفّف.</div><div class="note"><b>المخفّفة:</b> ${DEF_MUH()}<br>مثالها: بول ما يؤكل لحمه (طاهر عند محمد).</div>`,
+   `<h2>Najosatlar — qisqa jadval</h2><div class="note"><b>G‘aliza:</b> ${DEF_MUG()}<br>Misollar: ${MUG.uz.join(', ')}.<br><b>Imomayn:</b> pokligi haqida ijtihod joiz bo‘lgan narsa xafifadir.</div><div class="note"><b>Xafifa:</b> ${DEF_MUH()}<br>Misol: go‘shti yeyiladigan hayvon siydigi (Imom Muhammadga ko‘ra pok).</div>`);
+  return top+`<div style="overflow-x:auto"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${IT.map(it=>`<tr><td>${it.ic} <b>${nm(it)}</b></td>${['AH','AY','M'].map(k=>`<td>${it.v[k]?hk(it.v[k]):'—'}</td>`).join('')}<td>${wy(it)}</td></tr>`).join('')}</table></div>`;
+}
+
+/* ---------- arayüz ---------- */
+const UI={
+ tr:{title:'Necâsetler Bahsi',sub:'أنواع النجاسات وأحكامها',tabQuiz:'Quiz',tabEx:'Alıştırmalar',tabRef:'Özet Tablo',
+  setH:'Quiz ayarları',setP:'Miktar soruları her seferinde <b>farklı oranlarla</b> (dirhem, elbisenin 1/8’i, 1/3’ü…) yeniden üretilir; hüküm, imam ve gerekçe soruları tablonun tamamından gelir.',topics:'Konular',qcount:'Soru sayısı',start:'Başla',
+  q:'Soru',correctN:'Doğru',finish:'Bitir',next:'Sonraki →',seeRes:'Sonucu gör',kbd:'Klavye: 1–4 ile cevapla, Enter ile ilerle.',ok:'Doğru!',bad:'Yanlış.',
+  res:'Sonuç',r90:'Bölüm iyice bellenmiş.',r70:'Gayet iyi; yanlışları gözden geçirin.',r0:'Özet tabloyu tekrar edip yeniden deneyin.',success:'başarı',again:'Yeni sorularla tekrar',settings:'Ayarlar',wrongH:'Yanlış cevaplanan sorular',yours:'Senin cevabın',right:'Doğru cevap',
+  cats:{tur:'Necâset türleri',kan:'Kanlar',hayvan:'Hayvanlar',diger:'Diğer hükümler',miktar:'Affedilen miktar'},
+  back:'‹ Alıştırmalar',exH:'Alıştırmalar',exP:'Test çözmenin dışında, bölümü farklı yollarla pekiştirin.',
+  ex:{tablo:['📋','Hüküm Tablosu','Her mesele için üç imamın hükmünü işaretle'],match:['🔗','Eşleştirme Atölyesi','Terimleri, hükümleri ve gerekçeleri eşleştir'],sort:['🗂️','Sınıflandır','Her kartı doğru gruba yerleştir'],tf:['⚡','Doğru mu Yanlış mı?','60 saniyelik hızlı tur, seri yap'],cards:['🃏','Ezber Kartları','Kartı çevir, cevabı gör'],race:['🏆','Sınıf İçi Yarış','2–4 takım, tek cihazda']},
+  matrixHelp:'Her mesele için ilgili imamın altındaki doğru hükme dokun. Doğruysa yeşil olur, yanlışsa kırmızı yanıp söner.',showWhy:'Gerekçeyi göster',
+  matchHelp:'Önce soldan, sonra sağdan bir öğeye dokun. Doğruysa yeşil olur ve kilitlenir.',matched:'eşleşti',wrongs:'yanlış',allMatched:'🎉 Hepsi eşleşti!',flawless:'Hatasız!',reshuffle:'Karıştırıp yeniden',
+  sortHelp:'Üstteki karta bak ve ait olduğu grubun düğmesine dokun.',sortDone:'Bitti!',left:'kalan',
+  tfStart:'Başlat',tfHelp:'Her soruda önerilen cevap doğru mu? 60 saniyede olabildiğince çok bil. Yanlış cevap 3 saniye ceza!',tfTrue:'✓ Doğru',tfFalse:'✗ Yanlış',proposed:'Önerilen cevap',time:'Süre',score:'Puan',streak:'Seri',best:'En uzun seri',timeUp:'⏰ Süre doldu',tfMiss:'Kaçırdıkların',
+  flip:'Çevirmek için karta dokun',prev:'‹ Önceki',nextC:'Sonraki ›',shuffle:'Karıştır',known:'Biliyorum',unknown:'Tekrar et',
+  raceHelp:'Tek cihaz, sırayla soru. Sıradaki takım cevap verir; doğru cevap 1 puan.',teams:'Takım sayısı',perTeam:'Her takıma kaç soru',raceStart:'Yarışı başlat',turn:'Sıra:',team:'Takım',raceOver:'🏆 Yarış bitti',winner:'Kazanan',tie:'Berabere',points:'puan',playAgain:'Tekrar oyna'},
+ ar:{title:'أنواع النجاسات وأحكامها',sub:'',tabQuiz:'اختبار',tabEx:'تمارين',tabRef:'جدول مختصر',
+  setH:'إعدادات الاختبار',setP:'تُولَّد أسئلة المقادير <b>بنسب مختلفة</b> في كل مرة (درهم، ثُمن الثوب، ثلثه…)، وتأتي أسئلة الحكم والقائل والتعليل من الجدول كله.',topics:'الموضوعات',qcount:'عدد الأسئلة',start:'ابدأ',
+  q:'السؤال',correctN:'صحيحة',finish:'إنهاء',next:'التالي ←',seeRes:'عرض النتيجة',kbd:'لوحة المفاتيح: ١–٤ للإجابة، Enter للمتابعة.',ok:'أحسنت!',bad:'خطأ.',
+  res:'النتيجة',r90:'أتقنتَ الباب.',r70:'جيد جدًّا؛ راجع أخطاءك.',r0:'راجع الجدول المختصر ثم أعد المحاولة.',success:'نسبة النجاح',again:'أعد بأسئلة جديدة',settings:'الإعدادات',wrongH:'الأسئلة التي أخطأت فيها',yours:'إجابتك',right:'الجواب الصحيح',
+  cats:{tur:'أنواع النجاسة',kan:'الدماء',hayvan:'الحيوانات',diger:'أحكام أخرى',miktar:'القدر المعفوّ عنه'},
+  back:'‹ التمارين',exH:'التمارين',exP:'رسّخ الباب بطرق أخرى غير الاختبار.',
+  ex:{tablo:['📋','جدول الأحكام','حدّد حكم كل إمام في كل مسألة'],match:['🔗','ورشة المطابقة','طابق المصطلحات والأحكام والتعليلات'],sort:['🗂️','التصنيف','ضع كل بطاقة في مجموعتها'],tf:['⚡','صح أم خطأ؟','جولة سريعة في ٦٠ ثانية'],cards:['🃏','بطاقات الحفظ','اقلب البطاقة لترى الجواب'],race:['🏆','مسابقة الفرق','من فريقين إلى أربعة على جهاز واحد']},
+  matrixHelp:'اضغط الحكم الصحيح تحت اسم كل إمام. الصحيح يخضرّ، والخطأ يحمرّ.',showWhy:'أظهر التعليل',
+  matchHelp:'اضغط عنصرًا من العمود الأول ثم ما يطابقه من الثاني. الصحيح يخضرّ ويُقفل.',matched:'مطابقة',wrongs:'خطأ',allMatched:'🎉 اكتملت المطابقة!',flawless:'بلا خطأ!',reshuffle:'خلط وإعادة',
+  sortHelp:'انظر إلى البطاقة واضغط زرّ مجموعتها.',sortDone:'انتهى!',left:'المتبقي',
+  tfStart:'ابدأ',tfHelp:'هل الجواب المقترح صحيح؟ أجب عن أكبر عدد في ٦٠ ثانية. الخطأ يُنقص ٣ ثوانٍ!',tfTrue:'✓ صح',tfFalse:'✗ خطأ',proposed:'الجواب المقترح',time:'الوقت',score:'النقاط',streak:'السلسلة',best:'أطول سلسلة',timeUp:'⏰ انتهى الوقت',tfMiss:'ما فاتك',
+  flip:'اضغط البطاقة لقلبها',prev:'السابق ›',nextC:'‹ التالي',shuffle:'خلط',known:'أعرفها',unknown:'أعِدها',
+  raceHelp:'جهاز واحد والأسئلة بالتناوب. يجيب الفريق صاحب الدور، ولكل جواب صحيح نقطة.',teams:'عدد الفرق',perTeam:'عدد الأسئلة لكل فريق',raceStart:'ابدأ المسابقة',turn:'الدور:',team:'الفريق',raceOver:'🏆 انتهت المسابقة',winner:'الفائز',tie:'تعادل',points:'نقطة',playAgain:'العب مرة أخرى'},
+ uz:{title:'Najosatlar bobi',sub:'أنواع النجاسات وأحكامها',tabQuiz:'Test',tabEx:'Mashqlar',tabRef:'Qisqa jadval',
+  setH:'Test sozlamalari',setP:'Miqdor savollari har safar <b>boshqa nisbatlar bilan</b> (dirham, kiyimning 1/8, 1/3 qismi…) qayta tuziladi; hukm, imom va asos savollari jadvalning hammasidan olinadi.',topics:'Mavzular',qcount:'Savollar soni',start:'Boshlash',
+  q:'Savol',correctN:'To‘g‘ri',finish:'Tugatish',next:'Keyingi →',seeRes:'Natijani ko‘rish',kbd:'Klaviatura: 1–4 bilan javob bering, Enter bilan davom eting.',ok:'To‘g‘ri!',bad:'Noto‘g‘ri.',
+  res:'Natija',r90:'Bob yaxshi o‘zlashtirilgan.',r70:'Juda yaxshi; xatolarni ko‘rib chiqing.',r0:'Qisqa jadvalni takrorlab, qayta urinib ko‘ring.',success:'muvaffaqiyat',again:'Yangi savollar bilan qayta',settings:'Sozlamalar',wrongH:'Xato javob berilgan savollar',yours:'Sizning javobingiz',right:'To‘g‘ri javob',
+  cats:{tur:'Najosat turlari',kan:'Qonlar',hayvan:'Hayvonlar',diger:'Boshqa hukmlar',miktar:'Afv qilinadigan miqdor'},
+  back:'‹ Mashqlar',exH:'Mashqlar',exP:'Test yechishdan tashqari bobni boshqa yo‘llar bilan mustahkamlang.',
+  ex:{tablo:['📋','Hukmlar jadvali','Har masala uchun uch imomning hukmini belgilang'],match:['🔗','Moslashtirish ustaxonasi','Atamalar, hukmlar va asoslarni moslang'],sort:['🗂️','Saralash','Har bir kartani to‘g‘ri guruhga joylang'],tf:['⚡','To‘g‘rimi, noto‘g‘rimi?','60 soniyalik tezkor bosqich'],cards:['🃏','Yodlash kartalari','Kartani aylantiring, javobni ko‘ring'],race:['🏆','Sinf musobaqasi','2–4 jamoa, bitta qurilmada']},
+  matrixHelp:'Har masala uchun tegishli imom ostidagi to‘g‘ri hukmni bosing. To‘g‘ri bo‘lsa yashil, xato bo‘lsa qizil bo‘ladi.',showWhy:'Asosni ko‘rsatish',
+  matchHelp:'Avval chapdan, keyin o‘ngdan bir elementga bosing. To‘g‘ri bo‘lsa yashil bo‘lib qulflanadi.',matched:'mos keldi',wrongs:'xato',allMatched:'🎉 Hammasi mos keldi!',flawless:'Xatosiz!',reshuffle:'Aralashtirib qayta',
+  sortHelp:'Yuqoridagi kartaga qarang va u tegishli guruh tugmasini bosing.',sortDone:'Tugadi!',left:'qoldi',
+  tfStart:'Boshlash',tfHelp:'Taklif qilingan javob to‘g‘rimi? 60 soniyada iloji boricha ko‘p toping. Xato javob uchun 3 soniya jarima!',tfTrue:'✓ To‘g‘ri',tfFalse:'✗ Noto‘g‘ri',proposed:'Taklif qilingan javob',time:'Vaqt',score:'Ball',streak:'Seriya',best:'Eng uzun seriya',timeUp:'⏰ Vaqt tugadi',tfMiss:'O‘tkazib yuborilganlar',
+  flip:'Aylantirish uchun kartaga bosing',prev:'‹ Oldingi',nextC:'Keyingi ›',shuffle:'Aralashtirish',known:'Bilaman',unknown:'Takrorlash',
+  raceHelp:'Bitta qurilma, savollar navbat bilan. Navbatdagi jamoa javob beradi; to‘g‘ri javob 1 ball.',teams:'Jamoalar soni',perTeam:'Har jamoaga nechta savol',raceStart:'Musobaqani boshlash',turn:'Navbat:',team:'Jamoa',raceOver:'🏆 Musobaqa tugadi',winner:'G‘olib',tie:'Durang',points:'ball',playAgain:'Qayta o‘ynash'}
+};
+return {CAT_IC,setRng,setLang,getLang,rnd,pick,shuffle,fmt,GENS,concepts,matchSets,sortSets,matrixSets,refHTML,UI,IT,ITEMS,HK,IM,genHukm,genWho,whoCands,genReason,genType,genAmount,MUG,MUH,TYP,VER,CONCEPT_N:CONCEPT.length};
+})();
+if(typeof module!=='undefined')module.exports=ZK;
+
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const {UI,shuffle,fmt}=ZK;
+let LANG='tr';try{LANG=localStorage.getItem('nj_lang')||'tr';}catch(e){}
+const U=()=>UI[LANG];
+const CL=k=>`${ZK.CAT_IC[k]} ${UI[LANG].cats[k]}`;
+const V=()=>$('view');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let TAB='quiz', onKey=null;
+
+function setLang(l){
+  LANG=l;ZK.setLang(l);try{localStorage.setItem('nj_lang',l);}catch(e){}
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  [...$('langs').children].forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  $('h1').innerHTML=`${U().title}${U().sub?`<small>${U().sub}</small>`:''}`;
+  const n=$('nav').children;n[0].textContent=U().tabQuiz;n[1].textContent=U().tabEx;n[2].textContent=U().tabRef;
+  go(TAB);
+}
+function go(t){
+  TAB=t;onKey=null;clearInterval(TF.timer);
+  [...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t==='quiz')quizStart();else if(t==='ex')exMenu();else V().innerHTML=ZK.refHTML();
+  window.scrollTo(0,0);
+}
+$('langs').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l);};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t);};
+document.addEventListener('keydown',e=>{if(onKey)onKey(e);});
+
+/* ---------- ortak ---------- */
+const CATKEYS=['tur','kan','hayvan','diger','miktar'];
+function makeQ(cat){
+  const g=ZK.GENS[cat];
+  if(!g||Math.random()<.25){const c=shuffle(ZK.concepts().filter(x=>x.cat===cat));if(c.length)return c[0];}
+  return g?g():null;
+}
+function buildQs(cats,n){
+  const pools={};for(const c of cats)pools[c]=shuffle(ZK.concepts().filter(x=>x.cat===c));
+  const out=[],used=new Set();let guard=0;
+  while(out.length<n&&guard++<n*40){
+    const c=cats[(out.length+guard)%cats.length],gen=ZK.GENS[c];let q=null;
+    if(!gen||(pools[c].length&&Math.random()<.25))q=pools[c].pop()||null;
+    if(!q&&gen)q=gen();
+    if(!q||used.has(q.q))continue;used.add(q.q);out.push(q);
+  }
+  return shuffle(out).map(withOpts);
+}
+const withOpts=q=>({...q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))});
+function catChips(sel,onChange,keys=CATKEYS){
+  return `<div class="chips">${keys.map(k=>`<button class="chip ${sel.has(k)?'on':''}" data-c="${k}">${CL(k)}</button>`).join('')}</div>`;
+}
+function bindChips(sel,cb,single){
+  V().querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.c;
+    if(single){sel.clear();sel.add(k);V().querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c===k));}
+    else{sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on');}
+    cb&&cb();
+  });
+}
+const backBtn=()=>`<button class="btn ghost" id="back" style="margin-bottom:14px">${U().back}</button>`;
+const bindBack=()=>{const b=$('back');if(b)b.onclick=exMenu;};
+
+/* ---------- QUIZ ---------- */
+const QZ={sel:new Set(CATKEYS),n:20,Q:[],i:0,score:0,ans:[]};
+function quizStart(){
+  V().innerHTML=`<h2>${U().setH}</h2><p class="muted">${U().setP}</p><b>${U().topics}</b>${catChips(QZ.sel)}
+  <div class="row" style="margin-bottom:20px"><b>${U().qcount}</b><select id="cnt">${[10,20,30,50].map(n=>`<option ${n===QZ.n?'selected':''}>${n}</option>`).join('')}</select></div>
+  <button class="btn" id="go">${U().start}</button>`;
+  bindChips(QZ.sel,()=>$('go').disabled=!QZ.sel.size);
+  $('cnt').onchange=e=>QZ.n=+e.target.value;
+  $('go').onclick=()=>{QZ.Q=buildQs([...QZ.sel],QZ.n);QZ.i=0;QZ.score=0;QZ.ans=[];quizRender();};
+}
+function quizRender(){
+  const q=QZ.Q[QZ.i],u=U();
+  V().innerHTML=`<div class="meta"><span>${u.q} ${fmt(QZ.i+1)} / ${fmt(QZ.Q.length)}</span><span id="qs">${u.correctN}: ${fmt(QZ.score)}</span></div>
+  <div class="bar"><i style="width:${QZ.i/QZ.Q.length*100}%"></i></div>
+  <span class="tag">${CL(q.cat)}</span><div class="qic">${q.ic||''}</div><p class="q">${q.q}</p><div class="opts" id="opts"></div><div id="exp"></div>
+  <div class="row between" style="margin-top:16px"><button class="btn ghost" id="quit">${u.finish}</button><button class="btn" id="next" disabled>${QZ.i===QZ.Q.length-1?u.seeRes:u.next}</button></div>
+  <div class="kbd">${u.kbd}</div>`;
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<b>${'ABCD'[i]}</b><span>${o.t}</span>`;b.onclick=()=>quizAnswer(i);$('opts').appendChild(b);});
+  $('quit').onclick=quizFinish;$('next').onclick=quizNext;
+  onKey=e=>{if(['1','2','3','4'].includes(e.key))quizAnswer(+e.key-1);if(e.key==='Enter'&&!$('next').disabled){e.preventDefault();quizNext();}};
+}
+function quizAnswer(i){
+  const q=QZ.Q[QZ.i];if(QZ.ans[QZ.i]!==undefined||!q.opts[i])return;
+  const ok=q.opts[i].ok;QZ.ans[QZ.i]=i;if(ok)QZ.score++;
+  [...$('opts').children].forEach((b,j)=>{b.disabled=true;if(q.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('bad');});
+  $('exp').innerHTML=`<div class="exp"><strong class="${ok?'ok':'bad'}">${ok?U().ok:U().bad}</strong> ${q.e}</div>`;
+  $('qs').textContent=`${U().correctN}: ${fmt(QZ.score)}`;$('next').disabled=false;$('next').focus();
+}
+function quizNext(){if(QZ.ans[QZ.i]===undefined)return;QZ.i++;QZ.i<QZ.Q.length?quizRender():quizFinish();}
+function quizFinish(){
+  onKey=null;const u=U(),done=QZ.ans.filter(a=>a!==undefined).length,p=Math.round(QZ.score/(done||1)*100);
+  const per={};QZ.Q.forEach((q,i)=>{if(QZ.ans[i]===undefined)return;per[q.cat]=per[q.cat]||[0,0];per[q.cat][1]++;if(q.opts[QZ.ans[i]].ok)per[q.cat][0]++;});
+  const w=QZ.Q.map((q,i)=>({q,a:QZ.ans[i]})).filter(x=>x.a!==undefined&&!x.q.opts[x.a].ok);
+  V().innerHTML=`<h2>${u.res}</h2><p class="score">${fmt(QZ.score)} / ${fmt(done)}</p><p class="muted">%${fmt(p)} ${u.success}. ${p>=90?u.r90:p>=70?u.r70:u.r0}</p>
+  <div class="grid">${Object.entries(per).map(([c,[a,b]])=>`<div class="stat">${CL(c)}<span>${fmt(a)} / ${fmt(b)}</span></div>`).join('')}</div>
+  <div class="row"><button class="btn" id="again">${u.again}</button><button class="btn ghost" id="home">${u.settings}</button></div>
+  ${w.length?`<h3>${u.wrongH}</h3>`:''}${w.map(({q,a})=>`<div class="wrong"><span class="tag">${CL(q.cat)}</span><p class="q">${q.q}</p><div>${u.yours}: <span style="color:var(--bad)">${q.opts[a].t}</span></div><div>${u.right}: <b style="color:var(--ok)">${q.opts.find(o=>o.ok).t}</b></div><div class="exp">${q.e}</div></div>`).join('')}`;
+  $('again').onclick=()=>{QZ.Q=buildQs([...QZ.sel],QZ.n);QZ.i=0;QZ.score=0;QZ.ans=[];quizRender();};
+  $('home').onclick=quizStart;
+}
+
+/* ---------- ALIŞTIRMALAR MENÜSÜ ---------- */
+function exMenu(){
+  onKey=null;clearInterval(TF.timer);const u=U();
+  V().innerHTML=`<h2>${u.exH}</h2><p class="muted">${u.exP}</p><div class="exgrid">${Object.entries(u.ex).map(([k,[ic,t,d]])=>`<button class="excard" data-x="${k}"><div class="ic">${ic}</div><b>${t}</b><small>${d}</small></button>`).join('')}</div>`;
+  V().querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>({tablo:matrixStart,match:matchStart,sort:sortStart,tf:tfStart,cards:cardsStart,race:raceStart})[b.dataset.x]());
+}
+
+/* ---------- EŞLEŞTİRME ---------- */
+const MT={s:0,sets:null,sel:null,done:new Set(),bad:0,L:[],R:[]};
+function matchStart(){MT.sets=ZK.matchSets();MT.s=Math.min(MT.s,MT.sets.length-1);matchReset();}
+function matchReset(){const s=MT.sets[MT.s];MT.sel=null;MT.done=new Set();MT.bad=0;MT.L=shuffle(s.pairs.map((p,i)=>i));MT.R=shuffle(s.pairs.map((p,i)=>i));matchUI();}
+function matchUI(){
+  const u=U(),s=MT.sets[MT.s],ex=u.ex.match;
+  V().innerHTML=`${backBtn()}<h2>${ex[0]} ${ex[1]}</h2><div class="chips">${MT.sets.map((x,i)=>`<button class="chip ${i===MT.s?'on':''}" data-s="${i}">${esc(x.name)}</button>`).join('')}</div>
+  <p class="muted">${u.matchHelp}</p><div class="meta" style="margin-bottom:10px"><span>✓ ${fmt(MT.done.size)}/${fmt(s.pairs.length)} ${u.matched}</span><span>✗ ${fmt(MT.bad)} ${u.wrongs}</span></div>
+  <div class="mcols"><div>${MT.L.map(i=>`<button class="cell ${MT.done.has(i)?'ok':''} ${MT.sel===i?'sel':''}" data-l="${i}" ${MT.done.has(i)?'disabled':''}>${esc(s.pairs[i][0])}</button>`).join('')}</div>
+  <div>${MT.R.map(i=>`<button class="cell ${MT.done.has(i)?'ok':''}" data-r="${i}" ${MT.done.has(i)?'disabled':''}>${esc(s.pairs[i][1])}</button>`).join('')}</div></div>
+  ${MT.done.size===s.pairs.length?`<div class="exp"><strong class="ok">${u.allMatched}</strong> ${MT.bad?'':u.flawless}</div>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="rs">${u.reshuffle}</button></div>`;
+  bindBack();
+  V().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{MT.s=+b.dataset.s;if(MT.sets[MT.s].gen)MT.sets=ZK.matchSets();matchReset();});
+  V().querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{MT.sel=+b.dataset.l;matchUI();});
+  V().querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+    if(MT.sel===null)return;const r=+b.dataset.r;
+    if(r===MT.sel){MT.done.add(r);MT.sel=null;matchUI();}
+    else{MT.bad++;b.classList.add('bad');const l=V().querySelector(`[data-l="${MT.sel}"]`);l&&l.classList.add('bad');MT.sel=null;setTimeout(matchUI,450);}
+  });
+  $('rs').onclick=()=>{if(MT.sets[MT.s].gen)MT.sets=ZK.matchSets();matchReset();};
+}
+
+/* ---------- SINIFLANDIR ---------- */
+const SR={s:0,items:[],i:0,ok:0,bad:0,log:[]};
+function sortStart(){SR.sets=ZK.sortSets();sortReset();}
+function sortReset(){const s=SR.sets[SR.s];SR.items=shuffle(s.items).slice(0,12);SR.i=0;SR.ok=0;SR.bad=0;SR.log=[];sortUI();}
+function sortUI(flash){
+  const u=U(),s=SR.sets[SR.s],ex=u.ex.sort,done=SR.i>=SR.items.length;
+  V().innerHTML=`${backBtn()}<h2>${ex[0]} ${ex[1]}</h2><div class="chips">${SR.sets.map((x,i)=>`<button class="chip ${i===SR.s?'on':''}" data-s="${i}">${esc(x.name)}</button>`).join('')}</div>
+  <p class="muted">${u.sortHelp}</p><div class="meta"><span>✓ ${fmt(SR.ok)} · ✗ ${fmt(SR.bad)}</span><span>${u.left}: ${fmt(SR.items.length-SR.i)}</span></div>
+  ${done?`<div class="exp"><strong class="ok">${u.sortDone}</strong> ${fmt(SR.ok)} / ${fmt(SR.items.length)}</div>`
+   :`<div class="bigcard ${flash||''}">${esc(SR.items[SR.i][0])}</div><div class="bins" style="grid-template-columns:repeat(${s.bins.length},1fr)">${s.bins.map((b,i)=>`<button class="binb" data-b="${i}">${esc(b)}</button>`).join('')}</div>`}
+  <div class="binlist" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${s.bins.map((b,bi)=>`<div><b>${esc(b)}</b><br>${SR.log.filter(x=>x[1]===bi).map(x=>`<span style="color:${x[2]?'var(--ok)':'var(--bad)'}">${x[2]?'✓':'✗'} ${esc(x[0])}</span>`).join('<br>')}</div>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="rs">${u.reshuffle}</button></div>`;
+  bindBack();
+  V().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SR.s=+b.dataset.s;sortReset();});
+  V().querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{
+    const it=SR.items[SR.i],ok=+b.dataset.b===it[1];
+    if(ok){SR.ok++;SR.log.push([it[0],it[1],true]);SR.i++;sortUI('flash-ok');}
+    else{SR.bad++;SR.log.push([it[0],it[1],false]);SR.i++;sortUI('flash-bad');}
+  });
+  $('rs').onclick=sortReset;
+  onKey=e=>{const n=+e.key;if(n>=1&&n<=s.bins.length){const b=V().querySelector(`[data-b="${n-1}"]`);b&&b.click();}};
+}
+
+/* ---------- HÜKÜM TABLOSU ---------- */
+const MX={s:0,sets:null,done:{},why:{}};
+function matrixStart(){MX.sets=ZK.matrixSets();MX.done={};MX.why={};matrixUI();}
+function matrixUI(){
+  const u=U(),ex=u.ex.tablo,set=MX.sets[MX.s];
+  let h=`${backBtn()}<h2>${ex[0]} ${ex[1]}</h2><div class="chips">${MX.sets.map((x,i)=>`<button class="chip ${i===MX.s?'on':''}" data-s="${i}">${esc(x.name)}</button>`).join('')}</div><p class="muted">${u.matrixHelp}</p>`;
+  set.items.forEach((it,wi)=>{
+    h+=`<div class="mxitem"><div class="mxw"><span class="qic" style="font-size:1.8rem">${it.ic}</span> ${esc(it.word)}</div>`;
+    it.groups.forEach((g,gi)=>{const key=MX.s+'_'+wi+'_'+gi,dn=MX.done[key];
+      h+=`<div class="mxl">${esc(g.l)}</div><div class="mxo">${g.o.map((o,oi)=>`<button class="cell mo ${dn===oi?'ok':''}" data-k="${key}" data-wi="${wi}" data-gi="${gi}" data-oi="${oi}" ${dn!==undefined?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;});
+    h+=MX.why[MX.s+'_'+wi]?`<div class="exp">${esc(it.why)}</div>`:`<button class="btn ghost" style="padding:6px 12px;font-size:.85rem" data-why="${wi}">${u.showWhy}</button>`;
+    h+='</div>';
+  });
+  const tot=set.items.reduce((a,it)=>a+it.groups.length,0),ok=Object.keys(MX.done).filter(k=>k.startsWith(MX.s+'_')).length;
+  h+=`<div class="meta" style="margin-top:10px"><span>✓ ${fmt(ok)} / ${fmt(tot)}</span></div>${ok===tot?`<div class="exp"><strong class="ok">${u.allMatched}</strong></div>`:''}<div class="row" style="margin-top:12px"><button class="btn ghost" id="rs">${u.reshuffle}</button></div>`;
+  V().innerHTML=h;bindBack();
+  V().querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{MX.s=+b.dataset.s;matrixUI();window.scrollTo(0,0);});
+  V().querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>{MX.why[MX.s+'_'+b.dataset.why]=1;const y=window.scrollY;matrixUI();window.scrollTo(0,y);});
+  V().querySelectorAll('.mo').forEach(b=>b.onclick=()=>{
+    const g=set.items[+b.dataset.wi].groups[+b.dataset.gi],oi=+b.dataset.oi;
+    if(oi===g.a){MX.done[b.dataset.k]=oi;const y=window.scrollY;matrixUI();window.scrollTo(0,y);}
+    else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);}
+  });
+  $('rs').onclick=()=>{MX.sets=ZK.matrixSets();Object.keys(MX.done).forEach(k=>{if(k.startsWith(MX.s+'_'))delete MX.done[k];});matrixUI();};
+}
+
+/* ---------- DOĞRU MU YANLIŞ MI ---------- */
+const TF={timer:null,t:60,score:0,streak:0,best:0,cur:null,miss:[],run:false};
+function tfStart(){clearInterval(TF.timer);TF.run=false;
+  const u=U(),ex=u.ex.tf;
+  V().innerHTML=`${backBtn()}<h2>${ex[0]} ${ex[1]}</h2><p class="muted">${u.tfHelp}</p><button class="btn" id="go">${u.tfStart}</button>`;
+  bindBack();$('go').onclick=tfRun;
+}
+function tfItem(){
+  const cat=ZK.pick(CATKEYS);const q=makeQ(cat);const truth=Math.random()<.5;
+  return {q,truth,prop:truth?q.o[0]:q.o[1+Math.floor(Math.random()*(q.o.length-1))]};
+}
+function tfRun(){
+  TF.t=60;TF.score=0;TF.streak=0;TF.best=0;TF.miss=[];TF.run=true;TF.cur=tfItem();tfUI();
+  clearInterval(TF.timer);TF.timer=setInterval(()=>{TF.t--;const el=$('tft');if(el)el.textContent=fmt(Math.max(0,TF.t));if(TF.t<=0)tfEnd();},1000);
+}
+function tfUI(flash){
+  const u=U(),c=TF.cur;
+  V().innerHTML=`${backBtn()}<div class="row between"><div><small class="muted">${u.time}</small><div class="timer" id="tft">${fmt(TF.t)}</div></div>
+   <div class="stat">${u.score}<span>${fmt(TF.score)}</span></div><div class="stat">${u.streak}<span>🔥 ${fmt(TF.streak)}</span></div></div>
+   <div class="tfq ${flash||''}"><span class="tag">${CL(c.q.cat)}</span><div class="qic">${c.q.ic||''}</div><div>${c.q.q}</div><div class="prop">${u.proposed}: ${c.prop}</div></div>
+   <div class="tfbtns"><button class="btn" id="yt">${u.tfTrue}</button><button class="btn red" id="yf">${u.tfFalse}</button></div><div class="kbd">← / → · T / F</div>`;
+  $('back').onclick=()=>{clearInterval(TF.timer);exMenu();};
+  $('yt').onclick=()=>tfAns(true);$('yf').onclick=()=>tfAns(false);
+  onKey=e=>{if(!TF.run)return;if(e.key==='ArrowLeft'||e.key.toLowerCase()==='t')tfAns(LANG==='ar'?false:true);if(e.key==='ArrowRight'||e.key.toLowerCase()==='f')tfAns(LANG==='ar'?true:false);};
+}
+function tfAns(v){
+  if(!TF.run)return;const c=TF.cur,ok=v===c.truth;
+  if(ok){TF.score++;TF.streak++;TF.best=Math.max(TF.best,TF.streak);}else{TF.streak=0;TF.t=Math.max(0,TF.t-3);TF.miss.push(c);}
+  if(TF.t<=0)return tfEnd();
+  TF.cur=tfItem();tfUI(ok?'flash-ok':'flash-bad');
+}
+function tfEnd(){
+  clearInterval(TF.timer);TF.run=false;onKey=null;const u=U();
+  V().innerHTML=`${backBtn()}<h2>${u.timeUp}</h2><div class="grid"><div class="stat">${u.score}<span>${fmt(TF.score)}</span></div><div class="stat">${u.best}<span>🔥 ${fmt(TF.best)}</span></div></div>
+  <button class="btn" id="go">${u.playAgain}</button>
+  ${TF.miss.length?`<h3>${u.tfMiss}</h3>`:''}${TF.miss.map(c=>`<div class="wrong"><p class="q">${c.q.q}</p><div>${u.proposed}: ${c.prop} → <b style="color:${c.truth?'var(--ok)':'var(--bad)'}">${c.truth?u.tfTrue:u.tfFalse}</b></div><div>${u.right}: <b style="color:var(--ok)">${c.q.o[0]}</b></div><div class="exp">${c.q.e}</div></div>`).join('')}`;
+  bindBack();$('go').onclick=tfRun;
+}
+
+/* ---------- EZBER KARTLARI ---------- */
+const CD={sel:new Set(CATKEYS),list:[],i:0,flip:false,known:0};
+function cardsStart(){CD.list=shuffle(ZK.concepts().filter(c=>CD.sel.has(c.cat)));CD.i=0;CD.flip=false;CD.known=0;cardsUI();}
+function cardsUI(){
+  const u=U(),ex=u.ex.cards,c=CD.list[CD.i];
+  V().innerHTML=`${backBtn()}<h2>${ex[0]} ${ex[1]}</h2>${catChips(CD.sel)}
+  ${c?`<div class="meta"><span>${fmt(CD.i+1)} / ${fmt(CD.list.length)}</span><span>✓ ${fmt(CD.known)}</span></div>
+  <div class="fcard ${CD.flip?'flip':''}" id="fc"><div class="fin"><div class="face"><div class="qic">${c.ic}</div><span class="tag">${CL(c.cat)}</span><div class="big">${c.q}</div><div class="small">${u.flip}</div></div>
+  <div class="face back"><div class="big">${c.o[0]}</div><div class="small">${c.e}</div></div></div></div>
+  <div class="row between"><button class="btn ghost" id="pv" ${CD.i?'':'disabled'}>${u.prev}</button><div class="row"><button class="btn red" id="un">${u.unknown}</button><button class="btn" id="kn">${u.known}</button></div><button class="btn ghost" id="nx">${u.nextC}</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="sh">${u.shuffle}</button></div>`:''}`;
+  bindBack();bindChips(CD.sel,cardsStart);if(!c)return;
+  $('fc').onclick=()=>{CD.flip=!CD.flip;$('fc').classList.toggle('flip');};
+  const mv=d=>{CD.i=Math.max(0,Math.min(CD.list.length-1,CD.i+d));CD.flip=false;cardsUI();};
+  $('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1);$('sh').onclick=cardsStart;
+  $('kn').onclick=()=>{CD.known++;CD.list.splice(CD.i,1);if(CD.i>=CD.list.length)CD.i=Math.max(0,CD.list.length-1);CD.flip=false;cardsUI();};
+  $('un').onclick=()=>{const x=CD.list.splice(CD.i,1)[0];CD.list.push(x);CD.flip=false;cardsUI();};
+  onKey=e=>{if(e.key===' '){e.preventDefault();$('fc').click();}if(e.key==='ArrowRight')mv(LANG==='ar'?-1:1);if(e.key==='ArrowLeft')mv(LANG==='ar'?1:-1);};
+}
+
+/* ---------- SINIF İÇİ YARIŞ ---------- */
+const RC={teams:2,per:5,sel:new Set(CATKEYS),Q:[],i:0,pts:[],answered:false};
+const TCOL=['#1f6b4f','#c8963e','#3b5ba5','#b4442f'];
+function raceStart(){
+  const u=U(),ex=u.ex.race;
+  V().innerHTML=`${backBtn()}<h2>${ex[0]} ${ex[1]}</h2><p class="muted">${u.raceHelp}</p>
+  <div class="row" style="margin-bottom:12px"><b>${u.teams}</b>${[2,3,4].map(n=>`<button class="chip ${RC.teams===n?'on':''}" data-t="${n}">${fmt(n)}</button>`).join('')}</div>
+  <div class="row" style="margin-bottom:12px"><b>${u.perTeam}</b>${[3,5,8,10].map(n=>`<button class="chip ${RC.per===n?'on':''}" data-p="${n}">${fmt(n)}</button>`).join('')}</div>
+  <b>${u.topics}</b>${catChips(RC.sel)}<button class="btn" id="go">${u.raceStart}</button>`;
+  bindBack();bindChips(RC.sel,()=>$('go').disabled=!RC.sel.size);
+  V().querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{RC.teams=+b.dataset.t;raceStart();});
+  V().querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{RC.per=+b.dataset.p;raceStart();});
+  $('go').onclick=()=>{RC.Q=buildQs([...RC.sel],RC.teams*RC.per);RC.i=0;RC.pts=Array(RC.teams).fill(0);raceUI();};
+}
+function raceUI(){
+  const u=U(),q=RC.Q[RC.i],t=RC.i%RC.teams;RC.answered=false;
+  V().innerHTML=`<div class="board">${RC.pts.map((p,i)=>`<div class="tm ${i===t?'cur':''}" style="background:${TCOL[i]}">${u.team} ${fmt(i+1)}<span>${fmt(p)}</span></div>`).join('')}</div>
+  <div class="meta"><span>${u.turn} <b style="color:${TCOL[t]}">${u.team} ${fmt(t+1)}</b></span><span>${fmt(RC.i+1)} / ${fmt(RC.Q.length)}</span></div>
+  <div class="bar"><i style="width:${RC.i/RC.Q.length*100}%"></i></div><span class="tag">${CL(q.cat)}</span><div class="qic">${q.ic||''}</div><p class="q">${q.q}</p><div class="opts" id="opts"></div><div id="exp"></div>
+  <div class="row between" style="margin-top:16px"><button class="btn ghost" id="quit">${u.finish}</button><button class="btn" id="next" disabled>${RC.i===RC.Q.length-1?u.seeRes:u.next}</button></div>`;
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<b>${'ABCD'[i]}</b><span>${o.t}</span>`;b.onclick=()=>{
+    if(RC.answered)return;RC.answered=true;const ok=o.ok;if(ok)RC.pts[t]++;
+    [...$('opts').children].forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('ok');else if(j===i)x.classList.add('bad');});
+    $('exp').innerHTML=`<div class="exp"><strong class="${ok?'ok':'bad'}">${ok?u.ok:u.bad}</strong> ${q.e}</div>`;
+    V().querySelector('.tm.cur span').textContent=fmt(RC.pts[t]);$('next').disabled=false;};$('opts').appendChild(b);});
+  $('quit').onclick=raceEnd;$('next').onclick=()=>{RC.i++;RC.i<RC.Q.length?raceUI():raceEnd();};
+  onKey=e=>{if(['1','2','3','4'].includes(e.key)){const b=$('opts').children[+e.key-1];b&&!b.disabled&&b.click();}if(e.key==='Enter'&&!$('next').disabled)$('next').click();};
+}
+function raceEnd(){
+  onKey=null;const u=U(),mx=Math.max(...RC.pts),win=RC.pts.map((p,i)=>p===mx?i:-1).filter(i=>i>=0);
+  V().innerHTML=`<h2>${u.raceOver}</h2><p class="score" style="font-size:2rem">${win.length>1?u.tie:`${u.winner}: <span style="color:${TCOL[win[0]]}">${u.team} ${fmt(win[0]+1)}</span>`}</p>
+  <div class="board">${RC.pts.map((p,i)=>`<div class="tm" style="background:${TCOL[i]}">${u.team} ${fmt(i+1)}<span>${fmt(p)} ${u.points}</span></div>`).join('')}</div>
+  <div class="row"><button class="btn" id="again">${u.playAgain}</button><button class="btn ghost" id="back">${u.back}</button></div>`;
+  $('again').onclick=raceStart;bindBack();
+}
+
+setLang(LANG);
+</script>
+</body>
+</html>

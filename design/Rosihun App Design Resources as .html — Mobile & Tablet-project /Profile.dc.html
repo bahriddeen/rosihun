@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Profil va natijalar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.sw{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:#C9C3B5;position:relative;margin:0;cursor:pointer;flex:0 0 50px}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.25);transition:left .15s}.sw:checked{background:#0E5A47}.sw:checked::after{left:23px}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div class="scr" style="position:absolute;left:0;right:0;top:0;bottom:84px;overflow-y:auto;padding:16px 20px 24px;box-sizing:border-box">
+    <h1 style="margin:0;font-size:24px;font-weight:600;line-height:44px">Profil</h1>
+
+    <section aria-label="Haftalik natija" style="margin-top:10px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:20px;padding:16px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <div style="font-size:13px;color:#5A615C">Haftalik maqsad</div>
+          <div style="font-size:20px;font-weight:600;margin-top:2px">4 / 5 kun</div>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:15px;background:#F3EFE5;color:#7A5C1F;font-size:12px;font-weight:600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg>7 kunlik seriya</span>
+      </div>
+      <div style="margin-top:14px;display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+            <span style="font-size:11px;color:{{d.labelColor}};font-weight:{{d.labelWeight}}">{{d.label}}</span>
+            <span aria-label="{{d.aria}}" style="width:34px;height:34px;border-radius:17px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:{{d.bg}};border:{{d.border}};color:#FFFFFF">
+              <sc-if value="{{d.done}}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #F0EBE0;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr))">
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">128</div><div style="font-size:12px;color:#5A615C;margin-top:2px">savol yeçildi</div></div>
+        <div style="text-align:center;border-left:1px solid #F0EBE0;border-right:1px solid #F0EBE0"><div style="font-size:18px;font-weight:600;color:#3F5C0E">86%</div><div style="font-size:12px;color:#5A615C;margin-top:2px">töğri javob</div></div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:600">9</div><div style="font-size:12px;color:#5A615C;margin-top:2px">dars öqildi</div></div>
+      </div>
+    </section>
+
+    <a href="Paywall.dc.html" style="margin-top:12px;display:flex;align-items:center;gap:12px;background:#F3EFE5;border:1px solid #E2DCCD;border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit">
+      <span style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#F3EFE5;color:#7A5C1F;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg></span>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:600">Premium’ga öting</span><span style="display:block;font-size:12px;color:#5A615C;margin-top:2px">Yana 3 ta kitob va barça testlar</span></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A5C1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <div style="margin-top:16px;font-size:13px;font-weight:600;color:#5A615C">{{g.title}}</div>
+      <div style="margin-top:8px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:0 12px">
+        <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+          <sc-if value="{{r.isLink}}" hint-placeholder-val="{{ true }}">
+            <a href="{{r.href}}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:{{r.sep}};text-decoration:none;color:#1F2421">
+              <span style="width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:{{r.tint}};color:{{r.fg}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+              <span style="flex:1;font-size:15px">{{r.label}}</span>
+              <span style="font-size:14px;color:#5A615C">{{r.value}}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8F978F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+            </a>
+          </sc-if>
+          <sc-if value="{{r.isToggle}}" hint-placeholder-val="{{ false }}">
+            <div style="width:100%;display:flex;align-items:center;gap:12px;min-height:58px;border-bottom:{{r.sep}}">
+              <span style="width:32px;height:32px;flex:0 0 32px;border-radius:10px;background:{{r.tint}};color:{{r.fg}};display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+              <label for="introSound" style="flex:1;min-width:0;cursor:pointer"><span style="display:block;font-size:15px">{{r.label}}</span><span style="display:block;font-size:12px;color:#5A615C;margin-top:1px">{{r.value}}</span></label>
+              <button aria-label="Ovozni tinglaş" style="height:32px;padding:0 10px;border-radius:16px;border:1px solid #E2DCCD;background:#FFFFFF;display:flex;align-items:center;gap:4px;font:500 12px Inter,sans-serif;color:#0E5A47;cursor:pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>Tinglaş</button>
+              <input id="introSound" class="sw" type="checkbox" role="switch" checked="{{soundOn}}" onChange="{{toggleSound}}">
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+    </sc-for>
+
+    <div style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px">
+      <svg width="22" height="22" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#C10000"></circle><g transform="translate(21.12 18.00) scale(0.5890)"><path d="M2.4 57.2L15.6 57.2L15.6 64.2L10.1 64.2L10.1 119.2C28 119.5 48 127 59.8 142.6L59.3 143C44 133.5 24 128.2 2.4 130.6ZM129.6 130.6C108 128.2 88 133.5 72.7 143L72.2 142.6C84 127 104 119.5 121.9 119.2L121.9 64.2L116.4 64.2L116.4 57.2L129.6 57.2ZM42.45 117.6C35 115.2 26 113.2 18.4 113L17.9 112.3L17.9 44.3L39.6 44.3L34.3 52.1L26.2 52.1L26.2 106.2L33.9 107.3L34.1 63.5C34.1 53.5 41 46.5 48 42L61.3 33.2C63 31.9 64.7 30.3 66 28.8C67.3 30.3 69 31.9 70.7 33.2L84 42C91 46.5 97.9 53.5 97.9 63.5L98.1 107.3L105.8 106.2L105.8 52.1L97.7 52.1L92.4 44.3L114.1 44.3L114.1 112.3L113.6 113C106 113.2 97 115.2 89.55 117.6L89.55 67.5C89.55 60 85.5 54 80 50.5L67 42C66.6 41.6 65.4 41.6 65 42L52 50.5C46.5 54 42.45 60 42.45 67.5Z" fill="#FFFFFF" fill-rule="evenodd"></path><path d="M64.88 1.59A10.61 10.61 0 1 0 76.64 17.99A10.86 10.86 0 0 1 64.88 1.59ZM72.8 4.6L73.81 7.11L76.51 7.29L74.43 9.03L75.09 11.66L72.8 10.22L70.51 11.66L71.17 9.03L69.09 7.29L71.79 7.11ZM64.6 56C63.2 56.6 62.3 59.5 62.1 66.6L61.3 68.3C59.6 73.5 57.4 80.5 57.3 87L57.6 91L55.6 91.4C55.2 97 54.6 106 55.4 111.5C56.2 117.5 59.5 122.5 62.6 125.6L63.9 125.9L63.1 131.5L63.1 137.4C63.2 138.3 63.9 138.3 64.2 137.5L64.8 135.6L65.1 132.3C65.8 128.5 68.6 122.5 70 119.5C70.7 118 70.9 116.5 70.6 115.4L69.9 114.2L72 112.4L75.3 111.9L74.7 111.1L71.4 111.1L73.6 107.5L70.7 108.4C71.4 104.5 72.6 99 73.1 95.4L73 94.4L69.2 94.6L72.9 90.7L73.5 88.6L73 87.7C74.6 85.9 76.1 84.3 76.1 81.5C76.1 77.5 75.8 73 74.6 70.9L72 71.9L72.4 68.3C72.3 66.6 71.1 65.6 70.9 65.4C70.3 62.5 69.4 59.9 68.2 58.9C67.2 57.9 65.7 56.2 64.6 56Z" fill="#FFFFFF" fill-rule="evenodd"></path><path d="M66.20 73.80 61.60 77.60 62.30 81.00 62.60 93.00 62.10 111.00 61.90 119.00 62.40 124.40 63.80 124.40 65.30 119.00 66.40 110.00 66.40 87.00 67.00 82.00 66.70 77.50Z" fill="#C10000"></path></g></svg>
+      <span style="font-size:11px;font-weight:600;letter-spacing:0.16em">IRŞOD MADRASASI</span>
+      <span style="font-size:11px;color:#5A615C">· v1.0 · internetsiz</span>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;bottom:0">
+    <dc-import name="TabBar" active="me" hint-size="390px,84px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { soundOn: true };
+  }
+  renderVals() {
+    const self = this;
+    const week = [['Du', 'done'], ['Se', 'done'], ['Ço', 'done'], ['Pa', 'today'], ['Ju', 'todo'], ['Şa', 'todo'], ['Ya', 'todo']];
+    const days = week.map(function (w) {
+      const done = w[1] !== 'todo', today = w[1] === 'today';
+      return {
+        label: w[0], done: done,
+        aria: w[0] + (done ? ' — öqildi' : ' — hali yöq') + (today ? ', bugun' : ''),
+        bg: done ? '#0E5A47' : '#F3EFE5',
+        border: today ? '2px solid #B08A3E' : '0',
+        labelColor: today ? '#0E5A47' : '#5A615C', labelWeight: today ? '600' : '400'
+      };
+    });
+    const T = { g: ['#E4EFEA', '#0E5A47'], b: ['#E8EDF4', '#1F3A5F'], o: ['#F3EFE5', '#7A5C1F'], r: ['#F6E8E6', '#7A2E2A'] };
+    const mk = function (rows) {
+      return rows.map(function (r, i) {
+        return { label: r[0], value: r[1], d: r[2], tint: T[r[3]][0], fg: T[r[3]][1], href: r[4] || '#', isToggle: r[4] === 'toggle', isLink: r[4] !== 'toggle', sep: i === rows.length - 1 ? '0' : '1px solid #ECE6D8' };
+      });
+    };
+    return {
+      days: days,
+      soundOn: this.state.soundOn,
+      toggleSound: function () { self.setState({ soundOn: !self.state.soundOn }); },
+      groups: [
+        { title: 'Ilova', rows: mk([
+          ['Til', 'Özbekça', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', 'b', 'Main.dc.html'],
+          ['Şriftlar', 'Usmon Toha', 'M4 7V5h16v2M9 19h6M12 5v14', 'g', 'Fonts.dc.html'],
+          ['Kiriş ovozi', 'Ilova oçilganda ohang', 'M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12', 'o', 'toggle'],
+          ['Kunlik eslatma', '20:00', 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', 'o'],
+          ['Ilova mavzusi', 'Tizim', 'M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z', 'g']
+        ]) },
+        { title: 'Ma’lumotlar', rows: mk([
+          ['Zaxira nusxa (fayl)', '', 'M12 4v11M7 10l5 5 5-5M5 20h14', 'g'],
+          ['Xaridni tiklaş', '', 'M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4', 'o']
+        ]) },
+        { title: 'Biz haqimizda', rows: mk([
+          ['Biz kimmiz?', '', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5h.01', 'b', 'About.dc.html'],
+          ['E-poçta', 'rosihun.app@gmail.com', 'M3 6h18v12H3zM3 7l9 6 9-6', 'g', 'mailto:rosihun.app@gmail.com'],
+          ['Instagram', '@irshodmadrasasi', 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01', 'r', 'https://instagram.com/irshodmadrasasi']
+        ]) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

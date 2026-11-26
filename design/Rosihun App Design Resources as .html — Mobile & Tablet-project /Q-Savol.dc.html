@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zakot bobi — Savol</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;position:relative;overflow:hidden">
+  <div style="padding:12px 8px 0;display:flex;align-items:center;gap:6px;height:44px">
+    <a href="Q-Test.dc.html" aria-label="Testni töxtatiş" style="width:44px;height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;color:#1F2421"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div style="flex:1;padding-right:16px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#5A615C"><span>Zakot bobi · Savol <strong style="font-weight:600;color:#1F2421">2 / 20</strong></span><span>{{scoreLabel}}</span></div>
+      <div style="margin-top:6px;height:6px;border-radius:3px;background:#E2DCCD;overflow:hidden"><div style="width:10%;height:100%;background:#0E5A47;border-radius:3px"></div></div>
+    </div>
+  </div>
+  <div class="scr" style="position:absolute;left:0;right:0;top:56px;bottom:96px;overflow-y:auto;padding:16px 20px 20px;box-sizing:border-box">
+    <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:#F3EFE5;font-size:12px;font-weight:600;color:#4E5752"><span style="font-size:14px">🪙</span>Pul / Oltin</span>
+    <h1 style="margin:14px 0 0;font-size:19px;font-weight:600;line-height:1.45">Asosiy ehtiyojlaridan ortiqça, nisobga yetgan <span style="color:#0E5A47">400 gramm oltin</span> bor. Ustidan töliq bir yil ötdi. Beriladigan zakot qança?</h1>
+    <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+        <button onClick="{{o.pick}}" aria-pressed="{{o.aria}}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:16px;border:{{o.border}};background:{{o.bg}};cursor:pointer;text-align:left;font:500 16px Inter,sans-serif;color:#1F2421;box-sizing:border-box;width:100%">
+          <span style="width:30px;height:30px;flex:0 0 30px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:{{o.badgeBg}};color:{{o.badgeFg}}">{{o.letter}}</span>
+          <span style="flex:1">{{o.text}}</span>
+          <sc-if value="{{o.mark}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;color:{{o.markColor}}">{{o.mark}}</span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{answered}}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:14px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:16px;padding:14px">
+        <div style="font-size:14px;font-weight:600;color:{{verdictColor}}">{{verdict}}</div>
+        <p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:#2B2E29">Pul, oltin va savdo mollarida zakot 1/40 qismi, ya’ni 2,5%.</p>
+        <div style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;background:#F3EFE5;border-radius:12px;padding:12px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums"><span>400</span><span style="color:#5A615C">÷</span><span>40</span><span style="color:#5A615C">=</span><span style="color:#0E5A47">10 gramm</span></div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:#FAF7F0;border-top:1px solid #E2DCCD;display:flex;gap:10px">
+    <a href="Q-Natija.dc.html" style="height:54px;padding:0 18px;border-radius:16px;border:1px solid #D9D2C3;background:#FFFFFF;display:flex;align-items:center;font:600 15px Inter,sans-serif;color:#1F2421;text-decoration:none;box-sizing:border-box">Tugatiş</a>
+    <a href="Q-Savol.dc.html" style="flex:1;height:54px;border-radius:16px;background:{{nextBg}};color:{{nextFg}};display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;text-decoration:none">Keyingi<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: 'a' };
+  }
+  renderVals() {
+    const self = this, picked = this.state.picked, correct = 'b';
+    const raw = [['a', '20 gramm'], ['b', '10 gramm'], ['c', '40 gramm'], ['d', 'Hozirça zakot lozim emas']];
+    const answered = !!picked, right = picked === correct;
+    return {
+      answered: answered,
+      scoreLabel: '✓ ' + (right ? 2 : 1) + ' töğri',
+      verdict: right ? 'Töğri!' : 'Notöğri — töğri javob: 10 gramm',
+      verdictColor: right ? '#3F5C0E' : '#9A2A1E',
+      nextBg: answered ? '#0E5A47' : '#E2DCCD', nextFg: answered ? '#FFFFFF' : '#5A615C',
+      opts: raw.map(function (r, i) {
+        const isC = answered && r[0] === correct, isW = answered && r[0] === picked && !isC;
+        return {
+          letter: 'ABCD'[i], text: r[1], aria: picked === r[0] ? 'true' : 'false',
+          border: isC ? '1.5px solid #6A9422' : (isW ? '1.5px solid #C8513F' : '1px solid #E2DCCD'),
+          bg: isC ? '#EEF6D9' : (isW ? '#FBE9E7' : '#FFFFFF'),
+          badgeBg: isC ? '#3F5C0E' : (isW ? '#9A2A1E' : '#F3EFE5'), badgeFg: (isC || isW) ? '#FFFFFF' : '#4E5752',
+          mark: isC ? 'Töğri javob' : (isW ? 'Sizning javobingiz' : ''), markColor: isC ? '#3F5C0E' : '#9A2A1E',
+          pick: function () { self.setState({ picked: r[0] }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

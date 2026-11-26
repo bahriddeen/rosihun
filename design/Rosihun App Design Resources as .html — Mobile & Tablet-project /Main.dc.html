@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Rosihun — Xuş kelibsiz</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Amiri+Quran&amp;family=Cinzel:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/d5555cff6eee3fa59e67f5b5680654f4.otf) format('opentype');font-weight:400;font-display:swap}@font-face{font-family:'KFGQPC Uthman Taha Naskh';src:url(./assets/1e924b0b6bbe1af1f65e699398cb5f9e.otf) format('opentype');font-weight:700;font-display:swap}</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#FAF7F0;font-family:Inter,system-ui,sans-serif;color:#1F2421;display:flex;flex-direction:column;align-items:center;padding:0 20px 28px;position:relative;overflow:hidden">
+  <div role="radiogroup" aria-label="Til · Dil · اللغة" style="position:absolute;top:16px;right:16px;display:flex;gap:2px;background:#FFFFFF;border:1px solid #E2DCCD;border-radius:12px;padding:3px">
+    <sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{l.aria}}" aria-label="{{l.name}}" onClick="{{l.pick}}" style="min-width:44px;height:34px;border:0;border-radius:9px;background:{{l.chipBg}};color:{{l.chipFg}};font:600 13px Inter,sans-serif;cursor:pointer">{{l.code}}</button>
+    </sc-for>
+  </div>
+  <div style="flex:1"></div>
+  <svg width="132" height="146" viewBox="0 0 132.0 146.0" role="img" aria-label="Rosihun logotipi"><path d="M2.4 57.2L15.6 57.2L15.6 64.2L10.1 64.2L10.1 119.2C28 119.5 48 127 59.8 142.6L59.3 143C44 133.5 24 128.2 2.4 130.6ZM129.6 130.6C108 128.2 88 133.5 72.7 143L72.2 142.6C84 127 104 119.5 121.9 119.2L121.9 64.2L116.4 64.2L116.4 57.2L129.6 57.2ZM42.45 117.6C35 115.2 26 113.2 18.4 113L17.9 112.3L17.9 44.3L39.6 44.3L34.3 52.1L26.2 52.1L26.2 106.2L33.9 107.3L34.1 63.5C34.1 53.5 41 46.5 48 42L61.3 33.2C63 31.9 64.7 30.3 66 28.8C67.3 30.3 69 31.9 70.7 33.2L84 42C91 46.5 97.9 53.5 97.9 63.5L98.1 107.3L105.8 106.2L105.8 52.1L97.7 52.1L92.4 44.3L114.1 44.3L114.1 112.3L113.6 113C106 113.2 97 115.2 89.55 117.6L89.55 67.5C89.55 60 85.5 54 80 50.5L67 42C66.6 41.6 65.4 41.6 65 42L52 50.5C46.5 54 42.45 60 42.45 67.5Z" fill="#B18722" fill-rule="evenodd"></path><path d="M64.88 1.59A10.61 10.61 0 1 0 76.64 17.99A10.86 10.86 0 0 1 64.88 1.59ZM72.8 4.6L73.81 7.11L76.51 7.29L74.43 9.03L75.09 11.66L72.8 10.22L70.51 11.66L71.17 9.03L69.09 7.29L71.79 7.11ZM64.6 56C63.2 56.6 62.3 59.5 62.1 66.6L61.3 68.3C59.6 73.5 57.4 80.5 57.3 87L57.6 91L55.6 91.4C55.2 97 54.6 106 55.4 111.5C56.2 117.5 59.5 122.5 62.6 125.6L63.9 125.9L63.1 131.5L63.1 137.4C63.2 138.3 63.9 138.3 64.2 137.5L64.8 135.6L65.1 132.3C65.8 128.5 68.6 122.5 70 119.5C70.7 118 70.9 116.5 70.6 115.4L69.9 114.2L72 112.4L75.3 111.9L74.7 111.1L71.4 111.1L73.6 107.5L70.7 108.4C71.4 104.5 72.6 99 73.1 95.4L73 94.4L69.2 94.6L72.9 90.7L73.5 88.6L73 87.7C74.6 85.9 76.1 84.3 76.1 81.5C76.1 77.5 75.8 73 74.6 70.9L72 71.9L72.4 68.3C72.3 66.6 71.1 65.6 70.9 65.4C70.3 62.5 69.4 59.9 68.2 58.9C67.2 57.9 65.7 56.2 64.6 56Z" fill="#03393C" fill-rule="evenodd"></path><path d="M66.20 73.80 61.60 77.60 62.30 81.00 62.60 93.00 62.10 111.00 61.90 119.00 62.40 124.40 63.80 124.40 65.30 119.00 66.40 110.00 66.40 87.00 67.00 82.00 66.70 77.50Z" fill="#FAF7F0"></path></svg>
+  <div dir="rtl" lang="ar" style="font-family:'Noto Kufi Arabic',sans-serif;font-size:24px;font-weight:500;color:#707070;margin-top:10px;line-height:1.3">راسخون</div>
+  <div style="font-family:Cinzel,serif;font-size:36px;font-weight:700;color:#B18722;line-height:1.1">ROSIHUN</div>
+  <div dir="rtl" lang="ar" style="margin-top:16px;font-family:'KFGQPC Uthman Taha Naskh',serif;font-size:24px;color:#4E5752;line-height:1.6">وَالرَّاسِخُونَ فِي الْعِلْمِ</div>
+  <div dir="{{dir}}" style="font-size:14px;color:#5A615C;text-align:center;font-family:{{btnFont}}">{{tagline}}</div>
+
+
+
+  <div style="flex:1"></div>
+  <a href="{{startHref}}" dir="{{dir}}" style="width:100%;height:54px;border-radius:14px;background:#0E5A47;color:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600;text-decoration:none;font-family:{{btnFont}}">{{start}}</a>
+  <div style="margin-top:16px;display:flex;align-items:center;gap:10px">
+    <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#C10000"></circle><g transform="translate(21.12 18.00) scale(0.5890)"><path d="M2.4 57.2L15.6 57.2L15.6 64.2L10.1 64.2L10.1 119.2C28 119.5 48 127 59.8 142.6L59.3 143C44 133.5 24 128.2 2.4 130.6ZM129.6 130.6C108 128.2 88 133.5 72.7 143L72.2 142.6C84 127 104 119.5 121.9 119.2L121.9 64.2L116.4 64.2L116.4 57.2L129.6 57.2ZM42.45 117.6C35 115.2 26 113.2 18.4 113L17.9 112.3L17.9 44.3L39.6 44.3L34.3 52.1L26.2 52.1L26.2 106.2L33.9 107.3L34.1 63.5C34.1 53.5 41 46.5 48 42L61.3 33.2C63 31.9 64.7 30.3 66 28.8C67.3 30.3 69 31.9 70.7 33.2L84 42C91 46.5 97.9 53.5 97.9 63.5L98.1 107.3L105.8 106.2L105.8 52.1L97.7 52.1L92.4 44.3L114.1 44.3L114.1 112.3L113.6 113C106 113.2 97 115.2 89.55 117.6L89.55 67.5C89.55 60 85.5 54 80 50.5L67 42C66.6 41.6 65.4 41.6 65 42L52 50.5C46.5 54 42.45 60 42.45 67.5Z" fill="#FFFFFF" fill-rule="evenodd"></path><path d="M64.88 1.59A10.61 10.61 0 1 0 76.64 17.99A10.86 10.86 0 0 1 64.88 1.59ZM72.8 4.6L73.81 7.11L76.51 7.29L74.43 9.03L75.09 11.66L72.8 10.22L70.51 11.66L71.17 9.03L69.09 7.29L71.79 7.11ZM64.6 56C63.2 56.6 62.3 59.5 62.1 66.6L61.3 68.3C59.6 73.5 57.4 80.5 57.3 87L57.6 91L55.6 91.4C55.2 97 54.6 106 55.4 111.5C56.2 117.5 59.5 122.5 62.6 125.6L63.9 125.9L63.1 131.5L63.1 137.4C63.2 138.3 63.9 138.3 64.2 137.5L64.8 135.6L65.1 132.3C65.8 128.5 68.6 122.5 70 119.5C70.7 118 70.9 116.5 70.6 115.4L69.9 114.2L72 112.4L75.3 111.9L74.7 111.1L71.4 111.1L73.6 107.5L70.7 108.4C71.4 104.5 72.6 99 73.1 95.4L73 94.4L69.2 94.6L72.9 90.7L73.5 88.6L73 87.7C74.6 85.9 76.1 84.3 76.1 81.5C76.1 77.5 75.8 73 74.6 70.9L72 71.9L72.4 68.3C72.3 66.6 71.1 65.6 70.9 65.4C70.3 62.5 69.4 59.9 68.2 58.9C67.2 57.9 65.7 56.2 64.6 56Z" fill="#FFFFFF" fill-rule="evenodd"></path><path d="M66.20 73.80 61.60 77.60 62.30 81.00 62.60 93.00 62.10 111.00 61.90 119.00 62.40 124.40 63.80 124.40 65.30 119.00 66.40 110.00 66.40 87.00 67.00 82.00 66.70 77.50Z" fill="#C10000"></path></g></svg>
+    <div style="font-size:11px;letter-spacing:0.2em;font-weight:600;color:#1F2421">IRŞOD MADRASASI</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'uz' };
+  }
+  renderVals() {
+    const self = this, lang = this.state.lang;
+    const T = {
+      uz: { tagline: 'Ilmda mustahkam bölganlar', title: 'Interfeys tilini tanlang', start: 'Boşlaş', later: 'Tilni keyin Sozlamalarda özgartiriş mumkin', href: 'Home.dc.html' },
+      tr: { tagline: 'İlimde derinleşenler', title: 'Arayüz dilini seçin', start: 'Başla', later: 'Dili daha sonra Ayarlar’dan değiştirebilirsiniz', href: 'Home.dc.html' },
+      ar: { tagline: 'الثابتون في العلم', title: 'اختر لغة الواجهة', start: 'ابدأ', later: 'يمكنك تغيير اللغة لاحقاً من الإعدادات', href: 'AR-Home.dc.html' }
+    };
+    const AR = "'IBM Plex Sans Arabic',sans-serif", LAT = 'Inter,sans-serif';
+    const langs = [
+      { id: 'uz', code: 'UZ', name: 'Özbekça', note: 'Lotin yozuvi', dir: 'ltr', font: LAT },
+      { id: 'tr', code: 'TR', name: 'Türkçe', note: 'Türkiye Türkçesi', dir: 'ltr', font: LAT },
+      { id: 'ar', code: 'AR', name: 'العربية', note: 'الواجهة من اليمين إلى اليسار', dir: 'rtl', font: AR }
+    ].map(function (l) {
+      const on = l.id === lang;
+      return Object.assign({}, l, {
+        on: on, aria: on ? 'true' : 'false',
+        border: on ? '1.5px solid #0E5A47' : '1px solid #E2DCCD', bg: on ? '#E4EFEA' : '#FFFFFF',
+        chipBg: on ? '#0E5A47' : 'transparent', chipFg: on ? '#FFFFFF' : '#4E5752',
+        ring: on ? '0' : '1.5px solid #8F978F', dot: on ? '#0E5A47' : 'transparent',
+        pick: function () { self.setState({ lang: l.id }); }
+      });
+    });
+    const t = T[lang], ar = lang === 'ar';
+    return {
+      langs: langs, tagline: t.tagline, langTitle: t.title, start: t.start, later: t.later, startHref: t.href,
+      dir: ar ? 'rtl' : 'ltr', btnFont: ar ? AR : LAT, arrowFlip: ar ? 'scaleX(-1)' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

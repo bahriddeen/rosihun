@@ -1,0 +1,29 @@
+# EAS uses this file instead of .gitignore when uploading the project for a cloud build.
+# Keep it in sync with .gitignore, plus the folders the app build never needs.
+
+# --- same as .gitignore ---
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+/ios
+/android
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+.DS_Store
+*.pem
+.env*.local
+*.tsbuildinfo
+coverage/
+design/_unused/
+.superpowers/
+
+# --- not needed to build the app (keeps uploads small) ---
+design/
+resources/
+docs/
+_unused/
