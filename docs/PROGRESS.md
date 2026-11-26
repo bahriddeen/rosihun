@@ -31,12 +31,13 @@ Checks:
   - Uthman Taha lacks only ٫ and ٬ (the Arabic decimal and thousands marks, used in quiz numbers, not in verses).
 - **Latin content:** Noto Serif lacks four arrows and symbols (← → ↔ ≈). These fall back to the system font automatically.
 
-### Waiting on the owner (Task 10)
+### Task 10 — accounts and first build
 
-1. **Expo:** run `npx eas-cli@latest login` in Terminal. Then I can connect the project (`eas init`) and build the development app.
-2. **GitHub:** OK to create a **private** repository on your account and push?
-3. **Sentry:** create a free account and a React Native project, then send me the DSN, the organization slug and the project slug. You store the auth token yourself as an EAS secret; I'll give you the command.
-4. **Apple Developer Program**, needed to install on your iPhone.
+- ✅ **Expo:** logged in. Project `@bahriddenn/rosihun` created and linked (project ID and update URL in `app.config.ts`).
+- ✅ **Android first** (owner, 26 Nov): iPhone testing and the Apple account come later. CI builds the iOS bundle on every push in the meantime.
+- ⏳ **Android development build** on EAS (cloud) → install on the emulator and on the owner's phone.
+- ⏳ **GitHub:** waiting for the owner's OK to create a private repository and push.
+- ⏳ **Sentry (sentry.io):** waiting for the owner to create the project and send the DSN, organization slug and project slug. Optional for the first build; crash reporting stays off until then.
 
 ### Still to check on a real device (after the first build)
 
