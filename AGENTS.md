@@ -65,6 +65,9 @@ Planned, from `docs/PLAN.md`: `src/features/{reader,tests,resources,premium,sett
 - **Colours:**
   - Use the token classes: `bg-bg`, `bg-surface`, `bg-surface2`, `text-ink`, `text-ink2`, `border-line`, `border-line-strong`, `bg-primary`, `text-on-primary`, `bg-primary-tint`, `text-accent`, `text-accent-ink`, `bg-correct-bg`, `text-correct-ink`, `border-correct-line` (and the same for wrong / missed / neutral), `focus`.
   - Colours are defined only in `src/theme/colors.json`. Never hard-code hex values in components; for raw values use `colorsFor(scheme)` from `tokens.ts`.
+- **Light / dark:**
+  - `useResolvedColorScheme()` returns the active scheme: the app-theme setting, or the device's when it is "System".
+  - The root layout applies it with NativeWind `vars()`; components just use the token classes.
 - **Right-to-left:**
   - Use start/end (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`), never left/right.
   - Wrap mixed-direction snippets as the design does (Latin inside Arabic and the reverse).
