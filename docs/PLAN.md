@@ -558,6 +558,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 0 — Setup
 
+**Status: ✅ done, approved 26 Nov 2026.** Progress notes in `docs/PROGRESS.md`.
+
 **Your prerequisites** (I'll remind you):
 - Expo account and GitHub repository.
 - Android phone ready to install an APK from a link.
@@ -584,6 +586,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - `expo-doctor` passes.
 
 ### Phase 1 — Content pipeline
+
+**Status: in progress (branch `phase-1-content`).** Task plan: `docs/plans/2026-11-26-phase-1-content.md`.
 
 **Tasks:**
 - `scripts/content/`: Word → Markdown for the 3 books (heading fixes, al-Jawhara chapter detection, paragraph IDs, footnotes, Quran brackets).

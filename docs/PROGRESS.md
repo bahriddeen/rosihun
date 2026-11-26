@@ -2,6 +2,8 @@
 
 ## Phase 0 — Setup (started 26 Nov 2026, branch `phase-0-setup`)
 
+**✅ Approved by the owner on 26 Nov 2026.**
+
 Task plan: `docs/plans/2026-11-26-phase-0-setup.md`.
 
 ### Done (local, no accounts needed)
