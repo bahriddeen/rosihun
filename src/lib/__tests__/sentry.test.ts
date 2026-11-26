@@ -3,11 +3,7 @@ import * as Sentry from '@sentry/react-native';
 import { reportError } from '../reportError';
 import { buildSentryOptions } from '../sentry';
 
-jest.mock('@sentry/react-native', () => ({
-  init: jest.fn(),
-  captureException: jest.fn(),
-  wrap: (component: unknown) => component,
-}));
+// @sentry/react-native is replaced by __mocks__/@sentry/react-native.ts in all tests.
 
 describe('buildSentryOptions', () => {
   test('disabled without DSN', () => {
