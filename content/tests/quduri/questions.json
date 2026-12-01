@@ -3667,7 +3667,7 @@
     "text": {
       "ar": "مَا الْمُسْتَثْنَى فِي مَسِّ الْمُحْدِثِ لِلْمُصْحَفِ؟",
       "tr": "Abdestsizin Mushaf'a dokunmasında istisna edilen durum nedir?",
-      "uz": "Tahoratsiz kişining Muşafni uşlaşida qanday istisno bor?"
+      "uz": "Tahoratsiz kişining Mushafni uşlaşida qanday istisno bor?"
     },
     "topicId": "quduri-k01",
     "volume": 1
@@ -22188,12 +22188,7 @@
   {
     "answer": 1,
     "commentary": {
-      "link": {
-        "chapterId": "jawhara-k06-1",
-        "paragraphIds": [
-          "jawhara-k06-p0035"
-        ]
-      },
+      "link": null,
       "text": "لِعَدَمِ التَّفَاوُتِ."
     },
     "id": "qd-0419",
@@ -34545,15 +34540,6 @@
       "link": {
         "chapterId": "jawhara-k32-2",
         "paragraphIds": [
-          "jawhara-k32-p0164",
-          "jawhara-k32-p0165",
-          "jawhara-k32-p0166",
-          "jawhara-k32-p0167",
-          "jawhara-k32-p0168",
-          "jawhara-k32-p0169",
-          "jawhara-k32-p0170",
-          "jawhara-k32-p0171",
-          "jawhara-k32-p0172",
           "jawhara-k32-p0173",
           "jawhara-k32-p0174",
           "jawhara-k32-p0175"
@@ -42031,12 +42017,7 @@
   {
     "answer": 2,
     "commentary": {
-      "link": {
-        "chapterId": "jawhara-k05-3",
-        "paragraphIds": [
-          "jawhara-k05-p0613"
-        ]
-      },
+      "link": null,
       "text": "يَعْنِي بِالْإِجْمَاعِ."
     },
     "id": "qd-0792",
@@ -48665,7 +48646,7 @@
         "yoğoç",
         "höl mevalar",
         "soj (tik daraxti) va obnus (qora daraxt)",
-        "ustida bezagi bor Muşaf"
+        "ustida bezagi bor Mushaf"
       ]
     },
     "passage": {
@@ -56057,7 +56038,7 @@
     "text": {
       "ar": "مَتَى يُكْرَهُ إِخْرَاجُ النِّسَاءِ وَالْمَصَاحِفِ مَعَ الْمُسْلِمِينَ؟",
       "tr": "Kadınları ve Mushafları Müslümanlarla birlikte (savaşa) çıkarmak ne zaman mekruhtur?",
-      "uz": "Ayollar va muşaflarni musulmonlar bilan birga olib çiqiş qaçon makruh?"
+      "uz": "Ayollar va mushaflarni musulmonlar bilan birga olib çiqiş qaçon makruh?"
     },
     "topicId": "quduri-k52",
     "volume": 4
@@ -58458,7 +58439,7 @@
     "text": {
       "ar": "مَا الَّذِي يُكْرَهُ فِي الْمُصْحَفِ؟",
       "tr": "Mushaf'ta mekruh olan şey nedir?",
-      "uz": "Muşafda nima makruh?"
+      "uz": "Mushafda nima makruh?"
     },
     "topicId": "quduri-k54",
     "volume": 4
@@ -60732,12 +60713,7 @@
   {
     "answer": 2,
     "commentary": {
-      "link": {
-        "chapterId": "jawhara-k01-3",
-        "paragraphIds": [
-          "jawhara-k01-p0747"
-        ]
-      },
+      "link": null,
       "text": "وَهَذَا لَا خِلَافَ فِيهِ."
     },
     "id": "qd-1145",
@@ -61203,12 +61179,7 @@
   {
     "answer": 3,
     "commentary": {
-      "link": {
-        "chapterId": "jawhara-k04-1",
-        "paragraphIds": [
-          "jawhara-k04-p0154"
-        ]
-      },
+      "link": null,
       "text": "وَقَدْ بَيَّنَّا ذَلِكَ."
     },
     "id": "qd-1154",
@@ -61705,7 +61676,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0045"
         ]
@@ -61767,7 +61738,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0046"
         ]
@@ -61821,7 +61792,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0047"
         ]
@@ -61875,7 +61846,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0048"
         ]
@@ -61927,7 +61898,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0049"
         ]
@@ -61979,7 +61950,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0050"
         ]
@@ -62031,7 +62002,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0053"
         ]
@@ -62083,7 +62054,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0054"
         ]
@@ -62135,7 +62106,7 @@
     },
     "passage": {
       "link": {
-        "chapterId": "quduri-k56-2",
+        "chapterId": "quduri-k56-1",
         "paragraphIds": [
           "quduri-k56-p0058"
         ]

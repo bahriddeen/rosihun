@@ -52,9 +52,20 @@ describeIfResources('books and About pages from the real files', () => {
       .join('\n');
 
   it('keeps every non-empty paragraph of each book', () => {
-    expect(counts['books.quduri.paragraphs']).toBe(2385 - 10);
+    // The client's corrected Quduri file (1 Dec 2026): 1,763 paragraphs, 11 of them empty.
+    expect(counts['books.quduri.paragraphs']).toBe(1763 - 11);
     expect(counts['books.jawhara.paragraphs']).toBe(10595 - 5 - 5);
     expect(counts['books.lubab.paragraphs']).toBe(3413);
+  });
+
+  // The first Quduri file held its last quarter twice (1,762 paragraphs, then 623 of them again).
+  it('has no paragraph of the Quduri twice', () => {
+    const paragraphs = chapterText('quduri')
+      .split('\n')
+      .map((line) => line.replace(/\s*\{#[a-z0-9-]+\}$/, '').trim())
+      .filter((line) => line.split(/\s+/).length >= 8);
+    expect(paragraphs.length).toBeGreaterThan(1000);
+    expect(paragraphs.length - new Set(paragraphs).size).toBe(0);
   });
 
   it('finds 56 Quduri kitabs (65 level-1 headings minus 9 bab headings) and 65 in each commentary', () => {
