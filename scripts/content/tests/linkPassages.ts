@@ -12,7 +12,11 @@ import type { ChapterParagraphs } from '../lib/readChapters';
 type FlatParagraph = { id: string; chapterId: string; kitabId: string; text: string };
 type Range = { start: number; end: number };
 
-export type LinkOptions = { maxSpan?: number };
+export type LinkOptions = {
+  maxSpan?: number;
+  /** Give no link when the text fits more than one place (used for the commentary, which has no topic kitab). */
+  onlyIfUnique?: boolean;
+};
 const DEFAULT_MAX_SPAN = 12;
 const MIN_WORDS = 2;
 
@@ -70,6 +74,7 @@ export function linkPassage(
       Number(flat[b.start]?.kitabId === preferKitabId) -
       Number(flat[a.start]?.kitabId === preferKitabId),
   );
+  const matches: PassageLink[] = [];
   for (const start of starts) {
     let end = start.end;
     let ok = true;
@@ -85,9 +90,23 @@ export function linkPassage(
     }
     if (!ok) continue;
     const run = flat.slice(start.start, end + 1);
-    return { chapterId: run[0]?.chapterId ?? '', paragraphIds: run.map((p) => p.id) };
+    matches.push({ chapterId: run[0]?.chapterId ?? '', paragraphIds: run.map((p) => p.id) });
+    // Without the uniqueness rule the first fit wins (the topic kitab's, when there is one).
+    if (options.onlyIfUnique !== true) break;
   }
-  return null;
+  return options.onlyIfUnique === true ? onePlace(matches) : (matches[0] ?? null);
+}
+
+/**
+ * The tightest fit, when all fits point to the same place (they share paragraphs: the first excerpt simply
+ * appears again just before the quote). Null when the text fits places that have nothing in common.
+ */
+function onePlace(matches: readonly PassageLink[]): PassageLink | null {
+  const tightest = [...matches].sort((a, b) => a.paragraphIds.length - b.paragraphIds.length)[0];
+  if (tightest === undefined) return null;
+  const ids = new Set(tightest.paragraphIds);
+  const samePlace = matches.every((m) => m.paragraphIds.some((id) => ids.has(id)));
+  return samePlace ? tightest : null;
 }
 
 function isFlat(

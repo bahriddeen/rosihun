@@ -121,11 +121,13 @@ export async function buildTests(ctx: BuildContext): Promise<void> {
   });
 
   // "Read in book": link each passage to the Quduri (topic kitab first) and each commentary excerpt to al-Jawhara.
+  // A commentary excerpt that fits several places in al-Jawhara (e.g. «وَقَدْ بَيَّنَّا ذَلِكَ») gets no link
+  // rather than a guess (owner, 27 Nov 2026).
   const quduri = flattenBook(readBookParagraphs(ctx.writer.dir, 'quduri'));
   const jawhara = flattenBook(readBookParagraphs(ctx.writer.dir, 'jawhara'));
   for (const q of questions) {
     q.passage.link = linkPassage(q.passage.text, quduri, q.topicId);
-    q.commentary.link = linkPassage(q.commentary.text, jawhara, null);
+    q.commentary.link = linkPassage(q.commentary.text, jawhara, null, { onlyIfUnique: true });
     if (q.passage.link === null)
       ctx.reports.links.push({ questionId: q.id, kind: 'passage', text: q.passage.text });
     if (q.commentary.link === null) {

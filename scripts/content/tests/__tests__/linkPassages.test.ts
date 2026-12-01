@@ -76,6 +76,25 @@ describe('linkPassage', () => {
     ).toBeNull();
   });
 
+  it('gives no link when the text fits several places and only a unique place is allowed', () => {
+    // Commentary excerpts such as «وَقَدْ بَيَّنَّا ذَلِكَ» appear all over al-Jawhara: a guess would open the wrong page.
+    expect(
+      linkPassage('وَالْمِرْفَقَانِ وَالْكَعْبَانِ يَدْخُلَانِ', chapters, null, { onlyIfUnique: true }),
+    ).toBeNull();
+    expect(
+      linkPassage('أَنْ يَنْوِيَ الطَّهَارَةَ', chapters, null, { onlyIfUnique: true })?.paragraphIds,
+    ).toEqual(['q-k01-p0005']);
+  });
+
+  it('takes the tightest fit when every fit points to the same place', () => {
+    // «الطهارة غسل» is in p0002 and p0004; the excerpt after it is in p0005, so the quote starts at p0004.
+    const passage = 'الطَّهَارَةِ غَسْلُ … أَنْ يَنْوِيَ الطَّهَارَةَ';
+    expect(linkPassage(passage, chapters, null, { onlyIfUnique: true })?.paragraphIds).toEqual([
+      'q-k01-p0004',
+      'q-k01-p0005',
+    ]);
+  });
+
   it('returns null when the excerpts are far apart', () => {
     const far = 'كِتَابُ الطَّهَارَةِ … كِتَابُ الصَّلَاةِ';
     expect(linkPassage(far, chapters, null, { maxSpan: 3 })).toBeNull();
