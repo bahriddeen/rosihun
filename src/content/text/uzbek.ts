@@ -25,8 +25,9 @@ const ADDRESS = new RegExp(
 );
 
 // "mash" (wiping in ablution, Arabic مسح) is m-a-s-h with s and h as separate letters, so it keeps "sh"
-// with its suffixes (owner, 26 Nov 2026). Words from Arabic ش (Mashkuk, mashaqqat) still become ş.
-const KEEP_SH = /^mash(ga|ni|i|da|dan|ning|lar|lari|larini|ini)?$/i;
+// with its suffixes (owner, 26 Nov 2026). The same for "Mushaf" (a copy of the Quran, Arabic مصحف) and its
+// suffixed forms (owner, 27 Nov 2026). Words from Arabic ش (Mashkuk, mashaqqat, mushoʼ) still become ş.
+const KEEP_SH = /^(mash(ga|ni|i|da|dan|ning|lar|lari|larini|ini)?|mushaf\p{L}*)$/iu;
 
 function convertWord(word: string): string {
   if (KEEP_SH.test(word)) return word;

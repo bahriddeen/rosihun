@@ -25,6 +25,13 @@ describe('toNewUzbek', () => {
     expect(convert('Mashkuk, mashaqqat, mashgʻul')).toBe('Maşkuk, maşaqqat, maşğul');
   });
 
+  it('keeps "Mushaf" (a copy of the Quran, Arabic مصحف) and its forms, where s and h are separate letters', () => {
+    expect(convert('Mushaf, Mushafni, Mushafda, mushaflarni')).toBe(
+      'Mushaf, Mushafni, Mushafda, mushaflarni',
+    );
+    expect(convert('mushavvaka, mushoʼ')).toBe('muşavvaka, muşoʼ');
+  });
+
   it('keeps the tutuq belgisi (U+02BC)', () => {
     expect(convert('Qurʼon')).toBe('Qurʼon');
     expect(convert('Isʼhoq')).toBe('Isʼhoq');
