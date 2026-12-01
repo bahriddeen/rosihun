@@ -78,12 +78,12 @@ Task plan: `docs/plans/2026-11-26-phase-1-content.md`. One command, `npm run con
 | Part | Result |
 |---|---|
 | Libraries | Build only: tsx, mammoth, exceljs, markdown-it + footnote. In the app: expo-sqlite, expo-file-system, zod. markdown-it-attrs was installed and then removed (it lost paragraph IDs) |
-| Books | Quduri: 56 kitabs, 2,375 paragraphs. al-Jawhara: 65 kitabs, 10,585 paragraphs. al-Lubab: 65 kitabs + introduction, 3,413 paragraphs, all 129 footnotes. 232 reading parts of at most 60,000 characters |
-| Questions | 1,171 (292 / 245 / 256 / 378), each in Uzbek, Turkish and Arabic. 56 topics (= the Quduri kitabs), 59 sections. "Read in book": 98.7% of passages linked to their Quduri paragraphs, 96.8% of commentary excerpts to al-Jawhara |
+| Books | Quduri: 56 kitabs, 1,752 paragraphs (corrected file, 1 Dec). al-Jawhara: 65 kitabs, 10,585 paragraphs. al-Lubab: 65 kitabs + introduction, 3,413 paragraphs, all 129 footnotes. 229 reading parts of at most 60,000 characters |
+| Questions | 1,171 (292 / 245 / 256 / 378), each in Uzbek, Turkish and Arabic. 56 topics (= the Quduri kitabs), 59 sections. "Read in book": 98.7% of passages linked to their Quduri paragraphs, 96.4% of commentary excerpts to al-Jawhara (after the independent review, 27 Nov) |
 | Fiqh | Zakat and Najasat from the spreadsheets (questions, problems, matching, sorting, true/false, flashcards). Fasting from its quiz app. 12 reference tables. The client's question engines are copied unchanged (your decision) and proven to make the same questions as the quiz pages (17 kinds × 3 languages × 100 seeds) |
 | Uzbek | All content in the new letters ö ğ ş ç (every changed word is listed for proofreading); web addresses and the tutuq belgisi ʼ are left alone |
 | Permanent IDs | Every paragraph, question and exercise has an ID that survives the client's edits (`content/ids.lock.json`, append-only) |
-| `content.db` | 22.7 MB (5.4 MB compressed): books, questions, fiqh, About pages and a full-text search index; byte-identical on every build |
+| `content.db` | 22.3 MB (after the corrected Quduri file): books, questions, fiqh, About pages and a full-text search index; byte-identical on every build |
 | In the app | Opens `content.db` from the cache folder under a versioned file name; typed, checked queries; an error screen with "Try again"; the splash screen waits for the content |
 | `content:check` | Schemas, IDs, lock file, links, counts, Uzbek letters, edits after the build, and a font for every character. Runs in CI |
 | Proofreading pages | `content/_review/index.html` (open with `npm run content:build`, then the file, or the "review-pages" preview) |
@@ -113,3 +113,22 @@ Build: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b47b8c8d-71
 
 - 390 tests pass; typecheck and lint are clean; `content:check` passes; the build is byte-identical on a second run.
 - `expo-doctor`: 19 of 20. Expo released SDK 58 patch updates on 26 Nov (e.g. `expo` 58.1.0); updating them needs a new build, so it waits for the owner's OK.
+
+### Independent review and fixes (27 Nov 2026)
+
+A separate session reviewed Phase 0 and Phase 1. With the owner's OK, these were fixed (not yet committed):
+
+- **Commentary links:** 4 commentary excerpts are only a few common words (e.g. «وَقَدْ بَيَّنَّا ذَلِكَ») that appear in many places in al-Jawhara, so their "Read in book" link pointed at a random place. They now have no link (qd-0419, qd-0792, qd-1145, qd-1154), like the 38 approved before: 42 in all, shown with the yellow "!" in Phase 4. One more link (qd-0651) now opens at the right paragraph instead of 9 paragraphs too early. Passage links are unchanged.
+- **Uzbek:** *Mushaf* (a copy of the Quran, مصحف) and its forms keep "sh", like *mash* (owner, 27 Nov). 4 questions changed: qd-0068, qd-0917, qd-1056, qd-1101.
+- **Expo patch updates** (`expo` 58.1.0, expo-dev-client, expo-file-system, expo-router, expo-splash-screen, expo-updates, jest-expo): `expo-doctor` passes 20 of 20 again, so CI can go green. These include native code: the next phone test needs a new development build.
+- **EAS builds use Node 24.14.1** (as on the Mac and in CI). EAS builds content.db with Node's built-in SQLite; the build images' default is Node 22. Confirmed on 29 Nov in [development build b29675ce](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b29675ce-45a5-4bc5-a032-4ab5288280a3): Node 24.14.1 was installed and built content.db.
+- Checks: 394 tests pass; typecheck, lint and `content:check` are clean; iOS and Android bundles build; `content:build` is byte-identical on a second run.
+
+**The phone's copy of content.db (fixed 29 Nov, not yet checked on a phone or emulator):**
+
+- The copy is now named after a fingerprint of the database file itself (`content/content.db.version.json`, written by `content:db`), so any change to the database replaces the old copy, also when the text did not change.
+- It is copied under a temporary name and renamed only when complete. An existing copy is opened directly, so Android no longer rewrites 23 MB at every start. A copy that will not open is closed, and "Try again" makes a fresh one.
+- 401 tests pass; typecheck, lint, `content:check` and `expo-doctor` are clean; both bundles build.
+- **To check in the next development build:** first start shows the content; second start writes no new copy; one database file in `cache/content/`.
+
+**Corrected Quduri file (1 Dec 2026):** the client's first file held its last quarter twice: the 21 kitabs from «كِتَابُ الْعَتَاقِ» to the end of al-Faraʼid (623 paragraphs) came again, word for word and without headings, so the app showed them a second time inside al-Faraʼid. The corrected file was checked before use: its 1,762 paragraphs are identical to the old file's first 1,762 (text, headings, bold, footnotes), only the repeat is gone, plus one empty line at the end. The old file is in `_unused/resources/…/KUDURİ HAREKELİ TAM METNİ (with repeated part).docx`; the three chapter files of the repeat (`k56-2…4.md`) are in `_unused/content/`. The 623 repeated paragraphs' IDs are marked removed in the lock; every other ID is unchanged. The links of 9 al-Faraʼid questions (qd-1163…1171) now name chapter `quduri-k56-1` (al-Faraʼid is one part again), with the same paragraphs. A test now fails if any Quduri paragraph appears twice.
