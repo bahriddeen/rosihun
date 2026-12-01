@@ -6,6 +6,7 @@ type BuildProfile = {
   channel?: string;
   environment?: string;
   developmentClient?: boolean;
+  node?: string;
   env?: Record<string, string>;
   ios?: { simulator?: boolean };
 };
@@ -42,6 +43,14 @@ describe('eas.json build profiles', () => {
     expect(resolved('development').developmentClient).toBe(true);
     expect(resolved('development-simulator').developmentClient).toBe(true);
     expect(resolved('development-simulator').ios?.simulator).toBe(true);
+  });
+
+  // The content database is built on EAS with Node's built-in SQLite (npm run content:db), so every
+  // build uses the same Node as CI and local work instead of whatever the build image ships with.
+  test('every profile pins the Node version', () => {
+    for (const name of Object.keys(profiles)) {
+      expect(resolved(name).node).toMatch(/^24\.\d+\.\d+$/);
+    }
   });
 
   test('app version numbers are managed by EAS', () => {
