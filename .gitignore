@@ -50,4 +50,5 @@ design/_unused/
 
 # Built from content/ by `npm run content:build` / `content:db`; review pages are regenerated each build
 content/content.db
+content/content.db.version.json
 content/_review/

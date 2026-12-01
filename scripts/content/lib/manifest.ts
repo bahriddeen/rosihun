@@ -5,9 +5,14 @@ import { join, relative, sep } from 'node:path';
 import { type Manifest, ManifestSchema } from '../../../src/content/schema/manifest';
 import type { ContentWriter } from './writeOutput';
 
-/** Files in `content/` that are not content: the manifest itself, the database and the review pages. */
+/** Files in `content/` that are not content: the manifest, the database (and its version) and the review pages. */
 function isContentFile(path: string): boolean {
-  return path !== 'manifest.json' && path !== 'content.db' && !path.startsWith('_review/');
+  return (
+    path !== 'manifest.json' &&
+    path !== 'content.db' &&
+    path !== 'content.db.version.json' &&
+    !path.startsWith('_review/')
+  );
 }
 
 /** Every content file, relative to `contentDir` with `/`, sorted. */

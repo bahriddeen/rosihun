@@ -2,8 +2,12 @@
  * `npm run content:db` — builds content/content.db (Stage 2) from content/ only, so EAS and CI can build it
  * without resources/. Every record is checked against its schema on the way in. Re-running gives a
  * byte-identical file. The app opens it read-only (src/content/).
+ *
+ * Beside it, `content.db.version.json` holds a fingerprint of the file itself. The app names its copy on the
+ * phone after it, so any change to the database (content, layout or formatting) replaces the old copy.
  */
-import { existsSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -164,6 +168,8 @@ export function buildDb(contentDir: string, outFile: string): BuildDbResult {
   }
   db.close();
   renameSync(temp, outFile);
+  const version = createHash('sha256').update(readFileSync(outFile)).digest('hex').slice(0, 16);
+  writeFileSync(`${outFile}.version.json`, `${JSON.stringify({ version })}\n`);
   return { file: outFile, bytes: statSync(outFile).size, counts };
 }
 

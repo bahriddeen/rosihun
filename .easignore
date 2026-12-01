@@ -29,6 +29,7 @@ coverage/
 design/_unused/
 .superpowers/
 content/content.db
+content/content.db.version.json
 content/_review/
 
 # --- not needed to build the app (keeps uploads small) ---

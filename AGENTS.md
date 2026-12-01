@@ -37,7 +37,7 @@ Expo changes APIs every SDK. Before touching an Expo, EAS or React Native API, r
 | `npm run format` / `format:check` | Prettier |
 | `npm run doctor` | `npx expo-doctor` |
 | `npm run content:build` | Rebuilds `content/` from `resources/` (Stage 1), then `content/content.db` (Stage 2) and the proofreading pages in `content/_review/` (~15 s) |
-| `npm run content:db` | Rebuilds only `content/content.db` from `content/` (needed once after cloning, before `npm start`) |
+| `npm run content:db` | Rebuilds only `content/content.db` (and `content.db.version.json`) from `content/` (needed once after cloning, before `npm start`) |
 | `npm run content:check` | Proves `content/` is complete and consistent (schemas, IDs, lock, links, Uzbek letters, fonts…); CI runs it |
 | `npx eas-cli@latest build --profile development --platform android` | Cloud dev build (profiles: `development`, `development-simulator`, `preview`, `production`) |
 
@@ -116,6 +116,9 @@ Planned, from `docs/PLAN.md`: `src/features/{reader,tests,resources,premium,sett
 - Markdown `**` is not bold between a letter and a bracket («وَ**(…)**»): chapter Markdown writes bold as `<strong>`.
 - SQLite `VACUUM` may renumber implicit rowids: tables that a search index points at need an explicit `INTEGER PRIMARY KEY` (`seq`).
 - On Android, expo-asset first copies a bundled file into the cache (`ExponentAsset-<id>.<ext>`); `ContentProvider` deletes that copy and older content versions after opening.
+- Don't give `SQLiteProvider` an `assetSource`: it writes straight to the final file name (a copy cut short stays broken) and on Android rewrites the asset copy at every start. `prepareContentDb` copies to a temporary name and renames, only when the database is missing. It uses `importDatabaseFromAssetAsync`, which expo-sqlite exports but does not document: check it after SDK upgrades.
+- The phone's copy is named after `content/content.db.version.json` (a fingerprint of the database file), not the content's version, so layout or formatting changes replace it too.
+- expo-sqlite reuses an open connection to the same path: close a broken database before retrying.
 - expo-sqlite's `SQLiteProvider` calls `onError` while rendering, and its suspense mode caches a failed open: use the non-suspense mode, defer state changes, retry by remounting.
 - The client's files have surprises: Word tables (the Turkish answer keys), a logo in "Biz kimiz", headings in square brackets (al-Jawhara), header rows missing in some languages (filled in by `scripts/content/fiqh/tableFixes.ts`, listed for the client).
 - Node's built-in SQLite prints an "experimental" warning; harmless.

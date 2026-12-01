@@ -122,6 +122,15 @@ describe('buildDb', () => {
     expect(ar?.html).toContain('<span class="quran">﴿قُوا أَنْفُسَكُمْ﴾</span>');
   });
 
+  // The phone keeps its copy of content.db under this version, so it must change whenever the file does:
+  // also when only the layout or the formatting changed and the content itself did not.
+  it('writes a version beside the database that is the fingerprint of the file itself', () => {
+    const { version } = JSON.parse(readFileSync(`${file}.version.json`, 'utf8')) as {
+      version: string;
+    };
+    expect(version).toBe(createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16));
+  });
+
   it('gives a byte-identical file on a second build', () => {
     const other = join(dir, 'second.db');
     buildDb(dir, other);
