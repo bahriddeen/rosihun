@@ -4,10 +4,15 @@ import { Icon } from './Icon';
 import type { IconName } from './icons';
 import { Tap } from './Pressable';
 
-const VARIANTS: Record<'plain' | 'outline' | 'tint', { box: string; icon: ColorToken }> = {
+const VARIANTS: Record<
+  'plain' | 'outline' | 'tint' | 'onPrimary',
+  { box: string; icon: ColorToken }
+> = {
   plain: { box: '', icon: 'ink' },
   outline: { box: 'bg-surface border border-line', icon: 'ink' },
   tint: { box: 'bg-primary-tint', icon: 'primary' },
+  /** On a primary-coloured header (Paywall.dc.html). */
+  onPrimary: { box: '', icon: 'onPrimary' },
 };
 
 export type IconButtonProps = {

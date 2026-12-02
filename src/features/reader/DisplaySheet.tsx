@@ -6,7 +6,6 @@ import { ScrollView, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { ArabicText } from '@/components/ArabicText';
 import { Icon } from '@/components/Icon';
-import { IconButton } from '@/components/IconButton';
 import { Tap } from '@/components/Pressable';
 import { Segmented } from '@/components/Segmented';
 import { Sheet } from '@/components/Sheet';
@@ -19,6 +18,7 @@ import { READER_SIZES, READER_THEMES, readerThemeFor, type ReaderTheme } from '@
 import { useColors } from '@/theme/useColors';
 import { useResolvedColorScheme } from '@/theme/useResolvedColorScheme';
 
+import { SizeStepper } from './SizeStepper';
 import { useReading } from './useReading';
 
 const THEME_ORDER: readonly ReaderTheme[] = ['light', 'sepia', 'dark'];
@@ -28,7 +28,6 @@ const THEME_LABEL = {
   dark: 'reader.themeDark',
 } as const;
 const SPACING_VALUES = ['0', '1', '2'] as const;
-const SIZE_STEPS = READER_SIZES.arabic.length;
 
 function Label({ children, hint }: { children: string; hint?: string }) {
   return (
@@ -234,35 +233,7 @@ export function DisplaySheet({ visible, onClose, bookId }: DisplaySheetProps) {
             })}
           </AppText>
         </View>
-        <View className="flex-row items-center" style={{ gap: 12, marginTop: 6 }}>
-          <IconButton
-            icon="minus"
-            label={t('reader.smaller')}
-            variant="outline"
-            disabled={size <= 0}
-            onPress={() => set('size', size - 1)}
-          />
-          <View
-            className="flex-1 flex-row items-center justify-between"
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            {Array.from({ length: SIZE_STEPS }, (_, step) => (
-              <View
-                key={step}
-                className={step <= size ? 'bg-primary' : 'bg-line'}
-                style={{ width: 8 + step * 2, height: 8 + step * 2, borderRadius: 8 }}
-              />
-            ))}
-          </View>
-          <IconButton
-            icon="plus"
-            label={t('reader.larger')}
-            variant="outline"
-            disabled={size >= SIZE_STEPS - 1}
-            onPress={() => set('size', size + 1)}
-          />
-        </View>
+        <SizeStepper size={size} onChange={(next) => set('size', next)} />
 
         <View
           className="flex-row items-center justify-between border-t border-line"

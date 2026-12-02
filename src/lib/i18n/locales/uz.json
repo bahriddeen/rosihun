@@ -358,5 +358,69 @@
     "tables": "Jadvallar",
     "tablesCount": "{{count}} ta jadval",
     "tableLabel": "{{chapter}} jadvallari, {{status}}"
+  },
+  "profile": {
+    "premiumTitle": "Premium’ga öting",
+    "premiumBody": "Barça kitoblar, test jildlari va fiqh boblari",
+    "app": "Ilova",
+    "fonts": "Şriftlar",
+    "reminder": "Kunlik eslatma",
+    "data": "Ma’lumotlar",
+    "backup": "Zaxira nusxa (fayl)",
+    "restore": "Xaridni tiklaş",
+    "about": "Biz haqimizda",
+    "whoWeAre": "Biz kimmiz?",
+    "email": "E-poçta",
+    "instagram": "Instagram",
+    "versionLine": "v{{version}} · internetsiz",
+    "dev": "Sinov uçun",
+    "statesPreview": "Holatlar körinişi"
+  },
+  "fontsScreen": {
+    "sample": "Namuna",
+    "sampleLatin": "Ilm talab qiliş har bir musulmonga farzdir.",
+    "arabic": "Arabça matn",
+    "latin": "Lotin matn",
+    "default": "Standart",
+    "uthmanNote": "Qur’oniy naskh · oyatlar va matn",
+    "naskhNote": "Kitob matni uçun aniq naskh",
+    "amiriNote": "Klassik bosma uslub",
+    "plexNote": "Zamonaviy, harakatsiz öqiş uçun",
+    "size": "Standart ölçam",
+    "note": "Bu barça kitoblar uçun standart. Har bir kitobda öqiş paytida «Aa» tugmasi orqali alohida özgartiriş mumkin."
+  },
+  "about": {
+    "reportError": "Xato haqida xabar beriş",
+    "reportSubject": "Rosihun: xato haqida",
+    "logos": "Rosihun va Irşod madrasasi"
+  },
+  "paywall": {
+    "itemBook": "«{{title}}» kitobi va uning testlari Premium tarkibida",
+    "itemVolume": "{{volume}}-jild testlari Premium tarkibida",
+    "itemFiqh": "«{{title}}» Premium tarkibida",
+    "brand": "Rosihun Premium",
+    "title": "Barça kitob va testlarni oçing",
+    "perkBooks": "Barça kitoblar",
+    "perkTests": "Barça mavzular böyiça testlar",
+    "perkFiqh": "Barça fiqh boblari, maşq va jadvallar",
+    "perkOffline": "Internetsiz — hammasi qurilmada",
+    "plan": "Tarif",
+    "lifetime": "Umrbod",
+    "lifetimeNote": "Bir marta tölov, obunasiz",
+    "priceLater": "Narx xaridlar yoqilganda körinadi",
+    "buy": "Umrbod oçiş",
+    "notYet": "Xaridlar keyingi versiyada yoqiladi",
+    "storeNote": "Tölov App Store / Google Play orqali bir marta qilinadi. Obuna yöq.",
+    "terms": "Şartlar",
+    "privacy": "Maxfiylik",
+    "linkSoon": "{{name}}, tez orada"
+  },
+  "dev": {
+    "intro": "Har bir holat joriy til va mavzuda — skrinşotlar uçun.",
+    "states": "Ekran holatlari",
+    "contentError": "Kitoblar bazasi oçilmaganda",
+    "rows": "Qatorlar",
+    "lockedRow": "Premium bilan oçiladigan qator",
+    "soonRow": "Tez orada qöşiladigan qator"
   }
 }

@@ -358,5 +358,69 @@
     "tables": "الجداول",
     "tablesCount": "عدد الجداول: {{count}}",
     "tableLabel": "جداول {{chapter}}، {{status}}"
+  },
+  "profile": {
+    "premiumTitle": "انتقل إلى بريميوم",
+    "premiumBody": "كل الكتب ومجلدات الاختبارات وأبواب الفقه",
+    "app": "التطبيق",
+    "fonts": "الخطوط",
+    "reminder": "تذكير يومي",
+    "data": "البيانات",
+    "backup": "نسخة احتياطية (ملف)",
+    "restore": "استعادة الشراء",
+    "about": "عنّا",
+    "whoWeAre": "من نحن؟",
+    "email": "البريد الإلكتروني",
+    "instagram": "إنستغرام",
+    "versionLine": "الإصدار {{version}} · بلا إنترنت",
+    "dev": "للاختبار",
+    "statesPreview": "معاينة الحالات"
+  },
+  "fontsScreen": {
+    "sample": "نموذج",
+    "sampleLatin": "Ilm talab qiliş har bir musulmonga farzdir.",
+    "arabic": "النص العربي",
+    "latin": "النص اللاتيني",
+    "default": "الافتراضي",
+    "uthmanNote": "نسخ قرآني · الآيات والمتن",
+    "naskhNote": "نسخ واضح لنص الكتاب",
+    "amiriNote": "أسلوب الطباعة الكلاسيكي",
+    "plexNote": "حديث، للقراءة بلا تشكيل",
+    "size": "الحجم الافتراضي",
+    "note": "هذا هو الإعداد الافتراضي لكل الكتب، ويمكن تغييره لكل كتاب أثناء القراءة من زر «Aa»."
+  },
+  "about": {
+    "reportError": "الإبلاغ عن خطأ",
+    "reportSubject": "Rosihun: بلاغ عن خطأ",
+    "logos": "راسخون ومدرسة الإرشاد"
+  },
+  "paywall": {
+    "itemBook": "كتاب «{{title}}» واختباراته ضمن بريميوم",
+    "itemVolume": "اختبارات المجلد {{volume}} ضمن بريميوم",
+    "itemFiqh": "«{{title}}» ضمن بريميوم",
+    "brand": "Rosihun Premium",
+    "title": "افتح كل الكتب والاختبارات",
+    "perkBooks": "كل الكتب",
+    "perkTests": "اختبارات في كل الموضوعات",
+    "perkFiqh": "كل أبواب الفقه وتمارينها وجداولها",
+    "perkOffline": "بلا إنترنت — كل شيء على الجهاز",
+    "plan": "الباقة",
+    "lifetime": "مدى الحياة",
+    "lifetimeNote": "دفعة واحدة، بلا اشتراك",
+    "priceLater": "يظهر السعر عند تفعيل الشراء",
+    "buy": "افتح مدى الحياة",
+    "notYet": "يُفعَّل الشراء في إصدار لاحق",
+    "storeNote": "يتم الدفع مرة واحدة عبر App Store أو Google Play، بلا اشتراك.",
+    "terms": "الشروط",
+    "privacy": "الخصوصية",
+    "linkSoon": "{{name}}، قريبًا"
+  },
+  "dev": {
+    "intro": "كل حالة باللغة والمظهر الحاليين — لالتقاط الصور.",
+    "states": "حالات الشاشة",
+    "contentError": "عند تعذّر فتح قاعدة الكتب",
+    "rows": "الصفوف",
+    "lockedRow": "صف يُفتح ببريميوم",
+    "soonRow": "صف يُضاف قريبًا"
   }
 }

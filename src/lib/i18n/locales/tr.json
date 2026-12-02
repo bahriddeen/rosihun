@@ -358,5 +358,69 @@
     "tables": "Tablolar",
     "tablesCount": "{{count}} tablo",
     "tableLabel": "{{chapter}} tabloları, {{status}}"
+  },
+  "profile": {
+    "premiumTitle": "Premium’a geçin",
+    "premiumBody": "Tüm kitaplar, test ciltleri ve fıkıh bölümleri",
+    "app": "Uygulama",
+    "fonts": "Yazı tipleri",
+    "reminder": "Günlük hatırlatma",
+    "data": "Veriler",
+    "backup": "Yedek (dosya)",
+    "restore": "Satın almayı geri yükle",
+    "about": "Hakkımızda",
+    "whoWeAre": "Biz kimiz?",
+    "email": "E-posta",
+    "instagram": "Instagram",
+    "versionLine": "v{{version}} · çevrimdışı",
+    "dev": "Test için",
+    "statesPreview": "Durum önizlemesi"
+  },
+  "fontsScreen": {
+    "sample": "Örnek",
+    "sampleLatin": "İlim talep etmek her Müslümana farzdır.",
+    "arabic": "Arapça metin",
+    "latin": "Latin metin",
+    "default": "Varsayılan",
+    "uthmanNote": "Kur’anî nesih · ayetler ve metin",
+    "naskhNote": "Kitap metni için net nesih",
+    "amiriNote": "Klasik matbaa üslubu",
+    "plexNote": "Modern, harekesiz okuma için",
+    "size": "Varsayılan boyut",
+    "note": "Bu, tüm kitaplar için varsayılandır. Her kitapta okurken «Aa» düğmesiyle ayrıca değiştirilebilir."
+  },
+  "about": {
+    "reportError": "Hata bildir",
+    "reportSubject": "Rosihun: hata bildirimi",
+    "logos": "Rosihun ve İrşod Medresesi"
+  },
+  "paywall": {
+    "itemBook": "«{{title}}» kitabı ve testleri Premium’da",
+    "itemVolume": "{{volume}}. cilt testleri Premium’da",
+    "itemFiqh": "«{{title}}» Premium’da",
+    "brand": "Rosihun Premium",
+    "title": "Tüm kitapları ve testleri açın",
+    "perkBooks": "Tüm kitaplar",
+    "perkTests": "Tüm konularda testler",
+    "perkFiqh": "Tüm fıkıh bölümleri, alıştırmalar ve tablolar",
+    "perkOffline": "İnternetsiz — hepsi cihazda",
+    "plan": "Paket",
+    "lifetime": "Ömür boyu",
+    "lifetimeNote": "Tek seferlik ödeme, abonelik yok",
+    "priceLater": "Fiyat, satın alma açıldığında görünecek",
+    "buy": "Ömür boyu aç",
+    "notYet": "Satın alma sonraki sürümde açılacak",
+    "storeNote": "Ödeme App Store / Google Play üzerinden bir kez yapılır. Abonelik yoktur.",
+    "terms": "Şartlar",
+    "privacy": "Gizlilik",
+    "linkSoon": "{{name}}, yakında"
+  },
+  "dev": {
+    "intro": "Her durum geçerli dil ve temada — ekran görüntüleri için.",
+    "states": "Ekran durumları",
+    "contentError": "Kitap veritabanı açılamadığında",
+    "rows": "Satırlar",
+    "lockedRow": "Premium ile açılan satır",
+    "soonRow": "Yakında eklenecek satır"
   }
 }
