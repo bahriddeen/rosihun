@@ -9,6 +9,7 @@ import { type PropsWithChildren, useCallback, useEffect, useRef, useState } from
 
 import { reportError } from '@/lib/reportError';
 
+import { ContentDbContext } from './ContentDbContext';
 import { ContentErrorScreen } from './ContentErrorScreen';
 import {
   assertContentDb,
@@ -106,7 +107,7 @@ export function ContentProvider({ children, onSettled }: ContentProviderProps) {
       onError={fail}
     >
       <Settled onSettled={onSettled} />
-      {children}
+      <ContentDbBridge>{children}</ContentDbBridge>
     </SQLiteProvider>
   );
 }
@@ -119,7 +120,11 @@ function Settled({ onSettled }: { onSettled?: () => void }) {
   return null;
 }
 
-/** The content database, for the query functions in `queries.ts`. Use inside <ContentProvider>. */
-export function useContentDb(): ContentDb {
-  return useSQLiteContext();
+/** Hands expo-sqlite's open database to ContentDbContext, which screens (and tests) read it from. */
+function ContentDbBridge({ children }: PropsWithChildren) {
+  const db: ContentDb = useSQLiteContext();
+  return <ContentDbContext.Provider value={db}>{children}</ContentDbContext.Provider>;
 }
+
+/** The content database, for the query functions in `queries.ts`. Use inside <ContentProvider>. */
+export { useContentDb } from './ContentDbContext';
