@@ -66,3 +66,8 @@ export async function applyDirection(
 export function clearDirectionGuard(deps: DirectionDeps = deviceDirection): void {
   deps.setLastReloadFor(null);
 }
+
+/** True while the app is laid out right-to-left (Arabic UI). Read at render time, after startup set it. */
+export function isLayoutRTL(): boolean {
+  return I18nManager.isRTL;
+}
