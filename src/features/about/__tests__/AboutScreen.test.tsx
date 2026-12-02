@@ -7,6 +7,7 @@ import { clearContentQueryCache } from '@/content/useContentQuery';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { latinReadingFamily } from '@/theme/fonts';
 
 import { openNodeContentDb } from '../../../../scripts/content/db/nodeContentDb';
 import { AboutScreen } from '../AboutScreen';
@@ -34,6 +35,13 @@ describe('AboutScreen', () => {
     expect(await screen.findByText(title)).toBeTruthy();
     expect(screen.getAllByLabelText(/Rosihun/).length).toBeGreaterThan(0);
     expectEveryPressableLabelled(screen);
+  });
+
+  test('body paragraphs are set in the reading font (Noto Serif by default), as in the design', async () => {
+    await renderRoutes({ about: AboutScreen }, { db, initialUrl: '/about' });
+    expect(await screen.findByText('Matn.')).toHaveStyle({
+      fontFamily: latinReadingFamily('notoSerif', 'regular'),
+    });
   });
 });
 

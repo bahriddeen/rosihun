@@ -20,4 +20,9 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
     expect(button).toBeDisabled();
   });
+
+  test("outline: a 1.5 px border in the primary colour (the design's second action)", async () => {
+    await renderWithProviders(<Button label="Test" variant="outline" onPress={() => undefined} />);
+    expect(screen.getByRole('button', { name: 'Test' })).toHaveStyle({ borderWidth: 1.5 });
+  });
 });

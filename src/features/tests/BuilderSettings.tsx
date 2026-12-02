@@ -63,7 +63,11 @@ export function ModePicker() {
                 {mode.note}
               </AppText>
             </View>
-            {mode.soon ? <SoonTag /> : null}
+            {mode.soon ? (
+              <View>
+                <SoonTag />
+              </View>
+            ) : null}
           </Tap>
         );
       })}
@@ -74,14 +78,18 @@ export function ModePicker() {
 export function CountPicker({
   value,
   onChange,
+  fit,
 }: {
   value: QuestionCount;
   onChange: (count: QuestionCount) => void;
+  /** Words decide the widths (the phone footer, beside the summary). */
+  fit?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <Segmented
       label={t('tests.count')}
+      fit={fit}
       value={String(value)}
       onChange={(next) => onChange(next === 'all' ? 'all' : (Number(next) as QuestionCount))}
       options={QUESTION_COUNTS.map((count) => ({
@@ -165,7 +173,9 @@ export function BuilderSettings({
         <AppText weight="semibold" size={13} className="text-ink2">
           {t('tests.timeLimit')}
         </AppText>
-        <SoonTag />
+        <View>
+          <SoonTag />
+        </View>
       </View>
       <View className="flex-row items-center justify-between" style={{ gap: 12 }}>
         <AppText weight="medium" size={14} className="flex-1 text-ink">

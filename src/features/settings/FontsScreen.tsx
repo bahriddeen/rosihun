@@ -80,13 +80,23 @@ export function FontsScreen() {
                   <AppText weight="medium" size={15} className="text-ink">
                     {name}
                   </AppText>
-                  {standard ? <Chip label={t('fontsScreen.default')} tone="primary" /> : null}
+                  {standard ? (
+                    <View>
+                      <Chip label={t('fontsScreen.default')} tone="primary" />
+                    </View>
+                  ) : null}
                 </View>
                 <AppText size={12} className="mt-0.5 text-ink2">
                   {t(`fontsScreen.${font}Note`)}
                 </AppText>
               </View>
-              <ArabicText font={font} size={22} leading={1.6} className="text-ink">
+              <ArabicText
+                font={font}
+                size={22}
+                leading={1.6}
+                className="text-ink"
+                numberOfLines={1}
+              >
                 {BISMILLAH}
               </ArabicText>
             </Tap>

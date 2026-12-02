@@ -14,8 +14,8 @@ const STATS: {
   labelKey: 'home.streak' | 'home.solved' | 'home.correct';
 }[] = [
   { icon: 'flame', tone: 'accent', value: '0', labelKey: 'home.streak' },
-  { icon: 'target', tone: 'primary', value: '0', labelKey: 'home.solved' },
-  { icon: 'check', tone: 'correctLine', value: '—', labelKey: 'home.correct' },
+  { icon: 'tests', tone: 'primary', value: '0', labelKey: 'home.solved' },
+  { icon: 'target', tone: 'correctLine', value: '—', labelKey: 'home.correct' },
 ];
 
 /** Streak, questions solved, % correct (Home.dc.html). */

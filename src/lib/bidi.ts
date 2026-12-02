@@ -8,6 +8,20 @@ export function isolate(text: string): string {
   return `⁨${text}⁩`;
 }
 
+/** Letters of the right-to-left scripts (Hebrew, Arabic and their presentation forms). */
+const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/u;
+
+/**
+ * Android and iOS take a paragraph's direction from its first letter, so an Uzbek question that starts
+ * with an Arabic word ("الفقير (faqir) kim?") would read right to left, with "?" on the left. Returns the
+ * invisible mark (LRM / RLM) to put in front when the first letter sets the other direction, else ''.
+ */
+export function paragraphDirectionMark(text: string, rtl: boolean = isLayoutRTL()): string {
+  const first = /\p{L}/u.exec(text)?.[0];
+  if (first === undefined || RTL_LETTER.test(first) === rtl) return '';
+  return rtl ? '\u200F' : '\u200E';
+}
+
 /** Arabic vowel marks (harakat): tanwin, fatha … sukun and the other combining marks, and the dagger alif. */
 const HARAKAT = /[ً-ٰٟ]/g;
 

@@ -24,6 +24,10 @@
     "neutralBg": "#EEF0EF",
     "neutralInk": "#4E5752",
     "neutralLine": "#8A938E",
+    "blueTint": "#E8EDF4",
+    "blueInk": "#1F3A5F",
+    "redTint": "#F6E8E6",
+    "redInk": "#7A2E2A",
     "focus": "#1F6FD1"
   },
   "dark": {
@@ -51,6 +55,10 @@
     "neutralBg": "#252B29",
     "neutralInk": "#B4BBB7",
     "neutralLine": "#6B7570",
+    "blueTint": "#1C2838",
+    "blueInk": "#9DB8DE",
+    "redTint": "#3A1F1C",
+    "redInk": "#E8A49C",
     "focus": "#6FA8F0"
   },
   "reader": {

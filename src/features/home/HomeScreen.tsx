@@ -90,7 +90,7 @@ function TopicTestCard() {
             {t('home.topicTestStart')}
           </AppText>
         </View>
-        <Icon name="chevron-end" size={20} tone="primary" />
+        <Icon name="arrow-end" size={20} tone="primary" />
       </View>
     </Card>
   );

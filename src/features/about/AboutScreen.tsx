@@ -15,6 +15,8 @@ import { Tap } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import { QueryView } from '@/content/QueryView';
+import { useSettings } from '@/stores/settings';
+import { latinReadingFamily } from '@/theme/fonts';
 
 import type { AboutParts, Block } from './htmlBlocks';
 import { instagramUrl, mailtoUrl, openLink, useAbout } from './useAbout';
@@ -22,9 +24,13 @@ import { instagramUrl, mailtoUrl, openLink, useAbout } from './useAbout';
 /** The design gives each section heading an icon (About.dc.html); the pages have four, in this order. */
 const SECTION_ICONS: readonly IconName[] = ['target', 'open-book', 'layers', 'mail'];
 
-/** Body text: Arabic quotes in a Latin page are set in Naskh; the Arabic page uses the UI font. */
+/**
+ * Body text: the Latin pages are set in the reading font (Noto Serif by default), as in the design;
+ * Arabic quotes in a Latin page are set in Naskh; the Arabic page uses the UI font.
+ */
 function Text({ block, size, className }: { block: Block; size: number; className: string }) {
   const language = useUiLanguage();
+  const latinFont = useSettings((state) => state.reading.latinFont);
   if (block.arabic && language !== 'ar') {
     return (
       <ArabicText font="naskh" size={Math.round(size * 1.2)} className={className}>
@@ -33,7 +39,14 @@ function Text({ block, size, className }: { block: Block; size: number; classNam
     );
   }
   return (
-    <AppText size={size} leading={1.6} className={className}>
+    <AppText
+      size={size}
+      leading={1.6}
+      className={className}
+      style={
+        language === 'ar' ? undefined : { fontFamily: latinReadingFamily(latinFont, 'regular') }
+      }
+    >
       {block.text}
     </AppText>
   );

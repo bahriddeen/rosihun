@@ -119,7 +119,11 @@ function Row({
           {subtitle}
         </AppText>
       </View>
-      {locked ? <PremiumTag /> : null}
+      {locked ? (
+        <View>
+          <PremiumTag />
+        </View>
+      ) : null}
       {onPress ? <Icon name="chevron-end" size={16} tone="lineStrong" /> : null}
     </>
   );

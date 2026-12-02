@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { AppText, useUiLanguage } from '@/components/AppText';
 import { ArabicText } from '@/components/ArabicText';
 import { Tap } from '@/components/Pressable';
+import { useColors } from '@/theme/useColors';
 
 import { type Lesson, lessonNumberLabel, lessonTitle, openLessonTest } from './library';
 
@@ -19,6 +20,8 @@ export function LessonRow({ lesson, withTests }: LessonRowProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
   const translated = lesson.title?.[language];
+  // ArabicText has no colour of its own (the reader sets the theme's): name it, or dark mode shows black.
+  const colors = useColors();
   return (
     <View
       testID="lesson-row"
@@ -45,14 +48,26 @@ export function LessonRow({ lesson, withTests }: LessonRowProps) {
           </AppText>
         </View>
         <View className="flex-1">
+          {/* The Arabic title: at the end of the translation's line, or alone for the commentaries (and in Arabic). */}
           {translated ? (
-            <AppText weight="medium" size={15} className="text-ink">
-              {translated}
-            </AppText>
-          ) : null}
-          {/* The Arabic title: under the translation, or alone for the commentaries (and in Arabic). */}
-          {translated && translated === lesson.arabicTitle ? null : (
-            <ArabicText font="naskh" size={translated ? 14 : 17} leading={1.6}>
+            <View className="flex-row items-center" style={{ gap: 8 }}>
+              <AppText weight="medium" size={15} className="flex-1 text-ink">
+                {translated}
+              </AppText>
+              {translated === lesson.arabicTitle ? null : (
+                <ArabicText
+                  font="naskh"
+                  size={14}
+                  leading={1.5}
+                  numberOfLines={1}
+                  style={{ maxWidth: '50%', color: colors.ink2 }}
+                >
+                  {lesson.arabicTitle}
+                </ArabicText>
+              )}
+            </View>
+          ) : (
+            <ArabicText font="naskh" size={17} leading={1.6} style={{ color: colors.ink }}>
               {lesson.arabicTitle}
             </ArabicText>
           )}

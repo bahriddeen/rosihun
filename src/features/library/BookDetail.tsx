@@ -99,7 +99,7 @@ function Details({ entry, embedded }: { entry: LibraryBook; embedded: boolean })
         <Button
           label={embedded ? t('book.testWholeBook') : t('book.test')}
           onPress={() => router.push({ pathname: '/tests', params: { volume: '1' } })}
-          variant="secondary"
+          variant="outline"
           size="lg"
           icon="tests"
         />

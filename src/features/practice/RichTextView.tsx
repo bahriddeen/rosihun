@@ -2,7 +2,7 @@ import { type TextStyle, View } from 'react-native';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
 import type { RichText, TextPart } from '@/features/fiqh/richText';
-import { arabicTextAlign } from '@/lib/bidi';
+import { arabicTextAlign, paragraphDirectionMark } from '@/lib/bidi';
 import { arabicFontFamily, type FontWeight } from '@/theme/fonts';
 
 export type RichTextViewProps = {
@@ -83,6 +83,11 @@ export function RichTextView({
         className={className}
         style={naskhStyle}
       >
+        {/* Keeps the line in the UI's direction when it starts with a word of the other script. */}
+        {paragraphDirectionMark(
+          block.parts.map((part) => part.text).join(''),
+          naskh ? true : undefined,
+        )}
         {block.parts.map((part, i) => (
           <AppText key={i} weight={part.bold ? 'bold' : weight} style={partStyle(part)}>
             {part.text}

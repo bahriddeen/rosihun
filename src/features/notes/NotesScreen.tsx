@@ -92,12 +92,16 @@ export function NotesScreen() {
                   );
                 })}
               </View>
-              <StateView
-                kind="empty"
-                icon="note"
-                title={t('notes.empty')}
-                body={t('notes.emptyBody')}
-              />
+              {/* The screen scrolls, so there is no height to centre in: space it from the filters. */}
+              <View style={{ paddingTop: 48 }}>
+                <StateView
+                  kind="empty"
+                  icon="note"
+                  title={t('notes.empty')}
+                  body={t('notes.emptyBody')}
+                  compact
+                />
+              </View>
             </View>
           );
         }}

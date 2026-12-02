@@ -7,7 +7,7 @@ import type { FiqhTable } from '@/content/schema/fiqh';
 import { arabicTextAlign } from '@/lib/bidi';
 
 import { deviceEmoji } from './emoji';
-import { isArabicCell, splitTitle } from './tables';
+import { isArabicCell, splitTitle, unfoldRepeatedColumns } from './tables';
 
 /** Narrowest column before the table scrolls sideways instead, and the column width when it does. */
 const MIN_COLUMN = 110;
@@ -32,14 +32,18 @@ function CellText({ text, bold, header }: { text: string; bold: boolean; header:
 
 /**
  * One reference table (Q-Jadval.dc.html): title with its Arabic name, a header row on surface2, rows,
- * then the notes. Cells are in the UI language; a table too wide for the screen scrolls sideways.
+ * then the notes. Cells are in the UI language; a table too wide for the screen scrolls sideways; a
+ * table set in two halves side by side is shown as one list.
  */
 export function FiqhTableView({ table }: { table: FiqhTable }) {
   const language = useUiLanguage();
   const { width } = useWindowDimensions();
   const { main, arabic } = splitTitle(table.title, language);
-  const header = table.header && table.header.length > 0 ? table.header : null;
-  const columns = Math.max(header?.length ?? 0, ...table.rows.map((row) => row.length));
+  const { header, rows } = unfoldRepeatedColumns(
+    table.header && table.header.length > 0 ? table.header : null,
+    table.rows,
+  );
+  const columns = Math.max(header?.length ?? 0, ...rows.map((row) => row.length));
   const available = Math.min(width, MAX_CONTENT_WIDTH) - 42;
   const wide = columns * MIN_COLUMN > available;
   const weights = columns === 2 ? [0.75, 1.25] : Array.from({ length: columns }, () => 1);
@@ -65,7 +69,7 @@ export function FiqhTableView({ table }: { table: FiqhTable }) {
   const grid = (
     <View style={wide ? { width: columns * WIDE_COLUMN } : undefined}>
       {header ? row(header, 'header', -1) : null}
-      {table.rows.map((cells, i) => row(cells, 'body', i))}
+      {rows.map((cells, i) => row(cells, 'body', i))}
     </View>
   );
 

@@ -63,7 +63,8 @@ export function ListRow({
           {value}
         </AppText>
       ) : null}
-      {trailing}
+      {/* A tag aligns itself to the start; its own box lets the row centre it. */}
+      {trailing ? <View>{trailing}</View> : null}
       {onPress ? <Icon name="chevron-end" size={18} tone="lineStrong" /> : null}
     </>
   );

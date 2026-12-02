@@ -32,12 +32,7 @@
     {
       "name": "metro",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "start",
-        "--",
-        "--port",
-        "8081"
-      ],
+      "runtimeArgs": ["start", "--", "--port", "8081"],
       "port": 8081
     }
   ]

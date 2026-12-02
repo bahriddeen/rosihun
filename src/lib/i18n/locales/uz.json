@@ -422,5 +422,9 @@
     "rows": "Qatorlar",
     "lockedRow": "Premium bilan oçiladigan qator",
     "soonRow": "Tez orada qöşiladigan qator"
+  },
+  "search": {
+    "soon": "Qidiriş 3-bosqiçda qöşiladi",
+    "soonBody": "Kitoblar matnidan va savollardan qidiradi — sözni harakat bilan yoki harakatsiz yozsangiz ham topadi."
   }
 }

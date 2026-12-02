@@ -422,5 +422,9 @@
     "rows": "Satırlar",
     "lockedRow": "Premium ile açılan satır",
     "soonRow": "Yakında eklenecek satır"
+  },
+  "search": {
+    "soon": "Arama 3. aşamada eklenecek",
+    "soonBody": "Kitap metinlerinde ve sorularda arar; kelimeyi harekeli ya da harekesiz yazsanız da bulur."
   }
 }

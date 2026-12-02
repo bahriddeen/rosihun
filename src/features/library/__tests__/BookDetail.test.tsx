@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { useDevPremium } from '@/stores/devPremium';
@@ -35,6 +36,12 @@ describe('Book page', () => {
     expect(screen.getAllByTestId('lesson-row')).toHaveLength(1);
     expect(screen.getByText('0 / 1 yeçilgan')).toBeTruthy();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('Arabic lesson titles have a text colour (black would vanish in dark mode)', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/book/quduri' });
+    const arabic = await screen.findByText('كِتَابُ الطَّهَارَةِ');
+    expect(StyleSheet.flatten(arabic.props.style).color).toBeDefined();
   });
 
   test("a lesson's question chip opens the test builder on that topic", async () => {

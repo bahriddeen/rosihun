@@ -113,7 +113,7 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
             ))}
           </View>
           <View className="mt-3 flex-row items-start gap-2.5 rounded-[14px] bg-surface2 px-3.5 py-3">
-            <Icon name="info" size={18} tone="ink2" />
+            <Icon name="refresh" size={18} tone="ink2" />
             <AppText size={13} leading={1.5} className="flex-1 text-ink2">
               {t('fiqh.test.newNumbers')}
             </AppText>
@@ -144,7 +144,9 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
                 {t('fiqh.test.lastResultSoon')}
               </AppText>
             </View>
-            <SoonTag />
+            <View>
+              <SoonTag />
+            </View>
           </View>
         </View>
       </ScrollView>

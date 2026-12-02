@@ -1,6 +1,6 @@
 import { I18nManager } from 'react-native';
 
-import { arabicTextAlign, isolate, stripHarakat } from '../bidi';
+import { arabicTextAlign, isolate, paragraphDirectionMark, stripHarakat } from '../bidi';
 
 describe('isolate', () => {
   test('wraps a run in first-strong isolate marks', () => {
@@ -31,5 +31,25 @@ describe('arabicTextAlign', () => {
   test("uses 'left' in a right-to-left UI, which React Native flips to the right edge", () => {
     jest.replaceProperty(I18nManager, 'isRTL', true);
     expect(arabicTextAlign()).toBe('left');
+  });
+});
+
+describe('paragraphDirectionMark', () => {
+  const LRM = '\u200E';
+  const RLM = '\u200F';
+
+  test('Uzbek line starting with an Arabic word: a left-to-right mark, so it does not read backwards', () => {
+    expect(paragraphDirectionMark('الفقير (faqir) kim?', false)).toBe(LRM);
+  });
+
+  test('Arabic line starting with a Latin word: a right-to-left mark', () => {
+    expect(paragraphDirectionMark('Nisob ما هو؟', true)).toBe(RLM);
+  });
+
+  test('no mark when the first letter already sets the UI direction (digits and emoji are skipped)', () => {
+    expect(paragraphDirectionMark('Faqir kim?', false)).toBe('');
+    expect(paragraphDirectionMark('🤲 5 الفقير', true)).toBe('');
+    expect(paragraphDirectionMark('🤲 5 ta', false)).toBe('');
+    expect(paragraphDirectionMark('123', true)).toBe('');
   });
 });

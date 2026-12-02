@@ -79,9 +79,7 @@ export function BuilderPhoneFooter({ builder }: { builder: Builder }) {
         <View className="flex-1">
           <Summary topicCount={builder.state.topicIds.length} available={builder.available} />
         </View>
-        <View style={{ width: 196 }}>
-          <CountPicker value={builder.state.count} onChange={builder.setCount} />
-        </View>
+        <CountPicker value={builder.state.count} onChange={builder.setCount} fit />
       </View>
       <View className="flex-row" style={{ gap: 8, marginTop: 10 }}>
         <Button
@@ -89,7 +87,8 @@ export function BuilderPhoneFooter({ builder }: { builder: Builder }) {
           onPress={() => setModes(true)}
           variant="secondary"
           size="lg"
-          icon="exercises"
+          icon="book-closed"
+          menu
         />
         <View className="flex-1">
           <StartButton startN={builder.startN} onStart={builder.start} />

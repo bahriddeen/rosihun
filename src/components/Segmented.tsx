@@ -11,6 +11,8 @@ export type SegmentedProps<T extends string> = {
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  /** Each choice as wide as its word (a short row beside other content), instead of equal widths. */
+  fit?: boolean;
 };
 
 /** A row of 2–4 exclusive choices (reader theme, test length…). */
@@ -19,6 +21,7 @@ export function Segmented<T extends string>({
   options,
   value,
   onChange,
+  fit = false,
 }: SegmentedProps<T>) {
   return (
     <View
@@ -36,8 +39,13 @@ export function Segmented<T extends string>({
             role="radio"
             selected={selected}
             onPress={() => onChange(option.value)}
-            className={`flex-1 items-center justify-center ${selected ? 'bg-surface border border-line' : ''}`}
-            style={{ minHeight: 36, borderRadius: 9, paddingHorizontal: 8 }}
+            className={`items-center justify-center ${fit ? '' : 'flex-1'} ${selected ? 'bg-surface border border-line' : ''}`}
+            style={{
+              minHeight: 36,
+              borderRadius: 9,
+              paddingHorizontal: fit ? 10 : 8,
+              minWidth: fit ? 40 : undefined,
+            }}
           >
             <AppText
               weight={selected ? 'semibold' : 'medium'}

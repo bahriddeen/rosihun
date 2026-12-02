@@ -25,3 +25,29 @@ export function isArabicCell(text: string): boolean {
   const firstLetter = /[\p{L}]/u.exec(text);
   return firstLetter !== null && ARABIC_LETTER.test(firstLetter[0]);
 }
+
+type Cell = Localized;
+const sameCell = (a: Cell | undefined, b: Cell | undefined) =>
+  a !== undefined && b !== undefined && a.uz === b.uz && a.tr === b.tr && a.ar === b.ar;
+const isEmptyRow = (row: readonly Cell[]) =>
+  row.every((cell) => cell.uz.trim() === '' && cell.tr.trim() === '' && cell.ar.trim() === '');
+
+/**
+ * The source sets one long table in two halves side by side (header "Soni, Beriladi, Soni, Beriladi").
+ * The design shows it as one list: the right half continues below the left. Other tables are unchanged.
+ */
+export function unfoldRepeatedColumns(
+  header: readonly Cell[] | null,
+  rows: readonly (readonly Cell[])[],
+): { header: readonly Cell[] | null; rows: readonly (readonly Cell[])[] } {
+  const half = (header?.length ?? 0) / 2;
+  const repeated =
+    header !== null &&
+    Number.isInteger(half) &&
+    half >= 2 &&
+    header.slice(0, half).every((cell, i) => sameCell(cell, header[half + i]));
+  if (!repeated) return { header, rows };
+  const left = rows.map((row) => row.slice(0, half));
+  const right = rows.map((row) => row.slice(half, half * 2)).filter((row) => !isEmptyRow(row));
+  return { header: header.slice(0, half), rows: [...left, ...right] };
+}

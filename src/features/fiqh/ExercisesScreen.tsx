@@ -10,20 +10,20 @@ import { MAX_CONTENT_WIDTH } from '@/components/Screen';
 import { Sheet } from '@/components/Sheet';
 import { StateView } from '@/components/StateView';
 import type { FiqhChapter } from '@/content/schema/fiqh';
-import { FIQH_COLORS } from '@/theme/tokens';
+import type { ColorToken } from '@/theme/tokens';
 
 import { ChapterPage } from './ChapterPage';
 
 type Exercise = 'workshop' | 'matching' | 'sorting' | 'truefalse' | 'flashcards' | 'competition';
 
-/** The six exercises of Q-Mashqlar.dc.html, with the design's icon colours. */
-const EXERCISES: { key: Exercise; icon: IconName; box: string; color: string | null }[] = [
-  { key: 'workshop', icon: 'calculator', box: 'bg-primary-tint', color: null },
-  { key: 'matching', icon: 'link', box: 'bg-surface2', color: FIQH_COLORS.fasting },
-  { key: 'sorting', icon: 'folder', box: 'bg-surface2', color: FIQH_COLORS.najasat },
-  { key: 'truefalse', icon: 'bolt', box: 'bg-surface2', color: null },
-  { key: 'flashcards', icon: 'cards', box: 'bg-surface2', color: FIQH_COLORS.fasting },
-  { key: 'competition', icon: 'trophy', box: 'bg-primary-tint', color: null },
+/** The six exercises of Q-Mashqlar.dc.html, with the design's tile and icon colours. */
+const EXERCISES: { key: Exercise; icon: IconName; box: string; tone: ColorToken }[] = [
+  { key: 'workshop', icon: 'calculator', box: 'bg-primary-tint', tone: 'primary' },
+  { key: 'matching', icon: 'link', box: 'bg-blue-tint', tone: 'blueInk' },
+  { key: 'sorting', icon: 'folder', box: 'bg-red-tint', tone: 'redInk' },
+  { key: 'truefalse', icon: 'bolt', box: 'bg-surface2', tone: 'accentInk' },
+  { key: 'flashcards', icon: 'cards', box: 'bg-blue-tint', tone: 'blueInk' },
+  { key: 'competition', icon: 'trophy', box: 'bg-primary-tint', tone: 'primary' },
 ];
 
 function Exercises({ chapter }: { chapter: FiqhChapter }) {
@@ -39,7 +39,7 @@ function Exercises({ chapter }: { chapter: FiqhChapter }) {
           {t('fiqh.exercises.intro')}
         </AppText>
         <View className="mt-3.5 flex-row flex-wrap justify-between" style={{ rowGap: 10 }}>
-          {EXERCISES.map(({ key, icon, box, color }) => {
+          {EXERCISES.map(({ key, icon, box, tone }) => {
             const title = t(`fiqh.exercises.${key}`);
             const body = t(`fiqh.exercises.${key}Body`);
             return (
@@ -54,15 +54,7 @@ function Exercises({ chapter }: { chapter: FiqhChapter }) {
                   className={`items-center justify-center rounded-xl ${box}`}
                   style={{ width: 40, height: 40 }}
                 >
-                  {color ? (
-                    <Icon name={icon} size={20} color={color} />
-                  ) : (
-                    <Icon
-                      name={icon}
-                      size={20}
-                      tone={key === 'truefalse' ? 'accentInk' : 'primary'}
-                    />
-                  )}
+                  <Icon name={icon} size={20} tone={tone} />
                 </View>
                 <AppText weight="semibold" size={15} leading={1.3} className="mt-3 text-ink">
                   {title}
