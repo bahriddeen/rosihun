@@ -100,7 +100,9 @@
   "brand": {
     "gold": "#B18722",
     "teal": "#03393C",
-    "darkTeal": "#4DB08F"
+    "darkTeal": "#4DB08F",
+    "madrasaRed": "#C10000",
+    "madrasaOnRed": "#FFFFFF"
   },
   "cover": {
     "title": "#F1DFAE",

@@ -1,6 +1,9 @@
 import { render } from '@testing-library/react-native';
 import type { ReactElement, ReactNode } from 'react';
-import * as ReactNative from 'react-native';
+import { I18nManager } from 'react-native';
+// React Native's `useWindowDimensions` export reads this module's default on every access, so a spy
+// on it reaches every component (a spy on `import * as ReactNative` would only change a copy).
+import * as WindowDimensions from 'react-native/Libraries/Utilities/useWindowDimensions';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ContentDbContext } from '@/content/ContentDbContext';
@@ -33,9 +36,9 @@ export async function renderWithProviders(ui: ReactElement, options: RenderOptio
   } else {
     initI18n(language);
   }
-  jest.replaceProperty(ReactNative.I18nManager, 'isRTL', isRTL(language));
+  jest.replaceProperty(I18nManager, 'isRTL', isRTL(language));
   jest
-    .spyOn(ReactNative, 'useWindowDimensions')
+    .spyOn(WindowDimensions, 'default')
     .mockReturnValue({ width, height, scale: 2, fontScale: 1 });
 
   const metrics = {

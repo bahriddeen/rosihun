@@ -2,7 +2,7 @@ import '../global.css';
 
 import * as Sentry from '@sentry/react-native';
 import { useFonts } from 'expo-font';
-import { Stack, ThemeProvider } from 'expo-router';
+import { ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { vars } from 'nativewind';
@@ -12,6 +12,7 @@ import { StyleSheet, View } from 'react-native';
 import { ContentProvider } from '@/content/ContentProvider';
 import { bootstrap } from '@/lib/bootstrap';
 import { reportError } from '@/lib/reportError';
+import { AppStack } from '@/navigation/AppStack';
 import { initSentry } from '@/lib/sentry';
 import { fontAssets } from '@/theme/fonts';
 import { navigationThemeFor } from '@/theme/navigationTheme';
@@ -59,7 +60,7 @@ function RootLayout() {
       <View style={[styles.root, themeStyle]}>
         {/* The content database opens while the fonts load; screens appear once both are ready. */}
         <ContentProvider onSettled={onContentSettled}>
-          {fontsSettled ? <Stack screenOptions={{ headerShown: false }} /> : null}
+          {fontsSettled ? <AppStack /> : null}
         </ContentProvider>
       </View>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />

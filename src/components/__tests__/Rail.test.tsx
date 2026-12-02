@@ -1,0 +1,38 @@
+import { fireEvent, screen } from '@testing-library/react-native';
+
+import { expectEveryPressableLabelled } from '@/test-utils/a11y';
+import { renderWithProviders } from '@/test-utils/render';
+
+import { Rail } from '../Rail';
+
+const TABLET = { width: 1194, height: 834 };
+
+describe('Rail', () => {
+  test('logo, five tabs (short Home label) and the Premium button', async () => {
+    const onPremium = jest.fn();
+    await renderWithProviders(<Rail active="index" onSelect={jest.fn()} onPremium={onPremium} />, {
+      layout: TABLET,
+    });
+    expect(screen.getByLabelText('Rosihun')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Asosiy' })).toBeSelected();
+    fireEvent.press(screen.getByRole('button', { name: 'Premium' }));
+    expect(onPremium).toHaveBeenCalled();
+    expectEveryPressableLabelled(screen);
+  });
+
+  test('compact below 560 px height: no logo, no Premium button', async () => {
+    await renderWithProviders(<Rail active="index" onSelect={jest.fn()} onPremium={jest.fn()} />, {
+      layout: { width: 844, height: 390 },
+    });
+    expect(screen.queryByLabelText('Rosihun')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Premium' })).toBeNull();
+    expect(screen.getAllByRole('tab')).toHaveLength(5);
+  });
+
+  test('no Premium button once Premium is unlocked', async () => {
+    await renderWithProviders(<Rail active="index" onSelect={jest.fn()} onPremium={undefined} />, {
+      layout: TABLET,
+    });
+    expect(screen.queryByRole('button', { name: 'Premium' })).toBeNull();
+  });
+});

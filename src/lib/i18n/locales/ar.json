@@ -4,7 +4,9 @@
     "books": "الكتب",
     "tests": "الاختبارات",
     "resources": "المصادر",
-    "profile": "الإعدادات"
+    "profile": "الإعدادات",
+    "homeShort": "الرئيسية",
+    "navLabel": "القائمة الرئيسية"
   },
   "placeholder": {
     "comingSoon": "هذا القسم سيكون جاهزًا قريبًا"
@@ -23,7 +25,8 @@
   },
   "debug": {
     "sentryTest": "إرسال خطأ تجريبي إلى Sentry",
-    "sentrySent": "تم إرسال الخطأ التجريبي"
+    "sentrySent": "تم إرسال الخطأ التجريبي",
+    "premiumPreview": "تجربة بريميوم (في نسخة الاختبار فقط)"
   },
   "content": {
     "errorTitle": "تعذّر فتح الكتب",
@@ -65,5 +68,11 @@
     "soon": "قريبًا",
     "premium": "بريميوم",
     "free": "مجاني"
+  },
+  "welcome": {
+    "tagline": "الثابتون في العلم",
+    "start": "ابدأ",
+    "languageLabel": "Til · Dil · اللغة",
+    "madrasa": "مدرسة إرشاد"
   }
 }

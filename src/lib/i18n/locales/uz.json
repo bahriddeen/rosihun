@@ -4,7 +4,9 @@
     "books": "Kitoblar",
     "tests": "Testlar",
     "resources": "Manbalar",
-    "profile": "Profil"
+    "profile": "Profil",
+    "homeShort": "Asosiy",
+    "navLabel": "Asosiy menyu"
   },
   "placeholder": {
     "comingSoon": "Bu bölim tez orada tayyor böladi"
@@ -23,7 +25,8 @@
   },
   "debug": {
     "sentryTest": "Sentry'ga sinov xatosini yuboriş",
-    "sentrySent": "Sinov xatosi yuborildi"
+    "sentrySent": "Sinov xatosi yuborildi",
+    "premiumPreview": "Premium’ni sinab köriş (faqat sinov ilovasida)"
   },
   "content": {
     "errorTitle": "Kitoblarni oçib bölmadi",
@@ -65,5 +68,11 @@
     "soon": "Tez orada",
     "premium": "Premium",
     "free": "Bepul"
+  },
+  "welcome": {
+    "tagline": "Ilmda mustahkam bölganlar",
+    "start": "Boşlaş",
+    "languageLabel": "Til · Dil · اللغة",
+    "madrasa": "IRŞOD MADRASASI"
   }
 }

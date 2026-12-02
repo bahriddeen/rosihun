@@ -1,0 +1,90 @@
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { useLayout } from '@/lib/layout';
+import { TABS, type TabName } from '@/navigation/tabs';
+
+import { AppText } from './AppText';
+import { Icon } from './Icon';
+import { LogoMark } from './Logo';
+import { Tap } from './Pressable';
+
+export type RailProps = {
+  active: TabName;
+  onSelect: (tab: TabName) => void;
+  /** Opens the paywall; omit once Premium is unlocked (no button then). */
+  onPremium?: () => void;
+};
+
+/**
+ * The tablet's side rail (Rail.dc.html), at the start edge: logo, the five tabs with a 56 × 34 pill, and a
+ * Premium button at the bottom. On short screens (a phone on its side) it drops the logo and the button.
+ */
+export function Rail({ active, onSelect, onPremium }: RailProps) {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const { compactHeight } = useLayout();
+  return (
+    <View
+      accessibilityRole="tablist"
+      accessibilityLabel={t('tabs.navLabel')}
+      className="items-center border-e border-line bg-surface"
+      style={{
+        width: 96 + insets.left,
+        paddingStart: insets.left,
+        paddingTop: insets.top + (compactHeight ? 8 : 20),
+        paddingBottom: insets.bottom + (compactHeight ? 8 : 24),
+      }}
+    >
+      {compactHeight ? null : (
+        <View accessible accessibilityRole="image" accessibilityLabel="Rosihun">
+          <LogoMark size={48} />
+        </View>
+      )}
+      <View style={{ gap: compactHeight ? 2 : 6, marginTop: compactHeight ? 0 : 32 }}>
+        {TABS.map((tab) => {
+          const selected = tab.name === active;
+          const label = t(tab.name === 'index' ? 'tabs.homeShort' : tab.labelKey);
+          return (
+            <Tap
+              key={tab.name}
+              label={label}
+              role="tab"
+              selected={selected}
+              onPress={() => onSelect(tab.name)}
+              className="items-center"
+              style={{ width: 80, gap: 4, paddingVertical: compactHeight ? 3 : 6 }}
+            >
+              <View
+                className={`items-center justify-center ${selected ? 'bg-primary-tint' : ''}`}
+                style={{ width: 56, height: 34, borderRadius: 17 }}
+              >
+                <Icon name={tab.icon} size={24} tone={selected ? 'primary' : 'ink2'} />
+              </View>
+              <AppText
+                weight={selected ? 'semibold' : 'medium'}
+                size={12}
+                className={selected ? 'text-primary' : 'text-ink2'}
+                numberOfLines={1}
+              >
+                {label}
+              </AppText>
+            </Tap>
+          );
+        })}
+      </View>
+      <View className="flex-1" />
+      {onPremium && !compactHeight ? (
+        <Tap
+          label={t('tags.premium')}
+          onPress={onPremium}
+          className="items-center justify-center bg-surface2"
+          style={{ width: 56, height: 56, borderRadius: 18 }}
+        >
+          <Icon name="crown" size={24} tone="accentInk" />
+        </Tap>
+      ) : null}
+    </View>
+  );
+}

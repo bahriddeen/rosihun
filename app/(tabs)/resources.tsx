@@ -1,13 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
-import { AppText } from '@/components/AppText';
-import { PlaceholderScreen } from '@/components/PlaceholderScreen';
+import { SoonScreen } from '@/components/SoonScreen';
 
-export default function ResourcesScreen() {
+export default function Route() {
   const { t } = useTranslation();
-  return (
-    <PlaceholderScreen title={t('tabs.resources')}>
-      <AppText className="text-center text-base text-ink2">{t('placeholder.comingSoon')}</AppText>
-    </PlaceholderScreen>
-  );
+  return <SoonScreen title={t('tabs.resources')} tab />;
 }

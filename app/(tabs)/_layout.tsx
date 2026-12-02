@@ -1,26 +1,43 @@
-import { Tabs } from 'expo-router';
-import { useTranslation } from 'react-i18next';
+import { router } from 'expo-router';
+import { TabList, Tabs, TabSlot, TabTrigger, useTabTrigger } from 'expo-router/ui';
 
-import { DEFAULT_LANGUAGE, isLanguage } from '@/lib/i18n/languages';
-import { uiFontFamily } from '@/theme/fonts';
+import { Rail } from '@/components/Rail';
+import { TabBar } from '@/components/TabBar';
+import { usePremium } from '@/features/premium/usePremium';
+import { useLayout } from '@/lib/layout';
+import { TABS, type TabName } from '@/navigation/tabs';
 
-// Placeholder tab bar for Phase 0. The design's own tab bar (phone) and rail (tablet) come in Phase 2.
+/** The design's tab bar (phones) or side rail (tablets, phones on their side), drawn by us. */
+function Navigation() {
+  const { kind } = useLayout();
+  const premium = usePremium();
+  const { getTrigger, switchTab } = useTabTrigger({ name: 'index' });
+  const active: TabName = TABS.find((tab) => getTrigger(tab.name)?.isFocused)?.name ?? 'index';
+  const select = (tab: TabName) => switchTab(tab, {});
+  if (kind === 'tablet') {
+    return (
+      <Rail
+        active={active}
+        onSelect={select}
+        onPremium={premium ? undefined : () => router.push('/paywall')}
+      />
+    );
+  }
+  return <TabBar active={active} onSelect={select} />;
+}
+
 export default function TabsLayout() {
-  const { t, i18n } = useTranslation();
-  const language = isLanguage(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
-
+  const { kind } = useLayout();
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarLabelStyle: { fontFamily: uiFontFamily(language, 'medium') },
-      }}
-    >
-      <Tabs.Screen name="index" options={{ title: t('tabs.home') }} />
-      <Tabs.Screen name="library" options={{ title: t('tabs.books') }} />
-      <Tabs.Screen name="tests" options={{ title: t('tabs.tests') }} />
-      <Tabs.Screen name="resources" options={{ title: t('tabs.resources') }} />
-      <Tabs.Screen name="profile" options={{ title: t('tabs.profile') }} />
+    <Tabs style={{ flex: 1, flexDirection: kind === 'tablet' ? 'row' : 'column-reverse' }}>
+      {/* The router learns the five tabs here; the visible bar is <Navigation />. */}
+      <TabList style={{ display: 'none' }}>
+        {TABS.map((tab) => (
+          <TabTrigger key={tab.name} name={tab.name} href={tab.href} />
+        ))}
+      </TabList>
+      <Navigation />
+      <TabSlot style={{ flex: 1 }} />
     </Tabs>
   );
 }

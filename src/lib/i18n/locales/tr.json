@@ -4,7 +4,9 @@
     "books": "Kitaplar",
     "tests": "Testler",
     "resources": "Kaynaklar",
-    "profile": "Profil"
+    "profile": "Profil",
+    "homeShort": "Ana Sayfa",
+    "navLabel": "Ana menü"
   },
   "placeholder": {
     "comingSoon": "Bu bölüm yakında hazır olacak"
@@ -23,7 +25,8 @@
   },
   "debug": {
     "sentryTest": "Sentry'ye test hatası gönder",
-    "sentrySent": "Test hatası gönderildi"
+    "sentrySent": "Test hatası gönderildi",
+    "premiumPreview": "Premium’u dene (yalnızca test uygulamasında)"
   },
   "content": {
     "errorTitle": "Kitaplar açılamadı",
@@ -65,5 +68,11 @@
     "soon": "Yakında",
     "premium": "Premium",
     "free": "Ücretsiz"
+  },
+  "welcome": {
+    "tagline": "İlimde derinleşenler",
+    "start": "Başla",
+    "languageLabel": "Til · Dil · اللغة",
+    "madrasa": "IRŞOD MADRASASI"
   }
 }
