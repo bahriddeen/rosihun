@@ -1,7 +1,7 @@
 import * as Sentry from '@sentry/react-native';
 
 import { reportError } from '../reportError';
-import { buildSentryOptions, sentryDsn } from '../sentry';
+import { buildSentryOptions, isProductionLike, sentryDsn } from '../sentry';
 
 // @sentry/react-native is replaced by __mocks__/@sentry/react-native.ts in all tests.
 
@@ -28,6 +28,32 @@ describe('sentryDsn', () => {
 
   test('an empty EXPO_PUBLIC_SENTRY_DSN turns Sentry off (local runs, CI)', () => {
     expect(buildSentryOptions(sentryDsn(''), 'development').enabled).toBe(false);
+  });
+});
+
+describe('isProductionLike (developer tools such as the Premium preview stay out of store apps)', () => {
+  test('the production variant is production, even with a development bundle', () => {
+    expect(isProductionLike({ dev: true, variant: 'production', channel: null })).toBe(true);
+  });
+
+  test('a development bundle (the dev client with Metro) is not', () => {
+    expect(isProductionLike({ dev: false, variant: 'development', channel: null })).toBe(true);
+    expect(isProductionLike({ dev: true, variant: 'development', channel: null })).toBe(false);
+  });
+
+  test('an installed preview build is not', () => {
+    expect(isProductionLike({ dev: false, variant: 'preview', channel: 'preview' })).toBe(false);
+  });
+
+  test('a store app is production even if an update was published without APP_VARIANT', () => {
+    expect(isProductionLike({ dev: false, variant: 'development', channel: 'production' })).toBe(
+      true,
+    );
+  });
+
+  test('a release build of unknown origin counts as production (fails closed)', () => {
+    expect(isProductionLike({ dev: false, variant: 'preview', channel: null })).toBe(true);
+    expect(isProductionLike({ dev: false, variant: 'development', channel: 'other' })).toBe(true);
   });
 });
 

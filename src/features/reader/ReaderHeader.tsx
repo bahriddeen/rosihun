@@ -70,9 +70,10 @@ export function ReaderHeader({
   );
   return (
     <View
+      testID="reader-header"
       className="flex-row items-center"
       style={{
-        height: tablet ? 64 : 52,
+        minHeight: tablet ? 64 : 52,
         paddingHorizontal: tablet ? 16 : 6,
         gap: tablet ? 8 : 0,
         borderBottomWidth: tablet ? 1 : 0,

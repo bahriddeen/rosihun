@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
@@ -39,7 +39,16 @@ export function WelcomeScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-bg" edges={['top', 'bottom']}>
-      <View className="flex-1 items-center" style={{ paddingHorizontal: 20, paddingBottom: 12 }}>
+      {/* Scrolls when the screen is short (a phone on its side, large text), so Start stays reachable. */}
+      <ScrollView
+        testID="welcome-scroll"
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: 'center',
+          paddingHorizontal: 20,
+          paddingBottom: 12,
+        }}
+      >
         <View
           accessibilityRole="radiogroup"
           accessibilityLabel={t('welcome.languageLabel')}
@@ -113,7 +122,7 @@ export function WelcomeScreen() {
             {t('welcome.madrasa')}
           </AppText>
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }

@@ -104,11 +104,15 @@ export function lessonNumberLabel(lesson: Lesson, t: TFunction): string {
   return lesson.number === null ? t('home.intro') : t('home.lessonLabel', { n: lesson.number });
 }
 
-/** A lesson's test: the builder on its topic, or the paywall when the topic's test volume is locked. */
+/**
+ * A lesson's test: the builder on its topic, or the paywall when the topic's test volume is locked.
+ * Called from pushed screens (book page, reader): `dismissTo` goes back to the tabs instead of pushing a
+ * second copy of them.
+ */
 export function openLessonTest(lesson: Lesson): void {
   if (lesson.testLocked && lesson.volume !== null) {
     router.push(paywallHref({ kind: 'volume', volume: lesson.volume }));
   } else if (lesson.topicId) {
-    router.push({ pathname: '/tests', params: { topic: lesson.topicId } });
+    router.dismissTo({ pathname: '/tests', params: { topic: lesson.topicId } });
   }
 }

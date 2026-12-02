@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 
 import { switchLanguage } from '@/lib/i18n/switchLanguage';
 import { useSettings } from '@/stores/settings';
@@ -23,6 +23,13 @@ describe('WelcomeScreen', () => {
     expect(screen.getByText('وَالرَّاسِخُونَ فِي الْعِلْمِ')).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Özbekça' })).toBeSelected();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('scrolls, so Start stays reachable on a phone held sideways or with large text', async () => {
+    await renderWithProviders(<WelcomeScreen />, { layout: { width: 844, height: 390 } });
+    expect(
+      within(screen.getByTestId('welcome-scroll')).getByRole('button', { name: 'Boşlaş' }),
+    ).toBeTruthy();
   });
 
   test('picking Turkish switches the language and does not finish onboarding', async () => {

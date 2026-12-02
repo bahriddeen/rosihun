@@ -1,8 +1,12 @@
+import { Platform } from 'react-native';
+
 import { fixedQuestions, testCategories } from '@/features/fiqh/questions';
 import { plainText } from '@/features/fiqh/richText';
 import { createRng } from '@/features/fiqh/rng';
 
 import { fiqhPracticeQuestions } from '../fiqhSession';
+
+afterEach(() => jest.restoreAllMocks());
 
 const ZAKAT_KEYS = testCategories('zakat', 'uz').map((c) => c.key);
 
@@ -34,6 +38,17 @@ describe('fiqhPracticeQuestions', () => {
       label: 'Deve',
       icon: '🐪',
     });
+  });
+
+  test('on Android 7 topic icons the phone cannot draw get look-alikes (🪙 → 💰, 🤲 → 🙏)', () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    jest.spyOn(Platform, 'Version', 'get').mockReturnValue(24);
+    const icons = new Set(
+      fiqhPracticeQuestions('zakat', ZAKAT_KEYS, 'uz', 40, createRng(5)).map((q) => q.topic.icon),
+    );
+    expect(icons.has('🪙')).toBe(false);
+    expect(icons.has('🤲')).toBe(false);
+    expect(icons.has('💰')).toBe(true);
   });
 
   test('the same seed gives the same test, without unseeded randomness', () => {

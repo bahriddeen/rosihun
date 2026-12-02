@@ -107,6 +107,7 @@ export function Cover({ bookId, width, locked = false, testID }: CoverProps) {
           leading={1.3}
           style={{ textAlign: 'center', color: COVER_COLORS.title }}
           numberOfLines={3}
+          maxFontSizeMultiplier={1}
         >
           {style.arabicShort}
         </ArabicText>
@@ -114,6 +115,7 @@ export function Cover({ bookId, width, locked = false, testID }: CoverProps) {
           <AppText
             weight="semibold"
             numberOfLines={1}
+            maxFontSizeMultiplier={1}
             style={{
               fontSize: labelSize,
               letterSpacing: labelSize * 0.14,

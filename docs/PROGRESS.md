@@ -175,6 +175,19 @@ Build: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b31b3baf-7a
 
 ### Checks at the end of Phase 2
 
-- 707 tests pass (104 files); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- 727 tests pass (104 files); typecheck, lint and Prettier are clean; `content:check` passes.
 - The iOS and Android bundles build (`npx expo export`). The iPhone itself is not tested yet (no iPhone); CI builds the iOS bundle on every push.
-- Maestro smoke test passes on the phone and tablet emulators.
+- Maestro smoke test passes on the phone and tablet emulators (again after the review fixes).
+- `expo-doctor` 19 of 20: Expo released patch updates on 2 Dec while this phase was finishing (`expo` 58.1.1, `expo-file-system` 58.0.16, `expo-router` 58.0.34). `expo-file-system` has native code, so updating needs a new development build: waiting for the owner's OK. CI's doctor step fails until then.
+
+### Independent review and fixes (2 Dec 2026)
+
+A fresh reviewer read the whole branch: no critical problems. Fixed, each with a test that failed first:
+
+- **Second copy of the app:** the book page's Test button, a lesson's question chip and the reader's "Test on this lesson" stacked a second copy of the tabs (Back then led through both). They now return to the one tab bar.
+- **Older Android phones:** the practice test now uses the same emoji look-alikes as the tables (🪙, 🤲 and the family pictures showed as empty boxes on Android 7–10).
+- **Reader speed:** scrolling no longer rebuilds the whole chapter at every page change (would stutter on slow phones).
+- **Premium preview switch:** shows only in development and preview builds, checked in a way that fails closed, so a wrongly published update can never unlock Premium in the store app.
+- **Short screens and large text:** Welcome and the side rail scroll (Start was out of reach on a phone held sideways with large text); cover lettering and fiqh badges keep their size; the reader header can grow. Checked on the emulator at the largest system text size.
+- **Double taps:** a quick second tap on Start (Quduri builder, fiqh chapter test) no longer opens a second test; an error in the fiqh question maker is reported instead of closing the app.
+- **Home "Lessons" button** on an upright tablet or a phone on its side opens the book page again (it showed the book list).

@@ -81,6 +81,14 @@ describe('HomeScreen (tablet)', () => {
   });
 });
 
+describe('HomeScreen (tablet held upright)', () => {
+  test('"Lessons" opens the book page (no split view below 1024 pt)', async () => {
+    await renderRoutes(routes, { db, layout: { width: 800, height: 1280 } });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Darslar' }));
+    expect(screen).toHavePathname('/book/quduri');
+  });
+});
+
 describe('HomeScreen (Arabic)', () => {
   test('renders with Arabic labels', async () => {
     await renderRoutes(routes, { db, language: 'ar' });

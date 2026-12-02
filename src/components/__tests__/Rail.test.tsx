@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { renderWithProviders } from '@/test-utils/render';
@@ -27,6 +27,13 @@ describe('Rail', () => {
     expect(screen.queryByLabelText('Rosihun')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Premium' })).toBeNull();
     expect(screen.getAllByRole('tab')).toHaveLength(5);
+  });
+
+  test('the tabs scroll, so none is cut off on a short screen with large text', async () => {
+    await renderWithProviders(<Rail active="index" onSelect={jest.fn()} onPremium={jest.fn()} />, {
+      layout: { width: 844, height: 390 },
+    });
+    expect(within(screen.getByTestId('rail-scroll')).getAllByRole('tab')).toHaveLength(5);
   });
 
   test('each tab has the same fixed test ID as on the phone', async () => {

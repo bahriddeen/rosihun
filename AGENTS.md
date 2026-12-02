@@ -112,6 +112,9 @@ Planned, from `docs/PLAN.md`: `src/db/` (user data: expo-sqlite + Drizzle), `rea
 - **"Soon":** a feature from a later phase is shown, not hidden, with `SoonTag` or `StateView kind="soon"` and text naming the phase ("Results are saved from Phase 4"). Its button is disabled and labelled for screen readers.
 - **States:** every screen goes through `QueryView` (loading / error with Retry) and shows empty, offline and locked with `StateView`. The development-only `/dev/states` screen shows them all.
 - **Screen readers:** every pressable has a label (`Tap label=…`); tests call `expectEveryPressableLabelled(screen)`.
+- **Links into a tab from a pushed screen** (book page, reader, practice, fiqh pages) use `router.dismissTo(…)`: `push`, `navigate` and `<Redirect>` stack a second copy of the whole tab shell.
+- **Short screens and large text:** a screen that can be taller than a phone on its side scrolls (Welcome, the rail); decorative text inside a fixed-size box (cover lettering, fiqh badges) has `maxFontSizeMultiplier={1}`; bars grow (`minHeight`, not `height`).
+- **Developer tools** (Profile's developer group, the Premium preview, `/dev/states`) show only when `isProductionBuild()` is false: a development bundle, or an installed app on the development / preview update channel. It fails closed, so an update published without `APP_VARIANT` cannot unlock Premium in the store app.
 - **Tests:**
   - Write the failing test first. Tests live next to the code in `__tests__/` (only test files there: Jest treats every file in `__tests__/` as a test).
   - `renderWithProviders(ui, { language, layout })` for components; `renderRoutes(routes, { db, language, layout, initialUrl })` for screens with navigation (`await fireEvent.press(…)`, then `toHavePathname`); `fixtureContentDb()` is a small content.db built from fixtures. Tests on the real `content/content.db` use `describeReal` (skipped when it is missing).

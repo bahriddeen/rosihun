@@ -14,6 +14,7 @@ import { READER_SIZES } from '@/theme/reader';
 
 import { FIXTURE_PARAGRAPH } from '../../../../scripts/content/db/fixture';
 import { openNodeContentDb } from '../../../../scripts/content/db/nodeContentDb';
+import * as Paragraphs from '../paragraphs';
 import { ReaderScreen } from '../ReaderScreen';
 
 const db = fixtureContentDb();
@@ -49,6 +50,22 @@ describe('Reader (fixture content)', () => {
     });
     expect(useReadingRecent.getState().byBook.quduri).toBe('quduri-k01-1');
     expectEveryPressableLabelled(screen);
+  });
+
+  test('scrolling updates the page line without rebuilding the chapter text', async () => {
+    const build = jest.spyOn(Paragraphs, 'toDisplayBlocks');
+    await renderRoutes(routes, { db, initialUrl: '/reader/quduri-k01-1' });
+    expect(await screen.findByText(FIXTURE_PARAGRAPH)).toBeTruthy();
+    const before = build.mock.calls.length;
+    await fireEvent.scroll(screen.getByTestId('chapter-text'), {
+      nativeEvent: {
+        contentOffset: { x: 0, y: 1600 },
+        contentSize: { width: 390, height: 4000 },
+        layoutMeasurement: { width: 390, height: 800 },
+      },
+    });
+    expect(await screen.findByText(/3-bet/)).toBeTruthy();
+    expect(build.mock.calls.length).toBe(before);
   });
 
   test('without harakat the text has no vowel marks', async () => {
@@ -115,6 +132,14 @@ describe('Reader (fixture content)', () => {
       selected: true,
     });
     expectEveryPressableLabelled(screen);
+  });
+
+  test('the header can grow with large system text (no fixed height)', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/reader/quduri-k01-1' });
+    await screen.findByText(FIXTURE_PARAGRAPH);
+    const style = StyleSheet.flatten(screen.getByTestId('reader-header').props.style);
+    expect(style.height).toBeUndefined();
+    expect(style.minHeight).toBe(52);
   });
 
   test('phones have no side panel', async () => {

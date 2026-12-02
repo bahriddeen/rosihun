@@ -1,6 +1,7 @@
 import { type TextStyle, View } from 'react-native';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
+import { deviceEmoji } from '@/features/fiqh/emoji';
 import type { RichText, TextPart } from '@/features/fiqh/richText';
 import { arabicTextAlign, paragraphDirectionMark } from '@/lib/bidi';
 import { arabicFontFamily, type FontWeight } from '@/theme/fonts';
@@ -53,9 +54,11 @@ export function RichTextView({
     return undefined;
   };
 
-  // Runs of inline parts, broken by figures (which get a line of their own).
+  // Runs of inline parts, broken by figures (which get a line of their own). Emoji an older Android
+  // cannot draw (the family pictures' 🧒 🧑…) become look-alikes, as on the chapter's other screens.
   const blocks: { figure: boolean; parts: TextPart[] }[] = [];
-  for (const part of text) {
+  for (const raw of text) {
+    const part = { ...raw, text: deviceEmoji(raw.text) };
     const figure = part.figure === true;
     const last = blocks[blocks.length - 1];
     if (last && !figure && !last.figure) last.parts.push(part);

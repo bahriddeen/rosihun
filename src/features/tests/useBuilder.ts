@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
 
 import { useUiLanguage } from '@/components/AppText';
 import { useContentDb } from '@/content/ContentDbContext';
@@ -34,7 +34,14 @@ export function useBuilder(
   const [state, setState] = useState<BuilderState>(() =>
     initialBuilderState(params, topics, isOpen),
   );
+  // One test per tap: further taps are ignored while the questions load and the test opens, until the
+  // builder shows again (back from the test) or starting failed.
   const starting = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      starting.current = false;
+    }, []),
+  );
   const available = availableQuestions(state, topics);
   const startN = canStart(state) ? startCount(state, topics) : 0;
   return {
@@ -55,13 +62,15 @@ export function useBuilder(
         const pool = await listQuestions(db, { topicIds: state.topicIds });
         const rng = createRng(Math.floor(Math.random() * 2 ** 32));
         const questions = quduriPracticeQuestions(pool, topics, language, startN, rng);
-        if (questions.length === 0) return;
+        if (questions.length === 0) {
+          starting.current = false;
+          return;
+        }
         usePractice.getState().startQuduri(questions);
         router.push('/practice');
       } catch (error) {
-        reportError(error, 'tests.start');
-      } finally {
         starting.current = false;
+        reportError(error, 'tests.start');
       }
     },
   };

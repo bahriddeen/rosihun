@@ -53,18 +53,21 @@ function Frame({ children }: { children: React.ReactNode }) {
 type PageState = { page: number; pages: number; progress: number };
 
 function ChapterText({
-  blocks,
+  content,
   look,
   header,
   paragraph,
   onPage,
 }: {
-  blocks: DisplayBlock[];
+  content: Parameters<typeof toDisplayBlocks>[0];
   look: ParagraphStyle;
   header: React.ReactElement;
   paragraph: string | undefined;
   onPage: (state: PageState) => void;
 }) {
+  // Built once per chapter: the page line re-renders the reader as it scrolls, and a new array would
+  // re-render every paragraph (ParagraphView is memoized on its block).
+  const blocks = useMemo(() => toDisplayBlocks(content), [content]);
   const { wide, kind } = useLayout();
   const list = useRef<FlatList<DisplayBlock>>(null);
   const metrics = useRef({ offset: 0, content: 0, viewport: 0 });
@@ -97,6 +100,7 @@ function ChapterText({
   return (
     <FlatList
       ref={list}
+      testID="chapter-text"
       data={blocks}
       keyExtractor={(block) => block.id}
       renderItem={renderItem}
@@ -230,7 +234,7 @@ function Reader({
             render={(content) =>
               content ? (
                 <ChapterText
-                  blocks={toDisplayBlocks(content)}
+                  content={content}
                   look={look}
                   header={header}
                   paragraph={paragraph}

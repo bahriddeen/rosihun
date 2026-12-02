@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useLayout } from '@/lib/layout';
@@ -29,63 +29,70 @@ export function Rail({ active, onSelect, onPremium }: RailProps) {
     <View
       accessibilityRole="tablist"
       accessibilityLabel={t('tabs.navLabel')}
-      className="items-center border-e border-line bg-surface"
-      style={{
-        width: 96 + insets.left,
-        paddingStart: insets.left,
-        paddingTop: insets.top + (compactHeight ? 8 : 20),
-        paddingBottom: insets.bottom + (compactHeight ? 8 : 24),
-      }}
+      className="border-e border-line bg-surface"
+      style={{ width: 96 + insets.left, paddingStart: insets.left }}
     >
-      {compactHeight ? null : (
-        <View accessible accessibilityRole="image" accessibilityLabel="Rosihun">
-          <LogoMark size={48} />
+      {/* Scrolls when the tabs do not fit (a phone on its side with large text). */}
+      <ScrollView
+        testID="rail-scroll"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: 'center',
+          paddingTop: insets.top + (compactHeight ? 8 : 20),
+          paddingBottom: insets.bottom + (compactHeight ? 8 : 24),
+        }}
+      >
+        {compactHeight ? null : (
+          <View accessible accessibilityRole="image" accessibilityLabel="Rosihun">
+            <LogoMark size={48} />
+          </View>
+        )}
+        <View style={{ gap: compactHeight ? 2 : 6, marginTop: compactHeight ? 0 : 32 }}>
+          {TABS.map((tab) => {
+            const selected = tab.name === active;
+            const label = t(tab.name === 'index' ? 'tabs.homeShort' : tab.labelKey);
+            return (
+              <Tap
+                key={tab.name}
+                label={label}
+                role="tab"
+                testID={`tab-${tab.name}`}
+                selected={selected}
+                onPress={() => onSelect(tab.name)}
+                className="items-center"
+                style={{ width: 80, gap: 4, paddingVertical: compactHeight ? 3 : 6 }}
+              >
+                <View
+                  className={`items-center justify-center ${selected ? 'bg-primary-tint' : ''}`}
+                  style={{ width: 56, height: 34, borderRadius: 17 }}
+                >
+                  <Icon name={tab.icon} size={24} tone={selected ? 'primary' : 'ink2'} />
+                </View>
+                <AppText
+                  weight={selected ? 'semibold' : 'medium'}
+                  size={12}
+                  className={selected ? 'text-primary' : 'text-ink2'}
+                  numberOfLines={1}
+                >
+                  {label}
+                </AppText>
+              </Tap>
+            );
+          })}
         </View>
-      )}
-      <View style={{ gap: compactHeight ? 2 : 6, marginTop: compactHeight ? 0 : 32 }}>
-        {TABS.map((tab) => {
-          const selected = tab.name === active;
-          const label = t(tab.name === 'index' ? 'tabs.homeShort' : tab.labelKey);
-          return (
-            <Tap
-              key={tab.name}
-              label={label}
-              role="tab"
-              testID={`tab-${tab.name}`}
-              selected={selected}
-              onPress={() => onSelect(tab.name)}
-              className="items-center"
-              style={{ width: 80, gap: 4, paddingVertical: compactHeight ? 3 : 6 }}
-            >
-              <View
-                className={`items-center justify-center ${selected ? 'bg-primary-tint' : ''}`}
-                style={{ width: 56, height: 34, borderRadius: 17 }}
-              >
-                <Icon name={tab.icon} size={24} tone={selected ? 'primary' : 'ink2'} />
-              </View>
-              <AppText
-                weight={selected ? 'semibold' : 'medium'}
-                size={12}
-                className={selected ? 'text-primary' : 'text-ink2'}
-                numberOfLines={1}
-              >
-                {label}
-              </AppText>
-            </Tap>
-          );
-        })}
-      </View>
-      <View className="flex-1" />
-      {onPremium && !compactHeight ? (
-        <Tap
-          label={t('tags.premium')}
-          onPress={onPremium}
-          className="items-center justify-center bg-surface2"
-          style={{ width: 56, height: 56, borderRadius: 18 }}
-        >
-          <Icon name="crown" size={24} tone="accentInk" />
-        </Tap>
-      ) : null}
+        <View className="flex-1" />
+        {onPremium && !compactHeight ? (
+          <Tap
+            label={t('tags.premium')}
+            onPress={onPremium}
+            className="items-center justify-center bg-surface2"
+            style={{ width: 56, height: 56, borderRadius: 18 }}
+          >
+            <Icon name="crown" size={24} tone="accentInk" />
+          </Tap>
+        ) : null}
+      </ScrollView>
     </View>
   );
 }

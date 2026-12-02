@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/react-native';
 import Constants from 'expo-constants';
+import * as Updates from 'expo-updates';
 
 /**
  * Where crash reports go: sentry.io, organization neco-uz, project rosihun.
@@ -42,4 +43,27 @@ export function initSentry(): void {
   Sentry.init(buildSentryOptions(sentryDsn(process.env.EXPO_PUBLIC_SENTRY_DSN), appVariant()));
 }
 
-export const isProductionBuild = (): boolean => appVariant() === 'production';
+/** What decides whether developer tools may show (see `isProductionBuild`). */
+export type BuildFacts = {
+  /** A development bundle, served by Metro to the dev client (`__DEV__`). */
+  dev: boolean;
+  /** `extra.appVariant` of the running JavaScript (an update can carry the wrong one). */
+  variant: string;
+  /** The update channel fixed in the installed app by EAS Build (`Updates.channel`), or null. */
+  channel: string | null;
+};
+
+/**
+ * True unless the build is positively a development or preview one: a development bundle, or an
+ * installed app on the development / preview channel. Anything else (a store app, an update published
+ * without APP_VARIANT, a release build of unknown origin) counts as production, so it fails closed.
+ */
+export function isProductionLike({ dev, variant, channel }: BuildFacts): boolean {
+  if (variant === 'production') return true;
+  if (dev) return false;
+  return channel !== 'development' && channel !== 'preview';
+}
+
+/** Hides developer tools: the Profile developer group, the Premium preview and the States preview. */
+export const isProductionBuild = (): boolean =>
+  isProductionLike({ dev: __DEV__, variant: appVariant(), channel: Updates.channel });

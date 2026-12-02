@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { useDevPremium } from '@/stores/devPremium';
@@ -66,6 +67,18 @@ describe('Tests: Quduri builder', () => {
     ]);
   });
 
+  test('a second tap on Start while the test is opening does not open another', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/tests?topic=quduri-k01' });
+    // The second tap lands while the first is still opening the test (navigation held still here).
+    const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+    const start = await screen.findByRole('button', { name: 'Boşlaş · 1 savol' });
+    await fireEvent.press(start);
+    await waitFor(() => expect(push).toHaveBeenCalledWith('/practice'));
+    await fireEvent.press(start);
+    await waitFor(() => expect(usePractice.getState().session).not.toBeNull());
+    expect(push.mock.calls.filter(([href]) => href === '/practice')).toHaveLength(1);
+  });
+
   test('Exam mode is marked "soon" and cannot be picked', async () => {
     await renderRoutes(routes, { db, layout: WIDE, initialUrl: '/tests' });
     const exam = await screen.findByRole('radio', { name: /Imtihon/ });
@@ -100,6 +113,12 @@ describe('Tests: fiqh chapters', () => {
     expect(screen).toHavePathname('/paywall');
     expect(screen).toHaveSearchParams({ item: 'fiqh:najasat' });
     expectEveryPressableLabelled(screen);
+  });
+
+  test('the Arabic chapter badges keep their size with large system text (56 pt boxes)', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/tests?tab=fiqh' });
+    expect(await screen.findByText('Zakot bobi')).toBeTruthy();
+    expect(screen.getByText('الزكاة').props.maxFontSizeMultiplier).toBe(1);
   });
 
   test('a free chapter opens its page; the tab switch changes the URL', async () => {

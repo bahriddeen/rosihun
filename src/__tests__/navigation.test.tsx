@@ -1,6 +1,8 @@
-import { screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import type { ComponentType } from 'react';
+import * as WindowDimensions from 'react-native/Libraries/Utilities/useWindowDimensions';
 
 import { ContentDbContext } from '@/content/ContentDbContext';
 import { initI18n } from '@/lib/i18n';
@@ -14,6 +16,7 @@ import LibraryRoute from '../../app/(tabs)/library';
 import ProfileRoute from '../../app/(tabs)/profile';
 import ResourcesRoute from '../../app/(tabs)/resources';
 import TestsRoute from '../../app/(tabs)/tests';
+import BookRoute from '../../app/book/[bookId]';
 import PaywallRoute from '../../app/paywall';
 import WelcomeRoute from '../../app/welcome';
 
@@ -35,7 +38,16 @@ const routes: Record<string, ComponentType> = {
   '(tabs)/profile': ProfileRoute,
   welcome: WelcomeRoute,
   paywall: PaywallRoute,
+  'book/[bookId]': BookRoute,
 };
+
+type App = Awaited<ReturnType<typeof renderRouter>>;
+
+/** How many copies of the tab shell the app's stack holds (links into a tab must not push a second one). */
+function tabShells(app: App): number {
+  const stack = app.getRouterState()?.routes[0]?.state; // the app's stack, under Expo Router's __root
+  return (stack?.routes ?? []).filter((route) => route.name === '(tabs)').length;
+}
 
 beforeAll(() => initI18n('uz'));
 
@@ -66,6 +78,45 @@ describe('navigation', () => {
     expect(screen).toHaveSearchParams({ item: 'book:jawhara' });
     expect(STACK_SCREENS.find((s) => s.name === 'paywall')?.options).toMatchObject({
       presentation: 'modal',
+    });
+  });
+
+  describe('links into a tab from a pushed screen go back to the one tab shell', () => {
+    async function openBookPage(lands = '/book/quduri'): Promise<App> {
+      useSettings.setState({ onboarded: true, language: 'uz' });
+      const app = await renderRouter(routes, { initialUrl: '/' });
+      await waitFor(() => expect(screen).toHavePathname('/'));
+      await act(() => router.push('/book/quduri'));
+      await waitFor(() => expect(screen).toHavePathname(lands));
+      return app;
+    }
+
+    test("the book page's Test button", async () => {
+      const app = await openBookPage();
+      await fireEvent.press(await screen.findByRole('button', { name: 'Test' }));
+      await waitFor(() => expect(screen).toHavePathname('/tests'));
+      expect(screen).toHaveSearchParams({ volume: '1' });
+      expect(tabShells(app)).toBe(1);
+    });
+
+    test('a book page opened on a wide tablet moves into the Library split view', async () => {
+      const size = jest
+        .spyOn(WindowDimensions, 'default')
+        .mockReturnValue({ width: 1194, height: 834, scale: 2, fontScale: 1 });
+      try {
+        const app = await openBookPage('/library');
+        expect(screen).toHaveSearchParams({ book: 'quduri' });
+        expect(tabShells(app)).toBe(1);
+      } finally {
+        size.mockRestore();
+      }
+    });
+
+    test("a lesson's question chip", async () => {
+      const app = await openBookPage();
+      await fireEvent.press(await screen.findByRole('button', { name: /1 savol/ }));
+      await waitFor(() => expect(screen).toHavePathname('/tests'));
+      expect(tabShells(app)).toBe(1);
     });
   });
 });

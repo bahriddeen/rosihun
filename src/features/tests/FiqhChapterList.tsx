@@ -78,6 +78,7 @@ export function FiqhChapterList({ access, premium }: { access: Access; premium: 
                     size={chapter === 'najasat' ? 14 : 18}
                     leading={1.4}
                     style={{ color: COVER_COLORS.title, textAlign: 'center' }}
+                    maxFontSizeMultiplier={1}
                   >
                     {FIQH_ARABIC[chapter]}
                   </ArabicText>

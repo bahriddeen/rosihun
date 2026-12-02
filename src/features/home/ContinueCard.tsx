@@ -8,9 +8,12 @@ import { Card } from '@/components/Card';
 import { Cover } from '@/components/Cover';
 import { ProgressBar } from '@/components/ProgressBar';
 
+import { useLayout } from '@/lib/layout';
+
 import type { LibraryBook } from '../library/library';
 import { lessonNumberLabel, lessonTitle } from '../library/library';
 import type { ContinueTarget } from './home';
+import { openBook } from './openBook';
 
 export type ContinueCardProps = {
   target: ContinueTarget;
@@ -23,6 +26,8 @@ export type ContinueCardProps = {
 export function ContinueCard({ target, book, large = false }: ContinueCardProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
+  // The split view needs a wide screen; an upright tablet or a phone on its side opens the book page.
+  const layout = useLayout();
   const lesson = target.lesson;
   const lessonLine = lesson
     ? `${lessonNumberLabel(lesson, t)} · ${lessonTitle(lesson, language)}`
@@ -96,7 +101,8 @@ export function ContinueCard({ target, book, large = false }: ContinueCardProps)
               label={t('home.lessons')}
               variant="secondary"
               size="lg"
-              onPress={() => router.push({ pathname: '/library', params: { book: target.bookId } })}
+              onPress={() => (book ? openBook(book, layout) : undefined)}
+              disabled={!book}
             />
           </View>
         </View>

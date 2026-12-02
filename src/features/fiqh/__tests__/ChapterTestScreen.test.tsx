@@ -1,6 +1,8 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { reportError } from '@/lib/reportError';
 import { useDevPremium } from '@/stores/devPremium';
 import { usePractice } from '@/stores/practice';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
@@ -9,6 +11,8 @@ import { renderRoutes } from '@/test-utils/router';
 
 import { ChapterTestScreen } from '../ChapterTestScreen';
 import { ExercisesScreen } from '../ExercisesScreen';
+
+jest.mock('@/lib/reportError', () => ({ reportError: jest.fn() }));
 
 const db = fixtureContentDb();
 afterAll(() => db.close());
@@ -66,6 +70,27 @@ describe('ChapterTestScreen (Zakat, free)', () => {
     const session = usePractice.getState().session;
     expect(session).toMatchObject({ kind: 'fiqh', chapter: 'zakat', index: 0 });
     expect(session?.questions).toHaveLength(10);
+  });
+
+  test('a double tap on Start opens one test, not two', async () => {
+    await open('/fiqh/zakat');
+    // The second tap lands while the first is still opening the test (navigation held still here).
+    const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+    const start = await screen.findByRole('button', { name: 'Boşlaş · 20 savol' });
+    await fireEvent.press(start);
+    await fireEvent.press(start);
+    expect(push.mock.calls.filter(([href]) => href === '/practice')).toHaveLength(1);
+  });
+
+  test('if the question maker fails, the error is reported and the app keeps running', async () => {
+    await open('/fiqh/zakat');
+    const failure = new Error('engine failed');
+    jest.spyOn(usePractice.getState(), 'startFiqh').mockImplementation(() => {
+      throw failure;
+    });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Boşlaş · 20 savol' }));
+    expect(reportError).toHaveBeenCalledWith(failure, 'fiqh.start');
+    expect(screen).toHavePathname('/fiqh/zakat');
   });
 
   test('the last result is marked "soon", and the tabs open the other pages', async () => {

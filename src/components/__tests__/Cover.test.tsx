@@ -11,6 +11,12 @@ describe('Cover', () => {
     expect(screen.getByText('Quduriy')).toBeTruthy();
   });
 
+  test('the lettering keeps its size with large system text (it is drawn inside the cover)', async () => {
+    await renderWithProviders(<Cover bookId="quduri" width={96} />);
+    expect(screen.getByText('القدوري').props.maxFontSizeMultiplier).toBe(1);
+    expect(screen.getByText('Quduriy').props.maxFontSizeMultiplier).toBe(1);
+  });
+
   test('no Latin label in the Arabic UI', async () => {
     await renderWithProviders(<Cover bookId="quduri" width={96} />, { language: 'ar' });
     expect(screen.getByText('القدوري')).toBeTruthy();

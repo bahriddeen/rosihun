@@ -1,5 +1,5 @@
-import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -98,7 +98,7 @@ function Details({ entry, embedded }: { entry: LibraryBook; embedded: boolean })
       {quduri ? (
         <Button
           label={embedded ? t('book.testWholeBook') : t('book.test')}
-          onPress={() => router.push({ pathname: '/tests', params: { volume: '1' } })}
+          onPress={() => router.dismissTo({ pathname: '/tests', params: { volume: '1' } })}
           variant="outline"
           size="lg"
           icon="tests"
@@ -216,7 +216,7 @@ function Body({
         kind="error"
         title={t('book.notFound')}
         body={t('book.notFoundBody')}
-        action={{ label: t('book.toLibrary'), onPress: () => router.navigate('/library') }}
+        action={{ label: t('book.toLibrary'), onPress: () => router.dismissTo('/library') }}
       />
     );
   }
@@ -277,10 +277,19 @@ export function BookDetail({ bookId, embedded = false }: BookDetailProps) {
   );
 }
 
-/** The `/book/<id>` route. On wide tablets (landscape) books open in the Library split view instead. */
+/**
+ * The `/book/<id>` route. On wide tablets (landscape) books open in the Library split view instead:
+ * `dismissTo` returns to the tabs (a <Redirect> would stack a second copy of them).
+ */
 export function BookScreen() {
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
   const { wide } = useLayout();
-  if (wide) return <Redirect href={{ pathname: '/library', params: { book: bookId } }} />;
+  // Expo Router's focus effect waits until the router is ready (a deep link opens this screen first).
+  useFocusEffect(
+    useCallback(() => {
+      if (wide) router.dismissTo({ pathname: '/library', params: { book: bookId } });
+    }, [wide, bookId]),
+  );
+  if (wide) return null;
   return <BookDetail bookId={bookId} />;
 }

@@ -7,6 +7,7 @@ import {
   questionCategories,
   testCategories,
 } from '@/features/fiqh/questions';
+import { deviceEmoji } from '@/features/fiqh/emoji';
 import { plainText } from '@/features/fiqh/richText';
 
 import { type PracticeQuestion, shuffled, shuffleOptions } from './practice';
@@ -64,13 +65,15 @@ export function fiqhPracticeQuestions(
   return shuffled(picked, rng).map((question, i) => {
     const { options, answer } = shuffleOptions(question.options, 0, rng);
     const topic = topics.get(question.category);
+    const icon = topic?.icon || question.icon || null;
     return {
       id: `${chapter}-${i + 1}`,
       source: 'fiqh',
       topic: {
         id: question.category,
         label: topic?.name ?? question.category,
-        icon: topic?.icon || question.icon || null,
+        // An emoji this phone cannot draw (🪙 before Android 11) becomes its look-alike.
+        icon: icon === null ? null : deviceEmoji(icon),
       },
       text: question.text,
       options,

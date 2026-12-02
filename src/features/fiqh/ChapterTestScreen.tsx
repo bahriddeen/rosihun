@@ -1,5 +1,5 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,6 +12,7 @@ import { Tap } from '@/components/Pressable';
 import { MAX_CONTENT_WIDTH } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
 import type { FiqhChapter } from '@/content/schema/fiqh';
+import { reportError } from '@/lib/reportError';
 import { usePractice } from '@/stores/practice';
 
 import { ChapterPage } from './ChapterPage';
@@ -66,10 +67,23 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
   const [selected, setSelected] = useState<string[]>(() => topics.map((topic) => topic.key));
   const [count, setCount] = useState<Count>('20');
   const all = selected.length === topics.length;
+  // One test per tap: a second tap while the first is opening is ignored, until this screen shows again.
+  const starting = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      starting.current = false;
+    }, []),
+  );
   const start = () => {
-    if (selected.length === 0) return;
-    usePractice.getState().startFiqh(chapter, selected, Number(count), language);
-    router.push('/practice');
+    if (selected.length === 0 || starting.current) return;
+    starting.current = true;
+    try {
+      usePractice.getState().startFiqh(chapter, selected, Number(count), language);
+      router.push('/practice');
+    } catch (error) {
+      starting.current = false;
+      reportError(error, 'fiqh.start');
+    }
   };
   const toggle = (key: string) =>
     setSelected((keys) =>
