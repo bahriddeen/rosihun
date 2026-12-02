@@ -4,8 +4,30 @@
     {
       "name": "review-pages",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "content/_review"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "content/_review"
+      ],
       "port": 8765
+    },
+    {
+      "name": "design",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "design/Rosihun App Design Resources as .html — Mobile & Tablet-project "
+      ],
+      "port": 8766
     }
   ]
 }
