@@ -43,3 +43,11 @@ export const READER_SPACING = {
   latin: [1.5, 1.65, 1.8],
   arabic: [1.8, 1.9, 2.0],
 } as const;
+
+/** The page colours in use: the reader's own choice, or light / dark following the app until one is picked. */
+export function readerThemeFor(
+  choice: ReaderTheme | null,
+  appScheme: 'light' | 'dark',
+): ReaderTheme {
+  return choice ?? (appScheme === 'dark' ? 'dark' : 'light');
+}
