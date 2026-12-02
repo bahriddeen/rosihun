@@ -61,12 +61,7 @@
       "ink2": "#5A615C",
       "line": "#E2DCCD",
       "arInk": "#0E5A47",
-      "highlights": [
-        "#F8E3A0",
-        "#D6EBC8",
-        "#D3E3F5",
-        "#F6D5DC"
-      ]
+      "highlights": ["#F8E3A0", "#D6EBC8", "#D3E3F5", "#F6D5DC"]
     },
     "sepia": {
       "bg": "#F3E9D2",
@@ -75,12 +70,7 @@
       "ink2": "#6B563D",
       "line": "#D8C8A4",
       "arInk": "#0E5A47",
-      "highlights": [
-        "#EBD08A",
-        "#CFDDB0",
-        "#C9D7E4",
-        "#E8C7C9"
-      ]
+      "highlights": ["#EBD08A", "#CFDDB0", "#C9D7E4", "#E8C7C9"]
     },
     "dark": {
       "bg": "#111514",
@@ -89,12 +79,7 @@
       "ink2": "#A9A79F",
       "line": "#2E3532",
       "arInk": "#4DB08F",
-      "highlights": [
-        "#5A4818",
-        "#2C4728",
-        "#24395A",
-        "#57303B"
-      ]
+      "highlights": ["#5A4818", "#2C4728", "#24395A", "#57303B"]
     }
   },
   "brand": {
