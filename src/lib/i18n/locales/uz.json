@@ -29,5 +29,41 @@
     "errorTitle": "Kitoblarni oçib bölmadi",
     "errorBody": "Ilovani qayta oçib köring. Muammo takrorlansa, bizga xabar bering.",
     "retry": "Qayta urinib köriş"
+  },
+  "common": {
+    "back": "Orqaga",
+    "close": "Yopiş",
+    "retry": "Qayta urinib köriş",
+    "seeAll": "Hammasi"
+  },
+  "states": {
+    "loading": {
+      "title": "Yuklanmoqda…"
+    },
+    "empty": {
+      "title": "Hozirça bu yerda hech narsa yöq",
+      "body": "Ilovadan foydalanganingiz sari bu yer tölib boradi."
+    },
+    "error": {
+      "title": "Nimadir notöğri ketdi",
+      "body": "Qayta urinib köring. Muammo takrorlansa, bizga xabar bering."
+    },
+    "offline": {
+      "title": "Internet yöq",
+      "body": "Kitoblar va testlar internetsiz ham işlaydi. Bu bölim uçun internet kerak."
+    },
+    "locked": {
+      "title": "Premium bilan oçiladi",
+      "body": "Bu bölim Premium’ni bir marta sotib olganda oçiladi."
+    },
+    "soon": {
+      "title": "Tez orada",
+      "body": "Bu bölim ustida işlayapmiz. Keyingi yangilanişda qöşiladi."
+    }
+  },
+  "tags": {
+    "soon": "Tez orada",
+    "premium": "Premium",
+    "free": "Bepul"
   }
 }

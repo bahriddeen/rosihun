@@ -29,5 +29,41 @@
     "errorTitle": "Kitaplar açılamadı",
     "errorBody": "Uygulamayı yeniden açmayı deneyin. Sorun devam ederse bize bildirin.",
     "retry": "Tekrar dene"
+  },
+  "common": {
+    "back": "Geri",
+    "close": "Kapat",
+    "retry": "Tekrar dene",
+    "seeAll": "Tümü"
+  },
+  "states": {
+    "loading": {
+      "title": "Yükleniyor…"
+    },
+    "empty": {
+      "title": "Burada henüz bir şey yok",
+      "body": "Uygulamayı kullandıkça burası dolacak."
+    },
+    "error": {
+      "title": "Bir şeyler ters gitti",
+      "body": "Tekrar deneyin. Sorun devam ederse bize bildirin."
+    },
+    "offline": {
+      "title": "İnternet bağlantısı yok",
+      "body": "Kitaplar ve testler internetsiz de çalışır. Bu bölüm için internet gerekir."
+    },
+    "locked": {
+      "title": "Premium ile açılır",
+      "body": "Bu bölüm, Premium’u bir kez satın aldığınızda açılır."
+    },
+    "soon": {
+      "title": "Yakında",
+      "body": "Bu bölüm üzerinde çalışıyoruz. Bir sonraki güncellemede eklenecek."
+    }
+  },
+  "tags": {
+    "soon": "Yakında",
+    "premium": "Premium",
+    "free": "Ücretsiz"
   }
 }

@@ -54,3 +54,8 @@ export function themeVariables(scheme: ColorScheme): Record<string, string> {
     ]),
   );
 }
+
+/** Fixed colours that do not change with the theme (colors.json): the logo, book covers, dimmed overlays. */
+export const BRAND_COLORS = colors.brand;
+export const COVER_COLORS = colors.cover;
+export const OVERLAY_COLORS = colors.overlay;

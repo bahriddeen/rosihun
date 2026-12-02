@@ -96,5 +96,27 @@
         "#57303B"
       ]
     }
+  },
+  "brand": {
+    "gold": "#B18722",
+    "teal": "#03393C",
+    "darkTeal": "#4DB08F"
+  },
+  "cover": {
+    "title": "#F1DFAE",
+    "label": "#F1DFAED9",
+    "crescent": "#D9B86A",
+    "frameOuter": "#D9B86A99",
+    "frameInner": "#D9B86A47",
+    "spine": "#00000038"
+  },
+  "overlay": {
+    "scrim": "#1B1E1A66",
+    "lockedCover": "#1B1E1A47"
+  },
+  "books": {
+    "quduri": "#0E5A47",
+    "jawhara": "#1F3A5F",
+    "lubab": "#7A2E2A"
   }
 }

@@ -1,5 +1,6 @@
 import Svg, { Path } from 'react-native-svg';
 
+import { BRAND_COLORS } from '@/theme/tokens';
 import { useColors } from '@/theme/useColors';
 
 /**
@@ -8,10 +9,8 @@ import { useColors } from '@/theme/useColors';
  * by scripts/design/wordmark.mjs, so the app does not carry those two fonts (docs/PLAN.md §6).
  */
 
-// Brand colours (Brand.dc.html): gold arches and teal pen. They are the logo's own colours, not UI tokens.
-const GOLD = '#B18722';
-const TEAL = '#03393C';
-const DARK_TEAL = '#4DB08F';
+// Brand colours (Brand.dc.html, kept in colors.json → brand): gold arches and teal pen, not UI tokens.
+const { gold: GOLD, teal: TEAL, darkTeal: DARK_TEAL } = BRAND_COLORS;
 
 const MARK_ARCHES =
   'M2.4 57.2L15.6 57.2L15.6 64.2L10.1 64.2L10.1 119.2C28 119.5 48 127 59.8 142.6L59.3 143C44 133.5 24 128.2 2.4 130.6ZM129.6 130.6C108 128.2 88 133.5 72.7 143L72.2 142.6C84 127 104 119.5 121.9 119.2L121.9 64.2L116.4 64.2L116.4 57.2L129.6 57.2ZM42.45 117.6C35 115.2 26 113.2 18.4 113L17.9 112.3L17.9 44.3L39.6 44.3L34.3 52.1L26.2 52.1L26.2 106.2L33.9 107.3L34.1 63.5C34.1 53.5 41 46.5 48 42L61.3 33.2C63 31.9 64.7 30.3 66 28.8C67.3 30.3 69 31.9 70.7 33.2L84 42C91 46.5 97.9 53.5 97.9 63.5L98.1 107.3L105.8 106.2L105.8 52.1L97.7 52.1L92.4 44.3L114.1 44.3L114.1 112.3L113.6 113C106 113.2 97 115.2 89.55 117.6L89.55 67.5C89.55 60 85.5 54 80 50.5L67 42C66.6 41.6 65.4 41.6 65 42L52 50.5C46.5 54 42.45 60 42.45 67.5Z';
