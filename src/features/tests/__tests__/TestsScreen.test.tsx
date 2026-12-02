@@ -1,7 +1,8 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { useDevPremium } from '@/stores/devPremium';
+import { usePractice } from '@/stores/practice';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
@@ -23,6 +24,7 @@ const WIDE = { width: 1194, height: 834 };
 beforeEach(() => {
   clearContentQueryCache();
   useDevPremium.setState({ enabled: false });
+  usePractice.setState({ session: null });
 });
 
 describe('Tests: Quduri builder', () => {
@@ -52,11 +54,16 @@ describe('Tests: Quduri builder', () => {
     ).toMatchObject({ checked: true });
   });
 
-  test('Start opens the practice test with the chosen topics', async () => {
+  test("Start begins a practice test of the chosen topics' questions", async () => {
     await renderRoutes(routes, { db, initialUrl: '/tests?topic=quduri-k01' });
     await fireEvent.press(await screen.findByRole('button', { name: 'Boşlaş · 1 savol' }));
-    expect(screen).toHavePathname('/practice');
-    expect(screen).toHaveSearchParams({ topics: 'quduri-k01', count: '1' });
+    await waitFor(() => expect(screen).toHavePathname('/practice'));
+    const session = usePractice.getState().session;
+    expect(session).toMatchObject({ kind: 'quduri', index: 0, finishedAt: null });
+    expect(session?.questions.map((q) => q.id)).toEqual(['qd-0001']);
+    expect(session?.questions[0]?.text).toEqual([
+      { text: 'Boşga maş tortişda farz miqdor qança?' },
+    ]);
   });
 
   test('Exam mode is marked "soon" and cannot be picked', async () => {

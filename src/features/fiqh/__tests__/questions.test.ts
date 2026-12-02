@@ -1,7 +1,7 @@
 import { toNewUzbek } from '@/content/text/uzbek';
 import { LANGS } from '@/content/schema/common';
 
-import { generateQuestion, questionCategories, testCategories } from '../questions';
+import { fixedQuestions, generateQuestion, questionCategories, testCategories } from '../questions';
 import { plainText } from '../richText';
 import { createRng } from '../rng';
 
@@ -132,5 +132,40 @@ describe('testCategories', () => {
       }
     }
     expect(testCategories('najasat', 'tr')).toHaveLength(5);
+  });
+});
+
+describe('fixedQuestions', () => {
+  test("Zakat's fixed questions include the 'who receives zakat' ones, in clean text", () => {
+    for (const lang of LANGS) {
+      const fixed = fixedQuestions('zakat', lang);
+      expect(fixed.some((q) => q.category === 'kimler')).toBe(true);
+      for (const q of fixed) {
+        expect(q.chapter).toBe('zakat');
+        expect(q.icon.length).toBeGreaterThan(0);
+        const all = [q.text, ...q.options, q.explanation].map(plainText).join('\n');
+        expect(all).not.toMatch(/<\/?[a-z][^>]*>|&[a-z]+;/i);
+        if (lang === 'uz') {
+          const uzbek = [q.text, ...q.options, q.explanation]
+            .map((f) =>
+              f
+                .filter((p) => p.arabic !== true)
+                .map((p) => p.text)
+                .join(''),
+            )
+            .join('\n');
+          expect(toNewUzbek(uzbek).changes).toEqual([]);
+        }
+      }
+    }
+  });
+
+  test('every chapter has fixed questions for its test topics only', () => {
+    for (const chapter of CHAPTERS) {
+      const keys = new Set(testCategories(chapter, 'tr').map((c) => c.key));
+      const fixed = fixedQuestions(chapter, 'tr');
+      expect(fixed.length).toBeGreaterThan(0);
+      expect(fixed.every((q) => keys.has(q.category))).toBe(true);
+    }
   });
 });

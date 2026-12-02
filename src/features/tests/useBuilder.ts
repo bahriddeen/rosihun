@@ -1,7 +1,14 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
+import { useUiLanguage } from '@/components/AppText';
+import { useContentDb } from '@/content/ContentDbContext';
+import { listQuestions } from '@/content/queries';
 import type { Topic } from '@/content/schema/tests';
+import { createRng } from '@/features/fiqh/rng';
+import { quduriPracticeQuestions } from '@/features/practice/practice';
+import { reportError } from '@/lib/reportError';
+import { usePractice } from '@/stores/practice';
 
 import {
   availableQuestions,
@@ -22,9 +29,12 @@ export function useBuilder(
   params: { volume?: string; topic?: string },
   isOpen: (volume: number) => boolean,
 ) {
+  const db = useContentDb();
+  const language = useUiLanguage();
   const [state, setState] = useState<BuilderState>(() =>
     initialBuilderState(params, topics, isOpen),
   );
+  const starting = useRef(false);
   const available = availableQuestions(state, topics);
   const startN = canStart(state) ? startCount(state, topics) : 0;
   return {
@@ -37,13 +47,22 @@ export function useBuilder(
     clear: (volume: number) => setState((s) => clearTopics(s, volume, topics)),
     setCount: (count: QuestionCount) => setState((s) => ({ ...s, count })),
     setOnlyUnsolved: (onlyUnsolved: boolean) => setState((s) => ({ ...s, onlyUnsolved })),
-    // Task 10 starts the practice session here; until then the practice screen reads the choice from the link.
-    start: () => {
-      if (startN === 0) return;
-      router.push({
-        pathname: '/practice',
-        params: { topics: state.topicIds.join(','), count: String(startN) },
-      });
+    /** Picks the questions of the chosen topics and opens the practice test. */
+    start: async () => {
+      if (startN === 0 || starting.current) return;
+      starting.current = true;
+      try {
+        const pool = await listQuestions(db, { topicIds: state.topicIds });
+        const rng = createRng(Math.floor(Math.random() * 2 ** 32));
+        const questions = quduriPracticeQuestions(pool, topics, language, startN, rng);
+        if (questions.length === 0) return;
+        usePractice.getState().startQuduri(questions);
+        router.push('/practice');
+      } catch (error) {
+        reportError(error, 'tests.start');
+      } finally {
+        starting.current = false;
+      }
     },
   };
 }

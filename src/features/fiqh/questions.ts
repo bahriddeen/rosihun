@@ -10,6 +10,7 @@ import najasatEngine from '../../../content/fiqh/najasat/engine';
 import zakatEngine from '../../../content/fiqh/zakat/engine';
 import type { QuizEngine } from './engineTypes';
 import { type RichText, toRichText } from './richText';
+import { createRng } from './rng';
 
 /**
  * Generated fiqh questions ("A man has 37 camels…"), made by the client's own question makers, copied
@@ -87,6 +88,27 @@ export function testCategories(chapter: FiqhChapter, lang: Lang): QuestionCatego
   return Object.keys(engine.CAT_IC).map((key) => category(engine, key, lang));
 }
 
+/** An engine's raw question as marked text in `lang`, with the money named the app's way. */
+function fromRaw(
+  chapter: FiqhChapter,
+  engine: QuizEngine,
+  raw: z.infer<typeof RawQuestionSchema>,
+  lang: Lang,
+): GeneratedQuestion {
+  // The engines write Turkish lira in every language; the app names it söm / TL / dirham (localizeMoney).
+  const text = (html: string) => toRichText(localizeMoney(html, lang), lang);
+  const [a = [], b = [], c = [], d = []] = raw.o.map(text);
+  return {
+    chapter,
+    category: raw.cat,
+    icon: raw.ic ?? engine.CAT_IC[raw.cat] ?? '',
+    text: text(raw.q),
+    options: [a, b, c, d],
+    explanation: text(raw.e),
+    workshop: raw.work ?? null,
+  };
+}
+
 export function generateQuestion(
   chapter: FiqhChapter,
   category: string,
@@ -97,18 +119,20 @@ export function generateQuestion(
     const make = engine.GENS[category];
     if (make === undefined)
       throw new Error(`The ${chapter} chapter has no question maker "${category}"`);
-    const raw = RawQuestionSchema.parse(make());
-    // The engines write Turkish lira in every language; the app names it söm / TL / dirham (localizeMoney).
-    const text = (html: string) => toRichText(localizeMoney(html, lang), lang);
-    const [a = [], b = [], c = [], d = []] = raw.o.map(text);
-    return {
-      chapter,
-      category,
-      icon: raw.ic ?? engine.CAT_IC[category] ?? '',
-      text: text(raw.q),
-      options: [a, b, c, d],
-      explanation: text(raw.e),
-      workshop: raw.work ?? null,
-    };
+    return { ...fromRaw(chapter, engine, RawQuestionSchema.parse(make()), lang), category };
   });
+}
+
+/**
+ * A chapter's fixed (written, not generated) questions, in the engine's order, the right option first.
+ * Some topics have only these (Zakat's "who receives zakat").
+ */
+export function fixedQuestions(chapter: FiqhChapter, lang: Lang): GeneratedQuestion[] {
+  // The list does not use randomness; a fixed seed keeps the engine away from Math.random anyway.
+  return runEngine(chapter, lang, createRng(1), (engine) =>
+    z
+      .array(RawQuestionSchema)
+      .parse(engine.concepts())
+      .map((raw) => fromRaw(chapter, engine, raw, lang)),
+  );
 }
