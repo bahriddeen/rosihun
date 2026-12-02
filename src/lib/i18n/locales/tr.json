@@ -200,5 +200,63 @@
     "empty": "Henüz not veya vurgu yok",
     "emptyBody": "Metni işaretleme ve not yazma bir sonraki güncellemede gelecek.",
     "search": "Ara (yakında)"
+  },
+  "tests": {
+    "title": "Testler",
+    "tabBooks": "Kitaplar",
+    "tabFiqh": "Fıkıh bölümleri",
+    "tabsLabel": "Test türü",
+    "stepBooks": "1 · Kitaplar",
+    "stepTopics": "2 · Konular",
+    "stepSettings": "3 · Ayarlar",
+    "builderTitle": "Test oluştur",
+    "builderIntro": "Kitap → konular → ayarlar. Sorular yalnızca seçilen konulardan gelir.",
+    "volume": "{{n}}. cilt",
+    "volumeRange": "{{from}}–{{to}}. dersler",
+    "volumeLocked": "{{volume}}, Premium ile açılır",
+    "unlockVolumes": "Premium ile aç",
+    "onlyUnsolved": "Sadece çözülmemişler",
+    "onlyUnsolvedLong": "Sadece çözülmemiş sorular",
+    "topicsSelected": "{{selected}} / {{total}} konu seçildi",
+    "selectAll": "Tümünü seç",
+    "clearAll": "Temizle",
+    "solved": "{{solved}}/{{total}} çözüldü",
+    "available": "{{count}} soru",
+    "chooseVolume": "En az bir cilt seçin",
+    "summaryTopics": "{{count}} konu seçildi",
+    "summaryQuestions": "{{count}} soru mevcut",
+    "count": "Soru sayısı",
+    "countAll": "Tümü",
+    "mode": "Mod",
+    "practice": "Alıştırma",
+    "practiceNote": "Cevap ve açıklama hemen görünür",
+    "exam": "Sınav",
+    "examNote": "Süreli, sonuç sonda",
+    "timeLimit": "Süre sınırı",
+    "start": "Başla · {{count}} soru",
+    "chooseTopic": "Konu seçin",
+    "modeLabel": "Mod: {{mode}}",
+    "fiqhIntro": "Her bölüm için test, alıştırmalar ve kısa tablolar. Sorular her seferinde yeniden oluşturulur.",
+    "fiqhTest": "Test",
+    "fiqhExercises": "Alıştırmalar",
+    "fiqhTables": "Tablolar",
+    "notStarted": "Henüz başlanmadı",
+    "fiqhLocked": "{{name}}, Premium ile açılır"
+  },
+  "fiqh": {
+    "chapters": {
+      "zakat": {
+        "name": "Zekât bölümü",
+        "meta": "{{count}} konu · hesap atölyesiyle"
+      },
+      "fasting": {
+        "name": "Oruç bölümü",
+        "meta": "{{count}} konu · kaza ve fidye hesabı"
+      },
+      "najasat": {
+        "name": "Necâsetler bölümü",
+        "meta": "{{count}} konu · üç imamın hükümleri"
+      }
+    }
   }
 }

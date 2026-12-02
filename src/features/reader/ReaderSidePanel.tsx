@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
-import { AppText } from '@/components/AppText';
-import { Tap } from '@/components/Pressable';
+import { PillTabs } from '@/components/PillTabs';
 import { StateView } from '@/components/StateView';
 import type { ReaderColors } from '@/theme/reader';
 
@@ -46,33 +45,8 @@ export function ReaderSidePanel({
         backgroundColor: colors.surface,
       }}
     >
-      <View
-        accessibilityRole="tablist"
-        className="flex-row bg-surface2"
-        style={{ margin: 18, marginBottom: 8, borderRadius: 12, padding: 3 }}
-      >
-        {tabs.map((item) => {
-          const selected = item.value === tab;
-          return (
-            <Tap
-              key={item.value}
-              label={item.label}
-              role="tab"
-              selected={selected}
-              onPress={() => onTabChange(item.value)}
-              className={`flex-1 items-center justify-center ${selected ? 'bg-surface' : ''}`}
-              style={{ height: 34, borderRadius: 9 }}
-            >
-              <AppText
-                weight={selected ? 'semibold' : 'medium'}
-                size={13}
-                className={selected ? 'text-ink' : 'text-ink2'}
-              >
-                {item.label}
-              </AppText>
-            </Tap>
-          );
-        })}
+      <View style={{ margin: 18, marginBottom: 8 }}>
+        <PillTabs label={t('reader.panel')} tabs={tabs} value={tab} onChange={onTabChange} />
       </View>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 24 }}>
         {tab === 'contents' ? (

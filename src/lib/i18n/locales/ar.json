@@ -200,5 +200,63 @@
     "empty": "لا توجد ملاحظات أو تظليل بعد",
     "emptyBody": "التظليل وكتابة الملاحظات في التحديث القادم.",
     "search": "بحث (قريبًا)"
+  },
+  "tests": {
+    "title": "الاختبارات",
+    "tabBooks": "الكتب",
+    "tabFiqh": "أبواب الفقه",
+    "tabsLabel": "نوع الاختبار",
+    "stepBooks": "1 · الكتب",
+    "stepTopics": "2 · المواضيع",
+    "stepSettings": "3 · الإعدادات",
+    "builderTitle": "إنشاء اختبار",
+    "builderIntro": "الكتاب ← المواضيع ← الإعدادات. الأسئلة من المواضيع المختارة فقط.",
+    "volume": "المجلد {{n}}",
+    "volumeRange": "الدروس {{from}}–{{to}}",
+    "volumeLocked": "{{volume}}، يُفتح مع بريميوم",
+    "unlockVolumes": "افتح مع بريميوم",
+    "onlyUnsolved": "غير المحلولة فقط",
+    "onlyUnsolvedLong": "الأسئلة غير المحلولة فقط",
+    "topicsSelected": "المختار: {{selected}} / {{total}}",
+    "selectAll": "اختر الكل",
+    "clearAll": "إلغاء",
+    "solved": "المحلول: {{solved}}/{{total}}",
+    "available": "الأسئلة: {{count}}",
+    "chooseVolume": "اختر مجلدًا واحدًا على الأقل",
+    "summaryTopics": "المواضيع المختارة: {{count}}",
+    "summaryQuestions": "الأسئلة المتاحة: {{count}}",
+    "count": "عدد الأسئلة",
+    "countAll": "الكل",
+    "mode": "الوضع",
+    "practice": "تدريب",
+    "practiceNote": "تظهر الإجابة والشرح فورًا",
+    "exam": "امتحان",
+    "examNote": "بوقت محدد، والنتيجة في النهاية",
+    "timeLimit": "المدة",
+    "start": "ابدأ الاختبار · {{count}}",
+    "chooseTopic": "اختر موضوعًا",
+    "modeLabel": "الوضع: {{mode}}",
+    "fiqhIntro": "لكل باب اختبار وتمارين وجداول مختصرة. تُنشأ الأسئلة من جديد في كل مرة.",
+    "fiqhTest": "اختبار",
+    "fiqhExercises": "تمارين",
+    "fiqhTables": "جداول",
+    "notStarted": "لم يبدأ بعد",
+    "fiqhLocked": "{{name}}، يُفتح مع بريميوم"
+  },
+  "fiqh": {
+    "chapters": {
+      "zakat": {
+        "name": "باب الزكاة",
+        "meta": "المواضيع: {{count}} · مع ورشة الحساب"
+      },
+      "fasting": {
+        "name": "باب الصوم",
+        "meta": "المواضيع: {{count}} · حساب القضاء والفدية"
+      },
+      "najasat": {
+        "name": "باب النجاسات",
+        "meta": "المواضيع: {{count}} · أحكام الأئمة الثلاثة"
+      }
+    }
   }
 }

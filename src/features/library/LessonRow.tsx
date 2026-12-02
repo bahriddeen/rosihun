@@ -6,7 +6,7 @@ import { AppText, useUiLanguage } from '@/components/AppText';
 import { ArabicText } from '@/components/ArabicText';
 import { Tap } from '@/components/Pressable';
 
-import { type Lesson, lessonNumberLabel, lessonTitle } from './library';
+import { type Lesson, lessonNumberLabel, lessonTitle, openLessonTest } from './library';
 
 export type LessonRowProps = {
   lesson: Lesson;
@@ -66,9 +66,7 @@ export function LessonRow({ lesson, withTests }: LessonRowProps) {
       {withTests && lesson.topicId ? (
         <Tap
           label={t('book.topicTest', { count: lesson.questionCount })}
-          onPress={() =>
-            router.push({ pathname: '/tests', params: { topic: lesson.topicId ?? '' } })
-          }
+          onPress={() => openLessonTest(lesson)}
           className="items-center justify-center border border-line"
           style={{ height: 32, paddingHorizontal: 12, borderRadius: 16 }}
         >

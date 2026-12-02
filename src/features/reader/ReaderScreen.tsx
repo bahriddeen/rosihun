@@ -252,7 +252,7 @@ function Reader({
             page={page.page}
             pages={page.pages}
             progress={page.progress}
-            topicId={lesson?.topicId ?? null}
+            lesson={lesson}
             colors={colors}
           />
         </View>

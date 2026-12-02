@@ -59,3 +59,5 @@ export function themeVariables(scheme: ColorScheme): Record<string, string> {
 export const BRAND_COLORS = colors.brand;
 export const COVER_COLORS = colors.cover;
 export const OVERLAY_COLORS = colors.overlay;
+/** The colour of each fiqh chapter (its badge on the Tests screen and the chapter pages). */
+export const FIQH_COLORS = colors.fiqh;

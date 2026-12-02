@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +8,8 @@ import { Tap } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import type { ReaderColors } from '@/theme/reader';
 
+import { type Lesson, openLessonTest } from '../library/library';
+
 export type ReaderBottomBarProps = {
   previous: string | null;
   next: string | null;
@@ -16,8 +17,8 @@ export type ReaderBottomBarProps = {
   page: number;
   pages: number;
   progress: number;
-  /** Quduri: the test topic of this lesson. */
-  topicId: string | null;
+  /** The lesson of the chapter; Quduri lessons have a test topic. */
+  lesson: Lesson | undefined;
   colors: ReaderColors;
 };
 
@@ -29,7 +30,7 @@ export function ReaderBottomBar({
   page,
   pages,
   progress,
-  topicId,
+  lesson,
   colors,
 }: ReaderBottomBarProps) {
   const { t } = useTranslation();
@@ -69,12 +70,8 @@ export function ReaderBottomBar({
         <AppText size={12} style={{ color: colors.ink2 }}>
           {t('reader.page', { page, pages })}
         </AppText>
-        {topicId ? (
-          <Tap
-            label={t('reader.testLesson')}
-            role="link"
-            onPress={() => router.push({ pathname: '/tests', params: { topic: topicId } })}
-          >
+        {lesson?.topicId ? (
+          <Tap label={t('reader.testLesson')} role="link" onPress={() => openLessonTest(lesson)}>
             <AppText weight="semibold" size={12} className="text-primary">
               {t('reader.testLesson')}
             </AppText>

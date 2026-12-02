@@ -200,5 +200,63 @@
     "empty": "Hali izoh yoki belgi yöq",
     "emptyBody": "Matnni belgilaş va izoh yoziş keyingi yangilanişda qöşiladi.",
     "search": "Qidiriş (tez orada)"
+  },
+  "tests": {
+    "title": "Testlar",
+    "tabBooks": "Kitoblar",
+    "tabFiqh": "Fiqh boblari",
+    "tabsLabel": "Test turi",
+    "stepBooks": "1 · Kitoblar",
+    "stepTopics": "2 · Mavzular",
+    "stepSettings": "3 · Sozlamalar",
+    "builderTitle": "Test tuziş",
+    "builderIntro": "Kitob → mavzular → sozlamalar. Savollar faqat tanlangan mavzulardan olinadi.",
+    "volume": "{{n}}-jild",
+    "volumeRange": "{{from}}–{{to}}-darslar",
+    "volumeLocked": "{{volume}}, Premium bilan oçiladi",
+    "unlockVolumes": "Premium bilan oçiş",
+    "onlyUnsolved": "Faqat yeçilmaganlar",
+    "onlyUnsolvedLong": "Faqat yeçilmagan savollar",
+    "topicsSelected": "{{selected}} / {{total}} mavzu tanlandi",
+    "selectAll": "Hammasini tanlaş",
+    "clearAll": "Bekor qiliş",
+    "solved": "{{solved}}/{{total}} yeçilgan",
+    "available": "{{count}} ta",
+    "chooseVolume": "Kamida bitta jild tanlang",
+    "summaryTopics": "{{count}} mavzu tanlandi",
+    "summaryQuestions": "{{count}} ta savol mavjud",
+    "count": "Savollar soni",
+    "countAll": "Hammasi",
+    "mode": "Rejim",
+    "practice": "Maşq",
+    "practiceNote": "Javob va izoh darhol körinadi",
+    "exam": "Imtihon",
+    "examNote": "Vaqt bilan, natija oxirida",
+    "timeLimit": "Vaqt çegarasi",
+    "start": "Boşlaş · {{count}} savol",
+    "chooseTopic": "Mavzu tanlang",
+    "modeLabel": "Rejim: {{mode}}",
+    "fiqhIntro": "Har bir bob uçun test, maşqlar va qisqa jadvallar. Savollar har safar yangidan tuziladi.",
+    "fiqhTest": "Test",
+    "fiqhExercises": "Maşqlar",
+    "fiqhTables": "Jadvallar",
+    "notStarted": "Hali boşlanmagan",
+    "fiqhLocked": "{{name}}, Premium bilan oçiladi"
+  },
+  "fiqh": {
+    "chapters": {
+      "zakat": {
+        "name": "Zakot bobi",
+        "meta": "{{count}} mavzu · hisob ustaxonasi bilan"
+      },
+      "fasting": {
+        "name": "Röza bobi",
+        "meta": "{{count}} mavzu · qazo va fidya hisobi"
+      },
+      "najasat": {
+        "name": "Najosatlar bobi",
+        "meta": "{{count}} mavzu · uç imom hukmlari"
+      }
+    }
   }
 }

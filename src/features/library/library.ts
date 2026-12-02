@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import type { TFunction } from 'i18next';
 
 import { getAccess, listBooks, listTopics, type ContentDb } from '@/content/queries';
@@ -5,7 +6,7 @@ import type { Access } from '@/content/schema/access';
 import type { Book } from '@/content/schema/book';
 import type { Lang, Localized, Tier } from '@/content/schema/common';
 import type { Topic } from '@/content/schema/tests';
-import { canAccess } from '@/features/premium/access';
+import { canAccess, paywallHref } from '@/features/premium/access';
 import { isolate } from '@/lib/bidi';
 
 /** One lesson = one kitab of a book (its reading parts together), as the Library and Book screens list them. */
@@ -21,6 +22,10 @@ export type Lesson = {
   /** The Quduri test topic for this kitab, if any. */
   topicId: string | null;
   questionCount: number;
+  /** The Quduri test volume of the topic (1–4); null where there is no topic. */
+  volume: 1 | 2 | 3 | 4 | null;
+  /** The topic's test volume is Premium and not unlocked: its test opens the paywall. */
+  testLocked: boolean;
 };
 
 export type LibraryBook = {
@@ -52,6 +57,8 @@ export function lessonsOf(book: Book, topics: readonly Topic[]): Lesson[] {
       chapterIds: [chapter.id],
       topicId: topic?.id ?? null,
       questionCount: topic?.questionCount ?? 0,
+      volume: topic?.volume ?? null,
+      testLocked: false,
     });
   }
   return lessons;
@@ -64,7 +71,12 @@ export function buildLibrary(
   premium: boolean,
 ): LibraryBook[] {
   return books.map((book) => {
-    const lessons = lessonsOf(book, topics);
+    const lessons = lessonsOf(book, topics).map((lesson) => ({
+      ...lesson,
+      testLocked:
+        lesson.volume !== null &&
+        !canAccess(access, { kind: 'volume', volume: lesson.volume }, premium),
+    }));
     return {
       book,
       tier: access.books[book.id],
@@ -90,4 +102,13 @@ export function lessonTitle(lesson: Lesson, language: Lang): string {
 /** "1-dars" / "1. ders" / "الدرس 1", or "Introduction" for the `k00` lesson. */
 export function lessonNumberLabel(lesson: Lesson, t: TFunction): string {
   return lesson.number === null ? t('home.intro') : t('home.lessonLabel', { n: lesson.number });
+}
+
+/** A lesson's test: the builder on its topic, or the paywall when the topic's test volume is locked. */
+export function openLessonTest(lesson: Lesson): void {
+  if (lesson.testLocked && lesson.volume !== null) {
+    router.push(paywallHref({ kind: 'volume', volume: lesson.volume }));
+  } else if (lesson.topicId) {
+    router.push({ pathname: '/tests', params: { topic: lesson.topicId } });
+  }
 }

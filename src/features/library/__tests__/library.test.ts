@@ -97,6 +97,23 @@ describe('buildLibrary', () => {
   test('with Premium nothing is locked', () => {
     expect(buildLibrary([LUBAB], access, topics, true)[0]?.locked).toBe(false);
   });
+
+  test("a lesson knows its test volume, and whether that volume's tests are locked", () => {
+    const volume2: Topic = {
+      id: 'lubab-k01',
+      order: 1,
+      volume: 2,
+      titles: { uz: 'Tahorat', tr: 'Tahâret', ar: 'الطهارة' },
+      sections: [],
+      questionCount: 4,
+    };
+    const free = buildLibrary([LUBAB], access, [volume2], false)[0]?.lessons;
+    expect(free?.map((l) => [l.kitabId, l.volume, l.testLocked])).toEqual([
+      ['lubab-k00', null, false],
+      ['lubab-k01', 2, true],
+    ]);
+    expect(buildLibrary([LUBAB], access, [volume2], true)[0]?.lessons[1]?.testLocked).toBe(false);
+  });
 });
 
 const REAL_DB = join(__dirname, '../../../../content/content.db');

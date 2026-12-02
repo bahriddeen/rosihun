@@ -1,7 +1,7 @@
 import { toNewUzbek } from '@/content/text/uzbek';
 import { LANGS } from '@/content/schema/common';
 
-import { generateQuestion, questionCategories } from '../questions';
+import { generateQuestion, questionCategories, testCategories } from '../questions';
 import { plainText } from '../richText';
 import { createRng } from '../rng';
 
@@ -102,5 +102,35 @@ describe('generateQuestion', () => {
 
   it('refuses a category the chapter does not have', () => {
     expect(() => generateQuestion('zakat', 'tur', 'tr', createRng(1))).toThrow(/zakat.*tur/);
+  });
+});
+
+describe('testCategories', () => {
+  test("Zakat: the engine's seven test topics in order, ending with the fixed-only kimler", () => {
+    const cats = testCategories('zakat', 'uz');
+    expect(cats.map((c) => c.key)).toEqual([
+      'deve',
+      'inek',
+      'koyun',
+      'ekin',
+      'nakit',
+      'fitre',
+      'kimler',
+    ]);
+    for (const cat of cats) {
+      expect(cat.name.length).toBeGreaterThan(0);
+      expect(toNewUzbek(cat.name).changes).toEqual([]);
+    }
+  });
+
+  test('every chapter has test topics with icons in every language', () => {
+    for (const chapter of ['zakat', 'najasat', 'fasting'] as const) {
+      for (const lang of LANGS) {
+        const cats = testCategories(chapter, lang);
+        expect(cats.length).toBeGreaterThan(3);
+        expect(cats.every((c) => c.icon.length > 0)).toBe(true);
+      }
+    }
+    expect(testCategories('najasat', 'tr')).toHaveLength(5);
   });
 });

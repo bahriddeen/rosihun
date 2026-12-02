@@ -105,5 +105,10 @@
     "quduri": "#0E5A47",
     "jawhara": "#1F3A5F",
     "lubab": "#7A2E2A"
+  },
+  "fiqh": {
+    "zakat": "#0E5A47",
+    "fasting": "#1F3A5F",
+    "najasat": "#7A2E2A"
   }
 }

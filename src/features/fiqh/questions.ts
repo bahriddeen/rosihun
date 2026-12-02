@@ -63,17 +63,28 @@ export function runEngine<T>(
   return task(engine);
 }
 
+function category(engine: QuizEngine, key: string, lang: Lang): QuestionCategory {
+  const name = engine.UI[lang]?.cats?.[key] ?? key;
+  return {
+    key,
+    name: lang === 'uz' ? toNewUzbek(name).text : name,
+    icon: engine.CAT_IC[key] ?? '',
+  };
+}
+
 /** The kinds of generated questions a chapter has (e.g. Zakat: camels, cows, sheep, crops, cash, fitr). */
 export function questionCategories(chapter: FiqhChapter, lang: Lang): QuestionCategory[] {
   const engine = ENGINES[chapter];
-  return Object.keys(engine.GENS).map((key) => {
-    const name = engine.UI[lang]?.cats?.[key] ?? key;
-    return {
-      key,
-      name: lang === 'uz' ? toNewUzbek(name).text : name,
-      icon: engine.CAT_IC[key] ?? '',
-    };
-  });
+  return Object.keys(engine.GENS).map((key) => category(engine, key, lang));
+}
+
+/**
+ * The topics of a chapter's test, in the engine's order (`CAT_IC`): the generated kinds plus those with
+ * only fixed questions (Zakat's "who receives zakat"), as the client's app lists them.
+ */
+export function testCategories(chapter: FiqhChapter, lang: Lang): QuestionCategory[] {
+  const engine = ENGINES[chapter];
+  return Object.keys(engine.CAT_IC).map((key) => category(engine, key, lang));
 }
 
 export function generateQuestion(
