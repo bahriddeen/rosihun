@@ -2,7 +2,10 @@ import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from '
 
 export type TapRole = 'button' | 'link' | 'tab' | 'radio' | 'switch' | 'checkbox' | 'menuitem';
 
-export type TapProps = Omit<PressableProps, 'accessibilityLabel' | 'accessibilityRole' | 'style'> & {
+export type TapProps = Omit<
+  PressableProps,
+  'accessibilityLabel' | 'accessibilityRole' | 'style'
+> & {
   /** What a screen reader says. Required: every tappable thing must have a name. */
   label: string;
   role?: TapRole;
@@ -20,7 +23,16 @@ export type TapProps = Omit<PressableProps, 'accessibilityLabel' | 'accessibilit
  * Every tappable element goes through Tap: it always has a role and a name for screen readers, reports
  * disabled / selected states, dims while pressed and reaches a little beyond its edges (44 pt targets).
  */
-export function Tap({ label, role = 'button', disabled, selected, checked, hitSlop, className, ...props }: TapProps) {
+export function Tap({
+  label,
+  role = 'button',
+  disabled,
+  selected,
+  checked,
+  hitSlop,
+  className,
+  ...props
+}: TapProps) {
   return (
     <Pressable
       accessibilityRole={role}
