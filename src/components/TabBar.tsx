@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TABS, type TabName } from '@/navigation/tabs';
@@ -7,6 +7,14 @@ import { TABS, type TabName } from '@/navigation/tabs';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 import { Tap } from './Pressable';
+
+/**
+ * The design's 84 pt bar puts the labels 20 pt above the bottom edge of an iPhone (inset 34). Android's
+ * gesture bar is drawn inside the whole inset, so there the labels must clear all of it (seen on the emulator).
+ */
+function bottomPadding(inset: number): number {
+  return Math.max(8, Platform.OS === 'ios' ? inset - 14 : inset);
+}
 
 export type TabBarProps = { active: TabName; onSelect: (tab: TabName) => void };
 
@@ -22,7 +30,7 @@ export function TabBar({ active, onSelect }: TabBarProps) {
       style={{
         paddingTop: 8,
         paddingHorizontal: 6,
-        paddingBottom: Math.max(8, insets.bottom - 14),
+        paddingBottom: bottomPadding(insets.bottom),
       }}
     >
       {TABS.map((tab) => {

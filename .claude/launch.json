@@ -28,6 +28,17 @@
         "design/Rosihun App Design Resources as .html — Mobile & Tablet-project "
       ],
       "port": 8766
+    },
+    {
+      "name": "metro",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "start",
+        "--",
+        "--port",
+        "8081"
+      ],
+      "port": 8081
     }
   ]
 }
