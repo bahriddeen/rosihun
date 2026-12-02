@@ -105,5 +105,38 @@
     "flashcardsSub": "Manbalar böliminda",
     "booksSummary": "{{free}} ta bepul · {{premium}} ta Premium",
     "lockedBook": "{{title}}, Premium bilan oçiladi"
+  },
+  "library": {
+    "title": "Kitoblar",
+    "free": "Bepul",
+    "premium": "Premium",
+    "unlockAll": "Hammasini oçiş",
+    "unlocksWithPremium": "Premium bilan oçiladi",
+    "notStarted": "Boşlanmagan",
+    "percent": "{{percent}}%",
+    "searchLabel": "Qidiriş",
+    "rowLabel": "{{title}}, {{status}}"
+  },
+  "book": {
+    "lessonsCount": "{{count}} dars",
+    "questionsCount": "{{count}} savol",
+    "notesCount": "{{count}} izoh",
+    "bookmarksCount": "{{count}} xatçöp",
+    "test": "Test",
+    "testWholeBook": "Butun kitob böyiça test",
+    "lessons": "Darslar",
+    "notes": "Izohlar · {{count}}",
+    "bookmarks": "Xatçöplar · {{count}}",
+    "tabsLabel": "Kitob bölimlari",
+    "lessonHint": "Har bir dars — alohida test mavzusi",
+    "solved": "{{solved}} / {{total}} yeçilgan",
+    "topicTest": "Test: {{count}} savol",
+    "notesEmpty": "Hali izoh yöq",
+    "bookmarksEmpty": "Hali xatçöp yöq",
+    "laterNote": "Belgilar va izohlar keyingi yangilanişda qöşiladi.",
+    "notFound": "Kitob topilmadi",
+    "notFoundBody": "Bu kitob ilovada yöq. Kitoblar röyxatiga qayting.",
+    "toLibrary": "Kitoblarga",
+    "seePremium": "Premium’ni köriş"
   }
 }

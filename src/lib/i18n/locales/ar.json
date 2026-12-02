@@ -105,5 +105,38 @@
     "flashcardsSub": "في قسم المصادر",
     "booksSummary": "{{free}} مجاني · {{premium}} بريميوم",
     "lockedBook": "{{title}}، يُفتح مع بريميوم"
+  },
+  "library": {
+    "title": "الكتب",
+    "free": "مجاني",
+    "premium": "بريميوم",
+    "unlockAll": "فتح الكل",
+    "unlocksWithPremium": "يُفتح مع بريميوم",
+    "notStarted": "لم يبدأ",
+    "percent": "{{percent}}٪",
+    "searchLabel": "بحث",
+    "rowLabel": "{{title}}، {{status}}"
+  },
+  "book": {
+    "lessonsCount": "الدروس: {{count}}",
+    "questionsCount": "الأسئلة: {{count}}",
+    "notesCount": "الملاحظات: {{count}}",
+    "bookmarksCount": "العلامات: {{count}}",
+    "test": "اختبار",
+    "testWholeBook": "اختبار في الكتاب كله",
+    "lessons": "الدروس",
+    "notes": "الملاحظات · {{count}}",
+    "bookmarks": "العلامات · {{count}}",
+    "tabsLabel": "أقسام الكتاب",
+    "lessonHint": "كل درس موضوع اختبار مستقل",
+    "solved": "المحلول: {{solved}} / {{total}}",
+    "topicTest": "اختبار — الأسئلة: {{count}}",
+    "notesEmpty": "لا توجد ملاحظات بعد",
+    "bookmarksEmpty": "لا توجد علامات بعد",
+    "laterNote": "التظليل والملاحظات في التحديث القادم.",
+    "notFound": "الكتاب غير موجود",
+    "notFoundBody": "هذا الكتاب غير موجود في التطبيق. عُد إلى قائمة الكتب.",
+    "toLibrary": "إلى الكتب",
+    "seePremium": "عرض بريميوم"
   }
 }

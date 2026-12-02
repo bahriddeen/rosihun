@@ -1,9 +1,12 @@
+import type { TFunction } from 'i18next';
+
 import { getAccess, listBooks, listTopics, type ContentDb } from '@/content/queries';
 import type { Access } from '@/content/schema/access';
 import type { Book } from '@/content/schema/book';
-import type { Localized, Tier } from '@/content/schema/common';
+import type { Lang, Localized, Tier } from '@/content/schema/common';
 import type { Topic } from '@/content/schema/tests';
 import { canAccess } from '@/features/premium/access';
+import { isolate } from '@/lib/bidi';
 
 /** One lesson = one kitab of a book (its reading parts together), as the Library and Book screens list them. */
 export type Lesson = {
@@ -75,4 +78,16 @@ export function buildLibrary(
 export async function loadLibrary(db: ContentDb, premium: boolean): Promise<LibraryBook[]> {
   const [books, access, topics] = await Promise.all([listBooks(db), getAccess(db), listTopics(db)]);
   return buildLibrary(books, access, topics, premium);
+}
+
+/** A lesson's title in the UI language: the translated topic title, else the Arabic kitab title (isolated in Latin text). */
+export function lessonTitle(lesson: Lesson, language: Lang): string {
+  const title = lesson.title?.[language];
+  if (title) return title;
+  return language === 'ar' ? lesson.arabicTitle : isolate(lesson.arabicTitle);
+}
+
+/** "1-dars" / "1. ders" / "الدرس 1", or "Introduction" for the `k00` lesson. */
+export function lessonNumberLabel(lesson: Lesson, t: TFunction): string {
+  return lesson.number === null ? t('home.intro') : t('home.lessonLabel', { n: lesson.number });
 }

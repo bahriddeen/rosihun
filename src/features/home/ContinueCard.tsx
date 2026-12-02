@@ -9,7 +9,8 @@ import { Cover } from '@/components/Cover';
 import { ProgressBar } from '@/components/ProgressBar';
 
 import type { LibraryBook } from '../library/library';
-import { type ContinueTarget, lessonTitle } from './home';
+import { lessonNumberLabel, lessonTitle } from '../library/library';
+import type { ContinueTarget } from './home';
 
 export type ContinueCardProps = {
   target: ContinueTarget;
@@ -24,7 +25,7 @@ export function ContinueCard({ target, book, large = false }: ContinueCardProps)
   const language = useUiLanguage();
   const lesson = target.lesson;
   const lessonLine = lesson
-    ? `${lesson.number === null ? t('home.intro') : t('home.lessonLabel', { n: lesson.number })} · ${lessonTitle(lesson, language)}`
+    ? `${lessonNumberLabel(lesson, t)} · ${lessonTitle(lesson, language)}`
     : '';
   const kicker = target.kind === 'continue' ? t('home.continue') : t('home.startReading');
   const title = book?.book.titles[language] ?? '';

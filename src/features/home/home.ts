@@ -1,6 +1,4 @@
 import type { BookId } from '@/content/schema/book';
-import type { Lang } from '@/content/schema/common';
-import { isolate } from '@/lib/bidi';
 import type { ReadingRecentValues } from '@/stores/readingRecent';
 
 import type { Lesson, LibraryBook } from '../library/library';
@@ -41,11 +39,4 @@ export function continueTarget(
     chapterId: quduri?.book.chapters[0]?.id ?? 'quduri-k01-1',
     lesson: quduri?.lessons[0],
   };
-}
-
-/** A lesson's title in the UI language: the translated topic title, else the Arabic kitab title (isolated in Latin text). */
-export function lessonTitle(lesson: Lesson, language: Lang): string {
-  const title = lesson.title?.[language];
-  if (title) return title;
-  return language === 'ar' ? lesson.arabicTitle : isolate(lesson.arabicTitle);
 }

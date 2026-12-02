@@ -11,11 +11,11 @@ import { LogoMark, Wordmark } from '@/components/Logo';
 import { Tap } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
 import { QueryView } from '@/content/QueryView';
-import { useContentQuery } from '@/content/useContentQuery';
 import { useLayout } from '@/lib/layout';
 import { useReadingRecent } from '@/stores/readingRecent';
 
-import { type LibraryBook, loadLibrary } from '../library/library';
+import type { LibraryBook } from '../library/library';
+import { useLibrary } from '../library/useLibrary';
 import { usePremium } from '../premium/usePremium';
 import { BooksGrid, BooksRow } from './BooksRow';
 import { ContinueCard } from './ContinueCard';
@@ -209,11 +209,8 @@ function TabletHome({ library }: { library: LibraryBook[] }) {
 
 /** Home (Home.dc.html on phones, Tab-Home.dc.html on tablets, AR-Home.dc.html in Arabic). */
 export function HomeScreen() {
-  const premium = usePremium();
   const { kind } = useLayout();
-  const state = useContentQuery(`library:${premium ? 'premium' : 'free'}`, (db) =>
-    loadLibrary(db, premium),
-  );
+  const state = useLibrary();
   return (
     <QueryView
       state={state}

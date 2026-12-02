@@ -105,5 +105,38 @@
     "flashcardsSub": "Kaynaklar bölümünde",
     "booksSummary": "{{free}} ücretsiz · {{premium}} Premium",
     "lockedBook": "{{title}}, Premium ile açılır"
+  },
+  "library": {
+    "title": "Kitaplar",
+    "free": "Ücretsiz",
+    "premium": "Premium",
+    "unlockAll": "Tümünü aç",
+    "unlocksWithPremium": "Premium ile açılır",
+    "notStarted": "Başlanmadı",
+    "percent": "%{{percent}}",
+    "searchLabel": "Ara",
+    "rowLabel": "{{title}}, {{status}}"
+  },
+  "book": {
+    "lessonsCount": "{{count}} ders",
+    "questionsCount": "{{count}} soru",
+    "notesCount": "{{count}} not",
+    "bookmarksCount": "{{count}} yer imi",
+    "test": "Test",
+    "testWholeBook": "Tüm kitaptan test",
+    "lessons": "Dersler",
+    "notes": "Notlar · {{count}}",
+    "bookmarks": "Yer imleri · {{count}}",
+    "tabsLabel": "Kitap bölümleri",
+    "lessonHint": "Her ders ayrı bir test konusudur",
+    "solved": "{{solved}} / {{total}} çözüldü",
+    "topicTest": "Test: {{count}} soru",
+    "notesEmpty": "Henüz not yok",
+    "bookmarksEmpty": "Henüz yer imi yok",
+    "laterNote": "Vurgular ve notlar bir sonraki güncellemede gelecek.",
+    "notFound": "Kitap bulunamadı",
+    "notFoundBody": "Bu kitap uygulamada yok. Kitap listesine dönün.",
+    "toLibrary": "Kitaplara",
+    "seePremium": "Premium'u gör"
   }
 }

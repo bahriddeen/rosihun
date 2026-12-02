@@ -1,8 +1,5 @@
-import { useTranslation } from 'react-i18next';
-
-import { SoonScreen } from '@/components/SoonScreen';
+import { LibraryScreen } from '@/features/library/LibraryScreen';
 
 export default function Route() {
-  const { t } = useTranslation();
-  return <SoonScreen title={t('tabs.books')} tab />;
+  return <LibraryScreen />;
 }
