@@ -63,3 +63,19 @@ export function toRichText(html: string, lang: Lang): RichText {
 export function plainText(parts: RichText): string {
   return parts.map((part) => part.text).join('');
 }
+
+const ARABIC = '\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF';
+const ARABIC_RUN = new RegExp(`[${ARABIC}]+(?:\\s+[${ARABIC}]+)*`, 'g');
+
+/** Plain content text (a flashcard) with its Arabic words marked, so they can be set in Naskh. */
+export function markArabic(text: string): RichText {
+  const parts: RichText = [];
+  let at = 0;
+  for (const match of text.matchAll(ARABIC_RUN)) {
+    if (match.index > at) parts.push({ text: text.slice(at, match.index) });
+    parts.push({ text: match[0], arabic: true });
+    at = match.index + match[0].length;
+  }
+  if (at < text.length) parts.push({ text: text.slice(at) });
+  return parts;
+}

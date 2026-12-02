@@ -257,7 +257,43 @@
         "name": "Najosatlar bobi",
         "meta": "{{count}} mavzu · uç imom hukmlari"
       }
-    }
+    },
+    "tabsLabel": "Bob bölimlari",
+    "tabs": {
+      "test": "Test",
+      "exercises": "Maşqlar",
+      "tables": "Jadvallar"
+    },
+    "notFound": "Bob topilmadi",
+    "notFoundBody": "Bu havola eskirgan bölişi mumkin.",
+    "test": {
+      "topics": "Mavzular · {{selected}} / {{total}}",
+      "selectAll": "Hammasini tanlaş",
+      "clearAll": "Hammasini olib taşlaş",
+      "newNumbers": "Hisob savollari har safar boşqa sonlar bilan qayta tuziladi. Bilim savollari bobning hammasidan tanlanadi.",
+      "count": "Savollar soni",
+      "lastResult": "Oxirgi natija",
+      "lastResultSoon": "Natijalar 4-bosqiçda saqlanadi",
+      "chooseTopic": "Kamida bitta mavzu tanlang"
+    },
+    "exercises": {
+      "intro": "Test yeçişdan taşqari bobni boşqa yöllar bilan mustahkamlang.",
+      "soon": "4-bosqiçda qöşiladi",
+      "matrixNote": "Bu bobda yana bitta maşq bor: uç imomning hukmlari jadvali.",
+      "workshop": "Hisob ustaxonasi",
+      "workshopBody": "Özingiz hisoblang va tekşiring",
+      "matching": "Moslaştiriş",
+      "matchingBody": "Atamalar, nisbatlar va sonlarni moslang",
+      "sorting": "Saralaş",
+      "sortingBody": "Har bir kartani töğri guruhga joylang",
+      "truefalse": "Töğrimi, notöğrimi?",
+      "truefalseBody": "60 soniyalik tezkor bosqiç",
+      "flashcards": "Yodlaş kartalari",
+      "flashcardsBody": "Kartani aylantiring, javobni köring",
+      "competition": "Sinf musobaqasi",
+      "competitionBody": "2–4 jamoa, bitta qurilmada"
+    },
+    "tablesChips": "Jadvallar"
   },
   "practice": {
     "mode": "Maşq rejimi",
@@ -309,5 +345,18 @@
     "home": "Boş sahifa",
     "emptyTitle": "Natija yöq",
     "emptyBody": "Test tugagaç natija şu yerda çiqadi."
+  },
+  "resources": {
+    "intro": "Boblarni mustahkamlaş uçun qöşimça materiallar",
+    "search": "Qidiriş",
+    "cardOfDay": "Kun kartoçkasi",
+    "flashcards": "Kartoçkalar",
+    "flashcardsTitle": "{{count}} ta kartoçka, {{decks}} ta töplam",
+    "studySoon": "Takrorlaş 5-bosqiçda qöşiladi",
+    "decks": "Kartoçka töplamlari",
+    "deckCount": "{{count}} ta kartoçka",
+    "tables": "Jadvallar",
+    "tablesCount": "{{count}} ta jadval",
+    "tableLabel": "{{chapter}} jadvallari, {{status}}"
   }
 }

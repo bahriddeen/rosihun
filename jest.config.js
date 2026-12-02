@@ -14,5 +14,5 @@ module.exports = {
     // Bundled binary assets: an asset ID, as Metro gives.
     '\\.db$': '<rootDir>/__mocks__/fileAsset.js',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/.superpowers/', '/design/', '/resources/'],
+  testPathIgnorePatterns: ['/node_modules/', '/.superpowers/', '/design/', '<rootDir>/resources/'],
 };

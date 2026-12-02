@@ -1,4 +1,4 @@
-import { plainText, toRichText } from '../richText';
+import { markArabic, plainText, toRichText } from '../richText';
 
 describe('toRichText', () => {
   it('marks bold and Arabic parts and keeps the rest as plain text', () => {
@@ -43,5 +43,24 @@ describe('toRichText', () => {
 describe('plainText', () => {
   it('joins the parts', () => {
     expect(plainText([{ text: 'a ' }, { text: 'b', bold: true }])).toBe('a b');
+  });
+});
+
+describe('markArabic', () => {
+  it('marks Arabic words (with the spaces between them) in plain text', () => {
+    expect(markArabic('الفقير (faqir) kim?')).toEqual([
+      { text: 'الفقير', arabic: true },
+      { text: ' (faqir) kim?' },
+    ]);
+    expect(markArabic('Kim: من هو الفقير؟ — javob')).toEqual([
+      { text: 'Kim: ' },
+      { text: 'من هو الفقير؟', arabic: true },
+      { text: ' — javob' },
+    ]);
+  });
+
+  it('leaves text without Arabic as one plain part', () => {
+    expect(markArabic('Heç narsasi yöq kişi')).toEqual([{ text: 'Heç narsasi yöq kişi' }]);
+    expect(markArabic('')).toEqual([]);
   });
 });

@@ -40,7 +40,8 @@ describe('UI translations', () => {
 
   test('Uzbek uses the new letters (ö ğ ş ç), not the old spellings', () => {
     for (const value of leafValues(uz)) {
-      expect(value).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/);
+      // {{placeholders}} are code names, not Uzbek text.
+      expect(value.replace(/\{\{[^}]*\}\}/g, '')).not.toMatch(/[oOgG][ʻ‘'`]|sh|ch/);
     }
   });
 });

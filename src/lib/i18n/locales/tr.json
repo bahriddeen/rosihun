@@ -257,7 +257,43 @@
         "name": "Necâsetler bölümü",
         "meta": "{{count}} konu · üç imamın hükümleri"
       }
-    }
+    },
+    "tabsLabel": "Bölüm kısımları",
+    "tabs": {
+      "test": "Test",
+      "exercises": "Alıştırmalar",
+      "tables": "Tablolar"
+    },
+    "notFound": "Bölüm bulunamadı",
+    "notFoundBody": "Bu bağlantı eskimiş olabilir.",
+    "test": {
+      "topics": "Konular · {{selected}} / {{total}}",
+      "selectAll": "Tümünü seç",
+      "clearAll": "Seçimi kaldır",
+      "newNumbers": "Hesap soruları her seferinde başka sayılarla yeniden kurulur. Bilgi soruları bölümün tamamından seçilir.",
+      "count": "Soru sayısı",
+      "lastResult": "Son sonuç",
+      "lastResultSoon": "Sonuçlar 4. aşamada kaydedilecek",
+      "chooseTopic": "En az bir konu seçin"
+    },
+    "exercises": {
+      "intro": "Test çözmenin yanında bölümü başka yollarla da pekiştirin.",
+      "soon": "4. aşamada eklenecek",
+      "matrixNote": "Bu bölümde bir alıştırma daha var: üç imamın hükümleri tablosu.",
+      "workshop": "Hesap atölyesi",
+      "workshopBody": "Kendiniz hesaplayın ve kontrol edin",
+      "matching": "Eşleştirme",
+      "matchingBody": "Terimleri, oranları ve sayıları eşleştirin",
+      "sorting": "Sınıflandırma",
+      "sortingBody": "Her kartı doğru gruba yerleştirin",
+      "truefalse": "Doğru mu, yanlış mı?",
+      "truefalseBody": "60 saniyelik hızlı tur",
+      "flashcards": "Ezber kartları",
+      "flashcardsBody": "Kartı çevirin, cevabı görün",
+      "competition": "Sınıf yarışması",
+      "competitionBody": "2–4 takım, tek cihazda"
+    },
+    "tablesChips": "Tablolar"
   },
   "practice": {
     "mode": "Alıştırma modu",
@@ -309,5 +345,18 @@
     "home": "Ana sayfa",
     "emptyTitle": "Sonuç yok",
     "emptyBody": "Test bitince sonuç burada görünür."
+  },
+  "resources": {
+    "intro": "Bölümleri pekiştirmek için ek materyaller",
+    "search": "Ara",
+    "cardOfDay": "Günün kartı",
+    "flashcards": "Kartlar",
+    "flashcardsTitle": "{{decks}} destede {{count}} kart",
+    "studySoon": "Tekrar 5. aşamada eklenecek",
+    "decks": "Kart desteleri",
+    "deckCount": "{{count}} kart",
+    "tables": "Tablolar",
+    "tablesCount": "{{count}} tablo",
+    "tableLabel": "{{chapter}} tabloları, {{status}}"
   }
 }
