@@ -1,0 +1,77 @@
+# Smoke test (Phase 2): every tab, a book, a chapter and the fiqh chapters, on a development build.
+# Needs Metro running and reachable from the phone at METRO_URL. See e2e/README.md.
+appId: app.rosihun.dev
+env:
+  # A value given with `-e METRO_URL=…` wins; otherwise the default Metro port.
+  METRO_URL: ${METRO_URL || 'http://localhost:8081'}
+---
+- launchApp:
+    clearState: true
+# The launcher drops a link that arrives while it is still starting: wait for it first.
+- extendedWaitUntil:
+    visible: Development Build
+    timeout: 30000
+# Open the bundle straight from Metro instead of tapping through the development launcher.
+- openLink: rosihun-dev://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+# After a fresh start the development menu explains itself once the bundle has loaded; close it.
+- extendedWaitUntil:
+    visible: Continue
+    timeout: 120000
+    optional: true
+- tapOn:
+    text: Continue
+    optional: true
+# Continue leaves the whole development menu open: Back closes it.
+- runFlow:
+    when:
+      visible: Performance monitor
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Boşlaş
+    timeout: 30000
+
+# Welcome: choose Uzbek and start.
+- tapOn: Özbekça
+- tapOn: Boşlaş
+
+# Home
+- assertVisible: Bugun nimani örganamiz\?
+
+# Tabs are tapped by ID: their words also appear on screens (Home's "Kitoblar" shelf).
+# Books → Quduri → its first lesson in the reader
+- tapOn:
+    id: tab-library
+- assertVisible: Muxtasar al-Quduriy
+- tapOn: Muxtasar al-Quduriy
+- assertVisible: Tahorat kitobi
+- tapOn:
+    text: .*Tahorat kitobi.*
+# The content may store Arabic marks in another order (shadda before fatha): accept both.
+- extendedWaitUntil:
+    visible: .*كِتَابُ الط[َّ]+هَارَةِ.*
+    timeout: 20000
+- back
+- back
+
+# Tests → Fiqh chapters
+- tapOn:
+    id: tab-tests
+- assertVisible: Tahorat kitobi
+- tapOn: Fiqh boblari
+- assertVisible: Zakot bobi
+
+# Resources
+- tapOn:
+    id: tab-resources
+- assertVisible: Kartoçka töplamlari
+
+# Profile
+- tapOn:
+    id: tab-profile
+# "About" is the last row: below the fold on a phone.
+- scrollUntilVisible:
+    element:
+      text: Biz kimmiz\?
+    direction: DOWN
+- assertVisible: Biz kimmiz\?

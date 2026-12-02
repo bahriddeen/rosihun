@@ -11,7 +11,7 @@ export type SegmentedProps<T extends string> = {
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
-  /** Each choice as wide as its word (a short row beside other content), instead of equal widths. */
+  /** Each choice at least as wide as its word, sharing what is left, instead of equal widths ("Hammasi" is never cut off). */
   fit?: boolean;
 };
 
@@ -45,6 +45,7 @@ export function Segmented<T extends string>({
               borderRadius: 9,
               paddingHorizontal: fit ? 10 : 8,
               minWidth: fit ? 40 : undefined,
+              flexGrow: fit ? 1 : undefined,
             }}
           >
             <AppText

@@ -29,6 +29,14 @@ describe('Rail', () => {
     expect(screen.getAllByRole('tab')).toHaveLength(5);
   });
 
+  test('each tab has the same fixed test ID as on the phone', async () => {
+    await renderWithProviders(<Rail active="index" onSelect={jest.fn()} onPremium={jest.fn()} />, {
+      layout: TABLET,
+    });
+    expect(screen.getByTestId('tab-library')).toBeTruthy();
+    expect(screen.getByTestId('tab-profile')).toBeTruthy();
+  });
+
   test('no Premium button once Premium is unlocked', async () => {
     await renderWithProviders(<Rail active="index" onSelect={jest.fn()} onPremium={undefined} />, {
       layout: TABLET,

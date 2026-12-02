@@ -52,9 +52,10 @@ export function TopicPicker({
           >
             <View
               className="flex-row items-center justify-between"
-              style={{ paddingVertical: 10, paddingHorizontal: 14 }}
+              style={{ paddingVertical: 10, paddingHorizontal: 14, gap: 8 }}
             >
-              <View className="flex-row items-center" style={{ gap: 10 }}>
+              {/* Shrinks (the count wraps) so "Select all" stays whole in a narrow column. */}
+              <View className="flex-row items-center" style={{ gap: 10, flexShrink: 1 }}>
                 <View
                   style={{
                     width: 22,
@@ -63,7 +64,7 @@ export function TopicPicker({
                     backgroundColor: BOOK_STYLES.quduri.color,
                   }}
                 />
-                <View>
+                <View style={{ flexShrink: 1 }}>
                   <AppText weight="semibold" size={15} className="text-ink">
                     {t('tests.volume', { n: volume })}
                   </AppText>

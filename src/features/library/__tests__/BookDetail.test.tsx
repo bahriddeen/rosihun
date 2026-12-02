@@ -105,7 +105,17 @@ describe('Book page', () => {
     expect(screen).toHaveSearchParams({ item: 'book:jawhara' });
   });
 
-  test('on a tablet the book page becomes the Library split view', async () => {
+  test('a tablet in portrait keeps the book page (no room for the split view)', async () => {
+    await renderRoutes(routes, {
+      db,
+      layout: { width: 800, height: 1280 },
+      initialUrl: '/book/quduri',
+    });
+    expect(await screen.findByText('Tahorat kitobi')).toBeTruthy();
+    expect(screen).toHavePathname('/book/quduri');
+  });
+
+  test('on a tablet in landscape the book page becomes the Library split view', async () => {
     await renderRoutes(routes, {
       db,
       layout: { width: 1194, height: 834 },

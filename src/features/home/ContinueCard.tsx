@@ -78,12 +78,13 @@ export function ContinueCard({ target, book, large = false }: ContinueCardProps)
     );
   }
   return (
-    <Card padding={20} style={{ borderRadius: 24, flex: 1.7 }}>
+    <Card padding={20} style={{ borderRadius: 24, flexGrow: 1 }}>
       <View className="flex-row" style={{ gap: 22 }}>
         <Cover bookId={target.bookId} width={132} />
         <View className="flex-1">
           {body}
-          <View className="flex-row" style={{ gap: 10, marginTop: 16 }}>
+          {/* Wraps on narrow wide screens (a phone in landscape) instead of cutting "Lessons" off. */}
+          <View className="flex-row flex-wrap" style={{ gap: 10, marginTop: 16 }}>
             <Button
               label={
                 target.kind === 'continue' ? t('home.continueReading') : t('home.startReading')

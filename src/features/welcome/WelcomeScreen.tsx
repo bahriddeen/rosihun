@@ -99,7 +99,10 @@ export function WelcomeScreen() {
         </AppText>
         <View className="flex-1" />
 
-        <Button label={t('welcome.start')} onPress={start} size="lg" block />
+        {/* As wide as on a phone: a full-width button looks lost on a tablet. */}
+        <View style={{ width: '100%', maxWidth: 440 }}>
+          <Button label={t('welcome.start')} onPress={start} size="lg" block />
+        </View>
         <View className="flex-row items-center" style={{ marginTop: 16, gap: 10 }}>
           <MadrasaMark size={30} />
           <AppText

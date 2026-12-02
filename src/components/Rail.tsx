@@ -51,6 +51,7 @@ export function Rail({ active, onSelect, onPremium }: RailProps) {
               key={tab.name}
               label={label}
               role="tab"
+              testID={`tab-${tab.name}`}
               selected={selected}
               onPress={() => onSelect(tab.name)}
               className="items-center"

@@ -23,6 +23,13 @@ describe('TabBar', () => {
     expect(onSelect).toHaveBeenCalledWith('tests');
   });
 
+  test('each tab has a fixed test ID for the Maestro smoke test (words repeat on screens)', async () => {
+    await renderWithProviders(<TabBar active="index" onSelect={jest.fn()} />);
+    for (const name of ['index', 'library', 'tests', 'resources', 'profile']) {
+      expect(screen.getByTestId(`tab-${name}`)).toBeTruthy();
+    }
+  });
+
   test('Arabic labels, fifth tab is Settings', async () => {
     await renderWithProviders(<TabBar active="index" onSelect={jest.fn()} />, { language: 'ar' });
     expect(screen.getByRole('tab', { name: 'الإعدادات' })).toBeTruthy();

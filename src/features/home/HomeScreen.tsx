@@ -166,6 +166,7 @@ function PhoneHome({ library }: { library: LibraryBook[] }) {
 
 function TabletHome({ library }: { library: LibraryBook[] }) {
   const { t } = useTranslation();
+  const { wide } = useLayout();
   const premium = usePremium();
   const recent = useReadingRecent();
   const target = continueTarget(library, recent);
@@ -173,13 +174,21 @@ function TabletHome({ library }: { library: LibraryBook[] }) {
     <SafeAreaView edges={['top']} className="flex-1 bg-bg">
       <ScrollView contentContainerStyle={{ paddingVertical: 30, paddingHorizontal: 40, gap: 24 }}>
         <View className="flex-row items-center justify-between" style={{ gap: 16 }}>
-          <Greeting large />
+          <View style={{ flexShrink: 1 }}>
+            <Greeting large />
+          </View>
           <View className="flex-row items-center" style={{ gap: 10 }}>
             <Tap
               label={t('home.searchLabel')}
               onPress={() => router.push('/search')}
               className="flex-row items-center border border-line bg-surface"
-              style={{ width: 300, height: 46, borderRadius: 14, paddingHorizontal: 14, gap: 10 }}
+              style={{
+                width: wide ? 300 : 220,
+                height: 46,
+                borderRadius: 14,
+                paddingHorizontal: 14,
+                gap: 10,
+              }}
             >
               <Icon name="search" size={20} tone="ink2" />
               <AppText size={15} className="text-ink2" numberOfLines={1}>
@@ -189,13 +198,18 @@ function TabletHome({ library }: { library: LibraryBook[] }) {
             {premium ? null : <PremiumChip large />}
           </View>
         </View>
-        <View className="flex-row" style={{ gap: 20 }}>
-          <ContinueCard
-            target={target}
-            book={library.find((b) => b.book.id === target.bookId)}
-            large
-          />
-          <WeeklyGoalCard />
+        {/* Side by side in landscape (Tab-Home.dc.html); stacked in portrait, where they would not fit. */}
+        <View style={{ gap: 20, flexDirection: wide ? 'row' : 'column' }}>
+          <View style={wide ? { flex: 1.7 } : undefined}>
+            <ContinueCard
+              target={target}
+              book={library.find((b) => b.book.id === target.bookId)}
+              large
+            />
+          </View>
+          <View style={wide ? { flex: 1 } : undefined}>
+            <WeeklyGoalCard />
+          </View>
         </View>
         <Card padding={20} style={{ borderRadius: 24, paddingHorizontal: 22 }}>
           <BooksHeader library={library} phone={false} />

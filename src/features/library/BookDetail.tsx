@@ -277,11 +277,10 @@ export function BookDetail({ bookId, embedded = false }: BookDetailProps) {
   );
 }
 
-/** The `/book/<id>` route. On tablets books open in the Library split view instead. */
+/** The `/book/<id>` route. On wide tablets (landscape) books open in the Library split view instead. */
 export function BookScreen() {
   const { bookId } = useLocalSearchParams<{ bookId: string }>();
-  const { kind } = useLayout();
-  if (kind === 'tablet')
-    return <Redirect href={{ pathname: '/library', params: { book: bookId } }} />;
+  const { wide } = useLayout();
+  if (wide) return <Redirect href={{ pathname: '/library', params: { book: bookId } }} />;
   return <BookDetail bookId={bookId} />;
 }

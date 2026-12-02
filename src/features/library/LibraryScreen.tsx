@@ -37,7 +37,7 @@ function PhoneLibrary({ library }: { library: LibraryBook[] }) {
       <BookList
         library={library}
         variant="phone"
-        onOpen={(entry) => openBook(entry, { kind: 'phone' })}
+        onOpen={(entry) => openBook(entry, { wide: false })}
       />
       <View style={{ height: 24 }} />
     </Screen>
@@ -83,15 +83,18 @@ function TabletLibrary({ library }: { library: LibraryBook[] }) {
   );
 }
 
-/** The Library tab (Library.dc.html); on tablets a split view with the selected book (Tab-Library.dc.html). */
+/**
+ * The Library tab (Library.dc.html); on wide tablets (landscape) a split view with the selected book
+ * (Tab-Library.dc.html). A tablet in portrait is too narrow for two panes and uses the list.
+ */
 export function LibraryScreen() {
-  const { kind } = useLayout();
+  const { wide } = useLayout();
   const state = useLibrary();
   return (
     <QueryView
       state={state}
       render={(library) =>
-        kind === 'tablet' ? <TabletLibrary library={library} /> : <PhoneLibrary library={library} />
+        wide ? <TabletLibrary library={library} /> : <PhoneLibrary library={library} />
       }
     />
   );

@@ -22,6 +22,7 @@ const routes = {
   'reader/[chapterId]': () => null,
 };
 const TABLET = { width: 1194, height: 834 };
+const TABLET_PORTRAIT = { width: 800, height: 1280 };
 
 beforeEach(() => {
   clearContentQueryCache();
@@ -110,5 +111,14 @@ describe('LibraryScreen (tablet)', () => {
     await fireEvent.press(await screen.findByRole('button', { name: /jawhara uz/ }));
     expect(screen).toHavePathname('/library');
     expect(screen).toHaveSearchParams({ book: 'jawhara' });
+  });
+});
+
+describe('LibraryScreen (tablet in portrait)', () => {
+  test('too narrow for two panes: the list alone, and a book opens its own page', async () => {
+    await renderRoutes(routes, { db, layout: TABLET_PORTRAIT, initialUrl: '/library' });
+    await fireEvent.press(await screen.findByRole('button', { name: /quduri uz/ }));
+    expect(screen.queryByTestId('book-detail')).toBeNull();
+    expect(screen).toHavePathname('/book/quduri');
   });
 });

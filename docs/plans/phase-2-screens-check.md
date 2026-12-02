@@ -3,7 +3,7 @@
 Every artboard of the design (`design/…/canvas.json`, 48 artboards) with the app screen that draws it and what was checked. "Checked" means the design page and the app on the Android emulator (Medium Phone, API 37, development build) were compared side by side, and the differences were fixed or listed below.
 
 - **Phone:** Android emulator, Uzbek UI, light theme; dark mode and Turkish spot-checked (2 Dec 2026).
-- **Tablet:** there is no tablet emulator yet; Task 14 creates one and checks T1–T4.
+- **Tablet:** Android emulator `Tablet_API_37` (Pixel Tablet, 2560 × 1600), Uzbek UI, light theme, held sideways and upright (2 Dec 2026, Task 14). Arabic on the tablet held sideways: Home, Library, Reader and Tests mirror correctly (rail on the right).
 - **AR:** Arabic UI on the phone emulator.
 - No iPhone yet: iOS is checked when the owner has one (CI still builds the iOS bundle).
 
@@ -12,10 +12,10 @@ Every artboard of the design (`design/…/canvas.json`, 48 artboards) with the a
 | # | Artboard | App screen (route) | Phone | Tablet | AR |
 |---|---|---|---|---|---|
 | — | Brand — logos, colours, type | `Logo`, `MadrasaMark`, `colors.json` | ✓ | — | ✓ |
-| — | Component — Book cover | `Cover` | ✓ | Task 14 | ✓ |
+| — | Component — Book cover | `Cover` | ✓ | ✓ | ✓ |
 | — | Component — Phone tab bar | `TabBar` | ✓ | — | ✓ |
-| — | Component — Tablet rail | `Rail` | — | Task 14 | — |
-| 01 | Welcome | `/welcome` | ✓ | Task 14 | ✓ |
+| — | Component — Tablet rail | `Rail` | — | ✓ | — |
+| 01 | Welcome | `/welcome` | ✓ | ✓ | ✓ |
 | 02 | Home | `/` | ✓ | — | ✓ (AR1) |
 | 03 | Library | `/library` | ✓ | — | ✓ |
 | 04 | Book — lessons = test topics | `/book/[bookId]` | ✓ | — | ✓ |
@@ -28,10 +28,10 @@ Every artboard of the design (`design/…/canvas.json`, 48 artboards) with the a
 | 11 | Premium paywall | `/paywall` | ✓ | — | ✓ |
 | 12 | Resources | `/resources` | ✓ | — | ✓ |
 | 13 | Profile & progress | `/profile` | ✓ | — | ✓ (AR5) |
-| T1 | Tablet — Home | `/` | — | Task 14 | Task 14 |
-| T2 | Tablet — Library split view | `/library` | — | Task 14 | Task 14 |
-| T3 | Tablet — Reader + notes panel | `/reader/[chapterId]` | — | Task 14 | Task 14 |
-| T4 | Tablet — Test builder | `/tests` | — | Task 14 | Task 14 |
+| T1 | Tablet — Home | `/` | — | ✓ | ✓ |
+| T2 | Tablet — Library split view | `/library` | — | ✓ | ✓ |
+| T3 | Tablet — Reader + notes panel | `/reader/[chapterId]` | — | ✓ (notes: Phase 3) | ✓ |
+| T4 | Tablet — Test builder | `/tests` | — | ✓ | ✓ |
 | T5 | Tablet — Exam mode | — | — | Phase 4 (exam mode) | — |
 | 14 | Settings — default fonts | `/settings/fonts` | ✓ | — | ✓ |
 | AR1–AR5 | Arabic UI | the same routes in Arabic | — | — | ✓ |
@@ -62,6 +62,15 @@ Every artboard of the design (`design/…/canvas.json`, 48 artboards) with the a
 - About: body text in the reading font (Noto Serif), as in the design.
 - Book page: the Test button has the design's green outline; the Arabic chapter name sits at the end of the title line; Arabic chapter names were black in dark mode (invisible) — now in the theme's colour.
 - Questions: an Uzbek question that starts with an Arabic word read backwards («?kim (faqir) الفقير»); now «الفقير (faqir) kim?».
+
+## Fixed in the tablet and landscape pass (Task 14)
+
+- The two-pane screens (Library split view, Home cards side by side) only from 1024 pt wide. A tablet held upright (800 pt) uses the one-pane screens with the rail: at 800 pt the book page beside the list was too narrow.
+- Home on an upright tablet: the cards are stacked, the greeting no longer pushes the search field off the screen.
+- Phone on its side: the continue card's buttons wrap instead of being cut off.
+- Welcome on a tablet: the Start button keeps a comfortable width (at most 440 pt) instead of the whole screen.
+- Test builder on a tablet: the count choice ("Hammasi") sizes to its words; the topics header no longer cuts off its title.
+- Screenshots of these layouts and of every state: the review page linked in `docs/PROGRESS.md`.
 
 ## Intentional differences
 

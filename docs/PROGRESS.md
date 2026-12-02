@@ -132,3 +132,49 @@ A separate session reviewed Phase 0 and Phase 1. With the owner's OK, these were
 - **To check in the next development build:** first start shows the content; second start writes no new copy; one database file in `cache/content/`.
 
 **Corrected Quduri file (1 Dec 2026):** the client's first file held its last quarter twice: the 21 kitabs from «كِتَابُ الْعَتَاقِ» to the end of al-Faraʼid (623 paragraphs) came again, word for word and without headings, so the app showed them a second time inside al-Faraʼid. The corrected file was checked before use: its 1,762 paragraphs are identical to the old file's first 1,762 (text, headings, bold, footnotes), only the repeat is gone, plus one empty line at the end. The old file is in `_unused/resources/…/KUDURİ HAREKELİ TAM METNİ (with repeated part).docx`; the three chapter files of the repeat (`k56-2…4.md`) are in `_unused/content/`. The 623 repeated paragraphs' IDs are marked removed in the lock; every other ID is unchanged. The links of 9 al-Faraʼid questions (qd-1163…1171) now name chapter `quduri-k56-1` (al-Faraʼid is one part again), with the same paragraphs. A test now fails if any Quduri paragraph appears twice.
+
+## Phase 2 — Navigation and every screen (started 2 Dec 2026, branch `phase-2-screens`)
+
+**Built, waiting for the owner's review.**
+
+Task plan: `docs/plans/2026-12-02-phase-2-screens.md`. Screen-by-screen check against the design: `docs/plans/phase-2-screens-check.md`. **Screenshots for review** (tablet both ways, phone on its side, every state in Uzbek and Arabic, light and dark): <https://claude.ai/artifact/KRaEu8rNYPu3qBHpmFs96m> (a private page: only the owner can open it until they share it).
+
+### What exists now
+
+| Part | Result |
+|---|---|
+| Navigation | Five tabs: the bottom tab bar on phones, the side rail on tablets (from 768 pt wide). Welcome with the language choice on the first start. Every route of the design opens |
+| Home | Greeting, "continue" card (or "start" on the first run), stats (0 until Phase 4, with a note), topic test, the book shelf; tablet: search and the cards side by side |
+| Library and book page | Free and Premium books with their covers; the book page lists the lessons (Quduri: 56 kitabs, each with its test topic and question count). Split view on wide tablets |
+| Reader | The Arabic text of every chapter, page colours (light, sepia, night), Arabic fonts, six text sizes, line spacing, hide harakat, contents, previous / next chapter; tablet side panel (notes, highlights, contents). Highlights and notes come in Phase 3 |
+| Tests | Builder for the four Quduri test volumes (choose topics and a count) and the three fiqh chapters |
+| Practice test (brought forward from Phase 4) | Answer real questions: right / wrong at once, the Quduri passage and the al-Jawhara commentary, the yellow "!" for the teachers' own wording, a result by topic. Nothing is saved yet |
+| Fiqh chapters | Zakat, Fasting, Najasat: test settings, the exercises menu (exercises open in Phase 4), reference tables |
+| Resources | Flashcard decks and the card of the day (studying them comes in Phase 5) |
+| Profile and settings | Language, theme, default fonts, About in three languages, contact; daily reminder, backup and restore purchases marked "Soon" |
+| Premium | Free: Quduri, test volume 1, Zakat. Everything else shows the Premium tag and opens the paywall (one lifetime plan; buying comes in Phase 6). Development builds have a "Premium preview" switch on Profile |
+| States | Every screen shows loading, empty, error (with Retry), offline, locked and "soon" the same way; the development-only "States preview" page shows them all |
+| Kit | Shared components in `src/components/` (text, buttons, cards, chips, sheets, tabs, rail, states, icons as SVG) |
+| Libraries | react-native-svg 15.16.0 (owner's OK, 2 Dec): icons, logo, score rings. Maestro (Mac only, not in the app) |
+| Languages | All UI text in Uzbek, Turkish and Arabic; Arabic is right to left; mixed Uzbek / Arabic lines keep their direction |
+| Smoke test | `npm run e2e` (Maestro): Welcome, every tab, a book, a chapter, the fiqh chapters. See `e2e/README.md` |
+
+### Device check — Android emulators, development build, 2 Dec 2026
+
+Build: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b31b3baf-7a48-4b38-a42a-403ee02ea346> (react-native-svg is native, so Phase 2 needed a new development build). APK: <https://expo.dev/artifacts/eas/whb0nG9IQ6XB487VdcG6-0v8Z0ktOvR3LOikdT_PH6Q.apk>. No native change since, so it is still the current build.
+
+| Check | Result |
+|---|---|
+| Phone (Medium Phone, API 37), portrait | ✅ every screen compared with the design side by side; differences fixed or listed in the checklist |
+| Dark mode, Turkish, Arabic | ✅ spot-checked on the phone (tests, chapter test, book page, Profile, About) |
+| Tablet (`Tablet_API_37`, Pixel Tablet, new), landscape | ✅ Home, Library split view, reader with side panel, three-column test builder, as the tablet designs |
+| Tablet in Arabic, landscape | ✅ the screen mirrors: rail on the right, list and side panel swap sides |
+| Tablet portrait and phone landscape (not in the design) | ✅ one-pane screens; fixed the cut-off buttons and cramped columns found (screenshots on the review page) |
+| Smoke test (Maestro 2.13.0) | ✅ passes on the phone and on the tablet held upright |
+| content.db copy (left from Phase 1) | ✅ first start shows the content; a restart does not rewrite the copy; one database file in `cache/content/` |
+
+### Checks at the end of Phase 2
+
+- 707 tests pass (104 files); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- The iOS and Android bundles build (`npx expo export`). The iPhone itself is not tested yet (no iPhone); CI builds the iOS bundle on every push.
+- Maestro smoke test passes on the phone and tablet emulators.

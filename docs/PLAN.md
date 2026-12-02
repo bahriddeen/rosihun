@@ -545,8 +545,8 @@ On 26 Nov 2026 you chose **"use your picks"**, so every question is decided as I
 1. **Design format:** working from the HTML export. PNG and PDF moved to `design/_unused/`; `logos/` kept as brand assets.
 2. **Text size:** the 6-step size scale from the Typography board is used everywhere. This resolves the reader / Fonts inconsistency.
 3. **Phone exam mode:** adapted from the tablet's exam screen (T5). On phone, the question map opens as a bottom sheet.
-4. **Undesigned layouts:** tablet portrait and phone landscape are adapted with two breakpoints (phone layout, and tablet layout with rail and split panes). Screenshots in Phase 2.
-5. **Undrawn states:** loading, empty, error and first-run screens are designed with the existing tokens. Screenshots in Phase 2.
+4. **Undesigned layouts:** tablet portrait and phone landscape are adapted with breakpoints (phone layout; rail from 768 pt; split panes from 1024 pt). Screenshots: the Phase 2 review page (link in `docs/PROGRESS.md`).
+5. **Undrawn states:** loading, empty, error, offline, locked and "soon" screens are designed with the existing tokens. Screenshots: the Phase 2 review page (link in `docs/PROGRESS.md`).
 6. **Test language:** tests follow the UI language (UZ / TR / AR). Passages and commentary are always Arabic.
 7. **Answer order:** options are shuffled on each attempt and re-lettered A–D. Questions the script detects as order-dependent are not shuffled.
 8. **Question types:** the data format supports multiple-answer questions (design AR4), but the current content has only single-answer questions.
@@ -617,6 +617,12 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 2 — Navigation and every screen, with real content (no premium yet)
 
+**Status: built, waiting for your review (branch `phase-2-screens`, 2 Dec 2026).** Task plan: `docs/plans/2026-12-02-phase-2-screens.md`; screen-by-screen check: `docs/plans/phase-2-screens-check.md`; notes in `docs/PROGRESS.md`.
+
+**Brought forward from Phase 4 (your decision, 2 Dec 2026):** a simple practice test. You can choose topics, answer real questions (Quduri and the three fiqh chapters), see right / wrong with the passage and commentary, and get a result by topic. Nothing is saved yet.
+
+**Tablet portrait and phone landscape:** the side rail from 768 pt wide; the two-pane screens (Library split view, side-by-side Home cards, three-column test builder) only from 1024 pt wide. A tablet in portrait uses the one-pane screens.
+
 **Tasks:**
 - Every route: Welcome / language, Home, Library, Book detail, Reader shell, Notes, Tests (builder UI), Fiqh chapters (shells), Resources, Profile / Settings, Fonts, About (3 languages).
 - Phone and tablet layouts (rail, split views) in portrait and landscape.
@@ -663,9 +669,9 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - **Closed test on Google Play**, required before production for new personal accounts. The test build is the Phase 3 app, where reading already works; testers get updates as Phase 4–5 progress.
   - First, the basic Play Console setup: a draft store listing (name, short texts, icon, a few screenshots), a privacy policy link, the Data safety form and the content rating. I'll confirm the exact list in Play Console at the time.
   - Then upload the build and invite the 12 testers. The 14 days count from when all 12 have opted in.
-- **Builder:** books, topics, only unsolved, counts, mode, time limit.
-- **Question engine:** random selection, shuffled options.
-- **Practice mode:** feedback, the Quduri passage and al-Jawhara commentary, "Read in book". A passage that is not found in the book files (the teachers' own wording) shows a **yellow "!"** instead of "Read in book" (your decision, 26 Nov 2026).
+- **Builder:** books, topics and counts already work (Phase 2); still to do: "only unsolved" (needs saved answers), exam mode, time limit.
+- **Question engine:** random selection and shuffled options already work (Phase 2); saving every answer is new.
+- **Practice mode:** already works without saving (Phase 2: feedback, the Quduri passage and al-Jawhara commentary, "Read in book", the **yellow "!"** for passages not in the book files). Phase 4 saves the answers and makes "Read in book" open the passage (Phase 3 reader).
 - **Report a problem** (your request, 26 Nov 2026): a button on every question screen. It opens the phone's email app, addressed to the admins, already filled in with the question's details (ID, volume and number, topic, the question and options in the user's language, the right answer, the user's answer, app version) and room for the user's own message. There is no server, so the phone's own email app sends it. The admin address is to be confirmed.
 - **Exam mode:** timer and auto-finish, flags, question map.
 - **Results:** score, per topic, weak topics, change vs the previous attempt, time; review wrong / skipped; history; "work on mistakes".

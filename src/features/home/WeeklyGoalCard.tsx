@@ -17,7 +17,7 @@ export function WeeklyGoalCard() {
     { value: '0', label: t('home.lessonsRead') },
   ];
   return (
-    <Card padding={20} style={{ borderRadius: 24, flex: 1 }}>
+    <Card padding={20} style={{ borderRadius: 24, flexGrow: 1 }}>
       <View className="flex-row items-start justify-between" style={{ gap: 12 }}>
         <View>
           <AppText size={13} className="text-ink2">

@@ -82,7 +82,7 @@ export function CountPicker({
 }: {
   value: QuestionCount;
   onChange: (count: QuestionCount) => void;
-  /** Words decide the widths (the phone footer, beside the summary). */
+  /** Words decide the widths, so "Hammasi" fits in narrow places (phone footer, tablet column). */
   fit?: boolean;
 }) {
   const { t } = useTranslation();
@@ -167,7 +167,7 @@ export function BuilderSettings({
       </View>
       <View>
         {label(t('tests.count'))}
-        <CountPicker value={count} onChange={onCount} />
+        <CountPicker value={count} onChange={onCount} fit />
       </View>
       <View className="flex-row items-center justify-between">
         <AppText weight="semibold" size={13} className="text-ink2">
