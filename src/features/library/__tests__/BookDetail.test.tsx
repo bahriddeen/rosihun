@@ -1,4 +1,7 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
@@ -8,6 +11,7 @@ import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
 
+import { openNodeContentDb } from '../../../../scripts/content/db/nodeContentDb';
 import { BookScreen } from '../BookDetail';
 
 const db = fixtureContentDb();
@@ -124,4 +128,40 @@ describe('Book page', () => {
     expect(screen).toHavePathname('/library');
     expect(screen).toHaveSearchParams({ book: 'quduri' });
   });
+});
+
+const REAL_DB = join(__dirname, '../../../../content/content.db');
+const describeReal = existsSync(REAL_DB) ? describe : describe.skip;
+
+describeReal('Book page (real content.db)', () => {
+  const real = existsSync(REAL_DB) ? openNodeContentDb(REAL_DB) : null;
+  afterAll(() => real?.close());
+
+  // Drawing all 56 lessons before the page could appear took about half a second on a fast emulator
+  // (several on an ordinary phone). The list now draws what fits on screen and the rest while scrolling.
+  test('draws the first lessons at once, not all 56', async () => {
+    await renderRoutes(routes, { db: real!, initialUrl: '/book/quduri' });
+    expect(await screen.findByText('Tahorat kitobi')).toBeTruthy();
+    const rows = screen.getAllByTestId('lesson-row').length;
+    expect(rows).toBeGreaterThan(0);
+    expect(rows).toBeLessThan(20);
+  });
+
+  test('scrolling down draws more lessons', async () => {
+    await renderRoutes(routes, { db: real!, initialUrl: '/book/quduri' });
+    await screen.findByText('Tahorat kitobi');
+    const list = screen.getByTestId('book-lessons');
+    // Jest has no layout engine: tell the list its size before scrolling it.
+    await fireEvent(list, 'layout', { nativeEvent: { layout: { height: 800, width: 400 } } });
+    await fireEvent(list, 'contentSizeChange', 400, 20000);
+    await fireEvent.scroll(list, {
+      nativeEvent: {
+        contentOffset: { y: 4000 },
+        contentSize: { height: 20000, width: 400 },
+        layoutMeasurement: { height: 800, width: 400 },
+      },
+    });
+    // The list adds rows in batches, a moment after the scroll.
+    await waitFor(() => expect(screen.getAllByTestId('lesson-row').length).toBeGreaterThan(20));
+  }, 20000);
 });

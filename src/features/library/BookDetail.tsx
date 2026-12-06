@@ -1,7 +1,7 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
@@ -19,7 +19,7 @@ import { useReadingRecent } from '@/stores/readingRecent';
 import { bookProgress } from '../home/home';
 import { paywallHref } from '../premium/access';
 import { LessonRow } from './LessonRow';
-import type { LibraryBook } from './library';
+import type { Lesson, LibraryBook } from './library';
 import { useLibrary } from './useLibrary';
 
 type Tab = 'lessons' | 'notes' | 'bookmarks';
@@ -64,10 +64,17 @@ function Tabs({ value, onChange }: { value: Tab; onChange: (tab: Tab) => void })
   );
 }
 
-function Details({ entry, embedded }: { entry: LibraryBook; embedded: boolean }) {
+type BookHeaderProps = {
+  entry: LibraryBook;
+  embedded: boolean;
+  tab: Tab;
+  onTab: (tab: Tab) => void;
+};
+
+/** Everything above the lessons: cover, title, counts, buttons and the tabs. */
+function BookHeader({ entry, embedded, tab, onTab }: BookHeaderProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
-  const [tab, setTab] = useState<Tab>('lessons');
   const lastChapter = useReadingRecent((s) => s.byBook[entry.book.id]);
   const where = lastChapter ? bookProgress(entry, lastChapter) : null;
   const percent = where ? Math.round(where.progress * 100) : 0;
@@ -171,30 +178,56 @@ function Details({ entry, embedded }: { entry: LibraryBook; embedded: boolean })
         </View>
       ) : null}
       {embedded ? null : buttons}
-      <Tabs value={tab} onChange={setTab} />
-      {tab === 'lessons' ? (
-        <View>
-          {quduri ? (
-            <AppText size={12} className="text-ink2" style={{ marginTop: 10 }}>
-              {t('book.lessonHint')}
-            </AppText>
-          ) : null}
-          <View style={{ marginTop: 4 }}>
-            {entry.lessons.map((lesson) => (
-              <LessonRow key={lesson.kitabId} lesson={lesson} withTests={quduri} />
-            ))}
-          </View>
-        </View>
-      ) : (
-        <StateView
-          kind="empty"
-          compact
-          icon={tab === 'notes' ? 'note' : 'bookmark'}
-          title={tab === 'notes' ? t('book.notesEmpty') : t('book.bookmarksEmpty')}
-          body={t('book.laterNote')}
-        />
-      )}
+      <Tabs value={tab} onChange={onTab} />
+      {tab === 'lessons' && quduri ? (
+        <AppText size={12} className="text-ink2" style={{ marginTop: 10 }}>
+          {t('book.lessonHint')}
+        </AppText>
+      ) : null}
+      {tab === 'lessons' ? <View style={{ height: 4 }} /> : null}
     </View>
+  );
+}
+
+/**
+ * The book's page as one scrolling list: the header, then its lessons. A list draws only the lessons that
+ * fit on screen and the rest while scrolling; drawing all of them (56 to 101) first made the page slow to open.
+ */
+function BookPage({ entry, embedded }: { entry: LibraryBook; embedded: boolean }) {
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const [tab, setTab] = useState<Tab>('lessons');
+  const quduri = entry.book.id === 'quduri';
+  const renderLesson = useCallback(
+    ({ item }: { item: Lesson }) => <LessonRow lesson={item} withTests={quduri} />,
+    [quduri],
+  );
+  return (
+    <FlatList
+      testID="book-lessons"
+      data={tab === 'lessons' ? entry.lessons : []}
+      keyExtractor={(lesson) => lesson.kitabId}
+      renderItem={renderLesson}
+      ListHeaderComponent={
+        <BookHeader entry={entry} embedded={embedded} tab={tab} onTab={setTab} />
+      }
+      ListEmptyComponent={
+        tab === 'lessons' ? undefined : (
+          <StateView
+            kind="empty"
+            compact
+            icon={tab === 'notes' ? 'note' : 'bookmark'}
+            title={tab === 'notes' ? t('book.notesEmpty') : t('book.bookmarksEmpty')}
+            body={t('book.laterNote')}
+          />
+        )
+      }
+      contentContainerStyle={
+        embedded
+          ? { paddingVertical: 28, paddingHorizontal: 40 }
+          : { paddingTop: 4, paddingHorizontal: 20, paddingBottom: insets.bottom + 24 }
+      }
+    />
   );
 }
 
@@ -208,7 +241,6 @@ function Body({
   embedded: boolean;
 }) {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const entry = library.find((b) => b.book.id === bookId);
   if (!entry) {
     return (
@@ -231,17 +263,7 @@ function Body({
       />
     );
   }
-  return (
-    <ScrollView
-      contentContainerStyle={
-        embedded
-          ? { paddingVertical: 28, paddingHorizontal: 40 }
-          : { paddingTop: 4, paddingHorizontal: 20, paddingBottom: insets.bottom + 24 }
-      }
-    >
-      <Details entry={entry} embedded={embedded} />
-    </ScrollView>
-  );
+  return <BookPage entry={entry} embedded={embedded} />;
 }
 
 export type BookDetailProps = {

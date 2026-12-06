@@ -191,3 +191,19 @@ A fresh reviewer read the whole branch: no critical problems. Fixed, each with a
 - **Short screens and large text:** Welcome and the side rail scroll (Start was out of reach on a phone held sideways with large text); cover lettering and fiqh badges keep their size; the reader header can grow. Checked on the emulator at the largest system text size.
 - **Double taps:** a quick second tap on Start (Quduri builder, fiqh chapter test) no longer opens a second test; an error in the fiqh question maker is reported instead of closing the app.
 - **Home "Lessons" button** on an upright tablet or a phone on its side opens the book page again (it showed the book list).
+
+### Speed check (6 Dec 2026)
+
+The owner found taps slow on their phone (2–3 s to switch tabs or open pages, in the development build). Measured on the phone emulator, from tap to the next drawn frame, in a development bundle and in a release bundle (`expo start --no-dev --minify`, what store users get):
+
+| | Development | Release |
+|---|---|---|
+| Switching tabs, later visits | 0.10–0.18 s | 0.05–0.11 s |
+| Switching tabs, first visit | 0.15–2 s | 0.06–0.23 s |
+| Profile rows, Premium, Tests options, Start | — | 0.06–0.21 s |
+| Book page (before the fix) | — | 1.0 s first, 0.33–0.38 s after |
+| Book page (after the fix) | — | 0.24 s first, 0.13–0.26 s after |
+
+- **Most of the delay is the development build itself:** it runs unoptimised code with extra checks, and on its first launch fetches fonts from the computer. A real phone is slower than the emulator, so 2–3 s there is expected in development. Judge speed in a preview build.
+- **Fixed:** the book page drew all of its lessons (56 to 101) before it could appear. It is now one scrolling list that draws only what is on screen (`BookDetail.tsx`, tests in `BookDetail.test.tsx`).
+- Home's first query takes about 0.36 s while the first screen draws (the data is small: 3 books, 56 topics); acceptable for now.
