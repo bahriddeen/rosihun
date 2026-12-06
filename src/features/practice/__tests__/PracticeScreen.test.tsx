@@ -82,13 +82,17 @@ describe('PracticeScreen', () => {
     expect(within(option(/^C: Nosiya/)).getByText('Töğri javob')).toBeTruthy();
   });
 
-  test('"Read in book" opens the reader at the passage', async () => {
+  test('"Read in book" opens the reader at the passage, with its paragraphs marked', async () => {
     start();
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: /^C: Nosiya/ }));
     await fireEvent.press(screen.getByRole('link', { name: /Kitobda öqiş/ }));
     expect(screen).toHavePathname('/reader/quduri-k01-1');
-    expect(screen).toHaveSearchParams({ chapterId: 'quduri-k01-1', paragraph: 'quduri-k01-p0003' });
+    expect(screen).toHaveSearchParams({
+      chapterId: 'quduri-k01-1',
+      paragraph: 'quduri-k01-p0003',
+      mark: 'quduri-k01-p0003,quduri-k01-p0004',
+    });
   });
 
   test('an excerpt that is not in the book shows the yellow "!" note instead of the link', async () => {

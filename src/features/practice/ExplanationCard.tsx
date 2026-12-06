@@ -33,7 +33,11 @@ function ExcerptLink({ excerpt }: { excerpt: PracticeExcerpt }) {
       onPress={() =>
         router.push({
           pathname: '/reader/[chapterId]',
-          params: { chapterId: link.chapterId, paragraph: link.paragraphIds[0] ?? '' },
+          params: {
+            chapterId: link.chapterId,
+            paragraph: link.paragraphIds[0] ?? '',
+            mark: link.paragraphIds.join(','),
+          },
         })
       }
       className="mt-1 flex-row items-center gap-1.5 self-start"

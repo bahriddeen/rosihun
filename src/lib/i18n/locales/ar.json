@@ -177,6 +177,8 @@
     "testLesson": "اختبار في هذا الدرس",
     "part": "الجزء {{part}} من {{count}}",
     "footnotes": "الحواشي",
+    "position": "الموضع في الفصل",
+    "footnote": "الحاشية {{number}}",
     "panel": "لوحة الملاحظات",
     "panelNotesEmpty": "لا توجد ملاحظات في هذا الجزء بعد",
     "panelBookmarksEmpty": "لا توجد علامات في هذا الجزء بعد",

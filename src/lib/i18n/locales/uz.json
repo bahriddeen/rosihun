@@ -177,6 +177,8 @@
     "testLesson": "Şu dars böyiça test",
     "part": "{{part}}/{{count}} qism",
     "footnotes": "Haşiyalar",
+    "position": "Bölimdagi örin",
+    "footnote": "{{number}}-haşiya",
     "panel": "Izohlar paneli",
     "panelNotesEmpty": "Bu bölimda hali izoh yöq",
     "panelBookmarksEmpty": "Bu bölimda hali xatçöp yöq",

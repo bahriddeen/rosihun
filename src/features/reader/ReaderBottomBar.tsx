@@ -5,10 +5,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { IconButton } from '@/components/IconButton';
 import { Tap } from '@/components/Pressable';
-import { ProgressBar } from '@/components/ProgressBar';
 import type { ReaderColors } from '@/theme/reader';
 
 import { type Lesson, openLessonTest } from '../library/library';
+import { ReaderSlider } from './ReaderSlider';
 
 export type ReaderBottomBarProps = {
   previous: string | null;
@@ -17,12 +17,14 @@ export type ReaderBottomBarProps = {
   page: number;
   pages: number;
   progress: number;
+  /** Jump to a share of the chapter (0–1), from the slider. */
+  onSeek: (progress: number) => void;
   /** The lesson of the chapter; Quduri lessons have a test topic. */
   lesson: Lesson | undefined;
   colors: ReaderColors;
 };
 
-/** Previous / next chapter, how far through the chapter, "page X / Y", and the lesson's test. */
+/** Previous / next chapter, the chapter slider, "page X / Y", and the lesson's test. */
 export function ReaderBottomBar({
   previous,
   next,
@@ -30,12 +32,12 @@ export function ReaderBottomBar({
   page,
   pages,
   progress,
+  onSeek,
   lesson,
   colors,
 }: ReaderBottomBarProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const percent = Math.round(progress * 100);
   return (
     <View
       style={{
@@ -56,7 +58,13 @@ export function ReaderBottomBar({
           size={40}
         />
         <View className="flex-1">
-          <ProgressBar value={progress} label={t('reader.progress', { percent })} />
+          <ReaderSlider
+            progress={progress}
+            page={page}
+            pages={pages}
+            onSeek={onSeek}
+            colors={colors}
+          />
         </View>
         <IconButton
           icon="chevron-end"

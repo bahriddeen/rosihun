@@ -26,8 +26,22 @@ export function SizeStepper({
       />
       <View
         className="flex-1 flex-row items-center justify-between"
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={t('reader.size')}
+        accessibilityValue={{
+          min: 1,
+          max: SIZE_STEPS,
+          now: size + 1,
+          text: `${size + 1} / ${SIZE_STEPS}`,
+        }}
+        accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+        onAccessibilityAction={(event) => {
+          const { actionName } = event.nativeEvent;
+          const step =
+            actionName === 'increment' ? size + 1 : actionName === 'decrement' ? size - 1 : size;
+          if (step !== size && step >= 0 && step < SIZE_STEPS) onChange(step);
+        }}
       >
         {Array.from({ length: SIZE_STEPS }, (_, step) => (
           <View

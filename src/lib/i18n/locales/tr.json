@@ -177,6 +177,8 @@
     "testLesson": "Bu dersten test",
     "part": "{{part}}/{{count}}. kısım",
     "footnotes": "Dipnotlar",
+    "position": "Bölümdeki yer",
+    "footnote": "{{number}}. dipnot",
     "panel": "Not paneli",
     "panelNotesEmpty": "Bu bölümde henüz not yok",
     "panelBookmarksEmpty": "Bu bölümde henüz yer imi yok",

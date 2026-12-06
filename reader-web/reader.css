@@ -37,6 +37,14 @@ body {
   unicode-bidi: plaintext;
   text-align: start;
 }
+/* Paragraphs opened from "Read in book": marked for a moment, then the mark fades. */
+[data-pid] {
+  transition: background-color 1s ease;
+}
+[data-pid].flash {
+  background-color: var(--hl-0);
+  transition: none;
+}
 h1[data-pid],
 h2[data-pid],
 h3[data-pid] {

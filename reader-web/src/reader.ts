@@ -5,6 +5,8 @@ import { footnoteHtml, type PageChapter, renderChapter } from './render';
 
 /** Position reports while scrolling: at most one every 250 ms. */
 const POSITION_EVERY_MS = 250;
+/** How long paragraphs opened from "Read in book" stay marked before the mark fades. */
+const FLASH_MS = 2500;
 
 /**
  * The reader page's logic: draws what the app sends (`receive`) and tells the app what happens
@@ -40,6 +42,19 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
     { passive: true },
   );
 
+  /** Marks paragraphs for a moment (CSS fades the mark out when the class goes). */
+  const flash = (ids: string[]) => {
+    const wanted = new Set(ids);
+    const marked = Array.from(root.querySelectorAll<HTMLElement>('[data-pid]')).filter((el) =>
+      wanted.has(el.dataset.pid ?? ''),
+    );
+    for (const el of marked) el.classList.add('flash');
+    if (marked.length > 0)
+      win.setTimeout(() => {
+        for (const el of marked) el.classList.remove('flash');
+      }, FLASH_MS);
+  };
+
   root.addEventListener('click', (event) => {
     const mark = (event.target as Element | null)?.closest<HTMLElement>('sup.fn');
     if (!mark) return;
@@ -54,7 +69,8 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
         look = message.look;
         applyLook(doc.documentElement, message.look);
         renderChapter(root, message, message.look.harakat);
-        const { target, chapterId } = message;
+        const { target, chapterId, mark } = message;
+        flash(mark);
         afterLayout(() => {
           if (target) scrollToTarget(root, target);
           post({ type: 'loaded', chapterId, pages: pageCount() });

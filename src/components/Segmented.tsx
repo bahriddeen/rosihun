@@ -39,8 +39,10 @@ export function Segmented<T extends string>({
             role="radio"
             selected={selected}
             onPress={() => onChange(option.value)}
-            className={`items-center justify-center ${fit ? '' : 'flex-1'} ${selected ? 'bg-surface border border-line' : ''}`}
+            className={`items-center justify-center ${selected ? 'bg-surface border border-line' : ''}`}
             style={{
+              // A plain style: the flex-1 class did not reach the choices inside a sheet on Android.
+              flex: fit ? undefined : 1,
               minHeight: 36,
               borderRadius: 9,
               paddingHorizontal: fit ? 10 : 8,

@@ -150,4 +150,16 @@ describe('the reader page', () => {
     reader.receive({ type: 'look', look: { ...LOOK, fontSize: 28 } });
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1575);
   });
+
+  test('marked paragraphs ("Read in book") are flashed once, then the mark fades', () => {
+    const reader = open();
+    reader.receive(load({ mark: ['p2', 'p3'] }));
+    stubLayout();
+    jest.advanceTimersByTime(0);
+    const flashed = () =>
+      Array.from(document.querySelectorAll<HTMLElement>('.flash')).map((el) => el.dataset.pid);
+    expect(flashed()).toEqual(['p2', 'p3']);
+    jest.advanceTimersByTime(2500);
+    expect(flashed()).toEqual([]);
+  });
 });

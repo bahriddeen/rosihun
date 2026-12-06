@@ -23,6 +23,8 @@ const app = {
     '/design/',
     '<rootDir>/resources/',
     '<rootDir>/reader-web/',
+    // Code put aside (never deleted): not part of the app.
+    '<rootDir>/_unused/',
   ],
 };
 
