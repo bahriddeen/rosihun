@@ -32,6 +32,17 @@ export const READER_THEMES: Record<ReaderTheme, ReaderColors> = {
   dark: readerColors('dark'),
 };
 
+/** The four highlight colours, in the order of `highlights` and of the toolbar's swatches. */
+export const HIGHLIGHT_COLOURS = ['yellow', 'green', 'blue', 'rose'] as const;
+export type HighlightColour = (typeof HIGHLIGHT_COLOURS)[number];
+
+/** The swatches of the selection toolbar (Reader.dc.html): the same on every page colour. */
+export const READER_SWATCHES: readonly string[] = colors.reader.swatches;
+
+/** The selection toolbar: a dark bar that looks the same on white, sepia and dark pages. */
+export const READER_TOOLBAR: { bg: string; ink: string; divider: string; shadow: string } =
+  colors.reader.toolbar;
+
 /** The six text sizes of the reader's size slider (Typography board): Arabic steps are larger. */
 export const READER_SIZES = {
   latin: [15, 17, 18, 20, 23, 26],

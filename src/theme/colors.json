@@ -88,6 +88,13 @@
       "line": "#2E3532",
       "arInk": "#4DB08F",
       "highlights": ["#5A4818", "#2C4728", "#24395A", "#57303B"]
+    },
+    "swatches": ["#F5D76E", "#9FD2AE", "#A9C8EC", "#F0B6C3"],
+    "toolbar": {
+      "bg": "#1F2421",
+      "ink": "#FFFFFF",
+      "divider": "#FFFFFF2E",
+      "shadow": "#00000040"
     }
   },
   "brand": {

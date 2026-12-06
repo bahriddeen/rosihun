@@ -21,6 +21,7 @@ export const STACK_SCREENS: readonly { name: string; options?: ScreenOptions }[]
   { name: 'about' },
   { name: 'search' },
   { name: 'dev/states' },
+  { name: 'dev/selection' },
 ];
 
 /**

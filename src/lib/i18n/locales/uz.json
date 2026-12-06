@@ -175,7 +175,13 @@
     "panelNotesEmpty": "Bu bölimda hali izoh yöq",
     "panelBookmarksEmpty": "Bu bölimda hali xatçöp yöq",
     "notFound": "Bölim topilmadi",
-    "notFoundBody": "Bu bölim ilovada yöq. Kitobga qayting."
+    "notFoundBody": "Bu bölim ilovada yöq. Kitobga qayting.",
+    "toolbar": {
+      "label": "Belgilangan matn amallari",
+      "highlight": "{{colour}} bilan belgilaş",
+      "note": "Izoh",
+      "copy": "Nusxa oliş"
+    }
   },
   "fonts": {
     "uthman": "Usmon Toha",
@@ -421,7 +427,11 @@
     "contentError": "Kitoblar bazasi oçilmaganda",
     "rows": "Qatorlar",
     "lockedRow": "Premium bilan oçiladigan qator",
-    "soonRow": "Tez orada qöşiladigan qator"
+    "soonRow": "Tez orada qöşiladigan qator",
+    "selection": "Matn belgilaş sinovi",
+    "selectionIntro": "Matnni uzoq bosib belgilang. Telefonning öz menyusi çiqmasligi, qora panel esa belgilangan joy ustida çiqişi kerak.",
+    "selectionLog": "Olingan xabarlar",
+    "selectionNone": "Hali xabar yöq"
   },
   "search": {
     "soon": "Qidiriş 3-bosqiçda qöşiladi",

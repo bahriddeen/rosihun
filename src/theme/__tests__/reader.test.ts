@@ -1,4 +1,11 @@
-import { READER_SIZES, READER_SPACING, READER_THEMES } from '../reader';
+import {
+  HIGHLIGHT_COLOURS,
+  READER_SIZES,
+  READER_SPACING,
+  READER_SWATCHES,
+  READER_THEMES,
+  READER_TOOLBAR,
+} from '../reader';
 
 describe('reader themes', () => {
   test('every theme has four highlight colours', () => {
@@ -30,6 +37,22 @@ describe('reader themes', () => {
         expect(value).toMatch(/^#[0-9A-F]{6}$/i);
       }
     }
+  });
+});
+
+describe('selection toolbar (Reader.dc.html)', () => {
+  test('four swatches in the order yellow, green, blue, rose', () => {
+    expect(HIGHLIGHT_COLOURS).toEqual(['yellow', 'green', 'blue', 'rose']);
+    expect(READER_SWATCHES).toEqual(['#F5D76E', '#9FD2AE', '#A9C8EC', '#F0B6C3']);
+  });
+
+  test('a dark bar with white icons, a faint divider and a soft shadow', () => {
+    expect(READER_TOOLBAR).toEqual({
+      bg: '#1F2421',
+      ink: '#FFFFFF',
+      divider: '#FFFFFF2E',
+      shadow: '#00000040',
+    });
   });
 });
 

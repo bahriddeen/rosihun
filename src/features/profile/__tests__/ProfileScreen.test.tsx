@@ -36,6 +36,7 @@ const routes = {
   about: () => null,
   'settings/fonts': () => null,
   'dev/states': () => null,
+  'dev/selection': () => null,
 };
 const open = (contentDb = db) => renderRoutes(routes, { db: contentDb, initialUrl: '/profile' });
 
@@ -113,12 +114,19 @@ describe('ProfileScreen', () => {
     expect(screen).toHavePathname('/dev/states');
   });
 
+  test('test builds open the text-selection test', async () => {
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Matn belgilaş sinovi' }));
+    expect(screen).toHavePathname('/dev/selection');
+  });
+
   test('the production app hides the test rows', async () => {
     jest.mocked(isProductionBuild).mockReturnValue(true);
     await open();
     await screen.findByText('Haftalik maqsad');
     expect(screen.queryByRole('switch', { name: /Premium’ni sinab köriş/ })).toBeNull();
     expect(screen.queryByText('Holatlar körinişi')).toBeNull();
+    expect(screen.queryByText('Matn belgilaş sinovi')).toBeNull();
   });
 });
 
