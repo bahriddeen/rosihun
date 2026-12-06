@@ -33,7 +33,8 @@ content/content.db.version.json
 content/_review/
 
 # --- not needed to build the app (keeps uploads small) ---
-design/
-resources/
-docs/
+# Top-level folders only (leading /): the app has its own src/features/resources and scripts/design.
+/design/
+/resources/
+/docs/
 _unused/

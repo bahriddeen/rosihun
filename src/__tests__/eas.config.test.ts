@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { APP_VARIANTS } from '../../app.config';
 import eas from '../../eas.json';
 
@@ -56,4 +59,21 @@ describe('eas.json build profiles', () => {
   test('app version numbers are managed by EAS', () => {
     expect(eas.cli.appVersionSource).toBe('remote');
   });
+});
+
+describe('.easignore', () => {
+  // `resources/` (meant for the client's folder) also left out src/features/resources, so the preview
+  // build could not find the Resources tab (6 Dec 2026). Development builds load the code from the
+  // computer, so only release builds noticed.
+  const lines = readFileSync(join(__dirname, '../../.easignore'), 'utf8')
+    .split('\n')
+    .map((line) => line.trim());
+
+  test.each(['resources', 'design', 'docs'])(
+    'leaves out only the top-level %s folder, not app code with the same name',
+    (folder) => {
+      expect(lines).toContain(`/${folder}/`);
+      expect(lines).not.toContain(`${folder}/`);
+    },
+  );
 });
