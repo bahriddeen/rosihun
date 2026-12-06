@@ -24,16 +24,29 @@ export function usePositionSaver(
   const pending = useRef<ChapterPosition | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const flush = useCallback(() => {
-    if (timer.current !== null) clearTimeout(timer.current);
-    timer.current = null;
-    const position = pending.current;
-    pending.current = null;
-    if (!position) return;
-    savePosition(db, position).then(notifyUserDataChanged, (error: unknown) =>
-      reportError(error, 'reader.savePosition'),
-    );
-  }, [db]);
+  /**
+   * Saves what is waiting. Saves while reading tell no one (nothing else is on screen, and every
+   * screen that shows user data would read it again each second); leaving the chapter or the app
+   * does, so Home and the library show the new place.
+   */
+  const save = useCallback(
+    (announce: boolean) => {
+      if (timer.current !== null) clearTimeout(timer.current);
+      timer.current = null;
+      const position = pending.current;
+      pending.current = null;
+      if (!position) return;
+      savePosition(db, position).then(
+        () => {
+          if (announce) notifyUserDataChanged();
+        },
+        (error: unknown) => reportError(error, 'reader.savePosition'),
+      );
+    },
+    [db],
+  );
+  const flush = useCallback(() => save(true), [save]);
+  const saveQuietly = useCallback(() => save(false), [save]);
 
   // On a chapter change and when the reader closes: save what is waiting.
   useEffect(() => flush, [flush, bookId, chapterId]);
@@ -48,8 +61,8 @@ export function usePositionSaver(
   return useCallback(
     (position: PagePosition) => {
       pending.current = { bookId, chapterId, ...position };
-      timer.current ??= setTimeout(flush, SAVE_EVERY_MS);
+      timer.current ??= setTimeout(saveQuietly, SAVE_EVERY_MS);
     },
-    [bookId, chapterId, flush],
+    [bookId, chapterId, saveQuietly],
   );
 }

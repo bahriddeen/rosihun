@@ -12,6 +12,7 @@ import { getChapter } from '@/content/queries';
 import { bookmarkExcerpt, deleteBookmark, listBookmarks, toggleBookmark } from '@/db/bookmarks';
 import { notifyUserDataChanged, useUserDb, useUserQuery } from '@/db/userQuery';
 import { reportError } from '@/lib/reportError';
+import { useSameValue } from '@/lib/useSameValue';
 import { QueryView } from '@/content/QueryView';
 import { useContentQuery } from '@/content/useContentQuery';
 import { useLayout } from '@/lib/layout';
@@ -21,7 +22,7 @@ import { useResolvedColorScheme } from '@/theme/useResolvedColorScheme';
 import { lessonNumberLabel, type LibraryBook } from '../library/library';
 import { useLibrary } from '../library/useLibrary';
 import { paywallHref } from '../premium/access';
-import type { PageToApp, ScrollTarget } from './bridge';
+import type { AppToPage, PageToApp, ScrollTarget } from './bridge';
 import { ContentsList } from './ContentsList';
 import { DisplaySheet } from './DisplaySheet';
 import { type Footnote, FootnoteSheet } from './FootnoteSheet';
@@ -30,6 +31,8 @@ import { ReaderBottomBar } from './ReaderBottomBar';
 import { ReaderHeader } from './ReaderHeader';
 import { readerLook } from './readerLook';
 import { ReaderSidePanel, type SidePanelTab } from './ReaderSidePanel';
+import { ReaderSelection, type ToolbarTarget } from './ReaderSelection';
+import { useChapterHighlights } from './useChapterHighlights';
 import { usePositionSaver } from './usePositionSaver';
 import { useReading } from './useReading';
 import { type SavedPlace, useSavedPosition } from './useSavedPosition';
@@ -117,6 +120,11 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   });
   const position = reported.chapterId === chapterId ? reported : FIRST_PAGE;
   const [footnote, setFootnote] = useState<Footnote | null>(null);
+  // The selection toolbar's subject; another chapter's counts as none.
+  const [toolbar, setToolbar] = useState<{ chapterId: string; target: ToolbarTarget } | null>(null);
+  const toolbarTarget = toolbar?.chapterId === chapterId ? toolbar.target : null;
+  const closeToolbar = useCallback(() => setToolbar(null), []);
+  const send = useCallback((message: AppToPage) => page.current?.send(message), []);
 
   const saved = useSavedPosition(chapterId);
   const savePlace = usePositionSaver(bookId, chapterId);
@@ -125,10 +133,9 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
     listBookmarks(db, { chapterId }),
   );
   const bookmarkRows = bookmarkState.status === 'ready' ? bookmarkState.data : null;
-  // One array per reading of the list, so the page is sent `bookmarks` only when they changed.
-  const bookmarks = useMemo(
-    () => (bookmarkRows ? bookmarkRows.map((row) => row.paragraphId) : NO_BOOKMARKS),
-    [bookmarkRows],
+  // The same array while the bookmarks are the same, so the page is sent them only when they change.
+  const bookmarks = useSameValue(
+    bookmarkRows ? bookmarkRows.map((row) => row.paragraphId) : NO_BOOKMARKS,
   );
 
   const chapter = entry.book.chapters.find((c) => c.id === chapterId);
@@ -144,6 +151,10 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
     .join(' · ');
 
   const content = state.status === 'ready' ? state.data : null;
+  const { rows: highlightRows, draw: highlights } = useChapterHighlights(
+    chapterId,
+    content?.paragraphs ?? null,
+  );
   const footnotesTitle = t('reader.footnotes');
   // The chapter goes to the page once its saved place is known (read once per chapter).
   const load = useMemo<PageChapterLoad | null>(
@@ -185,8 +196,19 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
         );
       }
       if (message.type === 'footnote') setFootnote({ number: message.number, html: message.html });
+      if (message.type === 'selection') {
+        const { anchor, text, rect } = message;
+        if (text) setToolbar({ chapterId, target: { kind: 'selection', anchor, text, rect } });
+        // An empty selection closes a selection's toolbar, not a tapped highlight's.
+        else setToolbar((current) => (current?.target.kind === 'selection' ? null : current));
+      }
+      if (message.type === 'tapHighlight') {
+        const highlight = highlightRows?.find((row) => row.id === message.id);
+        if (highlight)
+          setToolbar({ chapterId, target: { kind: 'highlight', highlight, rect: message.rect } });
+      }
     },
-    [chapterId, savePlace],
+    [chapterId, savePlace, highlightRows],
   );
   // The bookmark button: on when a bookmark lies on the paragraphs on screen (Reader.dc.html).
   const first = position.visible.first;
@@ -262,7 +284,15 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
               chapter={load}
               look={look}
               bookmarks={bookmarks}
+              highlights={highlights}
               onMessage={onMessage}
+            />
+            <ReaderSelection
+              bookId={bookId}
+              chapterId={chapterId}
+              target={toolbarTarget}
+              onClose={closeToolbar}
+              send={send}
             />
             {state.status === 'ready' && content ? null : (
               <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]}>

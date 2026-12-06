@@ -1,7 +1,15 @@
-import type { AppToPage, PageToApp, ReaderLook } from '../../src/features/reader/bridge';
+import type {
+  AppToPage,
+  PageHighlight,
+  PageToApp,
+  ReaderLook,
+} from '../../src/features/reader/bridge';
+import { anchorText } from '../../src/features/reader/textModel';
+import { drawHighlights, type SourceTexts } from './highlights';
 import { applyLook } from './look';
 import { pageCount, readPosition, scrollToTarget, topParagraph } from './position';
 import { footnoteHtml, markBookmarks, type PageChapter, renderChapter } from './render';
+import { watchSelection } from './selection';
 
 /** Position reports while scrolling: at most one every 250 ms. */
 const POSITION_EVERY_MS = 250;
@@ -18,6 +26,25 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
   let chapter: PageChapter | null = null;
   let look: ReaderLook | null = null;
   let timer: number | null = null;
+  // What is drawn over the text; drawn again when the text is (harakat switched).
+  let bookmarks: string[] = [];
+  let highlights: PageHighlight[] = [];
+  let sources: SourceTexts = new Map();
+
+  const decorate = () => {
+    markBookmarks(root, bookmarks);
+    drawHighlights(root, sources, highlights, look?.harakat ?? true);
+  };
+
+  watchSelection(
+    win,
+    root,
+    () =>
+      chapter && look
+        ? { sources, order: chapter.paragraphs.map((p) => p.id), harakat: look.harakat }
+        : null,
+    post,
+  );
 
   const report = () => {
     if (chapter) post(readPosition(root, chapter.chapterId));
@@ -56,7 +83,19 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
   };
 
   root.addEventListener('click', (event) => {
-    const mark = (event.target as Element | null)?.closest<HTMLElement>('sup.fn');
+    const target = event.target as Element | null;
+    // A tap on a highlight (or its note mark) opens it, unless text is being selected.
+    const highlight = target?.closest<HTMLElement>('.hl, .note-mark');
+    if (highlight?.dataset.hl && (win.getSelection()?.isCollapsed ?? true)) {
+      const box = highlight.getBoundingClientRect();
+      post({
+        type: 'tapHighlight',
+        id: highlight.dataset.hl,
+        rect: { x: box.x, y: box.y, width: box.width, height: box.height },
+      });
+      return;
+    }
+    const mark = target?.closest<HTMLElement>('sup.fn');
     if (!mark) return;
     const number = Number(mark.dataset.n);
     post({ type: 'footnote', number, html: footnoteHtml(root, number) ?? '' });
@@ -69,7 +108,10 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
         look = message.look;
         applyLook(doc.documentElement, message.look);
         renderChapter(root, message, message.look.harakat);
-        markBookmarks(root, message.bookmarks);
+        sources = new Map(message.paragraphs.map((p) => [p.id, anchorText(p.html)]));
+        bookmarks = message.bookmarks;
+        highlights = message.highlights;
+        decorate();
         const { target, chapterId, mark } = message;
         flash(mark);
         afterLayout(() => {
@@ -85,7 +127,10 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
         const harakatChanged = look !== null && look.harakat !== message.look.harakat;
         look = message.look;
         applyLook(doc.documentElement, message.look);
-        if (harakatChanged && chapter) renderChapter(root, chapter, message.look.harakat);
+        if (harakatChanged && chapter) {
+          renderChapter(root, chapter, message.look.harakat);
+          decorate();
+        }
         if (keep) {
           scrollToTarget(root, keep);
           afterLayout(() => scrollToTarget(root, keep));
@@ -99,10 +144,12 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
         win.getSelection()?.removeAllRanges();
         break;
       case 'bookmarks':
-        markBookmarks(root, message.paragraphIds);
+        bookmarks = message.paragraphIds;
+        markBookmarks(root, bookmarks);
         break;
       case 'highlights':
-        // Drawn from Task 7.
+        highlights = message.highlights;
+        drawHighlights(root, sources, highlights, look?.harakat ?? true);
         break;
     }
   }

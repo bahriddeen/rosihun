@@ -12,21 +12,30 @@ import {
 } from '@/theme/reader';
 
 export type SelectionToolbarProps = {
-  onColour: (colour: HighlightColour) => void;
-  onNote: () => void;
+  /** Highlight in a colour; absent for text that cannot be highlighted (the footnotes). */
+  onColour?: (colour: HighlightColour) => void;
+  /** An existing highlight: its colour, ringed. */
+  current?: HighlightColour;
+  onNote?: () => void;
   onCopy: () => void;
+  /** An existing highlight can be deleted. */
+  onDelete?: () => void;
   style?: StyleProp<ViewStyle>;
   onLayout?: (event: LayoutChangeEvent) => void;
 };
 
+const BUTTON = { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' } as const;
+
 /**
  * The dark bar over selected text (Reader.dc.html): four highlight colours, a divider, "Note" and
- * Copy. It looks the same on white, sepia and dark pages.
+ * Copy; for a highlight also Delete. It looks the same on white, sepia and dark pages.
  */
 export function SelectionToolbar({
   onColour,
+  current,
   onNote,
   onCopy,
+  onDelete,
   style,
   onLayout,
 }: SelectionToolbarProps) {
@@ -49,57 +58,80 @@ export function SelectionToolbar({
         style,
       ]}
     >
-      {HIGHLIGHT_COLOURS.map((colour, index) => (
-        <Tap
-          key={colour}
-          label={t('reader.toolbar.highlight', { colour: t(`notes.${colour}`) })}
-          onPress={() => onColour(colour)}
-          hitSlop={4}
-          style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center' }}
-        >
+      {onColour ? (
+        <>
+          {HIGHLIGHT_COLOURS.map((colour, index) => {
+            const selected = colour === current;
+            return (
+              <Tap
+                key={colour}
+                label={t('reader.toolbar.highlight', { colour: t(`notes.${colour}`) })}
+                selected={current ? selected : undefined}
+                onPress={() => onColour(colour)}
+                hitSlop={4}
+                style={BUTTON}
+              >
+                <View
+                  testID={selected ? `swatch-ring-${colour}` : undefined}
+                  style={{
+                    width: 26,
+                    height: 26,
+                    borderRadius: 13,
+                    borderWidth: selected ? 2 : 0,
+                    borderColor: READER_TOOLBAR.ink,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <View
+                    style={{
+                      width: 20,
+                      height: 20,
+                      borderRadius: 10,
+                      backgroundColor: READER_SWATCHES[index],
+                    }}
+                  />
+                </View>
+              </Tap>
+            );
+          })}
           <View
             style={{
-              width: 20,
-              height: 20,
-              borderRadius: 10,
-              backgroundColor: READER_SWATCHES[index],
+              width: 1,
+              height: 24,
+              marginHorizontal: 4,
+              backgroundColor: READER_TOOLBAR.divider,
             }}
           />
+        </>
+      ) : null}
+      {onNote ? (
+        <Tap
+          label={t('reader.toolbar.note')}
+          onPress={onNote}
+          hitSlop={4}
+          style={{
+            height: 34,
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 6,
+            paddingHorizontal: 8,
+          }}
+        >
+          <Icon name="note" size={16} color={READER_TOOLBAR.ink} />
+          <AppText weight="semibold" size={13} style={{ color: READER_TOOLBAR.ink }}>
+            {t('reader.toolbar.note')}
+          </AppText>
         </Tap>
-      ))}
-      <View
-        style={{
-          width: 1,
-          height: 24,
-          marginHorizontal: 4,
-          backgroundColor: READER_TOOLBAR.divider,
-        }}
-      />
-      <Tap
-        label={t('reader.toolbar.note')}
-        onPress={onNote}
-        hitSlop={4}
-        style={{
-          height: 34,
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 6,
-          paddingHorizontal: 8,
-        }}
-      >
-        <Icon name="note" size={16} color={READER_TOOLBAR.ink} />
-        <AppText weight="semibold" size={13} style={{ color: READER_TOOLBAR.ink }}>
-          {t('reader.toolbar.note')}
-        </AppText>
-      </Tap>
-      <Tap
-        label={t('reader.toolbar.copy')}
-        onPress={onCopy}
-        hitSlop={4}
-        style={{ width: 34, height: 34, alignItems: 'center', justifyContent: 'center' }}
-      >
+      ) : null}
+      <Tap label={t('reader.toolbar.copy')} onPress={onCopy} hitSlop={4} style={BUTTON}>
         <Icon name="copy" size={17} color={READER_TOOLBAR.ink} />
       </Tap>
+      {onDelete ? (
+        <Tap label={t('reader.toolbar.delete')} onPress={onDelete} hitSlop={4} style={BUTTON}>
+          <Icon name="trash" size={17} color={READER_TOOLBAR.ink} />
+        </Tap>
+      ) : null}
     </View>
   );
 }

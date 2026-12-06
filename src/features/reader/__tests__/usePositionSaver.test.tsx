@@ -4,6 +4,7 @@ import { AppState, type AppStateStatus } from 'react-native';
 
 import { getPosition } from '@/db/progress';
 import { UserDbContext } from '@/db/UserDbContext';
+import { useUserDataVersion } from '@/db/userQuery';
 import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 
 import { usePositionSaver } from '../usePositionSaver';
@@ -78,4 +79,23 @@ test('a chapter change saves the last place of the chapter that was left', async
   await settle();
   expect(await getPosition(db, 'quduri-k01-1')).toMatchObject({ progress: 0.4 });
   expect(await getPosition(db, 'quduri-k02-1')).toBeNull();
+});
+
+test('saves while reading do not make other screens read again; leaving the chapter does', async () => {
+  const { result, unmount } = await renderHook(
+    () => ({ save: usePositionSaver('quduri', 'quduri-k01-1'), version: useUserDataVersion() }),
+    { wrapper },
+  );
+  const start = result.current.version;
+  await act(() => result.current.save(report(2)));
+  await act(async () => {
+    jest.advanceTimersByTime(1000);
+  });
+  await settle();
+  expect(await getPosition(db, 'quduri-k01-1')).toMatchObject({ progress: 0.2 });
+  expect(result.current.version).toBe(start);
+  await act(() => result.current.save(report(3)));
+  await unmount();
+  await settle();
+  expect(await getPosition(db, 'quduri-k01-1')).toMatchObject({ progress: 0.3 });
 });

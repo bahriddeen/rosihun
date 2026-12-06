@@ -93,12 +93,6 @@ function DevGroup() {
           onPress: () => router.push('/dev/states'),
         },
         {
-          title: t('dev.selection'),
-          icon: 'note',
-          iconTone: TONES.grey,
-          onPress: () => router.push('/dev/selection'),
-        },
-        {
           title: sentrySent ? t('debug.sentrySent') : t('debug.sentryTest'),
           icon: 'warn',
           iconTone: TONES.red,

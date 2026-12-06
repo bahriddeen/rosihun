@@ -36,7 +36,6 @@ const routes = {
   about: () => null,
   'settings/fonts': () => null,
   'dev/states': () => null,
-  'dev/selection': () => null,
 };
 const open = (contentDb = db) => renderRoutes(routes, { db: contentDb, initialUrl: '/profile' });
 
@@ -112,12 +111,6 @@ describe('ProfileScreen', () => {
     expect(await screen.findByRole('switch', { name: /Premium’ni sinab köriş/ })).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Holatlar körinişi' }));
     expect(screen).toHavePathname('/dev/states');
-  });
-
-  test('test builds open the text-selection test', async () => {
-    await open();
-    await fireEvent.press(await screen.findByRole('button', { name: 'Matn belgilaş sinovi' }));
-    expect(screen).toHavePathname('/dev/selection');
   });
 
   test('the production app hides the test rows', async () => {

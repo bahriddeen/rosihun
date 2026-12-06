@@ -1,10 +1,13 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import * as Clipboard from 'expo-clipboard';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { StyleSheet } from 'react-native';
+import { Alert, BackHandler, Platform, StyleSheet } from 'react-native';
 
+import { getChapter } from '@/content/queries';
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { listBookmarks, toggleBookmark } from '@/db/bookmarks';
+import { addHighlight, listHighlights } from '@/db/highlights';
 import { getPosition, lastRead, savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
 import { DEFAULT_READING, DEFAULT_SETTINGS, useSettings } from '@/stores/settings';
@@ -16,11 +19,14 @@ import { injectedMessages, sendFromPage } from '@/test-utils/webview';
 import { READER_THEMES } from '@/theme/reader';
 
 import { openNodeContentDb } from '../../../../scripts/content/db/nodeContentDb';
+import { makeAnchor } from '../anchor';
 import type { AppToPage } from '../bridge';
 import { ReaderScreen } from '../ReaderScreen';
 import { readerLook } from '../readerLook';
+import { anchorText } from '../textModel';
 import { preparedPage } from '../web/preparePage';
 
+jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }));
 jest.mock('../web/preparePage', () => ({
   preparedPage: jest.fn(),
 }));
@@ -82,6 +88,20 @@ function position(
     visible: { first: paragraphId, last },
   };
 }
+
+/** An anchor over `word` in the fixture's first chapter (offsets in its anchorText). */
+async function anchorOver(word: string) {
+  const chapter = await getChapter(db, 'quduri-k01-1');
+  const texts = (chapter?.paragraphs ?? []).map((p) => ({ id: p.id, text: anchorText(p.html) }));
+  const paragraph = texts.find((p) => p.text.includes(word))!;
+  const start = paragraph.text.indexOf(word);
+  return makeAnchor(
+    texts,
+    { paragraphId: paragraph.id, offset: start },
+    { paragraphId: paragraph.id, offset: start + word.length },
+  );
+}
+const RECT = { x: 40, y: 300, width: 120, height: 30 };
 
 describe('Reader (fixture content)', () => {
   test('after the page is ready it receives the chapter, the book’s look and the lesson line', async () => {
@@ -255,6 +275,139 @@ describe('Reader (fixture content)', () => {
       PAGE_ID,
     );
     expect(screen.getByRole('button', { name: 'Xatçöpni olib taşlaş' })).toBeTruthy();
+  });
+
+  test('selecting text shows the toolbar; a colour saves the highlight and draws it', async () => {
+    await openReader('/reader/quduri-k01-1');
+    const anchor = await anchorOver('مَسْحِ الرَّأْسِ');
+    await sendFromPage(
+      screen,
+      { type: 'selection', anchor, text: 'مَسْحِ الرَّأْسِ', rect: RECT },
+      PAGE_ID,
+    );
+    expect(screen.getByLabelText('Belgilangan matn amallari')).toBeTruthy();
+    expectEveryPressableLabelled(screen);
+    await fireEvent.press(screen.getByRole('button', { name: 'Yaşil bilan belgilaş' }));
+    const rows = await listHighlights(userDb, {});
+    expect(rows).toEqual([
+      expect.objectContaining({ bookId: 'quduri', chapterId: 'quduri-k01-1', color: 1, anchor }),
+    ]);
+    expect(sent()).toContainEqual({ type: 'clearSelection' });
+    const drawn = sent()
+      .filter((m) => m.type === 'highlights')
+      .at(-1);
+    expect(drawn).toEqual({
+      type: 'highlights',
+      highlights: [
+        { id: rows[0]!.id, color: 1, anchor, createdAt: rows[0]!.createdAt, hasNote: false },
+      ],
+    });
+    expect(screen.queryByLabelText('Belgilangan matn amallari')).toBeNull();
+    expect(loads()).toHaveLength(1);
+  });
+
+  test('Copy puts the selection on the clipboard and says so', async () => {
+    await openReader('/reader/quduri-k01-1');
+    const anchor = await anchorOver('مِقْدَارُ');
+    await sendFromPage(screen, { type: 'selection', anchor, text: 'مِقْدَارُ', rect: RECT }, PAGE_ID);
+    await fireEvent.press(screen.getByRole('button', { name: 'Nusxa oliş' }));
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith('مِقْدَارُ');
+    expect(await screen.findByText('Nusxa olindi')).toBeTruthy();
+    expect(screen.queryByLabelText('Belgilangan matn amallari')).toBeNull();
+  });
+
+  test('on Android 13 and later Copy leaves the notice to the phone', async () => {
+    const os = jest.replaceProperty(Platform, 'OS', 'android');
+    const version = jest.spyOn(Platform, 'Version', 'get').mockReturnValue(34);
+    try {
+      await openReader('/reader/quduri-k01-1');
+      const anchor = await anchorOver('مِقْدَارُ');
+      await sendFromPage(screen, { type: 'selection', anchor, text: 'مِقْدَارُ', rect: RECT }, PAGE_ID);
+      await fireEvent.press(screen.getByRole('button', { name: 'Nusxa oliş' }));
+      await act(async () => {});
+      expect(Clipboard.setStringAsync).toHaveBeenCalledWith('مِقْدَارُ');
+      expect(screen.queryByText('Nusxa olindi')).toBeNull();
+    } finally {
+      os.restore();
+      version.mockRestore();
+    }
+  });
+
+  test('text in the footnotes can only be copied', async () => {
+    await openReader('/reader/quduri-k01-1');
+    await sendFromPage(
+      screen,
+      { type: 'selection', anchor: null, text: 'حَاشِيَةٌ', rect: RECT },
+      PAGE_ID,
+    );
+    expect(screen.queryByRole('button', { name: 'Yaşil bilan belgilaş' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Nusxa oliş' })).toBeTruthy();
+  });
+
+  test('an empty selection hides the toolbar; Back clears a selection before leaving', async () => {
+    let onBack: Parameters<typeof BackHandler.addEventListener>[1] | null = null;
+    const spy = jest
+      .spyOn(BackHandler, 'addEventListener')
+      .mockImplementation((_event, handler) => {
+        onBack = handler;
+        return { remove: jest.fn() };
+      });
+    await openReader('/reader/quduri-k01-1');
+    const anchor = await anchorOver('مِقْدَارُ');
+    await sendFromPage(screen, { type: 'selection', anchor, text: 'مِقْدَارُ', rect: RECT }, PAGE_ID);
+    expect(onBack).not.toBeNull();
+    let handled: boolean | null | undefined = false;
+    await act(async () => {
+      handled = onBack?.({} as Parameters<NonNullable<typeof onBack>>[0]);
+    });
+    expect(handled).toBe(true);
+    expect(sent().at(-1)).toEqual({ type: 'clearSelection' });
+    expect(screen.queryByLabelText('Belgilangan matn amallari')).toBeNull();
+
+    await sendFromPage(screen, { type: 'selection', anchor, text: 'مِقْدَارُ', rect: RECT }, PAGE_ID);
+    await sendFromPage(screen, { type: 'selection', anchor: null, text: '', rect: null }, PAGE_ID);
+    expect(screen.queryByLabelText('Belgilangan matn amallari')).toBeNull();
+    spy.mockRestore();
+  });
+
+  test('saved highlights come with the chapter; a tap on one opens it to recolour or delete', async () => {
+    const anchor = await anchorOver('مِقْدَارُ');
+    const id = await addHighlight(
+      userDb,
+      { bookId: 'quduri', chapterId: 'quduri-k01-1', anchor, color: 0, note: 'muhim' },
+      500,
+    );
+    await openReader('/reader/quduri-k01-1');
+    expect(loads()[0]?.highlights).toEqual([
+      { id, color: 0, anchor, createdAt: 500, hasNote: true },
+    ]);
+
+    await sendFromPage(screen, { type: 'tapHighlight', id, rect: RECT }, PAGE_ID);
+    expect(
+      screen.getByRole('button', { name: 'Sariq bilan belgilaş' }).props.accessibilityState,
+    ).toMatchObject({ selected: true });
+    await fireEvent.press(screen.getByRole('button', { name: 'Puşti bilan belgilaş' }));
+    expect((await listHighlights(userDb, {}))[0]).toMatchObject({ id, color: 3, note: 'muhim' });
+
+    // It has a note: Delete asks first.
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await sendFromPage(screen, { type: 'tapHighlight', id, rect: RECT }, PAGE_ID);
+    await fireEvent.press(screen.getByRole('button', { name: 'Öçiriş' }));
+    expect(await listHighlights(userDb, {})).toHaveLength(1);
+    const buttons = alert.mock.calls[0]?.[2] ?? [];
+    await act(async () => {
+      buttons.find((b) => b.style === 'destructive')?.onPress?.();
+    });
+    expect(await listHighlights(userDb, {})).toEqual([]);
+    alert.mockRestore();
+  });
+
+  test('a highlight whose text is gone from the chapter is kept, marked lost', async () => {
+    const anchor = { ...(await anchorOver('مِقْدَارُ')), quote: 'كَلِمَةٌ لَيْسَتْ هُنَا' };
+    await addHighlight(userDb, { bookId: 'quduri', chapterId: 'quduri-k01-1', anchor, color: 2 });
+    await openReader('/reader/quduri-k01-1');
+    expect(loads()[0]?.highlights).toEqual([]);
+    expect((await listHighlights(userDb, {}))[0]).toMatchObject({ orphaned: true });
   });
 
   test('a footnote tap opens its text in a sheet', async () => {

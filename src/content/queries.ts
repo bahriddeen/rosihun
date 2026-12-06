@@ -108,6 +108,19 @@ export async function getChapter(db: ContentDb, id: string): Promise<ChapterCont
   };
 }
 
+/**
+ * The chapter each paragraph is in now (paragraphs this content no longer has are left out). Finds
+ * a highlighted paragraph that a content update moved to another chapter.
+ */
+export async function chaptersOfParagraphs(db: ContentDb, ids: readonly string[]): Promise<Map<string, string>> {
+  if (ids.length === 0) return new Map();
+  const rows = await db.getAllAsync<{ id: string; chapterId: string }>(
+    'SELECT id, chapter_id AS chapterId FROM paragraphs WHERE id IN (SELECT value FROM json_each(?))',
+    [JSON.stringify([...new Set(ids)])],
+  );
+  return new Map(rows.map((row) => [row.id, row.chapterId]));
+}
+
 // Tests
 
 export async function listTopics(db: ContentDb): Promise<Topic[]> {

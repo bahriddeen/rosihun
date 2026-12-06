@@ -8,6 +8,7 @@ import { reportError } from '@/lib/reportError';
 
 import {
   type AppToPage,
+  type PageHighlight,
   type PageToApp,
   parsePageMessage,
   type ReaderLook,
@@ -20,12 +21,12 @@ import { selectionMenuProps } from './selectionMenu';
 import { TypedWebView, type TypedWebViewRef } from './typedWebView';
 
 /**
- * A chapter for the page: the `load` message without its look and bookmarks, which can change while
- * the chapter is open and are sent on their own.
+ * A chapter for the page: the `load` message without its look, bookmarks and highlights, which can
+ * change while the chapter is open and are sent on their own.
  */
 export type PageChapterLoad = Omit<
   Extract<AppToPage, { type: 'load' }>,
-  'type' | 'look' | 'bookmarks'
+  'type' | 'look' | 'bookmarks' | 'highlights'
 >;
 
 /** Sends a message to the page (scrollTo, clearSelection…); dropped while the page is not ready. */
@@ -37,6 +38,8 @@ export type ReaderWebViewProps = {
   look: ReaderLook;
   /** Bookmarked paragraphs of the chapter (a new array sends `bookmarks`). */
   bookmarks: readonly string[];
+  /** The chapter's highlights, found in its text (a new array sends `highlights`). */
+  highlights: readonly PageHighlight[];
   onMessage: (message: PageToApp) => void;
   ref?: Ref<ReaderPageHandle>;
   testID?: string;
@@ -47,8 +50,9 @@ type Sent = {
   chapter: PageChapterLoad | null;
   look: ReaderLook | null;
   bookmarks: readonly string[] | null;
+  highlights: readonly PageHighlight[] | null;
 };
-const NOTHING_SENT: Sent = { chapter: null, look: null, bookmarks: null };
+const NOTHING_SENT: Sent = { chapter: null, look: null, bookmarks: null, highlights: null };
 
 type PageState =
   { status: 'loading' } | { status: 'error' } | { status: 'ready'; page: PreparedPage };
@@ -67,6 +71,7 @@ export function ReaderWebView({
   chapter,
   look,
   bookmarks,
+  highlights,
   onMessage,
   ref,
   testID = 'reader-page',
@@ -105,8 +110,14 @@ export function ReaderWebView({
   const sync = useCallback(() => {
     if (!ready.current) return;
     if (chapter && chapter !== sent.current.chapter) {
-      send({ type: 'load', ...chapter, look, bookmarks: [...bookmarks] });
-      sent.current = { chapter, look, bookmarks };
+      send({
+        type: 'load',
+        ...chapter,
+        look,
+        bookmarks: [...bookmarks],
+        highlights: [...highlights],
+      });
+      sent.current = { chapter, look, bookmarks, highlights };
       return;
     }
     if (!sent.current.chapter) return;
@@ -118,7 +129,11 @@ export function ReaderWebView({
       send({ type: 'bookmarks', paragraphIds: [...bookmarks] });
       sent.current = { ...sent.current, bookmarks };
     }
-  }, [chapter, look, bookmarks, send]);
+    if (highlights !== sent.current.highlights) {
+      send({ type: 'highlights', highlights: [...highlights] });
+      sent.current = { ...sent.current, highlights };
+    }
+  }, [chapter, look, bookmarks, highlights, send]);
 
   useEffect(sync, [sync]);
 

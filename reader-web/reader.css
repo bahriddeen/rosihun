@@ -45,6 +45,48 @@ body {
   background-color: var(--hl-0);
   transition: none;
 }
+/* Highlights (Reader.dc.html): the colour comes from the page theme's --hl-N, so a theme change
+   recolours them without touching the text. */
+.hl {
+  border-radius: 3px;
+  padding: 1px 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hl-0 {
+  background: var(--hl-0);
+}
+.hl-1 {
+  background: var(--hl-1);
+}
+.hl-2 {
+  background: var(--hl-2);
+}
+.hl-3 {
+  background: var(--hl-3);
+}
+/* The end of a highlight with a note: a small round mark with the note icon (no text). */
+.note-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-start: 4px;
+  border-radius: 10px;
+  background: var(--line);
+  vertical-align: -3px;
+}
+.note-mark::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
 /* A bookmarked paragraph: a small ribbon in the margin at its start (right in Arabic). */
 [data-pid].bookmarked {
   position: relative;

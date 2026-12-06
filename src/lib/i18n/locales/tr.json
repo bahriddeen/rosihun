@@ -43,7 +43,8 @@
     "back": "Geri",
     "close": "Kapat",
     "retry": "Tekrar dene",
-    "seeAll": "Tümü"
+    "seeAll": "Tümü",
+    "cancel": "Vazgeç"
   },
   "states": {
     "loading": {
@@ -192,8 +193,12 @@
       "label": "Seçili metin işlemleri",
       "highlight": "{{colour}} renkle vurgula",
       "note": "Not",
-      "copy": "Kopyala"
-    }
+      "copy": "Kopyala",
+      "delete": "Sil"
+    },
+    "copied": "Kopyalandı",
+    "deleteTitle": "İşaret silinsin mi?",
+    "deleteBody": "Notu da silinecek."
   },
   "fonts": {
     "uthman": "Osman Taha",
@@ -439,11 +444,7 @@
     "contentError": "Kitap veritabanı açılamadığında",
     "rows": "Satırlar",
     "lockedRow": "Premium ile açılan satır",
-    "soonRow": "Yakında eklenecek satır",
-    "selection": "Metin seçme testi",
-    "selectionIntro": "Metni uzun basarak seçin. Telefonun kendi menüsü çıkmamalı, koyu çubuk seçimin üstünde görünmeli.",
-    "selectionLog": "Alınan mesajlar",
-    "selectionNone": "Henüz mesaj yok"
+    "soonRow": "Yakında eklenecek satır"
   },
   "search": {
     "soon": "Arama 3. aşamada eklenecek",

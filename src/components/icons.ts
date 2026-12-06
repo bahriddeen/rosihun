@@ -45,6 +45,8 @@ export const ICONS = {
   timer: { d: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2.5 1.5M10 2h4' },
   bookmark: { d: 'M6 3h12v18l-6-4-6 4z' },
   note: { d: 'M4 5h16v11H9l-5 4z' },
+  /** Not in the design: an outline bin in the same style (delete a highlight). */
+  trash: { d: 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5' },
   message: { d: 'M4 5h16v11H9l-5 4zM8 9.5h8M8 12.5h5' },
   copy: { d: 'M9 9h11v11H9zM5 15V4h11', strokeWidth: 2 },
   'open-book': {

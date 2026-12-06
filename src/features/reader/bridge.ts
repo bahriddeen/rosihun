@@ -109,12 +109,6 @@ const PageToAppSchema = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('tapHighlight'), id: z.string(), rect: RectSchema }),
   z.object({ type: z.literal('footnote'), number: z.number().int(), html: z.string() }),
-  z.object({
-    type: z.literal('resolved'),
-    moved: z.array(z.object({ id: z.string(), anchor: AnchorSchema })),
-    orphaned: z.array(z.string()),
-    found: z.array(z.string()),
-  }),
   z.object({ type: z.literal('error'), message: z.string() }),
 ]);
 
