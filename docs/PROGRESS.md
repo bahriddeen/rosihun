@@ -178,7 +178,7 @@ Build: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b31b3baf-7a
 - 727 tests pass (104 files); typecheck, lint and Prettier are clean; `content:check` passes.
 - The iOS and Android bundles build (`npx expo export`). The iPhone itself is not tested yet (no iPhone); CI builds the iOS bundle on every push.
 - Maestro smoke test passes on the phone and tablet emulators (again after the review fixes).
-- `expo-doctor` 19 of 20: Expo released patch updates on 2 Dec while this phase was finishing (`expo` 58.1.1, `expo-file-system` 58.0.16, `expo-router` 58.0.34). `expo-file-system` has native code, so updating needs a new development build: waiting for the owner's OK. CI's doctor step fails until then.
+- `expo-doctor` 20 of 20 since 6 Dec. Expo released patch updates on 2 Dec while this phase was finishing; with the owner's OK they are installed (`expo` 58.1.1, `expo-file-system` 58.0.16, `expo-router` 58.0.34) and every check above passed again. `expo-file-system` has native code, so the phone needs the new development build made the same day.
 
 ### Independent review and fixes (2 Dec 2026)
 
