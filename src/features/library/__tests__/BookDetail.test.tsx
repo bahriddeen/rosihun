@@ -5,6 +5,8 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { toggleBookmark } from '@/db/bookmarks';
+import { addHighlight } from '@/db/highlights';
 import { savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
@@ -25,6 +27,7 @@ const routes = {
   paywall: () => null,
   tests: () => null,
   'reader/[chapterId]': () => null,
+  notes: () => null,
 };
 
 beforeEach(() => {
@@ -113,11 +116,74 @@ describe('Book page', () => {
     expect(screen.queryByRole('button', { name: /savol/ })).toBeNull();
   });
 
-  test('the Notes tab shows its empty state', async () => {
+  test('the Notes tab shows its empty state, saying how to highlight', async () => {
     await renderRoutes(routes, { db, initialUrl: '/book/quduri' });
-    await fireEvent.press(await screen.findByRole('tab', { name: /Izohlar/ }));
+    await fireEvent.press(await screen.findByRole('tab', { name: 'Izohlar · 0' }));
     expect(screen.getByText('Hali izoh yöq')).toBeTruthy();
+    expect(screen.getByText('Belgilaş uçun matndagi söz ustiga bosib turing.')).toBeTruthy();
     expect(screen.queryByTestId('lesson-row')).toBeNull();
+  });
+
+  test("the Notes and Bookmarks tabs list the book's own, with their counts", async () => {
+    const userDb = await memoryUserDb();
+    const quote = 'مِقْدَارُ';
+    const anchor = {
+      startParagraphId: 'quduri-k01-p0003',
+      startOffset: 0,
+      endParagraphId: 'quduri-k01-p0003',
+      endOffset: quote.length,
+      quote,
+      prefix: '',
+      suffix: '',
+    };
+    const note = await addHighlight(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      anchor,
+      color: 1,
+      note: 'Kitob sahifasidagi izoh',
+    });
+    await addHighlight(userDb, {
+      bookId: 'jawhara',
+      chapterId: 'jawhara-k01-1',
+      anchor: {
+        ...anchor,
+        startParagraphId: 'jawhara-k01-p0001',
+        endParagraphId: 'jawhara-k01-p0001',
+      },
+      color: 0,
+      note: 'Boşqa kitob',
+    });
+    await toggleBookmark(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      paragraphId: 'quduri-k01-p0001',
+      excerpt: 'كِتَابُ الطَّهَارَةِ',
+    });
+    await renderRoutes(routes, { db, userDb, initialUrl: '/book/quduri' });
+    expect(await screen.findByText(/1 izoh/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Izohlar · 1' }));
+    expect(screen.getByText('Kitob sahifasidagi izoh')).toBeTruthy();
+    expect(screen.queryByText('Boşqa kitob')).toBeNull();
+    expect(screen.queryByText('كِتَابُ الطَّهَارَةِ')).toBeNull();
+    expectEveryPressableLabelled(screen);
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Xatçöplar · 1' }));
+    expect(screen.getByText('كِتَابُ الطَّهَارَةِ')).toBeTruthy();
+    expect(screen.queryByText('Kitob sahifasidagi izoh')).toBeNull();
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Izohlar · 1' }));
+    await fireEvent.press(screen.getByTestId(`go-to-text-${note}`));
+    expect(screen).toHavePathname('/reader/quduri-k01-1');
+    userDb.close();
+  });
+
+  test('"All notes" opens the notes screen of the book', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/book/quduri' });
+    await fireEvent.press(await screen.findByRole('tab', { name: 'Izohlar · 0' }));
+    await fireEvent.press(screen.getByRole('link', { name: 'Barça izohlar' }));
+    expect(screen).toHavePathname('/notes');
+    expect(screen).toHaveSearchParams({ book: 'quduri' });
   });
 
   test('an unknown book shows the error state', async () => {

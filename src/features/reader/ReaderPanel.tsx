@@ -14,7 +14,7 @@ import { startsRightToLeft } from '@/lib/bidi';
 import type { ReaderColors } from '@/theme/reader';
 
 import type { LibraryBook } from '../library/library';
-import { noteDate } from '../notes/noteDate';
+import { formatWhen } from '../notes/formatWhen';
 import { ContentsList } from './ContentsList';
 
 export type PanelTab = 'notes' | 'bookmarks' | 'contents';
@@ -100,7 +100,7 @@ export function ReaderPanel({
         />
       ) : null}
       {notes.map((highlight) => {
-        const when = noteDate(highlight.createdAt, now, t);
+        const when = formatWhen(highlight.createdAt, now, t);
         const meta = highlight.note ? when : `${when} · ${t('notes.markOnly')}`;
         return (
           <Tap
@@ -158,7 +158,7 @@ export function ReaderPanel({
         {(bookmarks ?? []).map((bookmark) => (
           <Tap
             key={bookmark.id}
-            label={`${bookmark.excerpt}. ${noteDate(bookmark.createdAt, now, t)}`}
+            label={`${bookmark.excerpt}. ${formatWhen(bookmark.createdAt, now, t)}`}
             onPress={() => onOpenBookmark(bookmark.paragraphId)}
             className="flex-row"
             style={{ ...card, gap: 10 }}
@@ -166,7 +166,7 @@ export function ReaderPanel({
             <Icon name="bookmark" size={18} tone="accent" filled />
             <View className="flex-1" style={{ gap: 4 }}>
               <AppText size={12} style={{ color: colors.ink2 }}>
-                {noteDate(bookmark.createdAt, now, t)}
+                {formatWhen(bookmark.createdAt, now, t)}
               </AppText>
               <Excerpt text={bookmark.excerpt} size={14} color={colors.ink} />
             </View>

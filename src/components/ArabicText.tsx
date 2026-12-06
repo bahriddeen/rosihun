@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react';
 import { Text, type TextProps } from 'react-native';
 
 import { arabicTextAlign, stripHarakat } from '@/lib/bidi';
 import { arabicFontFamily, type ArabicFont, type ReadingWeight } from '@/theme/fonts';
 
 export type ArabicTextProps = Omit<TextProps, 'children'> & {
-  children: string;
+  /** The text; nested `<Text>` parts (a highlighted quote) keep their own marks: `harakat` strips strings only. */
+  children: ReactNode;
   font: ArabicFont;
   /** The Arabic px size itself (e.g. a step of READER_SIZES.arabic), not a Latin design size. */
   size: number;
@@ -44,7 +46,7 @@ export function ArabicText({
         style,
       ]}
     >
-      {harakat ? children : stripHarakat(children)}
+      {harakat || typeof children !== 'string' ? children : stripHarakat(children)}
     </Text>
   );
 }

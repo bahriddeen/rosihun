@@ -1,5 +1,5 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,14 +8,20 @@ import { AppText, useUiLanguage } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FreeTag, PremiumTag } from '@/components/Chip';
 import { Cover } from '@/components/Cover';
+import { Icon } from '@/components/Icon';
 import { IconButton } from '@/components/IconButton';
 import { Tap } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import { StateView } from '@/components/StateView';
+import { useContentDb } from '@/content/ContentProvider';
 import { QueryView } from '@/content/QueryView';
 import type { ReadingSummary } from '@/db/progress';
+import { useUserQuery } from '@/db/userQuery';
 import { useLayout } from '@/lib/layout';
 
+import { BookmarkRow } from '../notes/BookmarkRow';
+import { NoteCard } from '../notes/NoteCard';
+import { loadNotes, type NoteItem } from '../notes/notesList';
 import { paywallHref } from '../premium/access';
 import { LessonRow } from './LessonRow';
 import type { Lesson, LibraryBook } from './library';
@@ -25,12 +31,23 @@ import { useReadingSummary } from './useReadingSummary';
 
 type Tab = 'lessons' | 'notes' | 'bookmarks';
 
-function Tabs({ value, onChange }: { value: Tab; onChange: (tab: Tab) => void }) {
+/** How many highlights (with or without a note) and bookmarks the book has. */
+type NoteCounts = { notes: number; bookmarks: number };
+
+function Tabs({
+  value,
+  onChange,
+  counts,
+}: {
+  value: Tab;
+  onChange: (tab: Tab) => void;
+  counts: NoteCounts;
+}) {
   const { t } = useTranslation();
   const tabs: { value: Tab; label: string }[] = [
     { value: 'lessons', label: t('book.lessons') },
-    { value: 'notes', label: t('book.notes', { count: 0 }) },
-    { value: 'bookmarks', label: t('book.bookmarks', { count: 0 }) },
+    { value: 'notes', label: t('book.notes', { count: counts.notes }) },
+    { value: 'bookmarks', label: t('book.bookmarks', { count: counts.bookmarks }) },
   ];
   return (
     <View
@@ -71,10 +88,11 @@ type BookHeaderProps = {
   embedded: boolean;
   tab: Tab;
   onTab: (tab: Tab) => void;
+  noteCounts: NoteCounts;
 };
 
 /** Everything above the lessons: cover, title, counts, buttons and the tabs. */
-function BookHeader({ entry, summary, embedded, tab, onTab }: BookHeaderProps) {
+function BookHeader({ entry, summary, embedded, tab, onTab, noteCounts }: BookHeaderProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
   const where = bookReading(entry, summary);
@@ -89,8 +107,8 @@ function BookHeader({ entry, summary, embedded, tab, onTab }: BookHeaderProps) {
   const counts = [
     t('book.lessonsCount', { count: entry.lessons.length }),
     ...(entry.questionCount > 0 ? [t('book.questionsCount', { count: entry.questionCount })] : []),
-    t('book.notesCount', { count: 0 }),
-    ...(embedded ? [t('book.bookmarksCount', { count: 0 })] : []),
+    t('book.notesCount', { count: noteCounts.notes }),
+    ...(embedded ? [t('book.bookmarksCount', { count: noteCounts.bookmarks })] : []),
   ];
   const buttons = (
     <View className="flex-row" style={{ gap: 10, marginTop: embedded ? 16 : 14 }}>
@@ -179,13 +197,29 @@ function BookHeader({ entry, summary, embedded, tab, onTab }: BookHeaderProps) {
         </View>
       ) : null}
       {embedded ? null : buttons}
-      <Tabs value={tab} onChange={onTab} />
+      <Tabs value={tab} onChange={onTab} counts={noteCounts} />
       {tab === 'lessons' && quduri ? (
         <AppText size={12} className="text-ink2" style={{ marginTop: 10 }}>
           {t('book.lessonHint')}
         </AppText>
       ) : null}
-      {tab === 'lessons' ? <View style={{ height: 4 }} /> : null}
+      {tab === 'lessons' ? (
+        <View style={{ height: 4 }} />
+      ) : (
+        // Filters, colours and search are on the notes screen.
+        <Tap
+          role="link"
+          label={t('notes.allNotes')}
+          onPress={() => router.push({ pathname: '/notes', params: { book: entry.book.id } })}
+          className="flex-row items-center self-end"
+          style={{ minHeight: 40, gap: 4, marginTop: 6, marginBottom: 6 }}
+        >
+          <AppText weight="semibold" size={14} className="text-primary">
+            {t('notes.allNotes')}
+          </AppText>
+          <Icon name="chevron-end" size={16} tone="primary" />
+        </Tap>
+      )}
     </View>
   );
 }
@@ -195,10 +229,12 @@ function BookHeader({ entry, summary, embedded, tab, onTab }: BookHeaderProps) {
  * fit on screen and the rest while scrolling; drawing all of them (56 to 101) first made the page slow to open.
  */
 function BookPage({
+  library,
   entry,
   summary,
   embedded,
 }: {
+  library: LibraryBook[];
   entry: LibraryBook;
   summary: ReadingSummary;
   embedded: boolean;
@@ -206,37 +242,77 @@ function BookPage({
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('lessons');
+  const contentDb = useContentDb();
+  const bookId = entry.book.id;
+  // The same key as the book's notes screen: both re-read after a highlight or bookmark changes.
+  const notesState = useUserQuery(`notes:${bookId}`, (db) =>
+    loadNotes(db, contentDb, library, bookId),
+  );
+  const notes = notesState.status === 'ready' ? notesState.data : NO_NOTES;
+  const [now] = useState(Date.now);
+  const { highlights, bookmarks } = useMemo(() => {
+    const newest = [...notes].sort((a, b) => b.createdAt - a.createdAt);
+    return {
+      highlights: newest.filter((item) => item.kind === 'highlight'),
+      bookmarks: newest.filter((item) => item.kind === 'bookmark'),
+    };
+  }, [notes]);
+  const noteCounts = { notes: highlights.length, bookmarks: bookmarks.length };
   const quduri = entry.book.id === 'quduri';
   const lastChapterId = summary.lastByBook[entry.book.id];
-  const renderLesson = useCallback(
-    ({ item }: { item: Lesson }) => (
-      <LessonRow
-        lesson={item}
-        withTests={quduri}
-        status={lessonStatus(item, summary.progress, lastChapterId)}
-      />
-    ),
-    [quduri, summary.progress, lastChapterId],
+  const renderRow = useCallback(
+    ({ item }: { item: Lesson | NoteItem }) => {
+      if (!('kind' in item))
+        return (
+          <LessonRow
+            lesson={item}
+            withTests={quduri}
+            status={lessonStatus(item, summary.progress, lastChapterId)}
+          />
+        );
+      return item.kind === 'highlight' ? (
+        <NoteCard item={item} now={now} />
+      ) : (
+        <BookmarkRow item={item} now={now} />
+      );
+    },
+    [quduri, summary.progress, lastChapterId, now],
   );
+  const data: readonly (Lesson | NoteItem)[] =
+    tab === 'lessons' ? entry.lessons : tab === 'notes' ? highlights : bookmarks;
   return (
     <FlatList
       testID="book-lessons"
-      data={tab === 'lessons' ? entry.lessons : []}
-      keyExtractor={(lesson) => lesson.kitabId}
-      renderItem={renderLesson}
+      data={data}
+      keyExtractor={(item) => ('kind' in item ? item.id : item.kitabId)}
+      renderItem={renderRow}
+      ItemSeparatorComponent={tab === 'lessons' ? undefined : NoteGap}
       // A new reading summary (after reading) redraws the lessons' states.
       extraData={summary}
       ListHeaderComponent={
-        <BookHeader entry={entry} summary={summary} embedded={embedded} tab={tab} onTab={setTab} />
+        <BookHeader
+          entry={entry}
+          summary={summary}
+          embedded={embedded}
+          tab={tab}
+          onTab={setTab}
+          noteCounts={noteCounts}
+        />
       }
       ListEmptyComponent={
         tab === 'lessons' ? undefined : (
-          <StateView
-            kind="empty"
+          <QueryView
             compact
-            icon={tab === 'notes' ? 'note' : 'bookmark'}
-            title={tab === 'notes' ? t('book.notesEmpty') : t('book.bookmarksEmpty')}
-            body={t('book.laterNote')}
+            state={notesState}
+            render={() => (
+              <StateView
+                kind="empty"
+                compact
+                icon={tab === 'notes' ? 'note' : 'bookmark'}
+                title={tab === 'notes' ? t('book.notesEmpty') : t('book.bookmarksEmpty')}
+                body={t('notes.emptyBody')}
+              />
+            )}
           />
         )
       }
@@ -283,7 +359,13 @@ function Body({
       />
     );
   }
-  return <BookPage entry={entry} summary={summary} embedded={embedded} />;
+  return <BookPage library={library} entry={entry} summary={summary} embedded={embedded} />;
+}
+
+const NO_NOTES: NoteItem[] = [];
+
+function NoteGap() {
+  return <View style={{ height: 10 }} />;
 }
 
 export type BookDetailProps = {

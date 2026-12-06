@@ -102,13 +102,19 @@ type ReaderProps = {
   paragraph: string | undefined;
   /** Paragraphs to flash once, comma-separated (from "Read in book"). */
   mark: string | undefined;
+  /** A highlight to open at (from "Go to text" in the notes list). */
+  highlight: string | undefined;
 };
+
+/** Where a highlight link opens: at the highlight, flashing its paragraph (null: not in this chapter). */
+type HighlightOpening =
+  { key: string; target: ScrollTarget; mark: string[] } | { key: string; target: null };
 
 /**
  * One book in the reader. It stays mounted while the reader moves between the book's chapters, so the
  * web page is loaded once and each chapter is sent to it.
  */
-function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
+function Reader({ entry, chapterId, paragraph, mark, highlight }: ReaderProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
   const { kind, wide } = useLayout();
@@ -188,10 +194,34 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
     content?.paragraphs ?? null,
   );
   const footnotesTitle = t('reader.footnotes');
+  // A highlight link waits for the chapter's highlights, then is decided once: editing highlights
+  // later must not open the chapter again.
+  const highlightKey = highlight ? `${chapterId}:${highlight}` : null;
+  const [highlightOpening, setHighlightOpening] = useState<HighlightOpening | null>(null);
+  if (highlightKey && highlightRows && highlightOpening?.key !== highlightKey) {
+    const row = highlights.some((h) => h.id === highlight)
+      ? highlightRows.find((h) => h.id === highlight)
+      : undefined;
+    setHighlightOpening(
+      row
+        ? {
+            key: highlightKey,
+            target: { highlightId: row.id },
+            mark: [row.anchor.startParagraphId],
+          }
+        : { key: highlightKey, target: null },
+    );
+  }
+  // undefined: still waiting; null: no highlight link.
+  const opening = highlightKey
+    ? highlightOpening?.key === highlightKey
+      ? highlightOpening
+      : undefined
+    : null;
   // The chapter goes to the page once its saved place is known (read once per chapter).
   const load = useMemo<PageChapterLoad | null>(
     () =>
-      content && saved !== undefined
+      content && saved !== undefined && opening !== undefined
         ? {
             chapterId: content.id,
             kicker,
@@ -203,12 +233,12 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
             })),
             notesHtml: content.notesHtml,
             highlights: [],
-            target: openingTarget(paragraph, saved),
-            mark: mark ? mark.split(',').filter(Boolean) : [],
+            target: opening?.target ? opening.target : openingTarget(paragraph, saved),
+            mark: opening?.target ? opening.mark : mark ? mark.split(',').filter(Boolean) : [],
             find: null,
           }
         : null,
-    [content, saved, kicker, footnotesTitle, paragraph, mark],
+    [content, saved, kicker, footnotesTitle, paragraph, mark, opening],
   );
 
   const onMessage = useCallback(
@@ -343,7 +373,12 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   const go = (id: string) => {
     setPanelSheet(false);
     // Same screen, same web page: only the chapter changes (Back still returns to the book).
-    router.setParams({ chapterId: id, paragraph: undefined, mark: undefined });
+    router.setParams({
+      chapterId: id,
+      paragraph: undefined,
+      mark: undefined,
+      highlight: undefined,
+    });
   };
   const panelProps = {
     entry,
@@ -522,21 +557,28 @@ function ReaderGate({
 }
 
 /**
- * The `/reader/<chapterId>?paragraph=<id>&mark=<ids>` route (Reader.dc.html, Tab-Reader.dc.html,
+ * The `/reader/<chapterId>?paragraph=<id>&mark=<ids>` (or `?highlight=<id>`) route (Reader.dc.html, Tab-Reader.dc.html,
  * AR-Reader.dc.html).
  */
 export function ReaderScreen() {
-  const { chapterId, paragraph, mark } = useLocalSearchParams<{
+  const { chapterId, paragraph, mark, highlight } = useLocalSearchParams<{
     chapterId: string;
     paragraph?: string;
     mark?: string;
+    highlight?: string;
   }>();
   const state = useLibrary();
   return (
     <QueryView
       state={state}
       render={(library) => (
-        <ReaderGate library={library} chapterId={chapterId} paragraph={paragraph} mark={mark} />
+        <ReaderGate
+          library={library}
+          chapterId={chapterId}
+          paragraph={paragraph}
+          mark={mark}
+          highlight={highlight}
+        />
       )}
     />
   );

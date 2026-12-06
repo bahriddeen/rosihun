@@ -196,6 +196,35 @@ describe('Reader (fixture content)', () => {
     });
   });
 
+  test('a highlight in the link (Go to text) opens the chapter at it and flashes its paragraph', async () => {
+    const anchor = await anchorOver('مِقْدَارُ');
+    const id = await addHighlight(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      anchor,
+      color: 1,
+    });
+    await openReader(`/reader/quduri-k01-1?highlight=${id}`);
+    expect(loads()).toHaveLength(1);
+    expect(loads()[0]).toMatchObject({
+      target: { highlightId: id },
+      mark: [anchor.startParagraphId],
+    });
+    expect(loads()[0]?.highlights.map((h) => h.id)).toEqual([id]);
+
+    // Recolouring it afterwards redraws it without opening the chapter again.
+    await sendFromPage(screen, { type: 'tapHighlight', id, rect: RECT }, PAGE_ID);
+    await fireEvent.press(screen.getByRole('button', { name: 'Puşti bilan belgilaş' }));
+    expect((await listHighlights(userDb, {}))[0]).toMatchObject({ color: 3 });
+    expect(loads()).toHaveLength(1);
+  });
+
+  test('a highlight in the link that is not in the chapter opens it as usual', async () => {
+    await openReader('/reader/quduri-k01-1?highlight=missing');
+    expect(loads()).toHaveLength(1);
+    expect(loads()[0]).toMatchObject({ target: null, mark: [] });
+  });
+
   test('a saved position opens the chapter where the reader left it', async () => {
     await savePosition(userDb, {
       bookId: 'quduri',

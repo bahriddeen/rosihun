@@ -44,7 +44,9 @@
     "close": "Kapat",
     "retry": "Tekrar dene",
     "seeAll": "Tümü",
-    "cancel": "Vazgeç"
+    "cancel": "Vazgeç",
+    "today": "Bugün, {{time}}",
+    "yesterday": "Dün, {{time}}"
   },
   "states": {
     "loading": {
@@ -143,7 +145,6 @@
     "topicTest": "Test: {{count}} soru",
     "notesEmpty": "Henüz not yok",
     "bookmarksEmpty": "Henüz yer imi yok",
-    "laterNote": "Vurgular ve notlar bir sonraki güncellemede gelecek.",
     "notFound": "Kitap bulunamadı",
     "notFoundBody": "Bu kitap uygulamada yok. Kitap listesine dönün.",
     "toLibrary": "Kitaplara",
@@ -222,7 +223,7 @@
     "rose": "Pembe",
     "empty": "Henüz not veya vurgu yok",
     "emptyBody": "Vurgulamak için metindeki bir kelimeye basılı tutun.",
-    "search": "Ara (yakında)",
+    "search": "Ara",
     "add": "Not ekle",
     "edit": "Notu düzenle",
     "newNote": "Yeni not",
@@ -231,10 +232,14 @@
     "save": "Kaydet",
     "delete": "Vurguyu sil",
     "colourGroup": "Vurgu rengi",
-    "today": "Bugün, {{time}}",
-    "yesterday": "Dün, {{time}}",
     "markOnly": "yalnızca vurgu",
-    "allNotes": "Tüm notlar"
+    "allNotes": "Tüm notlar",
+    "goToText": "Metne git",
+    "orphaned": "Bu bölüm bir güncellemede değişti; notunuz saklandı.",
+    "nothingMatches": "Eşleşen bir şey yok",
+    "searchPlaceholder": "Notlarda ve vurgularda ara",
+    "closeSearch": "Aramayı kapat",
+    "changed": "Güncellemede değişen yerler"
   },
   "tests": {
     "title": "Testler",

@@ -44,7 +44,9 @@
     "close": "Yopiş",
     "retry": "Qayta urinib köriş",
     "seeAll": "Hammasi",
-    "cancel": "Bekor qiliş"
+    "cancel": "Bekor qiliş",
+    "today": "Bugun, {{time}}",
+    "yesterday": "Keça, {{time}}"
   },
   "states": {
     "loading": {
@@ -143,7 +145,6 @@
     "topicTest": "Test: {{count}} savol",
     "notesEmpty": "Hali izoh yöq",
     "bookmarksEmpty": "Hali xatçöp yöq",
-    "laterNote": "Belgilar va izohlar keyingi yangilanişda qöşiladi.",
     "notFound": "Kitob topilmadi",
     "notFoundBody": "Bu kitob ilovada yöq. Kitoblar röyxatiga qayting.",
     "toLibrary": "Kitoblarga",
@@ -222,7 +223,7 @@
     "rose": "Puşti",
     "empty": "Hali izoh yoki belgi yöq",
     "emptyBody": "Belgilaş uçun matndagi söz ustiga bosib turing.",
-    "search": "Qidiriş (tez orada)",
+    "search": "Qidiriş",
     "add": "Izoh qöşiş",
     "edit": "Izohni tahrirlaş",
     "newNote": "Yangi izoh",
@@ -231,10 +232,14 @@
     "save": "Saqlaş",
     "delete": "Belgini öçiriş",
     "colourGroup": "Belgi rangi",
-    "today": "Bugun, {{time}}",
-    "yesterday": "Keça, {{time}}",
     "markOnly": "faqat belgi",
-    "allNotes": "Barça izohlar"
+    "allNotes": "Barça izohlar",
+    "goToText": "Matnga ötiş",
+    "orphaned": "Bu joy yangilanişda özgardi; izohingiz saqlandi.",
+    "nothingMatches": "Heç narsa topilmadi",
+    "searchPlaceholder": "Izoh va belgilardan qidiriş",
+    "closeSearch": "Qidirişni yopiş",
+    "changed": "Yangilanişda özgargan joylar"
   },
   "tests": {
     "title": "Testlar",
