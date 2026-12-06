@@ -8,7 +8,7 @@ import {
 import type { Lang } from '@/content/schema/common';
 import { type FiqhChapter, FiqhChapterSchema } from '@/content/schema/fiqh';
 import { findMatches, normalizeForSearch, type Script } from '@/content/text/match';
-import { startsRightToLeft } from '@/lib/bidi';
+import { paragraphDirectionMark, startsRightToLeft } from '@/lib/bidi';
 
 import { type Lesson, lessonTitle, type LibraryBook } from '../library/library';
 import { canAccess } from '../premium/access';
@@ -26,6 +26,8 @@ export type TermHit = {
   chapter: FiqhChapter;
   front: string;
   back: string;
+  /** The language of `front` and `back`: the app's, or Arabic when the query matched the Arabic side. */
+  lang: Lang;
   /** The fiqh chapter is Premium and not unlocked: the term opens the paywall. */
   locked: boolean;
 };
@@ -80,6 +82,15 @@ export function snippet(
     match,
     after: cutEnd ? `${after}…` : after,
   };
+}
+
+/**
+ * A term's line in its own reading direction: an Uzbek or Turkish line that starts with an Arabic word
+ * gets the invisible left-to-right mark (else the phone reads it backwards), an Arabic line the
+ * right-to-left one.
+ */
+export function termLine(text: string, lang: Lang): string {
+  return `${paragraphDirectionMark(text, lang === 'ar')}${text}`;
 }
 
 const matches = (text: string | undefined, query: string, script: Script) =>
@@ -159,7 +170,14 @@ async function searchTerms(
         (l) => matches(card.front[l], query, script) || matches(card.back[l], query, script),
       );
       if (side)
-        hits.push({ id: card.id, chapter, front: card.front[side], back: card.back[side], locked });
+        hits.push({
+          id: card.id,
+          chapter,
+          front: card.front[side],
+          back: card.back[side],
+          lang: side,
+          locked,
+        });
     }
   }
   return hits;

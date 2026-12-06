@@ -167,6 +167,20 @@ Planned, from `docs/PLAN.md`: `src/db/` (user data: expo-sqlite + Drizzle), `rea
 - **Speed:** a development build is several times slower than a release build (unoptimised code, extra checks, assets fetched from Metro). Judge speed with `npx expo start --no-dev --minify` or a preview build. Long lists (a book's lessons, more than about 20 rows) use `FlatList`, never `.map()` inside a `ScrollView`: drawing all 56 lessons made the book page take 1 s on the emulator.
 - Maestro text selectors are regular expressions (escape `?`), and words repeat across screens: tap tabs by their test IDs (`tab-library` …). The dev launcher drops a link sent while it is still starting. Details in `e2e/README.md`.
 
+## Gotchas found so far (Phase 3)
+
+- **WebView props per platform:** `dataDetectorTypes="none"` is iOS-only, and RN 0.88 aborts natively on Android when it receives it (a crash with `RawValue.h castValue`). `pagePlatformProps()` (`src/features/reader/web/platformProps.ts`) gives each platform only its own settings.
+- The reader page (`reader-web/`) is bundled into `readerPage.generated.ts` by `npm run reader:build`; its tests run in a second Jest project (jsdom), because jest-expo's setup breaks under `@jest-environment jsdom`.
+- **Quiet saves:** the reading position is saved about once a second without announcing a user-data change (`notifyUserDataChanged`); announcing every save made the reader re-read and re-send its bookmarks and highlights each second. Leaving a chapter, the reader or the app announces.
+- Lists sent to the web page must keep their identity while equal (`useSameValue`), or every render sends them again.
+- A highlight is found again in the app before the chapter goes to the page (`resolveChapterHighlights`); the page only draws. A re-render of the chapter (harakat switched) must redraw bookmarks, highlights and search marks.
+- Android draws its text-selection handles under the text: a toolbar below a selection leaves 28 pt. Android 13+ shows its own "copied" preview, so the app shows no "Copied" note there.
+- On the New Architecture an Android `TextInput` with its own border keeps the system underline whatever `underlineColorAndroid` says: draw the border on a wrapping `View`.
+- Deep links (`rosihun-dev://reader/…`) sent to the development build drop it to its launcher: navigate inside the app on the emulator instead. `adb shell input text` cannot type ş, ö or Arabic letters. The emulator's Gboard floats, so a docked keyboard can't be checked there.
+- A list inside a `Sheet` must be its only scroller: pass `scroll={false}` (the content then scrolls itself). Jest's ScrollView mock never prints "VirtualizedLists should never be nested", so test the structure (no `RCTScrollView` above the list) instead.
+- RNTL 14: `fireEvent`, `act`, `rerender` and `unmount` must be awaited; there is no `UNSAFE_getByType` (use test IDs). Jest has no `onTestFinished` (use try/finally). Mock `Platform.Version` with `jest.spyOn(Platform, 'Version', 'get')` (`jest.replaceProperty` fails on getters).
+- Arabic text in a terminal shows ranges and mixed lines reordered (right-to-left display): check characters by their bytes or code points before calling a regex wrong.
+
 ## Working through a phase
 
 Phases are listed in `docs/PLAN.md` §10.

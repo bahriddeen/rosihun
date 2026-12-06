@@ -15,7 +15,7 @@ import { StateView } from '@/components/StateView';
 import type { BookSearchHit } from '@/content/queries';
 import { QueryView } from '@/content/QueryView';
 import { useContentQuery } from '@/content/useContentQuery';
-import { textAlignFor } from '@/lib/bidi';
+import { arabicTextAlign, textAlignFor } from '@/lib/bidi';
 import { uiFontFamily } from '@/theme/fonts';
 import { READER_THEMES } from '@/theme/reader';
 import { useColors } from '@/theme/useColors';
@@ -31,6 +31,7 @@ import {
   searchAll,
   type SearchResults,
   snippet,
+  termLine,
   type TermHit,
 } from './search';
 
@@ -335,11 +336,14 @@ function TextHit({ hit, book, query }: { hit: BookSearchHit; book: LibraryBook; 
 }
 
 function TermRow({ term }: { term: TermHit }) {
+  const language = useUiLanguage();
+  // An Arabic side in a Latin app lines up on the right, like other Arabic text.
+  const align = term.lang !== language ? { textAlign: arabicTextAlign() } : undefined;
   const content = (
     <>
       <View className="flex-row items-center" style={{ gap: 8 }}>
-        <AppText weight="medium" size={15} className="flex-1 text-ink">
-          {term.front}
+        <AppText weight="medium" size={15} className="flex-1 text-ink" style={align}>
+          {termLine(term.front, term.lang)}
         </AppText>
         {term.locked ? (
           <View>
@@ -348,8 +352,8 @@ function TermRow({ term }: { term: TermHit }) {
         ) : null}
       </View>
       {term.locked ? null : (
-        <AppText size={14} className="text-ink2">
-          {term.back}
+        <AppText size={14} className="text-ink2" style={align}>
+          {termLine(term.back, term.lang)}
         </AppText>
       )}
     </>
@@ -359,7 +363,7 @@ function TermRow({ term }: { term: TermHit }) {
   return term.locked ? (
     <Tap
       testID={`search-term-${term.id}`}
-      label={term.front}
+      label={termLine(term.front, term.lang)}
       onPress={() => router.push(paywallHref({ kind: 'fiqh', chapter: term.chapter }))}
       className="border-b border-line"
       style={style}

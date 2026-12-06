@@ -1,7 +1,7 @@
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 
 import { type LibraryBook, loadLibrary } from '../../library/library';
-import { searchAll, snippet } from '../search';
+import { searchAll, snippet, termLine } from '../search';
 
 const db = fixtureContentDb();
 afterAll(() => db.close());
@@ -92,5 +92,18 @@ describe('searchAll', () => {
     expect(await searchAll(db, library, ' م ', 'uz')).toEqual(empty);
     expect(await searchAll(db, library, '', 'uz')).toEqual(empty);
     expect((await searchAll(db, library, 'masx', 'uz')).text).toEqual([]);
+  });
+});
+
+describe('termLine', () => {
+  test('an Uzbek line that starts with an Arabic word keeps reading left to right', () => {
+    const line = 'العامل عليها ga qança beriladi?';
+    expect(termLine(line, 'uz')).toBe(`\u200E${line}`);
+    expect(termLine('Zakot kimga beriladi?', 'uz')).toBe('Zakot kimga beriladi?');
+  });
+
+  test('an Arabic line stays right to left, even in the Uzbek app', () => {
+    expect(termLine('الْعَامِلُ عَلَيْهَا', 'ar')).toBe('الْعَامِلُ عَلَيْهَا');
+    expect(termLine('Zakat (الزكاة)', 'ar')).toBe('\u200FZakat (الزكاة)');
   });
 });
