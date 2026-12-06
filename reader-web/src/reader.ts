@@ -5,9 +5,10 @@ import type {
   ReaderLook,
 } from '../../src/features/reader/bridge';
 import { anchorText } from '../../src/features/reader/textModel';
+import { clearFind, firstFind, markFind } from './find';
 import { drawHighlights, type SourceTexts } from './highlights';
 import { applyLook } from './look';
-import { pageCount, readPosition, scrollToTarget, topParagraph } from './position';
+import { pageCount, readPosition, scrollToElement, scrollToTarget, topParagraph } from './position';
 import { footnoteHtml, markBookmarks, type PageChapter, renderChapter } from './render';
 import { watchSelection } from './selection';
 
@@ -30,10 +31,14 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
   let bookmarks: string[] = [];
   let highlights: PageHighlight[] = [];
   let sources: SourceTexts = new Map();
+  let find: string | null = null;
 
   const decorate = () => {
     markBookmarks(root, bookmarks);
+    // Search marks split the text: off while the highlights are drawn, then on again.
+    clearFind(root);
     drawHighlights(root, sources, highlights, look?.harakat ?? true);
+    markFind(root, find);
   };
 
   watchSelection(
@@ -117,11 +122,16 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
         sources = new Map(message.paragraphs.map((p) => [p.id, anchorText(p.html)]));
         bookmarks = message.bookmarks;
         highlights = message.highlights;
+        find = message.find;
         decorate();
         const { target, chapterId, mark } = message;
         flash(mark);
         afterLayout(() => {
-          if (target) scrollToTarget(root, target);
+          // From search: the first match in the paragraph, else the paragraph.
+          const match =
+            find && target && 'paragraphId' in target ? firstFind(root, target.paragraphId) : null;
+          if (match) scrollToElement(match);
+          else if (target) scrollToTarget(root, target);
           post({ type: 'loaded', chapterId, pages: pageCount() });
           report();
         });

@@ -43,6 +43,7 @@ const routes = {
   paywall: () => null,
   tests: () => null,
   'settings/fonts': () => null,
+  search: () => null,
 };
 const WIDE = { width: 1194, height: 834 };
 const PAGE_ID = 'reader-page';
@@ -223,6 +224,27 @@ describe('Reader (fixture content)', () => {
     await openReader('/reader/quduri-k01-1?highlight=missing');
     expect(loads()).toHaveLength(1);
     expect(loads()[0]).toMatchObject({ target: null, mark: [] });
+  });
+
+  test('from search: the chapter opens at the paragraph with the search marked', async () => {
+    await openReader(
+      '/reader/quduri-k01-1?paragraph=quduri-k01-p0003&find=%D9%85%D9%82%D8%AF%D8%A7%D8%B1',
+    );
+    expect(loads()[0]).toMatchObject({
+      target: { paragraphId: 'quduri-k01-p0003', offset: 0 },
+      find: 'مقدار',
+    });
+  });
+
+  test('the search button searches this book, on a phone and a tablet', async () => {
+    await openReader('/reader/quduri-k01-1');
+    await fireEvent.press(screen.getByRole('button', { name: 'Qidiriş' }));
+    expect(screen).toHavePathname('/search');
+    expect(screen).toHaveSearchParams({ book: 'quduri' });
+    await screen.unmount();
+    await openReader('/reader/quduri-k01-1', { layout: WIDE });
+    await fireEvent.press(screen.getByRole('button', { name: 'Qidiriş' }));
+    expect(screen).toHavePathname('/search');
   });
 
   test('a saved position opens the chapter where the reader left it', async () => {
@@ -712,13 +734,18 @@ describeReal('Reader (real content.db)', () => {
     await renderRoutes(routes, {
       db: real!,
       userDb,
-      initialUrl: '/reader/quduri-k01-1?paragraph=quduri-k01-p0003&mark=quduri-k01-p0003',
+      initialUrl: '/reader/quduri-k01-1?paragraph=quduri-k01-p0003&mark=quduri-k01-p0003&find=x',
     });
     await screen.findByTestId(PAGE_ID);
     await sendFromPage(screen, { type: 'ready' }, PAGE_ID);
     await fireEvent.press(await screen.findByRole('button', { name: 'Keyingi bölim' }));
     await screen.findByRole('button', { name: 'Oldingi bölim', disabled: false });
-    expect(loads().at(-1)).toMatchObject({ chapterId: 'quduri-k02-1', target: null, mark: [] });
+    expect(loads().at(-1)).toMatchObject({
+      chapterId: 'quduri-k02-1',
+      target: null,
+      mark: [],
+      find: null,
+    });
   });
 
   test('the contents sheet on a phone opens another chapter', async () => {

@@ -159,3 +159,9 @@ sup.fn::after {
 .footnotes p {
   margin: 0 0 8px;
 }
+/* A search match (Typography.dc.html: highlight-1 on the original text). */
+mark.find {
+  background: var(--hl-0);
+  color: inherit;
+  border-radius: 3px;
+}

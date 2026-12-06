@@ -464,7 +464,15 @@
     "soonRow": "Yakında eklenecek satır"
   },
   "search": {
-    "soon": "Arama 3. aşamada eklenecek",
-    "soonBody": "Kitap metinlerinde ve sorularda arar; kelimeyi harekeli ya da harekesiz yazsanız da bulur."
+    "hint": "Kitap metninde, derslerde ve terimlerde arayın",
+    "hintBody": "Arapça kelimeyi harekeli ya da harekesiz yazsanız da bulur.",
+    "scope": "Nerede aransın",
+    "allBooks": "Tüm kitaplar",
+    "lessons": "Dersler",
+    "inBooks": "Kitaplarda",
+    "terms": "Terimler",
+    "noResults": "Hiçbir şey bulunamadı",
+    "noResultsBody": "Başka bir kelimeyle ya da daha kısa yazarak deneyin.",
+    "search": "Ara"
   }
 }

@@ -464,7 +464,15 @@
     "soonRow": "Tez orada qöşiladigan qator"
   },
   "search": {
-    "soon": "Qidiriş 3-bosqiçda qöşiladi",
-    "soonBody": "Kitoblar matnidan va savollardan qidiradi — sözni harakat bilan yoki harakatsiz yozsangiz ham topadi."
+    "hint": "Kitob matni, dars va atamalardan qidiring",
+    "hintBody": "Arabça sözni harakat bilan yoki harakatsiz, özbekçani eski yoki yangi imloda yozsangiz ham topadi.",
+    "scope": "Qayerdan qidiriş",
+    "allBooks": "Barça kitoblar",
+    "lessons": "Darslar",
+    "inBooks": "Kitoblarda",
+    "terms": "Atamalar",
+    "noResults": "Heç narsa topilmadi",
+    "noResultsBody": "Boşqa söz bilan yoki qisqaroq yozib köring.",
+    "search": "Qidiriş"
   }
 }

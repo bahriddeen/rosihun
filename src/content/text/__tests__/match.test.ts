@@ -49,3 +49,25 @@ describe('findMatches', () => {
     expect(text.slice(match!.start, match!.end)).toBe('Öqiş');
   });
 });
+
+describe('the Typography board (Bidi isolation and search)', () => {
+  const finds = (text: string, query: string, script: 'arabic' | 'latin') =>
+    findMatches(text, query, script).length > 0;
+
+  test('"öqiş" and the old spellings find each other', () => {
+    for (const text of ['o‘qish', "o'qish", 'oqish', 'oʻqish'])
+      expect([text, finds(text, 'öqiş', 'latin')]).toEqual([text, true]);
+    expect(finds('öqiş', "o'qish", 'latin')).toBe(true);
+  });
+
+  test('"istanbul" finds İstanbul, ISTANBUL and ıstanbul', () => {
+    for (const text of ['İstanbul', 'ISTANBUL', 'ıstanbul'])
+      expect([text, finds(text, 'istanbul', 'latin')]).toEqual([text, true]);
+  });
+
+  test('«علم» finds «عِلْم»; «اسلام» finds every alef form', () => {
+    expect(finds('عِلْم', 'علم', 'arabic')).toBe(true);
+    for (const text of ['إسلام', 'أسلام', 'آسلام'])
+      expect([text, finds(text, 'اسلام', 'arabic')]).toEqual([text, true]);
+  });
+});

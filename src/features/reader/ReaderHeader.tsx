@@ -108,6 +108,12 @@ export function ReaderHeader({
           {where}
         </AppText>
       </View>
+      <IconButton
+        icon="search"
+        label={t('search.search')}
+        size={tablet ? 44 : 40}
+        onPress={() => router.push({ pathname: '/search', params: { book: entry.book.id } })}
+      />
       {display}
       {bookmark}
       {tablet ? (

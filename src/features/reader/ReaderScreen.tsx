@@ -106,6 +106,8 @@ type ReaderProps = {
   mark: string | undefined;
   /** A highlight to open at (from "Go to text" in the notes list). */
   highlight: string | undefined;
+  /** A search to mark in the chapter (from Search). */
+  find: string | undefined;
 };
 
 /** Where a highlight link opens: at the highlight, flashing its paragraph (null: not in this chapter). */
@@ -116,7 +118,7 @@ type HighlightOpening =
  * One book in the reader. It stays mounted while the reader moves between the book's chapters, so the
  * web page is loaded once and each chapter is sent to it.
  */
-function Reader({ entry, chapterId, paragraph, mark, highlight }: ReaderProps) {
+function Reader({ entry, chapterId, paragraph, mark, highlight, find }: ReaderProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
   const { kind, wide } = useLayout();
@@ -247,10 +249,10 @@ function Reader({ entry, chapterId, paragraph, mark, highlight }: ReaderProps) {
             highlights: [],
             target: opening?.target ? opening.target : openingTarget(paragraph, saved),
             mark: opening?.target ? opening.mark : mark ? mark.split(',').filter(Boolean) : [],
-            find: null,
+            find: find ?? null,
           }
         : null,
-    [content, saved, kicker, footnotesTitle, paragraph, mark, opening],
+    [content, saved, kicker, footnotesTitle, paragraph, mark, opening, find],
   );
 
   const onMessage = useCallback(
@@ -387,6 +389,7 @@ function Reader({ entry, chapterId, paragraph, mark, highlight }: ReaderProps) {
     // Same screen, same web page: only the chapter changes (Back still returns to the book).
     router.setParams({
       chapterId: id,
+      find: undefined,
       paragraph: undefined,
       mark: undefined,
       highlight: undefined,
@@ -575,15 +578,16 @@ function ReaderGate({
 }
 
 /**
- * The `/reader/<chapterId>?paragraph=<id>&mark=<ids>` (or `?highlight=<id>`) route (Reader.dc.html, Tab-Reader.dc.html,
+ * The `/reader/<chapterId>?paragraph=<id>&mark=<ids>` (or `?highlight=<id>`, or `?paragraph=<id>&find=<words>` from Search) route (Reader.dc.html, Tab-Reader.dc.html,
  * AR-Reader.dc.html).
  */
 export function ReaderScreen() {
-  const { chapterId, paragraph, mark, highlight } = useLocalSearchParams<{
+  const { chapterId, paragraph, mark, highlight, find } = useLocalSearchParams<{
     chapterId: string;
     paragraph?: string;
     mark?: string;
     highlight?: string;
+    find?: string;
   }>();
   const state = useLibrary();
   return (
@@ -596,6 +600,7 @@ export function ReaderScreen() {
           paragraph={paragraph}
           mark={mark}
           highlight={highlight}
+          find={find}
         />
       )}
     />

@@ -108,6 +108,17 @@ describe('the reader page', () => {
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1100);
   });
 
+  test('from search, the chapter opens at the first match in the paragraph', () => {
+    const reader = open();
+    reader.receive(load({ target: { paragraphId: 'p3', offset: 0 }, find: 'نص' }));
+    stubLayout();
+    const match = document.querySelector<HTMLElement>('[data-pid="p3"] mark.find')!;
+    match.getBoundingClientRect = () => ({ top: 1150 - layout.scrollY, height: 30 }) as DOMRect;
+    jest.runOnlyPendingTimers();
+    // A third of the screen (800 / 3) above the match.
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1150 - 800 / 3);
+  });
+
   test('a target share of the chapter scrolls there', () => {
     const reader = open();
     reader.receive(load());

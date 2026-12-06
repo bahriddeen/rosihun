@@ -275,3 +275,39 @@ describe('drawing highlights', () => {
     expect(posted.at(-1)).toEqual({ type: 'tapNote', id: 'n' });
   });
 });
+
+describe('find (from search)', () => {
+  const found = () =>
+    Array.from(root().querySelectorAll<HTMLElement>('mark.find')).map((el) => el.textContent);
+
+  test('marks every match in the chapter around the original letters, harakat included', () => {
+    const reader = open();
+    reader.receive(load({ find: 'الطهارة' }));
+    expect(found()).toEqual(['الطَّهَارَةِ', 'الطَّهَارَةِ']);
+    expect(paragraph('p1').querySelector('mark.find')).not.toBeNull();
+    expect(paragraph('p2').textContent).toContain('(فَفَرْضُ الطَّهَارَةِ)');
+  });
+
+  test('with harakat off the shown letters are marked', () => {
+    const reader = open();
+    reader.receive(load({ find: 'مِقْدَارُ', look: { ...LOOK, harakat: false } }));
+    expect(found()).toEqual([displayText('مِقْدَارُ', false).text]);
+  });
+
+  test('the marks stay when highlights change, and when harakat is switched', () => {
+    const reader = open();
+    reader.receive(load({ find: 'مقدار' }));
+    reader.receive({ type: 'highlights', highlights: [highlight('p3', 'مِقْدَارُ')] });
+    expect(found()).toEqual(['مِقْدَارُ']);
+    expect(marks()).toEqual([['h-مِقْدَارُ', 'مِقْدَارُ']]);
+    reader.receive({ type: 'look', look: { ...LOOK, harakat: false } });
+    expect(found()).toEqual([displayText('مِقْدَارُ', false).text]);
+  });
+
+  test('no find, no marks; a new chapter without find clears them', () => {
+    const reader = open();
+    reader.receive(load({ find: 'مقدار' }));
+    reader.receive(load());
+    expect(found()).toEqual([]);
+  });
+});

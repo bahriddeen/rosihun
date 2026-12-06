@@ -20,7 +20,7 @@ function pointAt(element: Element, at: number): { node: Text; offset: number } |
 }
 
 /** Wraps letters `start`–`end` of the element's shown text in copies of `make()` (one per text node). */
-function wrap(element: Element, start: number, end: number, make: () => HTMLElement): void {
+export function wrap(element: Element, start: number, end: number, make: () => HTMLElement): void {
   const walker = element.ownerDocument.createTreeWalker(element, NodeFilter.SHOW_TEXT);
   const parts: { node: Text; from: number; to: number }[] = [];
   let seen = 0;

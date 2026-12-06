@@ -76,6 +76,11 @@ export function pageCount(): number {
   return Math.max(1, Math.ceil(document.documentElement.scrollHeight / window.innerHeight));
 }
 
+/** Scrolls so that an element is a third of the way down the screen (a highlight, a search match). */
+export function scrollToElement(element: Element): void {
+  window.scrollTo(0, Math.max(0, box(element).top - window.innerHeight / 3));
+}
+
 /** Scrolls to a paragraph (and a share of it), a share of the chapter, or a highlight. */
 export function scrollToTarget(root: ParentNode, target: ScrollTarget): void {
   if ('paragraphId' in target) {
@@ -87,6 +92,6 @@ export function scrollToTarget(root: ParentNode, target: ScrollTarget): void {
     window.scrollTo(0, clamp(target.progress, 0, 1) * maxScroll());
   } else {
     const element = root.querySelector(`[data-hl="${CSS.escape(target.highlightId)}"]`);
-    if (element) window.scrollTo(0, Math.max(0, box(element).top - window.innerHeight / 3));
+    if (element) scrollToElement(element);
   }
 }
