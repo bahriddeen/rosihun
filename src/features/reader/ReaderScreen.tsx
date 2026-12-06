@@ -9,6 +9,9 @@ import { IconButton } from '@/components/IconButton';
 import { Sheet } from '@/components/Sheet';
 import { StateView } from '@/components/StateView';
 import { getChapter } from '@/content/queries';
+import { bookmarkExcerpt, deleteBookmark, listBookmarks, toggleBookmark } from '@/db/bookmarks';
+import { notifyUserDataChanged, useUserDb, useUserQuery } from '@/db/userQuery';
+import { reportError } from '@/lib/reportError';
 import { QueryView } from '@/content/QueryView';
 import { useContentQuery } from '@/content/useContentQuery';
 import { useLayout } from '@/lib/layout';
@@ -53,8 +56,28 @@ function openingTarget(paragraph: string | undefined, saved: SavedPlace): Scroll
   return null;
 }
 
-type PageState = { page: number; pages: number; progress: number };
-const FIRST_PAGE: PageState = { page: 1, pages: 1, progress: 0 };
+type PageState = {
+  page: number;
+  pages: number;
+  progress: number;
+  /** The first and last paragraphs on screen (null: nothing reported yet). */
+  visible: { first: string | null; last: string | null };
+};
+const FIRST_PAGE: PageState = {
+  page: 1,
+  pages: 1,
+  progress: 0,
+  visible: { first: null, last: null },
+};
+const NO_BOOKMARKS: readonly string[] = [];
+
+/** The paragraphs from `first` to `last` in reading order (just `first` if `last` is not found). */
+function paragraphsBetween(ids: readonly string[], first: string, last: string | null): string[] {
+  const start = ids.indexOf(first);
+  if (start < 0) return [first];
+  const end = last ? ids.indexOf(last, start) : -1;
+  return ids.slice(start, (end < 0 ? start : end) + 1);
+}
 
 type ReaderProps = {
   entry: LibraryBook;
@@ -97,6 +120,16 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
 
   const saved = useSavedPosition(chapterId);
   const savePlace = usePositionSaver(bookId, chapterId);
+  const userDb = useUserDb();
+  const bookmarkState = useUserQuery(`bookmarks:${chapterId}`, (db) =>
+    listBookmarks(db, { chapterId }),
+  );
+  const bookmarkRows = bookmarkState.status === 'ready' ? bookmarkState.data : null;
+  // One array per reading of the list, so the page is sent `bookmarks` only when they changed.
+  const bookmarks = useMemo(
+    () => (bookmarkRows ? bookmarkRows.map((row) => row.paragraphId) : NO_BOOKMARKS),
+    [bookmarkRows],
+  );
 
   const chapter = entry.book.chapters.find((c) => c.id === chapterId);
   const lesson = entry.lessons.find((l) => l.chapterIds.includes(chapterId));
@@ -127,7 +160,6 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
             })),
             notesHtml: content.notesHtml,
             highlights: [],
-            bookmarks: [],
             target: openingTarget(paragraph, saved),
             mark: mark ? mark.split(',').filter(Boolean) : [],
             find: null,
@@ -139,21 +171,56 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   const onMessage = useCallback(
     (message: PageToApp) => {
       if (message.type === 'position' && message.chapterId === chapterId) {
-        const { page: at, pages, progress, paragraphId, offset } = message;
+        const { page: at, pages, progress, paragraphId, offset, visible } = message;
         savePlace({ paragraphId, offset, progress });
         setReported((current) =>
           current.chapterId === chapterId &&
           current.page === at &&
           current.pages === pages &&
-          Math.round(current.progress * 100) === Math.round(progress * 100)
+          Math.round(current.progress * 100) === Math.round(progress * 100) &&
+          current.visible.first === visible.first &&
+          current.visible.last === visible.last
             ? current
-            : { page: at, pages, progress, chapterId },
+            : { page: at, pages, progress, visible, chapterId },
         );
       }
       if (message.type === 'footnote') setFootnote({ number: message.number, html: message.html });
     },
     [chapterId, savePlace],
   );
+  // The bookmark button: on when a bookmark lies on the paragraphs on screen (Reader.dc.html).
+  const first = position.visible.first;
+  const onScreen =
+    content && first
+      ? paragraphsBetween(
+          content.paragraphs.map((p) => p.id),
+          first,
+          position.visible.last,
+        )
+      : [];
+  const bookmarksOnScreen = onScreen.filter((id) => bookmarks.includes(id));
+  const toggleBookmarkHere = async () => {
+    const paragraph = content?.paragraphs.find((p) => p.id === first);
+    if (!paragraph) return;
+    try {
+      if (bookmarksOnScreen.length > 0) {
+        // Removes every bookmark on screen (the button showed them all as one).
+        for (const row of bookmarkRows ?? [])
+          if (bookmarksOnScreen.includes(row.paragraphId)) await deleteBookmark(userDb, row.id);
+      } else {
+        await toggleBookmark(userDb, {
+          bookId,
+          chapterId,
+          paragraphId: paragraph.id,
+          excerpt: bookmarkExcerpt(paragraph.html),
+        });
+      }
+      notifyUserDataChanged();
+    } catch (error) {
+      reportError(error, 'reader.bookmark');
+    }
+  };
+
   const go = (id: string) => {
     setContents(false);
     // Same screen, same web page: only the chapter changes (Back still returns to the book).
@@ -175,6 +242,8 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
           colors={colors}
           tablet={tablet}
           onDisplay={() => setDisplay(true)}
+          bookmarked={bookmarksOnScreen.length > 0}
+          onBookmark={first && bookmarkRows ? toggleBookmarkHere : null}
           onContents={() => {
             if (tablet) {
               setPanelOpen(true);
@@ -188,7 +257,13 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
       <View className="flex-1 flex-row">
         <View className="flex-1">
           <View className="flex-1">
-            <ReaderWebView ref={page} chapter={load} look={look} onMessage={onMessage} />
+            <ReaderWebView
+              ref={page}
+              chapter={load}
+              look={look}
+              bookmarks={bookmarks}
+              onMessage={onMessage}
+            />
             {state.status === 'ready' && content ? null : (
               <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]}>
                 <QueryView

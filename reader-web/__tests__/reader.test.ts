@@ -151,6 +151,16 @@ describe('the reader page', () => {
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1575);
   });
 
+  test('bookmarks come with the chapter and are updated by a bookmarks message', () => {
+    const reader = open();
+    const marked = () =>
+      Array.from(document.querySelectorAll<HTMLElement>('.bookmarked')).map((el) => el.dataset.pid);
+    reader.receive(load({ bookmarks: ['p2'] }));
+    expect(marked()).toEqual(['p2']);
+    reader.receive({ type: 'bookmarks', paragraphIds: ['p1', 'p3'] });
+    expect(marked()).toEqual(['p1', 'p3']);
+  });
+
   test('marked paragraphs ("Read in book") are flashed once, then the mark fades', () => {
     const reader = open();
     reader.receive(load({ mark: ['p2', 'p3'] }));

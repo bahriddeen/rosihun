@@ -1,7 +1,7 @@
 import type { AppToPage, PageToApp, ReaderLook } from '../../src/features/reader/bridge';
 import { applyLook } from './look';
 import { pageCount, readPosition, scrollToTarget, topParagraph } from './position';
-import { footnoteHtml, type PageChapter, renderChapter } from './render';
+import { footnoteHtml, markBookmarks, type PageChapter, renderChapter } from './render';
 
 /** Position reports while scrolling: at most one every 250 ms. */
 const POSITION_EVERY_MS = 250;
@@ -69,6 +69,7 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
         look = message.look;
         applyLook(doc.documentElement, message.look);
         renderChapter(root, message, message.look.harakat);
+        markBookmarks(root, message.bookmarks);
         const { target, chapterId, mark } = message;
         flash(mark);
         afterLayout(() => {
@@ -97,9 +98,11 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
       case 'clearSelection':
         win.getSelection()?.removeAllRanges();
         break;
-      case 'highlights':
       case 'bookmarks':
-        // Drawn from Tasks 6 and 7.
+        markBookmarks(root, message.paragraphIds);
+        break;
+      case 'highlights':
+        // Drawn from Task 7.
         break;
     }
   }

@@ -45,6 +45,20 @@ body {
   background-color: var(--hl-0);
   transition: none;
 }
+/* A bookmarked paragraph: a small ribbon in the margin at its start (right in Arabic). */
+[data-pid].bookmarked {
+  position: relative;
+}
+[data-pid].bookmarked::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(10px - var(--side));
+  top: 0.3em;
+  width: 9px;
+  height: 15px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
 h1[data-pid],
 h2[data-pid],
 h3[data-pid] {

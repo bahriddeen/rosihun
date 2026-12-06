@@ -79,3 +79,10 @@ export function footnoteHtml(root: ParentNode, n: number): string | null {
   const item = root.querySelector(`.footnotes li:nth-of-type(${n})`);
   return item ? item.innerHTML.trim() : null;
 }
+
+/** Bookmarked paragraphs get the `bookmarked` class (CSS draws a small ribbon in the margin). */
+export function markBookmarks(root: ParentNode, paragraphIds: readonly string[]): void {
+  const ids = new Set(paragraphIds);
+  for (const element of paragraphElements(root))
+    element.classList.toggle('bookmarked', ids.has(element.dataset.pid ?? ''));
+}

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { StyleSheet } from 'react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { listBookmarks, toggleBookmark } from '@/db/bookmarks';
 import { getPosition, lastRead, savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
 import { DEFAULT_READING, DEFAULT_SETTINGS, useSettings } from '@/stores/settings';
@@ -63,7 +64,13 @@ async function openReader(initialUrl: string, options: { layout?: typeof WIDE } 
 }
 
 /** A position report from the page. */
-function position(chapterId: string, paragraphId: string, progress: number, offset = 0) {
+function position(
+  chapterId: string,
+  paragraphId: string,
+  progress: number,
+  offset = 0,
+  last = paragraphId,
+) {
   return {
     type: 'position' as const,
     chapterId,
@@ -72,7 +79,7 @@ function position(chapterId: string, paragraphId: string, progress: number, offs
     progress,
     page: 1,
     pages: 4,
-    visible: { first: paragraphId, last: paragraphId },
+    visible: { first: paragraphId, last },
   };
 }
 
@@ -204,6 +211,50 @@ describe('Reader (fixture content)', () => {
     await openReader('/reader/quduri-k01-1');
     expect(loads()).toHaveLength(1);
     expect(loads()[0]?.target).toEqual({ paragraphId: 'quduri-k01-p0004', offset: 0.5 });
+  });
+
+  test('the bookmark button marks the first paragraph on screen, then takes the mark away', async () => {
+    await openReader('/reader/quduri-k01-1');
+    const button = () => screen.getByRole('button', { name: /Xatçöp/ });
+    expect(button().props.accessibilityState).toMatchObject({ disabled: true });
+    await sendFromPage(
+      screen,
+      position('quduri-k01-1', 'quduri-k01-p0002', 0.2, 0, 'quduri-k01-p0003'),
+      PAGE_ID,
+    );
+    expect(button().props.accessibilityLabel).toBe('Xatçöp qöyiş');
+    expect(button().props.accessibilityState).toMatchObject({ selected: false, disabled: false });
+
+    await fireEvent.press(button());
+    const [saved] = await listBookmarks(userDb, { chapterId: 'quduri-k01-1' });
+    expect(saved).toMatchObject({ bookId: 'quduri', paragraphId: 'quduri-k01-p0002' });
+    expect(saved?.excerpt.length).toBeGreaterThan(0);
+    expect(await screen.findByRole('button', { name: 'Xatçöpni olib taşlaş' })).toBeTruthy();
+    expect(button().props.accessibilityState).toMatchObject({ selected: true });
+    expect(sent().at(-1)).toEqual({ type: 'bookmarks', paragraphIds: ['quduri-k01-p0002'] });
+    expect(loads()).toHaveLength(1);
+
+    await fireEvent.press(button());
+    expect(await screen.findByRole('button', { name: 'Xatçöp qöyiş' })).toBeTruthy();
+    expect(await listBookmarks(userDb, {})).toEqual([]);
+    expect(sent().at(-1)).toEqual({ type: 'bookmarks', paragraphIds: [] });
+  });
+
+  test('a bookmark anywhere on screen turns the button on; the page gets the chapter’s bookmarks', async () => {
+    await toggleBookmark(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      paragraphId: 'quduri-k01-p0003',
+      excerpt: 'x',
+    });
+    await openReader('/reader/quduri-k01-1');
+    expect(loads()[0]?.bookmarks).toEqual(['quduri-k01-p0003']);
+    await sendFromPage(
+      screen,
+      position('quduri-k01-1', 'quduri-k01-p0002', 0.2, 0, 'quduri-k01-p0003'),
+      PAGE_ID,
+    );
+    expect(screen.getByRole('button', { name: 'Xatçöpni olib taşlaş' })).toBeTruthy();
   });
 
   test('a footnote tap opens its text in a sheet', async () => {

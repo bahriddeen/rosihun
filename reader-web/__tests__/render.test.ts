@@ -8,7 +8,7 @@ import { READER_THEMES } from '@/theme/reader';
 
 import { openNodeContentDb } from '../../scripts/content/db/nodeContentDb';
 import { applyLook } from '../src/look';
-import { type PageChapter, paragraphElements, renderChapter } from '../src/render';
+import { markBookmarks, type PageChapter, paragraphElements, renderChapter } from '../src/render';
 import { LOOK } from '../testLook';
 
 const CSS = readFileSync(join(__dirname, '../reader.css'), 'utf8');
@@ -91,6 +91,32 @@ describe('renderChapter', () => {
     paragraphElements(root).forEach((el, i) =>
       expect(el.textContent).toBe(anchorText(chapter.paragraphs[i]?.html ?? '')),
     );
+  });
+});
+
+describe('markBookmarks', () => {
+  test('bookmarked paragraphs carry the ribbon class; others lose it', () => {
+    const root = document.createElement('main');
+    renderChapter(root, SAMPLE, true);
+    const marked = () =>
+      paragraphElements(root)
+        .filter((el) => el.classList.contains('bookmarked'))
+        .map((el) => el.dataset.pid);
+    markBookmarks(root, ['lubab-k01-p0002']);
+    expect(marked()).toEqual(['lubab-k01-p0002']);
+    markBookmarks(root, ['lubab-k01-p0001']);
+    expect(marked()).toEqual(['lubab-k01-p0001']);
+    markBookmarks(root, []);
+    expect(marked()).toEqual([]);
+  });
+
+  test('the ribbon is drawn by CSS at the start edge, not as text', () => {
+    expect(CSS).toMatch(/\[data-pid\]\.bookmarked::before\s*\{[^}]*inset-inline-start/);
+    const root = document.createElement('main');
+    renderChapter(root, SAMPLE, true);
+    const before = root.textContent;
+    markBookmarks(root, ['lubab-k01-p0002']);
+    expect(root.textContent).toBe(before);
   });
 });
 

@@ -19,6 +19,10 @@ export type ReaderHeaderProps = {
   tablet: boolean;
   onDisplay: () => void;
   onContents: () => void;
+  /** A bookmark lies on the paragraphs on screen. */
+  bookmarked: boolean;
+  /** Null while there is nothing on screen to bookmark. */
+  onBookmark: (() => void) | null;
   /** Tablet: the side panel is showing. */
   panelOpen?: boolean;
   onTogglePanel?: () => void;
@@ -33,6 +37,8 @@ export function ReaderHeader({
   tablet,
   onDisplay,
   onContents,
+  bookmarked,
+  onBookmark,
   panelOpen = false,
   onTogglePanel,
 }: ReaderHeaderProps) {
@@ -59,14 +65,18 @@ export function ReaderHeader({
       </AppText>
     </Tap>
   );
+  // Filled in the accent colour when the text on screen is bookmarked (Reader.dc.html).
   const bookmark = (
-    <IconButton
-      icon="bookmark"
-      label={t('reader.bookmark')}
-      disabled
-      onPress={() => undefined}
-      size={40}
-    />
+    <Tap
+      label={bookmarked ? t('reader.bookmarkRemove') : t('reader.bookmarkAdd')}
+      selected={bookmarked}
+      disabled={!onBookmark}
+      onPress={() => onBookmark?.()}
+      className="items-center justify-center"
+      style={{ width: tablet ? 44 : 40, height: 44, opacity: onBookmark ? 1 : 0.5 }}
+    >
+      <Icon name="bookmark" size={22} tone={bookmarked ? 'accent' : 'ink'} filled={bookmarked} />
+    </Tap>
   );
   return (
     <View

@@ -14,6 +14,8 @@ export type IconProps = {
   tone?: ColorToken;
   color?: string;
   strokeWidth?: number;
+  /** Filled with the same colour (an "on" bookmark, Reader.dc.html). */
+  filled?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 };
@@ -28,6 +30,7 @@ export function Icon({
   tone = 'ink',
   color,
   strokeWidth,
+  filled = false,
   style,
   testID,
 }: IconProps) {
@@ -48,6 +51,7 @@ export function Icon({
       <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
         <Path
           d={icon.d}
+          fill={filled ? (color ?? colors[tone]) : 'none'}
           stroke={color ?? colors[tone]}
           strokeWidth={strokeWidth ?? ('strokeWidth' in icon ? icon.strokeWidth : 1.6)}
           strokeLinecap="round"

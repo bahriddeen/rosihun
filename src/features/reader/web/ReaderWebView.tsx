@@ -19,8 +19,14 @@ import { READER_PAGE_VERSION } from './readerPage.generated';
 import { selectionMenuProps } from './selectionMenu';
 import { TypedWebView, type TypedWebViewRef } from './typedWebView';
 
-/** A chapter for the page: the `load` message without its look (the look is sent on its own). */
-export type PageChapterLoad = Omit<Extract<AppToPage, { type: 'load' }>, 'type' | 'look'>;
+/**
+ * A chapter for the page: the `load` message without its look and bookmarks, which can change while
+ * the chapter is open and are sent on their own.
+ */
+export type PageChapterLoad = Omit<
+  Extract<AppToPage, { type: 'load' }>,
+  'type' | 'look' | 'bookmarks'
+>;
 
 /** Sends a message to the page (scrollTo, clearSelection…); dropped while the page is not ready. */
 export type ReaderPageHandle = { send: (message: AppToPage) => void };
@@ -29,10 +35,20 @@ export type ReaderWebViewProps = {
   /** The chapter to show; null while it is loading. A new object loads it into the same page. */
   chapter: PageChapterLoad | null;
   look: ReaderLook;
+  /** Bookmarked paragraphs of the chapter (a new array sends `bookmarks`). */
+  bookmarks: readonly string[];
   onMessage: (message: PageToApp) => void;
   ref?: Ref<ReaderPageHandle>;
   testID?: string;
 };
+
+/** What the page has been sent since it said `ready`. */
+type Sent = {
+  chapter: PageChapterLoad | null;
+  look: ReaderLook | null;
+  bookmarks: readonly string[] | null;
+};
+const NOTHING_SENT: Sent = { chapter: null, look: null, bookmarks: null };
 
 type PageState =
   { status: 'loading' } | { status: 'error' } | { status: 'ready'; page: PreparedPage };
@@ -50,6 +66,7 @@ function isThePage(url: string, page: PreparedPage): boolean {
 export function ReaderWebView({
   chapter,
   look,
+  bookmarks,
   onMessage,
   ref,
   testID = 'reader-page',
@@ -61,10 +78,7 @@ export function ReaderWebView({
   // A new key starts a fresh web view (after the system ended the page's process).
   const [instance, setInstance] = useState(0);
   const ready = useRef(false);
-  const sent = useRef<{ chapter: PageChapterLoad | null; look: ReaderLook | null }>({
-    chapter: null,
-    look: null,
-  });
+  const sent = useRef<Sent>(NOTHING_SENT);
 
   useEffect(() => {
     let cancelled = false;
@@ -87,23 +101,30 @@ export function ReaderWebView({
   }, []);
   useImperativeHandle(ref, () => ({ send }), [send]);
 
-  /** Brings the page up to date: the chapter when it changed (with the look), else the look. */
+  /** Brings the page up to date: the chapter when it changed (with all the rest), else what changed. */
   const sync = useCallback(() => {
     if (!ready.current) return;
     if (chapter && chapter !== sent.current.chapter) {
-      send({ type: 'load', ...chapter, look });
-      sent.current = { chapter, look };
-    } else if (sent.current.chapter && look !== sent.current.look) {
+      send({ type: 'load', ...chapter, look, bookmarks: [...bookmarks] });
+      sent.current = { chapter, look, bookmarks };
+      return;
+    }
+    if (!sent.current.chapter) return;
+    if (look !== sent.current.look) {
       send({ type: 'look', look });
       sent.current = { ...sent.current, look };
     }
-  }, [chapter, look, send]);
+    if (bookmarks !== sent.current.bookmarks) {
+      send({ type: 'bookmarks', paragraphIds: [...bookmarks] });
+      sent.current = { ...sent.current, bookmarks };
+    }
+  }, [chapter, look, bookmarks, send]);
 
   useEffect(sync, [sync]);
 
   const restart = () => {
     ready.current = false;
-    sent.current = { chapter: null, look: null };
+    sent.current = NOTHING_SENT;
     setInstance((n) => n + 1);
   };
 
@@ -113,7 +134,7 @@ export function ReaderWebView({
     if (message.type === 'ready') {
       // A fresh page (first load, or reloaded by the system) has nothing on it yet.
       ready.current = true;
-      sent.current = { chapter: null, look: null };
+      sent.current = NOTHING_SENT;
       sync();
     }
     if (message.type === 'error') reportError(new Error(message.message), 'reader.pageScript');
