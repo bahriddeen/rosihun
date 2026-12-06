@@ -617,7 +617,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 2 — Navigation and every screen, with real content (no premium yet)
 
-**Status: built, waiting for your review (branch `phase-2-screens`, 2 Dec 2026).** Task plan: `docs/plans/2026-12-02-phase-2-screens.md`; screen-by-screen check: `docs/plans/phase-2-screens-check.md`; notes in `docs/PROGRESS.md`.
+**Status: ✅ done, approved 6 Dec 2026 (branch `phase-2-screens`, merged into `main`).** Task plan: `docs/plans/2026-12-02-phase-2-screens.md`; screen-by-screen check: `docs/plans/phase-2-screens-check.md`; notes in `docs/PROGRESS.md`.
 
 **Brought forward from Phase 4 (your decision, 2 Dec 2026):** a simple practice test. You can choose topics, answer real questions (Quduri and the three fiqh chapters), see right / wrong with the passage and commentary, and get a result by topic. Nothing is saved yet.
 

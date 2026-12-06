@@ -135,7 +135,7 @@ A separate session reviewed Phase 0 and Phase 1. With the owner's OK, these were
 
 ## Phase 2 — Navigation and every screen (started 2 Dec 2026, branch `phase-2-screens`)
 
-**Built, waiting for the owner's review.**
+**✅ Approved by the owner on 6 Dec 2026**, after trying the preview build on their Android phone. Merged into `main` the same day.
 
 Task plan: `docs/plans/2026-12-02-phase-2-screens.md`. Screen-by-screen check against the design: `docs/plans/phase-2-screens-check.md`. **Screenshots for review** (tablet both ways, phone on its side, every state in Uzbek and Arabic, light and dark): <https://claude.ai/artifact/KRaEu8rNYPu3qBHpmFs96m> (a private page: only the owner can open it until they share it).
 
@@ -161,7 +161,7 @@ Task plan: `docs/plans/2026-12-02-phase-2-screens.md`. Screen-by-screen check ag
 
 ### Device check — Android emulators, development build, 2 Dec 2026
 
-Build: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b31b3baf-7a48-4b38-a42a-403ee02ea346> (react-native-svg is native, so Phase 2 needed a new development build). APK: <https://expo.dev/artifacts/eas/whb0nG9IQ6XB487VdcG6-0v8Z0ktOvR3LOikdT_PH6Q.apk>. No native change since, so it is still the current build.
+Build: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/b31b3baf-7a48-4b38-a42a-403ee02ea346> (react-native-svg is native, so Phase 2 needed a new development build). APK: <https://expo.dev/artifacts/eas/whb0nG9IQ6XB487VdcG6-0v8Z0ktOvR3LOikdT_PH6Q.apk>. New development build after Expo's patch updates (6 Dec): <https://expo.dev/artifacts/eas/7jPJYyiH0Y02SsdCEeRdGo0xbwjD4s00tzED3LyBRd4.apk>. First preview build (release mode, what store users get), 6 Dec: <https://expo.dev/artifacts/eas/LfZ19ae6oTY28YDQI5fdL8CX5khsBpxr1KDN6L_AX_A.apk>.
 
 | Check | Result |
 |---|---|
