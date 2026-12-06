@@ -1,5 +1,9 @@
-/** @type {import('jest').Config} */
-module.exports = {
+// Same alias as tsconfig.json: `@/lib/x` → `src/lib/x`
+const alias = { '^@/(.*)$': '<rootDir>/src/$1' };
+
+/** The app: React Native components and logic, with jest-expo. */
+const app = {
+  displayName: 'app',
   preset: 'jest-expo',
   // jest-expo's default list (https://docs.expo.dev/develop/unit-testing/) plus packages that ship
   // ES modules Jest must compile: all of @sentry/*, and nitro-core (a dependency of react-native-mmkv).
@@ -8,11 +12,31 @@ module.exports = {
     '/node_modules/react-native-reanimated/plugin/',
     '/node_modules/@react-native/babel-preset/',
   ],
-  // Same alias as tsconfig.json: `@/lib/x` → `src/lib/x`
   moduleNameMapper: {
-    '^@/(.*)$': '<rootDir>/src/$1',
+    ...alias,
     // Bundled binary assets: an asset ID, as Metro gives.
     '\\.db$': '<rootDir>/__mocks__/fileAsset.js',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/.superpowers/', '/design/', '<rootDir>/resources/'],
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    '/.superpowers/',
+    '/design/',
+    '<rootDir>/resources/',
+    '<rootDir>/reader-web/',
+  ],
 };
+
+/**
+ * The reader page (reader-web/), which runs in a web view: tested in a simulated browser (jsdom).
+ * jest-expo's setup cannot run there, so it is a separate project with plain Babel.
+ */
+const readerPage = {
+  displayName: 'reader-web',
+  testEnvironment: 'jsdom',
+  roots: ['<rootDir>/reader-web'],
+  moduleNameMapper: alias,
+  transform: { '\\.[jt]sx?$': 'babel-jest' },
+};
+
+/** @type {import('jest').Config} */
+module.exports = { projects: [app, readerPage] };

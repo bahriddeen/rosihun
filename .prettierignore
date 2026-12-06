@@ -6,6 +6,7 @@ _unused/
 **/*.md
 # Generated or vendored
 content/
+src/features/reader/web/readerPage.generated.ts
 package-lock.json
 coverage/
 .expo/

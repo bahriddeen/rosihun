@@ -1,0 +1,97 @@
+/* The reader page. Colours, fonts and sizes come from CSS variables set by look.ts. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+#chapter {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px var(--side) 32px;
+  font-family: var(--font), serif;
+  font-size: var(--size);
+  line-height: var(--leading);
+}
+.kicker {
+  margin-bottom: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--accent);
+  text-align: start;
+}
+[data-pid] {
+  margin: 0 0 12px;
+  /* A paragraph's direction comes from its first letter: Arabic right to left, a Latin run left to right. */
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+h1[data-pid],
+h2[data-pid],
+h3[data-pid] {
+  margin: 4px 0 10px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ar-ink);
+}
+h1[data-pid] {
+  font-size: 1.3em;
+}
+h2[data-pid] {
+  font-size: 1.15em;
+}
+h3[data-pid] {
+  font-size: 1.05em;
+  color: var(--ink);
+}
+strong {
+  font-weight: 700;
+}
+.quran {
+  font-family: 'UthmanTaha', serif;
+}
+.latin {
+  font-family: var(--latin-font), serif;
+}
+sup.fn {
+  padding: 0 3px;
+  font-size: 0.6em;
+  line-height: 0;
+  color: var(--ar-ink);
+  cursor: pointer;
+}
+sup.fn::after {
+  content: '[' attr(data-n) ']';
+}
+.footnotes {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8em;
+  color: var(--ink2);
+}
+.footnotes .notes-title {
+  margin-bottom: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: start;
+}
+.footnotes ol {
+  margin: 0;
+  padding: 0 1.5em 0 0;
+}
+.footnotes p {
+  margin: 0 0 8px;
+}

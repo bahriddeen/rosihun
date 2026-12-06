@@ -40,6 +40,7 @@ Expo changes APIs every SDK. Before touching an Expo, EAS or React Native API, r
 | `npm run content:build` | Rebuilds `content/` from `resources/` (Stage 1), then `content/content.db` (Stage 2) and the proofreading pages in `content/_review/` (~15 s) |
 | `npm run content:db` | Rebuilds only `content/content.db` (and `content.db.version.json`) from `content/` (needed once after cloning, before `npm start`) |
 | `npm run content:check` | Proves `content/` is complete and consistent (schemas, IDs, lock, links, Uzbek letters, fonts…); CI runs it |
+| `npm run reader:build` | Bundles the reader page (`reader-web/`) into `src/features/reader/web/readerPage.generated.ts` (run after changing `reader-web/` or `fontFaces.ts`; CI fails if it differs) |
 | `npx eas-cli@latest build --profile development --platform android` | Cloud dev build (profiles: `development`, `development-simulator`, `preview`, `production`) |
 
 `APP_VARIANT` (`development` / `preview` / `production`) selects the app variant. EAS sets it per profile in `eas.json`; it defaults to `development` locally.

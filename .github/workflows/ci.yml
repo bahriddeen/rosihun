@@ -33,6 +33,15 @@ jobs:
             exit 1
           fi
 
+      - name: Reader page in git matches the build
+        run: |
+          npm run reader:build
+          if [ -n "$(git status --porcelain -- src/features/reader/web/)" ]; then
+            git status --porcelain -- src/features/reader/web/
+            echo "The reader page differs from the build: run npm run reader:build and commit the result."
+            exit 1
+          fi
+
       - name: Typecheck
         run: npm run typecheck
 

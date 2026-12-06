@@ -17,6 +17,7 @@
     "content:check": "tsx scripts/content/check/cli.ts",
     "content:build": "tsx scripts/content/build.ts",
     "content:db": "tsx scripts/content/db/buildDb.ts",
+    "reader:build": "tsx reader-web/build.ts",
     "eas-build-post-install": "npm run content:db"
   },
   "dependencies": {
