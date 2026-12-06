@@ -64,7 +64,7 @@ src/features/             one folder per area, screens + their logic + __tests__
                           (placeholder), welcome, dev (states preview, development builds only)
 src/lib/                  bootstrap, direction (RTL), bidi (isolate, direction marks), layout (breakpoints),
                           i18n/, reportError, sentry, storage/mmkv
-src/stores/               Zustand stores persisted in MMKV: settings, readingRecent, devPremium; practice (session)
+src/stores/               Zustand stores persisted in MMKV: settings, devPremium; practice (session)
 src/theme/                colors.json (design tokens), tokens.ts, fonts.ts, reader.ts, useColors, SchemeScope
 src/test-utils/           renderWithProviders, renderRoutes (Expo Router), fixtureContentDb, expectEveryPressableLabelled
 src/types/                ambient declarations

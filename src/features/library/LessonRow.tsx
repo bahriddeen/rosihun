@@ -4,20 +4,68 @@ import { View } from 'react-native';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
 import { ArabicText } from '@/components/ArabicText';
+import { Icon } from '@/components/Icon';
 import { Tap } from '@/components/Pressable';
 import { useColors } from '@/theme/useColors';
 
 import { type Lesson, lessonNumberLabel, lessonTitle, openLessonTest } from './library';
+import type { LessonStatus } from './readingStatus';
 
 export type LessonRowProps = {
   lesson: Lesson;
   /** Quduri: the "0 / N solved" line and the "N questions" chip that opens the test builder on this topic. */
   withTests: boolean;
+  /** Read, being read (holds the book's last chapter read), or not started. */
+  status: LessonStatus;
 };
 
+const STATUS_KEY = {
+  done: 'book.lessonRead',
+  current: 'book.lessonReading',
+  todo: 'book.lessonNotStarted',
+} as const;
+
+/** The lesson's number in a dot (BookDetail.dc.html): filled with a check when read, ringed when current. */
+function LessonDot({ number, status }: { number: number | null; status: LessonStatus }) {
+  const colors = useColors();
+  if (status === 'done') {
+    return (
+      <View
+        testID="lesson-dot-done"
+        className="items-center justify-center bg-primary"
+        style={{ width: 32, height: 32, borderRadius: 16 }}
+      >
+        <Icon name="check" size={16} tone="onPrimary" />
+      </View>
+    );
+  }
+  const current = status === 'current';
+  return (
+    <View
+      testID={`lesson-dot-${status}`}
+      className="items-center justify-center bg-surface"
+      style={{
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+        borderWidth: current ? 1.5 : 1,
+        borderColor: current ? colors.primary : colors.lineStrong,
+      }}
+    >
+      <AppText weight="semibold" size={13} className={current ? 'text-primary' : 'text-ink2'}>
+        {number ?? '—'}
+      </AppText>
+    </View>
+  );
+}
+
 /** One lesson (kitab) of a book (BookDetail.dc.html): number, title, and for Quduri its test topic. */
-export function LessonRow({ lesson, withTests }: LessonRowProps) {
+export function LessonRow({ lesson, withTests, status }: LessonRowProps) {
   const { t } = useTranslation();
+  const statusLabel = t(STATUS_KEY[status]);
+  const solved = t('book.solved', { solved: 0, total: lesson.questionCount });
+  // As the design: the state, then for Quduri the questions solved (not started has no count yet).
+  const meta = withTests && status !== 'todo' ? `${statusLabel} · ${solved}` : statusLabel;
   const language = useUiLanguage();
   const translated = lesson.title?.[language];
   // ArabicText has no colour of its own (the reader sets the theme's): name it, or dark mode shows black.
@@ -29,7 +77,7 @@ export function LessonRow({ lesson, withTests }: LessonRowProps) {
       style={{ gap: 12, paddingVertical: 10 }}
     >
       <Tap
-        label={`${lessonNumberLabel(lesson, t)}, ${lessonTitle(lesson, language)}`}
+        label={`${lessonNumberLabel(lesson, t)}, ${lessonTitle(lesson, language)}, ${statusLabel}`}
         onPress={() =>
           router.push({
             pathname: '/reader/[chapterId]',
@@ -39,19 +87,16 @@ export function LessonRow({ lesson, withTests }: LessonRowProps) {
         className="flex-1 flex-row items-center"
         style={{ gap: 12 }}
       >
-        <View
-          className="items-center justify-center border border-line bg-surface"
-          style={{ width: 32, height: 32, borderRadius: 16 }}
-        >
-          <AppText weight="semibold" size={13} className="text-ink2">
-            {lesson.number ?? '—'}
-          </AppText>
-        </View>
+        <LessonDot number={lesson.number} status={status} />
         <View className="flex-1">
           {/* The Arabic title: at the end of the translation's line, or alone for the commentaries (and in Arabic). */}
           {translated ? (
             <View className="flex-row items-center" style={{ gap: 8 }}>
-              <AppText weight="medium" size={15} className="flex-1 text-ink">
+              <AppText
+                weight={status === 'current' ? 'semibold' : 'medium'}
+                size={15}
+                className="flex-1 text-ink"
+              >
                 {translated}
               </AppText>
               {translated === lesson.arabicTitle ? null : (
@@ -71,11 +116,9 @@ export function LessonRow({ lesson, withTests }: LessonRowProps) {
               {lesson.arabicTitle}
             </ArabicText>
           )}
-          {withTests ? (
-            <AppText size={12} className="mt-0.5 text-ink2">
-              {t('book.solved', { solved: 0, total: lesson.questionCount })}
-            </AppText>
-          ) : null}
+          <AppText size={12} className="mt-0.5 text-ink2">
+            {meta}
+          </AppText>
         </View>
       </Tap>
       {withTests && lesson.topicId ? (

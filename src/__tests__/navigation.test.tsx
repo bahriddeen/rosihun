@@ -5,10 +5,12 @@ import type { ComponentType } from 'react';
 import * as WindowDimensions from 'react-native/Libraries/Utilities/useWindowDimensions';
 
 import { ContentDbContext } from '@/content/ContentDbContext';
+import { UserDbContext } from '@/db/UserDbContext';
 import { initI18n } from '@/lib/i18n';
 import { AppStack, STACK_SCREENS } from '@/navigation/AppStack';
 import { useSettings } from '@/stores/settings';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
+import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 
 import TabsLayout from '../../app/(tabs)/_layout';
 import HomeRoute from '../../app/(tabs)/index';
@@ -21,13 +23,22 @@ import PaywallRoute from '../../app/paywall';
 import WelcomeRoute from '../../app/welcome';
 
 const db = fixtureContentDb();
-afterAll(() => db.close());
+let userDb: TestUserDb;
+beforeAll(async () => {
+  userDb = await memoryUserDb();
+});
+afterAll(() => {
+  db.close();
+  userDb.close();
+});
 
-// The real route files, under a root layout that skips fonts and the on-device database.
+// The real route files, under a root layout that skips fonts and the on-device databases.
 const routes: Record<string, ComponentType> = {
   _layout: () => (
     <ContentDbContext.Provider value={db}>
-      <AppStack />
+      <UserDbContext.Provider value={userDb}>
+        <AppStack />
+      </UserDbContext.Provider>
     </ContentDbContext.Provider>
   ),
   '(tabs)/_layout': TabsLayout,

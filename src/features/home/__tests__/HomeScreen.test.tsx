@@ -1,11 +1,12 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
-import { useReadingRecent } from '@/stores/readingRecent';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { memoryUserDb } from '@/test-utils/userDb';
 
 import { HomeScreen } from '../HomeScreen';
 
@@ -24,7 +25,6 @@ const routes = {
 
 beforeEach(() => {
   clearContentQueryCache();
-  useReadingRecent.setState({ last: null, byBook: {} });
   useDevPremium.setState({ enabled: false });
 });
 
@@ -51,13 +51,19 @@ describe('HomeScreen (phone)', () => {
     expect(screen).toHavePathname('/book/jawhara');
   });
 
-  test('continue reading after a chapter was opened', async () => {
-    useReadingRecent.setState({
-      last: { bookId: 'quduri', chapterId: 'quduri-k01-1' },
-      byBook: { quduri: 'quduri-k01-1' },
+  test('continue reading: the saved chapter, with how much of its book is read', async () => {
+    const userDb = await memoryUserDb();
+    await savePosition(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      paragraphId: 'quduri-k01-p0003',
+      offset: 0,
+      progress: 0.4,
     });
-    await renderRoutes(routes, { db });
+    await renderRoutes(routes, { db, userDb });
     expect(await screen.findByText('Davom etiş')).toBeTruthy();
+    // The card and the book's tile both show it (the fixture's Quduri has one chapter).
+    expect(screen.getAllByText(/40%/).length).toBeGreaterThanOrEqual(2);
     await fireEvent.press(screen.getByRole('button', { name: /Davom etiş/ }));
     expect(screen).toHavePathname('/reader/quduri-k01-1');
   });

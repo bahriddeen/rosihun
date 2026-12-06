@@ -1,36 +1,33 @@
 import type { BookId } from '@/content/schema/book';
-import type { ReadingRecentValues } from '@/stores/readingRecent';
+import type { ReadingSummary } from '@/db/progress';
 
 import type { Lesson, LibraryBook } from '../library/library';
+import { bookReading } from '../library/readingStatus';
 
 export type ContinueTarget =
-  /** Something was read: go back to it. `progress` = how far through the book that chapter is (0–1). */
+  /** Something was read: go back to it. `progress` = how much of the book is read (0–1). */
   | { kind: 'continue'; bookId: BookId; chapterId: string; lesson: Lesson; progress: number }
   /** First run (or the last chapter is gone or locked): start Quduri at the beginning. */
   | { kind: 'start'; bookId: 'quduri'; chapterId: string; lesson: Lesson | undefined };
 
-/** Where a book stands for the reader: the lesson of a chapter and how far through the book it is. */
-export function bookProgress(
-  book: LibraryBook,
-  chapterId: string,
-): { lesson: Lesson; progress: number } | null {
-  const index = book.book.chapters.findIndex((chapter) => chapter.id === chapterId);
-  const lesson = book.lessons.find((l) => l.chapterIds.includes(chapterId));
-  if (index < 0 || !lesson) return null;
-  return { lesson, progress: (index + 1) / book.book.chapters.length };
-}
-
-/** What Home's "continue" card opens. Reading progress proper (scroll position) arrives in Phase 3. */
+/** What Home's "continue" card opens: the chapter read last, with how much of its book is read. */
 export function continueTarget(
   library: readonly LibraryBook[],
-  recent: ReadingRecentValues,
+  summary: ReadingSummary,
 ): ContinueTarget {
-  const last = recent.last;
+  const last = summary.last;
   const book = last ? library.find((b) => b.book.id === last.bookId) : undefined;
   if (last && book && !book.locked) {
-    const where = bookProgress(book, last.chapterId);
-    if (where)
-      return { kind: 'continue', bookId: book.book.id, chapterId: last.chapterId, ...where };
+    const lesson = book.lessons.find((l) => l.chapterIds.includes(last.chapterId));
+    const reading = bookReading(book, summary);
+    if (lesson && reading)
+      return {
+        kind: 'continue',
+        bookId: book.book.id,
+        chapterId: last.chapterId,
+        lesson,
+        progress: reading.progress,
+      };
   }
   const quduri = library.find((b) => b.book.id === 'quduri');
   return {

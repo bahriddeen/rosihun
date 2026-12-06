@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ContentErrorScreen } from '@/content/ContentErrorScreen';
 import { reportError } from '@/lib/reportError';
 
+import { importRecentOnce } from './importRecent';
 import { UserDbTooNewError } from './migrations';
 import { UserDbContext } from './UserDbContext';
 import { openUserDb, type UserDb } from './userDb';
@@ -28,19 +29,27 @@ export function UserDbProvider({ children, onSettled }: UserDbProviderProps) {
 
   useEffect(() => {
     let cancelled = false;
-    openUserDb().then(
-      (db) => {
-        if (cancelled) return;
-        setState({ kind: 'ready', db });
-        onSettled?.(true);
-      },
-      (error: unknown) => {
-        reportError(error, 'userDb.open');
-        if (cancelled) return;
-        setState(error instanceof UserDbTooNewError ? { kind: 'tooNew' } : { kind: 'failed' });
-        onSettled?.(false);
-      },
-    );
+    openUserDb()
+      .then(async (db) => {
+        // "Continue reading" from before Phase 3; a failure only loses that, so the app still opens.
+        await importRecentOnce(db).catch((error: unknown) =>
+          reportError(error, 'userDb.importRecent'),
+        );
+        return db;
+      })
+      .then(
+        (db) => {
+          if (cancelled) return;
+          setState({ kind: 'ready', db });
+          onSettled?.(true);
+        },
+        (error: unknown) => {
+          reportError(error, 'userDb.open');
+          if (cancelled) return;
+          setState(error instanceof UserDbTooNewError ? { kind: 'tooNew' } : { kind: 'failed' });
+          onSettled?.(false);
+        },
+      );
     return () => {
       cancelled = true;
     };

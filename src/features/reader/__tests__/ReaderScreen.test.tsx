@@ -4,12 +4,13 @@ import { join } from 'node:path';
 import { StyleSheet } from 'react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { getPosition, lastRead, savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
-import { useReadingRecent } from '@/stores/readingRecent';
 import { DEFAULT_READING, DEFAULT_SETTINGS, useSettings } from '@/stores/settings';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 import { injectedMessages, sendFromPage } from '@/test-utils/webview';
 import { READER_THEMES } from '@/theme/reader';
 
@@ -39,14 +40,16 @@ const routes = {
 const WIDE = { width: 1194, height: 834 };
 const PAGE_ID = 'reader-page';
 
-beforeEach(() => {
+let userDb: TestUserDb;
+beforeEach(async () => {
+  userDb = await memoryUserDb();
   clearContentQueryCache();
   prepared.mockReset();
   prepared.mockResolvedValue(PAGE);
-  useReadingRecent.setState({ last: null, byBook: {} });
   useDevPremium.setState({ enabled: false });
   useSettings.setState({ reading: DEFAULT_SETTINGS.reading, bookReading: {} });
 });
+afterEach(() => userDb.close());
 
 const sent = () => injectedMessages(screen, PAGE_ID);
 const loads = () =>
@@ -54,14 +57,28 @@ const loads = () =>
 
 /** Opens the reader and lets the page say it is ready. */
 async function openReader(initialUrl: string, options: { layout?: typeof WIDE } = {}) {
-  await renderRoutes(routes, { db, initialUrl, ...options });
+  await renderRoutes(routes, { db, userDb, initialUrl, ...options });
   await screen.findByTestId(PAGE_ID);
   await sendFromPage(screen, { type: 'ready' }, PAGE_ID);
 }
 
+/** A position report from the page. */
+function position(chapterId: string, paragraphId: string, progress: number, offset = 0) {
+  return {
+    type: 'position' as const,
+    chapterId,
+    paragraphId,
+    offset,
+    progress,
+    page: 1,
+    pages: 4,
+    visible: { first: paragraphId, last: paragraphId },
+  };
+}
+
 describe('Reader (fixture content)', () => {
   test('after the page is ready it receives the chapter, the book’s look and the lesson line', async () => {
-    await renderRoutes(routes, { db, initialUrl: '/reader/quduri-k01-1' });
+    await renderRoutes(routes, { db, userDb, initialUrl: '/reader/quduri-k01-1' });
     await screen.findByTestId(PAGE_ID);
     expect(sent()).toEqual([]);
     await sendFromPage(screen, { type: 'ready' }, PAGE_ID);
@@ -79,10 +96,6 @@ describe('Reader (fixture content)', () => {
       find: null,
     });
     expect(load?.paragraphs.map((p) => p.id)).toContain('quduri-k01-p0003');
-    expect(useReadingRecent.getState().last).toEqual({
-      bookId: 'quduri',
-      chapterId: 'quduri-k01-1',
-    });
     expectEveryPressableLabelled(screen);
   });
 
@@ -156,6 +169,43 @@ describe('Reader (fixture content)', () => {
     });
   });
 
+  test('a saved position opens the chapter where the reader left it', async () => {
+    await savePosition(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      paragraphId: 'quduri-k01-p0004',
+      offset: 0.25,
+      progress: 0.6,
+    });
+    await openReader('/reader/quduri-k01-1');
+    expect(loads()).toHaveLength(1);
+    expect(loads()[0]?.target).toEqual({ paragraphId: 'quduri-k01-p0004', offset: 0.25 });
+  });
+
+  test('a paragraph in the link wins over the saved position', async () => {
+    await savePosition(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      paragraphId: 'quduri-k01-p0004',
+      offset: 0.25,
+      progress: 0.6,
+    });
+    await openReader('/reader/quduri-k01-1?paragraph=quduri-k01-p0003');
+    expect(loads()[0]?.target).toEqual({ paragraphId: 'quduri-k01-p0003', offset: 0 });
+  });
+
+  test('close and reopen returns to the same paragraph', async () => {
+    await openReader('/reader/quduri-k01-1');
+    await sendFromPage(screen, position('quduri-k01-1', 'quduri-k01-p0004', 0.7, 0.5), PAGE_ID);
+    // More position reports keep coming while the page is open: they do not reload the chapter.
+    await sendFromPage(screen, position('quduri-k01-1', 'quduri-k01-p0004', 0.7, 0.5), PAGE_ID);
+    await screen.unmount();
+    expect(await lastRead(userDb)).toMatchObject({ bookId: 'quduri', chapterId: 'quduri-k01-1' });
+    await openReader('/reader/quduri-k01-1');
+    expect(loads()).toHaveLength(1);
+    expect(loads()[0]?.target).toEqual({ paragraphId: 'quduri-k01-p0004', offset: 0.5 });
+  });
+
   test('a footnote tap opens its text in a sheet', async () => {
     await openReader('/reader/quduri-k01-1');
     await sendFromPage(
@@ -169,7 +219,7 @@ describe('Reader (fixture content)', () => {
 
   test('if the page cannot be prepared, the error state tries again', async () => {
     prepared.mockRejectedValueOnce(new Error('disk full'));
-    await renderRoutes(routes, { db, initialUrl: '/reader/quduri-k01-1' });
+    await renderRoutes(routes, { db, userDb, initialUrl: '/reader/quduri-k01-1' });
     await fireEvent.press(await screen.findByRole('button', { name: 'Qayta urinib köriş' }));
     expect(await screen.findByTestId(PAGE_ID)).toBeTruthy();
     expect(prepared).toHaveBeenCalledTimes(2);
@@ -200,18 +250,18 @@ describe('Reader (fixture content)', () => {
   });
 
   test('an unknown chapter shows the error state', async () => {
-    await renderRoutes(routes, { db, initialUrl: '/reader/quduri-k99-1' });
+    await renderRoutes(routes, { db, userDb, initialUrl: '/reader/quduri-k99-1' });
     expect(await screen.findByText('Bölim topilmadi')).toBeTruthy();
-    expect(useReadingRecent.getState().last).toBeNull();
+    expect(await lastRead(userDb)).toBeNull();
   });
 
   test('a chapter of a locked book shows the locked state, not the text', async () => {
-    await renderRoutes(routes, { db, initialUrl: '/reader/jawhara-k01-1' });
+    await renderRoutes(routes, { db, userDb, initialUrl: '/reader/jawhara-k01-1' });
     expect(await screen.findByText('Premium bilan oçiladi')).toBeTruthy();
     expect(screen.queryByTestId(PAGE_ID)).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Premium’ni köriş' }));
     expect(screen).toHaveSearchParams({ item: 'book:jawhara' });
-    expect(useReadingRecent.getState().last).toBeNull();
+    expect(await lastRead(userDb)).toBeNull();
   });
 
   test('wide tablets show the side panel; its Contents tab lists the chapters', async () => {
@@ -247,7 +297,7 @@ describeReal('Reader (real content.db)', () => {
   afterAll(() => real?.close());
 
   test('next and previous load the chapters into the same page and are remembered', async () => {
-    await renderRoutes(routes, { db: real!, initialUrl: '/reader/quduri-k01-1' });
+    await renderRoutes(routes, { db: real!, userDb, initialUrl: '/reader/quduri-k01-1' });
     await screen.findByTestId(PAGE_ID);
     await sendFromPage(screen, { type: 'ready' }, PAGE_ID);
     const inject = screen.getByTestId(PAGE_ID).props.injectJavaScript;
@@ -256,18 +306,18 @@ describeReal('Reader (real content.db)', () => {
     await screen.findByRole('button', { name: 'Oldingi bölim', disabled: false });
     expect(screen.getByTestId(PAGE_ID).props.injectJavaScript).toBe(inject);
     expect(loads().map((load) => load.chapterId)).toEqual(['quduri-k01-1', 'quduri-k02-1']);
-    expect(useReadingRecent.getState().last).toEqual({
-      bookId: 'quduri',
-      chapterId: 'quduri-k02-1',
-    });
+    await sendFromPage(screen, position('quduri-k02-1', 'quduri-k02-p0002', 0.3), PAGE_ID);
     await fireEvent.press(screen.getByRole('button', { name: 'Oldingi bölim' }));
     expect(screen).toHavePathname('/reader/quduri-k01-1');
     expect(loads().at(-1)?.chapterId).toBe('quduri-k01-1');
+    // Leaving a chapter saves its place at once.
+    expect(await getPosition(userDb, 'quduri-k02-1')).toMatchObject({ progress: 0.3 });
   });
 
   test('moving to the next chapter starts it at the top, without the earlier marks', async () => {
     await renderRoutes(routes, {
       db: real!,
+      userDb,
       initialUrl: '/reader/quduri-k01-1?paragraph=quduri-k01-p0003&mark=quduri-k01-p0003',
     });
     await screen.findByTestId(PAGE_ID);
@@ -278,7 +328,7 @@ describeReal('Reader (real content.db)', () => {
   });
 
   test('the contents sheet on a phone opens another chapter', async () => {
-    await renderRoutes(routes, { db: real!, initialUrl: '/reader/quduri-k01-1' });
+    await renderRoutes(routes, { db: real!, userDb, initialUrl: '/reader/quduri-k01-1' });
     await fireEvent.press(await screen.findByRole('button', { name: 'Mundarija' }));
     await fireEvent.press(screen.getByRole('button', { name: /^3-dars/ }));
     expect(screen).toHavePathname('/reader/quduri-k03-1');

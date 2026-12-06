@@ -13,10 +13,12 @@ import type { UserDb } from '@/db/userDb';
 import { i18n, initI18n } from '@/lib/i18n';
 import { isRTL, type Language } from '@/lib/i18n/languages';
 
+import { memoryUserDb } from './userDb';
+
 export type RenderOptions = {
   /** The content database screens read from (see `fixtureContentDb()`); omitted = no provider. */
   db?: ContentDb;
-  /** The user database (see `memoryUserDb()`); omitted = no provider. */
+  /** The user database (reading positions, bookmarks…). Default: a fresh, empty one in memory. */
   userDb?: UserDb;
   /** UI language; Arabic also turns the layout right-to-left (I18nManager.isRTL). Default: Uzbek. */
   language?: Language;
@@ -31,7 +33,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-/** The content and user databases a test passes, each only when given. */
+/** The content database (when given) and the user database. */
 export function Databases({
   db,
   userDb,
@@ -67,10 +69,11 @@ export async function renderWithProviders(ui: ReactElement, options: RenderOptio
     frame: { x: 0, y: 0, width, height },
     insets: { top: 47, left: 0, right: 0, bottom: 34 },
   };
+  const userDb = options.userDb ?? (await memoryUserDb());
   // A wrapper (not a parent element) so `rerender` keeps the providers.
   const wrapper = ({ children }: { children: ReactNode }) => (
     <SafeAreaProvider initialMetrics={metrics}>
-      <Databases db={options.db} userDb={options.userDb}>
+      <Databases db={options.db} userDb={userDb}>
         {children}
       </Databases>
     </SafeAreaProvider>

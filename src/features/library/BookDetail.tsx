@@ -13,14 +13,15 @@ import { Tap } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import { StateView } from '@/components/StateView';
 import { QueryView } from '@/content/QueryView';
+import type { ReadingSummary } from '@/db/progress';
 import { useLayout } from '@/lib/layout';
-import { useReadingRecent } from '@/stores/readingRecent';
 
-import { bookProgress } from '../home/home';
 import { paywallHref } from '../premium/access';
 import { LessonRow } from './LessonRow';
 import type { Lesson, LibraryBook } from './library';
+import { bookReading, lessonStatus } from './readingStatus';
 import { useLibrary } from './useLibrary';
+import { useReadingSummary } from './useReadingSummary';
 
 type Tab = 'lessons' | 'notes' | 'bookmarks';
 
@@ -66,20 +67,20 @@ function Tabs({ value, onChange }: { value: Tab; onChange: (tab: Tab) => void })
 
 type BookHeaderProps = {
   entry: LibraryBook;
+  summary: ReadingSummary;
   embedded: boolean;
   tab: Tab;
   onTab: (tab: Tab) => void;
 };
 
 /** Everything above the lessons: cover, title, counts, buttons and the tabs. */
-function BookHeader({ entry, embedded, tab, onTab }: BookHeaderProps) {
+function BookHeader({ entry, summary, embedded, tab, onTab }: BookHeaderProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
-  const lastChapter = useReadingRecent((s) => s.byBook[entry.book.id]);
-  const where = lastChapter ? bookProgress(entry, lastChapter) : null;
+  const where = bookReading(entry, summary);
   const percent = where ? Math.round(where.progress * 100) : 0;
   const quduri = entry.book.id === 'quduri';
-  const readChapter = where ? lastChapter : entry.book.chapters[0]?.id;
+  const readChapter = where ? where.lastChapterId : entry.book.chapters[0]?.id;
 
   const read = () => {
     if (readChapter)
@@ -193,14 +194,29 @@ function BookHeader({ entry, embedded, tab, onTab }: BookHeaderProps) {
  * The book's page as one scrolling list: the header, then its lessons. A list draws only the lessons that
  * fit on screen and the rest while scrolling; drawing all of them (56 to 101) first made the page slow to open.
  */
-function BookPage({ entry, embedded }: { entry: LibraryBook; embedded: boolean }) {
+function BookPage({
+  entry,
+  summary,
+  embedded,
+}: {
+  entry: LibraryBook;
+  summary: ReadingSummary;
+  embedded: boolean;
+}) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<Tab>('lessons');
   const quduri = entry.book.id === 'quduri';
+  const lastChapterId = summary.lastByBook[entry.book.id];
   const renderLesson = useCallback(
-    ({ item }: { item: Lesson }) => <LessonRow lesson={item} withTests={quduri} />,
-    [quduri],
+    ({ item }: { item: Lesson }) => (
+      <LessonRow
+        lesson={item}
+        withTests={quduri}
+        status={lessonStatus(item, summary.progress, lastChapterId)}
+      />
+    ),
+    [quduri, summary.progress, lastChapterId],
   );
   return (
     <FlatList
@@ -208,8 +224,10 @@ function BookPage({ entry, embedded }: { entry: LibraryBook; embedded: boolean }
       data={tab === 'lessons' ? entry.lessons : []}
       keyExtractor={(lesson) => lesson.kitabId}
       renderItem={renderLesson}
+      // A new reading summary (after reading) redraws the lessons' states.
+      extraData={summary}
       ListHeaderComponent={
-        <BookHeader entry={entry} embedded={embedded} tab={tab} onTab={setTab} />
+        <BookHeader entry={entry} summary={summary} embedded={embedded} tab={tab} onTab={setTab} />
       }
       ListEmptyComponent={
         tab === 'lessons' ? undefined : (
@@ -233,10 +251,12 @@ function BookPage({ entry, embedded }: { entry: LibraryBook; embedded: boolean }
 
 function Body({
   library,
+  summary,
   bookId,
   embedded,
 }: {
   library: LibraryBook[];
+  summary: ReadingSummary;
   bookId: string;
   embedded: boolean;
 }) {
@@ -263,7 +283,7 @@ function Body({
       />
     );
   }
-  return <BookPage entry={entry} embedded={embedded} />;
+  return <BookPage entry={entry} summary={summary} embedded={embedded} />;
 }
 
 export type BookDetailProps = {
@@ -276,10 +296,18 @@ export type BookDetailProps = {
 export function BookDetail({ bookId, embedded = false }: BookDetailProps) {
   const { t } = useTranslation();
   const state = useLibrary();
+  const reading = useReadingSummary();
   const body = (
     <QueryView
       state={state}
-      render={(library) => <Body library={library} bookId={bookId} embedded={embedded} />}
+      render={(library) => (
+        <QueryView
+          state={reading}
+          render={(summary) => (
+            <Body library={library} summary={summary} bookId={bookId} embedded={embedded} />
+          )}
+        />
+      )}
     />
   );
   if (embedded) {

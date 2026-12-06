@@ -1,11 +1,12 @@
 import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
-import { useReadingRecent } from '@/stores/readingRecent';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { memoryUserDb } from '@/test-utils/userDb';
 
 import { LibraryScreen } from '../LibraryScreen';
 
@@ -26,7 +27,6 @@ const TABLET_PORTRAIT = { width: 800, height: 1280 };
 
 beforeEach(() => {
   clearContentQueryCache();
-  useReadingRecent.setState({ last: null, byBook: {} });
   useDevPremium.setState({ enabled: false });
 });
 
@@ -45,9 +45,16 @@ describe('LibraryScreen (phone)', () => {
   });
 
   test('a book that was read shows how far', async () => {
-    useReadingRecent.setState({ last: null, byBook: { quduri: 'quduri-k01-1' } });
-    await renderRoutes(routes, { db, initialUrl: '/library' });
-    expect(await screen.findByText('100%')).toBeTruthy();
+    const userDb = await memoryUserDb();
+    await savePosition(userDb, {
+      bookId: 'quduri',
+      chapterId: 'quduri-k01-1',
+      paragraphId: 'quduri-k01-p0003',
+      offset: 0,
+      progress: 0.3,
+    });
+    await renderRoutes(routes, { db, userDb, initialUrl: '/library' });
+    expect(await screen.findByText('30%')).toBeTruthy();
   });
 
   test('a free book opens its page', async () => {

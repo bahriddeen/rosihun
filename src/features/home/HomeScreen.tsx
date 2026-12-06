@@ -11,11 +11,12 @@ import { LogoMark, Wordmark } from '@/components/Logo';
 import { Tap } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
 import { QueryView } from '@/content/QueryView';
+import type { ReadingSummary } from '@/db/progress';
 import { useLayout } from '@/lib/layout';
-import { useReadingRecent } from '@/stores/readingRecent';
 
 import type { LibraryBook } from '../library/library';
 import { useLibrary } from '../library/useLibrary';
+import { useReadingSummary } from '../library/useReadingSummary';
 import { usePremium } from '../premium/usePremium';
 import { BooksGrid, BooksRow } from './BooksRow';
 import { ContinueCard } from './ContinueCard';
@@ -124,11 +125,12 @@ function BooksHeader({ library, phone }: { library: readonly LibraryBook[]; phon
   );
 }
 
-function PhoneHome({ library }: { library: LibraryBook[] }) {
+type HomeProps = { library: LibraryBook[]; summary: ReadingSummary };
+
+function PhoneHome({ library, summary }: HomeProps) {
   const { t } = useTranslation();
   const premium = usePremium();
-  const recent = useReadingRecent();
-  const target = continueTarget(library, recent);
+  const target = continueTarget(library, summary);
   return (
     <Screen>
       <View className="flex-row items-center justify-between" style={{ height: 44, marginTop: 16 }}>
@@ -159,17 +161,16 @@ function PhoneHome({ library }: { library: LibraryBook[] }) {
       <StatsRow />
       <TopicTestCard />
       <BooksHeader library={library} phone />
-      <BooksRow library={library} recent={recent} />
+      <BooksRow library={library} summary={summary} />
     </Screen>
   );
 }
 
-function TabletHome({ library }: { library: LibraryBook[] }) {
+function TabletHome({ library, summary }: HomeProps) {
   const { t } = useTranslation();
   const { wide } = useLayout();
   const premium = usePremium();
-  const recent = useReadingRecent();
-  const target = continueTarget(library, recent);
+  const target = continueTarget(library, summary);
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-bg">
       <ScrollView contentContainerStyle={{ paddingVertical: 30, paddingHorizontal: 40, gap: 24 }}>
@@ -213,7 +214,7 @@ function TabletHome({ library }: { library: LibraryBook[] }) {
         </View>
         <Card padding={20} style={{ borderRadius: 24, paddingHorizontal: 22 }}>
           <BooksHeader library={library} phone={false} />
-          <BooksGrid library={library} recent={recent} />
+          <BooksGrid library={library} summary={summary} />
         </Card>
         <QuickActions />
       </ScrollView>
@@ -224,13 +225,23 @@ function TabletHome({ library }: { library: LibraryBook[] }) {
 /** Home (Home.dc.html on phones, Tab-Home.dc.html on tablets, AR-Home.dc.html in Arabic). */
 export function HomeScreen() {
   const { kind } = useLayout();
-  const state = useLibrary();
+  const library = useLibrary();
+  const summary = useReadingSummary();
   return (
     <QueryView
-      state={state}
-      render={(library) =>
-        kind === 'tablet' ? <TabletHome library={library} /> : <PhoneHome library={library} />
-      }
+      state={library}
+      render={(books) => (
+        <QueryView
+          state={summary}
+          render={(reading) =>
+            kind === 'tablet' ? (
+              <TabletHome library={books} summary={reading} />
+            ) : (
+              <PhoneHome library={books} summary={reading} />
+            )
+          }
+        />
+      )}
     />
   );
 }

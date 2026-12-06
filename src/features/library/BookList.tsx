@@ -8,29 +8,31 @@ import { Cover } from '@/components/Cover';
 import { Icon } from '@/components/Icon';
 import { Tap } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
-import { useReadingRecent } from '@/stores/readingRecent';
+import { EMPTY_SUMMARY, type ReadingSummary } from '@/db/progress';
 
-import { bookProgress } from '../home/home';
 import { usePremium } from '../premium/usePremium';
 import type { LibraryBook } from './library';
+import { bookReading } from './readingStatus';
+import { useReadingSummary } from './useReadingSummary';
 
 type Variant = 'phone' | 'tablet';
 
 function BookRow({
   entry,
+  summary,
   variant,
   selected,
   onOpen,
 }: {
   entry: LibraryBook;
+  summary: ReadingSummary;
   variant: Variant;
   selected: boolean;
   onOpen: (entry: LibraryBook) => void;
 }) {
   const { t } = useTranslation();
   const language = useUiLanguage();
-  const lastChapter = useReadingRecent((s) => s.byBook[entry.book.id]);
-  const where = lastChapter ? bookProgress(entry, lastChapter) : null;
+  const where = bookReading(entry, summary);
   const percent = where ? Math.round(where.progress * 100) : 0;
   const title = entry.book.titles[language];
   const status = entry.locked
@@ -105,12 +107,16 @@ export type BookListProps = {
 export function BookList({ library, variant, selectedId, onOpen }: BookListProps) {
   const { t } = useTranslation();
   const premium = usePremium();
+  const reading = useReadingSummary();
+  // While the reading summary is read (a moment), the books show as not started.
+  const summary = reading.status === 'ready' ? reading.data : EMPTY_SUMMARY;
   const free = library.filter((b) => b.tier === 'free');
   const paid = library.filter((b) => b.tier === 'premium');
   const row = (entry: LibraryBook) => (
     <BookRow
       key={entry.book.id}
       entry={entry}
+      summary={summary}
       variant={variant}
       selected={entry.book.id === selectedId}
       onOpen={onOpen}

@@ -5,28 +5,27 @@ import { AppText, useUiLanguage } from '@/components/AppText';
 import { Cover } from '@/components/Cover';
 import { Icon } from '@/components/Icon';
 import { Tap } from '@/components/Pressable';
+import type { ReadingSummary } from '@/db/progress';
 import { useLayout } from '@/lib/layout';
-import type { ReadingRecentValues } from '@/stores/readingRecent';
 
 import type { LibraryBook } from '../library/library';
-import { bookProgress } from './home';
+import { bookReading } from '../library/readingStatus';
 import { openBook } from './openBook';
 
 function BookTile({
   entry,
   width,
-  recent,
+  summary,
 }: {
   entry: LibraryBook;
   width: number;
-  recent: ReadingRecentValues;
+  summary: ReadingSummary;
 }) {
   const { t } = useTranslation();
   const language = useUiLanguage();
   const layout = useLayout();
   const title = entry.book.titles[language];
-  const lastChapter = recent.byBook[entry.book.id];
-  const where = lastChapter ? bookProgress(entry, lastChapter) : null;
+  const where = bookReading(entry, summary);
   const sub = entry.locked
     ? t('tags.premium')
     : where
@@ -70,10 +69,10 @@ function BookTile({
   );
 }
 
-export type BooksRowProps = { library: readonly LibraryBook[]; recent: ReadingRecentValues };
+export type BooksRowProps = { library: readonly LibraryBook[]; summary: ReadingSummary };
 
 /** Phone: a horizontal row of 96 pt covers (Home.dc.html). */
-export function BooksRow({ library, recent }: BooksRowProps) {
+export function BooksRow({ library, summary }: BooksRowProps) {
   return (
     <ScrollView
       horizontal
@@ -82,20 +81,20 @@ export function BooksRow({ library, recent }: BooksRowProps) {
       style={{ marginHorizontal: -20 }}
     >
       {library.map((entry) => (
-        <BookTile key={entry.book.id} entry={entry} width={96} recent={recent} />
+        <BookTile key={entry.book.id} entry={entry} width={96} summary={summary} />
       ))}
     </ScrollView>
   );
 }
 
 /** Tablet: a grid of 126 pt covers, six per row on wide screens, four otherwise (Tab-Home.dc.html). */
-export function BooksGrid({ library, recent }: BooksRowProps) {
+export function BooksGrid({ library, summary }: BooksRowProps) {
   const { wide } = useLayout();
   const perRow = wide ? 6 : 4;
   return (
     <View className="flex-row flex-wrap" style={{ marginTop: 16, rowGap: 20, columnGap: 20 }}>
       {library.slice(0, perRow * 2).map((entry) => (
-        <BookTile key={entry.book.id} entry={entry} width={126} recent={recent} />
+        <BookTile key={entry.book.id} entry={entry} width={126} summary={summary} />
       ))}
     </View>
   );

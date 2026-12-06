@@ -5,11 +5,12 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
-import { useReadingRecent } from '@/stores/readingRecent';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { memoryUserDb } from '@/test-utils/userDb';
 
 import { openNodeContentDb } from '../../../../scripts/content/db/nodeContentDb';
 import { BookScreen } from '../BookDetail';
@@ -28,9 +29,20 @@ const routes = {
 
 beforeEach(() => {
   clearContentQueryCache();
-  useReadingRecent.setState({ last: null, byBook: {} });
   useDevPremium.setState({ enabled: false });
 });
+
+async function readQuduri(progress: number) {
+  const userDb = await memoryUserDb();
+  await savePosition(userDb, {
+    bookId: 'quduri',
+    chapterId: 'quduri-k01-1',
+    paragraphId: 'quduri-k01-p0003',
+    offset: 0,
+    progress,
+  });
+  return userDb;
+}
 
 describe('Book page', () => {
   test('Quduri: one row per kitab with the topic title and the Arabic title', async () => {
@@ -38,7 +50,7 @@ describe('Book page', () => {
     expect(await screen.findByText('Tahorat kitobi')).toBeTruthy();
     expect(screen.getByText('كِتَابُ الطَّهَارَةِ')).toBeTruthy();
     expect(screen.getAllByTestId('lesson-row')).toHaveLength(1);
-    expect(screen.getByText('0 / 1 yeçilgan')).toBeTruthy();
+    expect(screen.getByText('Hali boşlanmagan')).toBeTruthy();
     expectEveryPressableLabelled(screen);
   });
 
@@ -67,11 +79,23 @@ describe('Book page', () => {
     expect(screen).toHavePathname('/reader/quduri-k01-1');
   });
 
-  test('"Continue reading" when a chapter of the book was opened', async () => {
-    useReadingRecent.setState({ last: null, byBook: { quduri: 'quduri-k01-1' } });
-    await renderRoutes(routes, { db, initialUrl: '/book/quduri' });
-    expect(await screen.findByRole('button', { name: 'Öqişni davom ettiriş' })).toBeTruthy();
-    expect(screen.getByText('100% öqildi')).toBeTruthy();
+  test('"Continue reading" opens the chapter of the book read last, with its percent', async () => {
+    await renderRoutes(routes, { db, userDb: await readQuduri(0.42), initialUrl: '/book/quduri' });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Öqişni davom ettiriş' }));
+    expect(screen).toHavePathname('/reader/quduri-k01-1');
+  });
+
+  test('a book read part way shows its percent; the lesson being read says so', async () => {
+    await renderRoutes(routes, { db, userDb: await readQuduri(0.42), initialUrl: '/book/quduri' });
+    expect(await screen.findByText('42% öqildi')).toBeTruthy();
+    expect(screen.getByText('Hozir öqilmoqda · 0 / 1 yeçilgan')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Tahorat kitobi, Hozir öqilmoqda/ })).toBeTruthy();
+  });
+
+  test('a lesson read to the end is marked read', async () => {
+    await renderRoutes(routes, { db, userDb: await readQuduri(0.97), initialUrl: '/book/quduri' });
+    expect(await screen.findByText('Öqildi · 0 / 1 yeçilgan')).toBeTruthy();
+    expect(screen.getByTestId('lesson-dot-done')).toBeTruthy();
   });
 
   test("Quduri's Test button opens the test builder with volume 1", async () => {

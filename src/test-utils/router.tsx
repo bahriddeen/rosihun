@@ -8,6 +8,7 @@ import { i18n, initI18n } from '@/lib/i18n';
 import { isRTL } from '@/lib/i18n/languages';
 
 import { Databases, type RenderOptions } from './render';
+import { memoryUserDb } from './userDb';
 
 export type RouterRenderOptions = RenderOptions & { initialUrl?: string };
 
@@ -29,8 +30,9 @@ export async function renderRoutes(
   jest
     .spyOn(WindowDimensions, 'default')
     .mockReturnValue({ width, height, scale: 2, fontScale: 1 });
+  const userDb = options.userDb ?? (await memoryUserDb());
   const Layout = () => (
-    <Databases db={options.db} userDb={options.userDb}>
+    <Databases db={options.db} userDb={userDb}>
       <Slot />
     </Databases>
   );

@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,14 +12,13 @@ import { getChapter } from '@/content/queries';
 import { QueryView } from '@/content/QueryView';
 import { useContentQuery } from '@/content/useContentQuery';
 import { useLayout } from '@/lib/layout';
-import { useReadingRecent } from '@/stores/readingRecent';
 import { SchemeScope } from '@/theme/SchemeScope';
 import { useResolvedColorScheme } from '@/theme/useResolvedColorScheme';
 
 import { lessonNumberLabel, type LibraryBook } from '../library/library';
 import { useLibrary } from '../library/useLibrary';
 import { paywallHref } from '../premium/access';
-import type { PageToApp } from './bridge';
+import type { PageToApp, ScrollTarget } from './bridge';
 import { ContentsList } from './ContentsList';
 import { DisplaySheet } from './DisplaySheet';
 import { type Footnote, FootnoteSheet } from './FootnoteSheet';
@@ -28,7 +27,9 @@ import { ReaderBottomBar } from './ReaderBottomBar';
 import { ReaderHeader } from './ReaderHeader';
 import { readerLook } from './readerLook';
 import { ReaderSidePanel, type SidePanelTab } from './ReaderSidePanel';
+import { usePositionSaver } from './usePositionSaver';
 import { useReading } from './useReading';
+import { type SavedPlace, useSavedPosition } from './useSavedPosition';
 import { type PageChapterLoad, type ReaderPageHandle, ReaderWebView } from './web/ReaderWebView';
 
 /** A state (locked, not found) with a way back, for a route that has no header of its own. */
@@ -42,6 +43,14 @@ function Frame({ children }: { children: React.ReactNode }) {
       {children}
     </SafeAreaView>
   );
+}
+
+/** Where a chapter opens: the paragraph of a link, else the saved place, else the top. */
+function openingTarget(paragraph: string | undefined, saved: SavedPlace): ScrollTarget | null {
+  if (paragraph) return { paragraphId: paragraph, offset: 0 };
+  if (saved?.paragraphId) return { paragraphId: saved.paragraphId, offset: saved.offset };
+  if (saved && saved.progress > 0) return { progress: saved.progress };
+  return null;
 }
 
 type PageState = { page: number; pages: number; progress: number };
@@ -72,7 +81,6 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
     [reading, appScheme, kind, wide],
   );
   const { colors, theme } = look;
-  const open = useReadingRecent((state) => state.open);
   const state = useContentQuery(`chapter:${chapterId}`, (db) => getChapter(db, chapterId));
   const page = useRef<ReaderPageHandle>(null);
   const [display, setDisplay] = useState(false);
@@ -87,9 +95,8 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   const position = reported.chapterId === chapterId ? reported : FIRST_PAGE;
   const [footnote, setFootnote] = useState<Footnote | null>(null);
 
-  useEffect(() => {
-    open(bookId, chapterId);
-  }, [open, bookId, chapterId]);
+  const saved = useSavedPosition(chapterId);
+  const savePlace = usePositionSaver(bookId, chapterId);
 
   const chapter = entry.book.chapters.find((c) => c.id === chapterId);
   const lesson = entry.lessons.find((l) => l.chapterIds.includes(chapterId));
@@ -105,9 +112,10 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
 
   const content = state.status === 'ready' ? state.data : null;
   const footnotesTitle = t('reader.footnotes');
+  // The chapter goes to the page once its saved place is known (read once per chapter).
   const load = useMemo<PageChapterLoad | null>(
     () =>
-      content
+      content && saved !== undefined
         ? {
             chapterId: content.id,
             kicker,
@@ -120,18 +128,19 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
             notesHtml: content.notesHtml,
             highlights: [],
             bookmarks: [],
-            target: paragraph ? { paragraphId: paragraph, offset: 0 } : null,
+            target: openingTarget(paragraph, saved),
             mark: mark ? mark.split(',').filter(Boolean) : [],
             find: null,
           }
         : null,
-    [content, kicker, footnotesTitle, paragraph, mark],
+    [content, saved, kicker, footnotesTitle, paragraph, mark],
   );
 
   const onMessage = useCallback(
     (message: PageToApp) => {
       if (message.type === 'position' && message.chapterId === chapterId) {
-        const { page: at, pages, progress } = message;
+        const { page: at, pages, progress, paragraphId, offset } = message;
+        savePlace({ paragraphId, offset, progress });
         setReported((current) =>
           current.chapterId === chapterId &&
           current.page === at &&
@@ -143,7 +152,7 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
       }
       if (message.type === 'footnote') setFootnote({ number: message.number, html: message.html });
     },
-    [chapterId],
+    [chapterId, savePlace],
   );
   const go = (id: string) => {
     setContents(false);
