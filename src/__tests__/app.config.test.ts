@@ -86,6 +86,10 @@ describe('app config shared settings', () => {
     expect(config.experiments?.typedRoutes).toBe(true);
   });
 
+  test('registers expo-asset (the reader page copies bundled font files)', () => {
+    expect(configFor('production').plugins).toContain('expo-asset');
+  });
+
   test('allows right-to-left layout for Arabic without forcing it', () => {
     expect(configFor('production').plugins).toContainEqual([
       'expo-localization',

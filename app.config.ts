@@ -105,6 +105,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ],
       // The read-only content database (content.db) ships with the app; its search index needs FTS5.
       ['expo-sqlite', { enableFTS: true }],
+      // The reader page (a web view) loads font files that ship with the app.
+      'expo-asset',
     ],
   };
 };
