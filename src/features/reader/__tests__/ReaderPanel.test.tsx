@@ -63,6 +63,8 @@ function renderPanel(
       tab={tab}
       onTabChange={jest.fn()}
       onSelectChapter={jest.fn()}
+      headings={[]}
+      onSelectHeading={jest.fn()}
       highlights={[OLDER, NEWER]}
       bookmarks={[BOOKMARK]}
       onOpenHighlight={jest.fn()}

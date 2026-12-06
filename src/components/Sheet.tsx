@@ -24,6 +24,8 @@ export type SheetProps = {
   testID?: string;
   /** The sheet has a text field: it rises above the keyboard. */
   avoidKeyboard?: boolean;
+  /** false: the content scrolls itself (a list), so the sheet must not wrap it in a second scroller. */
+  scroll?: boolean;
 };
 
 const SIDE_SHEET_WIDTH = 400;
@@ -32,7 +34,15 @@ const SIDE_SHEET_WIDTH = 400;
  * A panel over the screen: slides up from the bottom on phones (radius 24), and sits at the end edge
  * on tablets. Tapping the dimmed background, the close button or Android's back button closes it.
  */
-export function Sheet({ visible, onClose, title, children, testID, avoidKeyboard }: SheetProps) {
+export function Sheet({
+  visible,
+  onClose,
+  title,
+  children,
+  testID,
+  avoidKeyboard,
+  scroll = true,
+}: SheetProps) {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -113,12 +123,25 @@ export function Sheet({ visible, onClose, title, children, testID, avoidKeyboard
               variant="outline"
             />
           </View>
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8 }}
-          >
-            {children}
-          </ScrollView>
+          {scroll ? (
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8 }}
+            >
+              {children}
+            </ScrollView>
+          ) : (
+            // Shrinks to the sheet's height (or fills the side sheet), so the content's list scrolls.
+            <View
+              testID="sheet-body"
+              style={[
+                { paddingHorizontal: 20, paddingTop: 8 },
+                side ? { flex: 1 } : { flexShrink: 1 },
+              ]}
+            >
+              {children}
+            </View>
+          )}
         </View>
       </KeyboardAvoidingView>
     </Modal>

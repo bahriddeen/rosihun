@@ -10,6 +10,7 @@ import { IconButton } from '@/components/IconButton';
 import { Sheet } from '@/components/Sheet';
 import { StateView } from '@/components/StateView';
 import { getChapter } from '@/content/queries';
+import { htmlToPlainText } from '@/content/text/html';
 import { bookmarkExcerpt, deleteBookmark, listBookmarks, toggleBookmark } from '@/db/bookmarks';
 import {
   addHighlight,
@@ -33,6 +34,7 @@ import { NoteEditor, type NoteEditorProps } from '../notes/NoteEditor';
 import { NoteSheet } from '../notes/NoteSheet';
 import { paywallHref } from '../premium/access';
 import type { Anchor, AppToPage, PageToApp, ScrollTarget } from './bridge';
+import type { Heading } from './ContentsList';
 import { DisplaySheet } from './DisplaySheet';
 import { type Footnote, FootnoteSheet } from './FootnoteSheet';
 import { chapterNeighbours } from './paragraphs';
@@ -192,6 +194,16 @@ function Reader({ entry, chapterId, paragraph, mark, highlight }: ReaderProps) {
   const { rows: highlightRows, draw: highlights } = useChapterHighlights(
     chapterId,
     content?.paragraphs ?? null,
+  );
+  // The chapter's sections, for Contents.
+  const headings = useMemo<Heading[]>(
+    () =>
+      (content?.paragraphs ?? []).flatMap((p) =>
+        p.kind === 'h2' || p.kind === 'h3'
+          ? [{ id: p.id, level: p.kind === 'h2' ? 2 : 3, text: htmlToPlainText(p.html) }]
+          : [],
+      ),
+    [content],
   );
   const footnotesTitle = t('reader.footnotes');
   // A highlight link waits for the chapter's highlights, then is decided once: editing highlights
@@ -386,6 +398,11 @@ function Reader({ entry, chapterId, paragraph, mark, highlight }: ReaderProps) {
     tab: panelTab,
     onTabChange: setPanelTab,
     onSelectChapter: go,
+    headings,
+    onSelectHeading: (paragraphId: string) => {
+      setPanelSheet(false);
+      send({ type: 'scrollTo', target: { paragraphId, offset: 0 } });
+    },
     highlights: highlightRows,
     bookmarks: bookmarkRows,
     // Tapping a note or bookmark scrolls the page to it (closing the phone's sheet first).
@@ -508,6 +525,7 @@ function Reader({ entry, chapterId, paragraph, mark, highlight }: ReaderProps) {
           visible={panelSheet}
           onClose={() => setPanelSheet(false)}
           title={entry.book.titles[language]}
+          scroll={false}
         >
           <ReaderPanel variant="sheet" {...panelProps} />
         </Sheet>

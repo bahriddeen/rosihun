@@ -465,6 +465,24 @@ describe('Reader (fixture content)', () => {
     expect(screen).toHaveSearchParams({ topic: 'quduri-k01' });
   });
 
+  test("phone: Contents lists the chapter's sections; a section scrolls the page there", async () => {
+    await openReader('/reader/quduri-k01-1');
+    await fireEvent.press(screen.getByRole('button', { name: 'Mundarija' }));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Mundarija' }));
+    // The list is the sheet's only scroller (a list inside a scroll view breaks its scrolling).
+    let parent = screen.getByTestId('contents-list').parent;
+    while (parent) {
+      expect(parent.type).not.toBe('RCTScrollView');
+      parent = parent.parent;
+    }
+    await fireEvent.press(screen.getByTestId('contents-heading-quduri-k01-p0002'));
+    expect(sent().at(-1)).toEqual({
+      type: 'scrollTo',
+      target: { paragraphId: 'quduri-k01-p0002', offset: 0 },
+    });
+    expect(screen.queryByTestId('contents-list')).toBeNull();
+  });
+
   test('phone: the list opens notes, bookmarks and contents in a sheet; "All notes" opens the book\'s notes', async () => {
     const anchor = await anchorOver('مِقْدَارُ');
     await addHighlight(
@@ -706,7 +724,19 @@ describeReal('Reader (real content.db)', () => {
   test('the contents sheet on a phone opens another chapter', async () => {
     await renderRoutes(routes, { db: real!, userDb, initialUrl: '/reader/quduri-k01-1' });
     await fireEvent.press(await screen.findByRole('button', { name: 'Mundarija' }));
-    await fireEvent.press(screen.getByRole('button', { name: /^3-dars/ }));
+    // Lesson 1's sections come first and the list draws only the rows on screen: scroll down.
+    const list = screen.getByTestId('contents-list');
+    // Jest has no layout engine: tell the list its size before scrolling it.
+    await fireEvent(list, 'layout', { nativeEvent: { layout: { height: 700, width: 400 } } });
+    await fireEvent(list, 'contentSizeChange', 400, 12000);
+    await fireEvent.scroll(list, {
+      nativeEvent: {
+        contentOffset: { y: 1500 },
+        contentSize: { height: 12000, width: 400 },
+        layoutMeasurement: { height: 700, width: 400 },
+      },
+    });
+    await fireEvent.press(await screen.findByRole('button', { name: /^3-dars/ }));
     expect(screen).toHavePathname('/reader/quduri-k03-1');
   });
 });

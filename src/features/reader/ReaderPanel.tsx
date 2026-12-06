@@ -15,18 +15,21 @@ import type { ReaderColors } from '@/theme/reader';
 
 import type { LibraryBook } from '../library/library';
 import { formatWhen } from '../notes/formatWhen';
-import { ContentsList } from './ContentsList';
+import { ContentsList, type Heading } from './ContentsList';
 
 export type PanelTab = 'notes' | 'bookmarks' | 'contents';
 
 export type ReaderPanelProps = {
-  /** 'side': the tablet's column beside the text; 'sheet': inside the phone's sheet (which scrolls). */
+  /** 'side': the tablet's column beside the text; 'sheet': inside the phone's sheet. Either way the panel scrolls itself. */
   variant: 'side' | 'sheet';
   entry: LibraryBook;
   chapterId: string;
   tab: PanelTab;
   onTabChange: (tab: PanelTab) => void;
   onSelectChapter: (chapterId: string) => void;
+  /** The open chapter's section headings (Contents), and what a tap on one does. */
+  headings: readonly Heading[];
+  onSelectHeading: (paragraphId: string) => void;
   /** This chapter's highlights and bookmarks (null while they load). */
   highlights: readonly Highlight[] | null;
   bookmarks: readonly Bookmark[] | null;
@@ -62,6 +65,8 @@ export function ReaderPanel({
   tab,
   onTabChange,
   onSelectChapter,
+  headings,
+  onSelectHeading,
   highlights,
   bookmarks,
   onOpenHighlight,
@@ -175,21 +180,33 @@ export function ReaderPanel({
       </View>
     );
 
+  const side = variant === 'side';
+  const padding = side
+    ? { paddingHorizontal: 18, paddingTop: 4, paddingBottom: 24 }
+    : { paddingBottom: 12 };
+  // The contents list scrolls itself (it draws only the rows on screen); notes and bookmarks scroll here.
   const body =
     tab === 'contents' ? (
-      <ContentsList entry={entry} currentId={chapterId} onSelect={onSelectChapter} />
-    ) : tab === 'notes' ? (
-      notesTab
+      <ContentsList
+        entry={entry}
+        currentId={chapterId}
+        headings={headings}
+        onSelect={onSelectChapter}
+        onHeading={onSelectHeading}
+        contentContainerStyle={padding}
+      />
     ) : (
-      bookmarksTab
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={padding}>
+        {tab === 'notes' ? notesTab : bookmarksTab}
+      </ScrollView>
     );
   const tabsBar = (
     <PillTabs label={t('reader.panel')} tabs={tabs} value={tab} onChange={onTabChange} />
   );
 
-  if (variant === 'sheet') {
+  if (!side) {
     return (
-      <View style={{ gap: 12, paddingBottom: 12 }}>
+      <View style={{ flexShrink: 1, gap: 12 }}>
         {tabsBar}
         {body}
       </View>
@@ -207,12 +224,7 @@ export function ReaderPanel({
       }}
     >
       <View style={{ margin: 18, marginBottom: 8 }}>{tabsBar}</View>
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: 18, paddingTop: 4, paddingBottom: 24 }}
-      >
-        {body}
-      </ScrollView>
+      {body}
     </View>
   );
 }
