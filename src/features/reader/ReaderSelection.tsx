@@ -39,11 +39,14 @@ type ReaderSelectionProps = {
   onClose: () => void;
   /** Sends a message to the page (clearSelection). */
   send: (message: AppToPage) => void;
+  /** Note: write a note on the selection, or edit the tapped highlight's. */
+  onNote: (target: ToolbarTarget) => void;
 };
 
 /**
  * The selection toolbar over the reader's text (decision A: our toolbar, the system menu is off) and
- * what its buttons do: highlight, copy, recolour or delete a highlight. Back first clears a selection.
+ * what its buttons do: highlight, note, copy, recolour or delete a highlight. Back first clears a
+ * selection.
  * Fills the text area; lets touches through except on the toolbar.
  */
 export function ReaderSelection({
@@ -52,6 +55,7 @@ export function ReaderSelection({
   target,
   onClose,
   send,
+  onNote,
 }: ReaderSelectionProps) {
   const { t } = useTranslation();
   const userDb = useUserDb();
@@ -115,6 +119,12 @@ export function ReaderSelection({
     close();
   };
 
+  const onNoteTap = () => {
+    const subject = target;
+    close();
+    if (subject) onNote(subject);
+  };
+
   const onDelete = () => {
     if (target?.kind !== 'highlight') return;
     const { id, note } = target.highlight;
@@ -141,6 +151,7 @@ export function ReaderSelection({
       {target ? (
         <SelectionToolbar
           onColour={canHighlight ? onColour : undefined}
+          onNote={canHighlight ? onNoteTap : undefined}
           current={
             target.kind === 'highlight' ? HIGHLIGHT_COLOURS[target.highlight.color] : undefined
           }

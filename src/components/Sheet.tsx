@@ -1,8 +1,16 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Pressable,
+  ScrollView,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { TABLET_MIN_WIDTH } from '@/lib/layout';
 import { OVERLAY_COLORS } from '@/theme/tokens';
 
 import { AppText } from './AppText';
@@ -14,20 +22,21 @@ export type SheetProps = {
   title?: string;
   children: ReactNode;
   testID?: string;
+  /** The sheet has a text field: it rises above the keyboard. */
+  avoidKeyboard?: boolean;
 };
 
-const TABLET_WIDTH = 768;
 const SIDE_SHEET_WIDTH = 400;
 
 /**
  * A panel over the screen: slides up from the bottom on phones (radius 24), and sits at the end edge
  * on tablets. Tapping the dimmed background, the close button or Android's back button closes it.
  */
-export function Sheet({ visible, onClose, title, children, testID }: SheetProps) {
+export function Sheet({ visible, onClose, title, children, testID, avoidKeyboard }: SheetProps) {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const side = width >= TABLET_WIDTH;
+  const side = width >= TABLET_MIN_WIDTH;
   return (
     <Modal
       visible={visible}
@@ -36,7 +45,12 @@ export function Sheet({ visible, onClose, title, children, testID }: SheetProps)
       onRequestClose={onClose}
       statusBarTranslucent
     >
-      <View className={side ? 'flex-1 flex-row' : 'flex-1 justify-end'} testID={testID}>
+      <KeyboardAvoidingView
+        enabled={!!avoidKeyboard}
+        behavior="padding"
+        className={side ? 'flex-1 flex-row' : 'flex-1 justify-end'}
+        testID={testID}
+      >
         <Pressable
           testID="sheet-backdrop"
           accessibilityRole="button"
@@ -99,11 +113,14 @@ export function Sheet({ visible, onClose, title, children, testID }: SheetProps)
               variant="outline"
             />
           </View>
-          <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8 }}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8 }}
+          >
             {children}
           </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

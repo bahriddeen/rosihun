@@ -266,4 +266,12 @@ describe('drawing highlights', () => {
       rect: { x: 5, y: 300, width: 60, height: 28 },
     });
   });
+
+  test('a tap on a note mark opens the note itself', () => {
+    const reader = open();
+    reader.receive(load({ highlights: [highlight('p3', 'الرَّأْسِ', { id: 'n', hasNote: true })] }));
+    const noteMark = root().querySelector<HTMLElement>('.note-mark')!;
+    noteMark.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(posted.at(-1)).toEqual({ type: 'tapNote', id: 'n' });
+  });
 });

@@ -28,7 +28,10 @@ export type ReaderHeaderProps = {
   onTogglePanel?: () => void;
 };
 
-/** The reader's top bar (Reader.dc.html, Tab-Reader.dc.html): back, where you are, display, bookmark, notes, contents. */
+/**
+ * The reader's top bar (Reader.dc.html, Tab-Reader.dc.html): back, where you are, display, bookmark,
+ * and the panel of notes, bookmarks and contents (a sheet on phones, beside the text on tablets).
+ */
 export function ReaderHeader({
   entry,
   chapter,
@@ -121,15 +124,8 @@ export function ReaderHeader({
           </AppText>
         </Tap>
       ) : (
-        <>
-          <IconButton
-            icon="note"
-            label={t('reader.notes')}
-            size={40}
-            onPress={() => router.push({ pathname: '/notes', params: { book: entry.book.id } })}
-          />
-          <IconButton icon="list" label={t('reader.contents')} size={40} onPress={onContents} />
-        </>
+        // Phone: the list opens notes, bookmarks and contents in one sheet.
+        <IconButton icon="list" label={t('reader.contents')} size={40} onPress={onContents} />
       )}
     </View>
   );

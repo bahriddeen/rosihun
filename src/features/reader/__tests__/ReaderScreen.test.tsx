@@ -436,9 +436,19 @@ describe('Reader (fixture content)', () => {
     expect(screen).toHaveSearchParams({ topic: 'quduri-k01' });
   });
 
-  test('the notes button opens the notes of this book', async () => {
+  test('phone: the list opens notes, bookmarks and contents in a sheet; "All notes" opens the book\'s notes', async () => {
+    const anchor = await anchorOver('مِقْدَارُ');
+    await addHighlight(
+      userDb,
+      { bookId: 'quduri', chapterId: 'quduri-k01-1', anchor, color: 2, note: 'muhim' },
+      500,
+    );
     await openReader('/reader/quduri-k01-1');
-    await fireEvent.press(screen.getByRole('button', { name: 'Izohlar' }));
+    expect(screen.queryByRole('button', { name: 'Izohlar' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Mundarija' }));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Izohlar' }));
+    expect(screen.getByText('muhim')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('link', { name: 'Barça izohlar' }));
     expect(screen).toHavePathname('/notes');
     expect(screen).toHaveSearchParams({ book: 'quduri' });
   });
@@ -466,6 +476,139 @@ describe('Reader (fixture content)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Premium’ni köriş' }));
     expect(screen).toHaveSearchParams({ item: 'book:jawhara' });
     expect(await lastRead(userDb)).toBeNull();
+  });
+
+  describe('notes', () => {
+    const field = () => screen.getByLabelText('Izoh matni');
+    const settle = () => act(async () => {});
+    async function selectWord(word: string) {
+      const anchor = await anchorOver(word);
+      await sendFromPage(screen, { type: 'selection', anchor, text: word, rect: RECT }, PAGE_ID);
+      return anchor;
+    }
+
+    test("the toolbar's Note opens the sheet with the quote; Save makes one highlight with the note and colour", async () => {
+      await openReader('/reader/quduri-k01-1');
+      const anchor = await selectWord('مِقْدَارُ');
+      await fireEvent.press(screen.getByRole('button', { name: 'Izoh' }));
+      expect(sent().at(-1)).toEqual({ type: 'clearSelection' });
+      expect(screen.getByRole('header', { name: 'Izoh qöşiş' })).toBeTruthy();
+      expect(screen.getByTestId('note-sheet')).toBeTruthy();
+      expect(screen.getAllByText('مِقْدَارُ').length).toBeGreaterThan(0);
+      await fireEvent.changeText(field(), 'Boşning törtdan biri');
+      await fireEvent.press(screen.getByRole('radio', { name: 'Kök' }));
+      const save = screen.getByRole('button', { name: 'Saqlaş' });
+      await fireEvent.press(save);
+      await fireEvent.press(save);
+      await settle();
+      expect(await listHighlights(userDb, {})).toEqual([
+        expect.objectContaining({ anchor, color: 2, note: 'Boşning törtdan biri' }),
+      ]);
+      expect(screen.queryByTestId('note-sheet')).toBeNull();
+    });
+
+    test('an empty note saves a plain highlight; Cancel saves nothing', async () => {
+      await openReader('/reader/quduri-k01-1');
+      await selectWord('مِقْدَارُ');
+      await fireEvent.press(screen.getByRole('button', { name: 'Izoh' }));
+      await fireEvent.changeText(field(), 'yozildi');
+      await fireEvent.press(screen.getAllByRole('button', { name: 'Yopiş' }).at(-1)!);
+      await settle();
+      expect(await listHighlights(userDb, {})).toEqual([]);
+      expect(screen.queryByTestId('note-sheet')).toBeNull();
+
+      await selectWord('مِقْدَارُ');
+      await fireEvent.press(screen.getByRole('button', { name: 'Izoh' }));
+      await fireEvent.changeText(field(), '   ');
+      await fireEvent.press(screen.getByRole('button', { name: 'Saqlaş' }));
+      await settle();
+      expect(await listHighlights(userDb, {})).toEqual([
+        expect.objectContaining({ color: 0, note: null }),
+      ]);
+    });
+
+    test('a note mark opens the note to edit; Save updates it', async () => {
+      const anchor = await anchorOver('مِقْدَارُ');
+      const id = await addHighlight(
+        userDb,
+        { bookId: 'quduri', chapterId: 'quduri-k01-1', anchor, color: 0, note: 'muhim' },
+        500,
+      );
+      await openReader('/reader/quduri-k01-1');
+      await settle();
+      await sendFromPage(screen, { type: 'tapNote', id }, PAGE_ID);
+      expect(screen.getByRole('header', { name: 'Izohni tahrirlaş' })).toBeTruthy();
+      expect(field().props.value).toBe('muhim');
+      await fireEvent.changeText(field(), 'juda muhim');
+      await fireEvent.press(screen.getByRole('button', { name: 'Saqlaş' }));
+      await settle();
+      expect(await listHighlights(userDb, {})).toEqual([
+        expect.objectContaining({ id, note: 'juda muhim', color: 0 }),
+      ]);
+    });
+
+    test("a highlight's toolbar has Note too; Delete in the editor asks, then removes", async () => {
+      const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+      const anchor = await anchorOver('مِقْدَارُ');
+      const id = await addHighlight(
+        userDb,
+        { bookId: 'quduri', chapterId: 'quduri-k01-1', anchor, color: 1, note: 'muhim' },
+        500,
+      );
+      await openReader('/reader/quduri-k01-1');
+      await settle();
+      await sendFromPage(screen, { type: 'tapHighlight', id, rect: RECT }, PAGE_ID);
+      await fireEvent.press(screen.getByRole('button', { name: 'Izoh' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Belgini öçiriş' }));
+      expect(alert).toHaveBeenCalledWith('Belgi öçirilsinmi?', 'Uning izohi ham öçadi.', [
+        expect.objectContaining({ style: 'cancel' }),
+        expect.objectContaining({ style: 'destructive' }),
+      ]);
+      expect(await listHighlights(userDb, {})).toHaveLength(1);
+      const buttons = alert.mock.calls[0]![2]!;
+      await act(async () => buttons[1]!.onPress?.());
+      await settle();
+      expect(await listHighlights(userDb, {})).toEqual([]);
+      expect(screen.queryByTestId('note-sheet')).toBeNull();
+      alert.mockRestore();
+    });
+
+    test('wide tablet: the editor opens in the panel (no sheet) and the note is listed there', async () => {
+      await openReader('/reader/quduri-k01-1', { layout: WIDE });
+      await fireEvent.press(screen.getByRole('tab', { name: 'Mundarija' }));
+      await selectWord('مِقْدَارُ');
+      await fireEvent.press(screen.getByRole('button', { name: 'Izoh' }));
+      expect(screen.queryByTestId('note-sheet')).toBeNull();
+      expect(screen.getByRole('tab', { name: 'Izohlar' }).props.accessibilityState).toMatchObject({
+        selected: true,
+      });
+      expect(screen.getByText('Yangi izoh')).toBeTruthy();
+      await fireEvent.changeText(field(), 'Panelda yozildi');
+      await fireEvent.press(screen.getByRole('button', { name: 'Saqlaş' }));
+      await settle();
+      expect(screen.queryByText('Yangi izoh')).toBeNull();
+      const [row] = await listHighlights(userDb, {});
+      expect(row).toMatchObject({ note: 'Panelda yozildi' });
+      await fireEvent.press(await screen.findByTestId(`panel-note-${row!.id}`));
+      expect(sent().at(-1)).toEqual({ type: 'scrollTo', target: { highlightId: row!.id } });
+      expectEveryPressableLabelled(screen);
+    });
+
+    test("the panel's bookmarks open their paragraph", async () => {
+      await toggleBookmark(userDb, {
+        bookId: 'quduri',
+        chapterId: 'quduri-k01-1',
+        paragraphId: 'quduri-k01-p0003',
+        excerpt: 'وَسُنَنُ',
+      });
+      await openReader('/reader/quduri-k01-1', { layout: WIDE });
+      await fireEvent.press(screen.getByRole('tab', { name: 'Xatçöplar' }));
+      await fireEvent.press(await screen.findByRole('button', { name: /وَسُنَنُ/ }));
+      expect(sent().at(-1)).toEqual({
+        type: 'scrollTo',
+        target: { paragraphId: 'quduri-k01-p0003', offset: 0 },
+      });
+    });
   });
 
   test('wide tablets show the side panel; its Contents tab lists the chapters', async () => {

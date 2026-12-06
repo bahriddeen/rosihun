@@ -1,6 +1,13 @@
 import { I18nManager } from 'react-native';
 
-import { arabicTextAlign, isolate, paragraphDirectionMark, stripHarakat } from '../bidi';
+import {
+  arabicTextAlign,
+  isolate,
+  paragraphDirectionMark,
+  startsRightToLeft,
+  stripHarakat,
+  textAlignFor,
+} from '../bidi';
 
 describe('isolate', () => {
   test('wraps a run in first-strong isolate marks', () => {
@@ -31,6 +38,32 @@ describe('arabicTextAlign', () => {
   test("uses 'left' in a right-to-left UI, which React Native flips to the right edge", () => {
     jest.replaceProperty(I18nManager, 'isRTL', true);
     expect(arabicTextAlign()).toBe('left');
+  });
+});
+
+describe('textAlignFor (text typed by the user, aligned by its first letter)', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test('a note starting with Arabic sits on the right edge, a Latin one on the left', () => {
+    jest.replaceProperty(I18nManager, 'isRTL', false);
+    expect(startsRightToLeft('  «اسْمٌ» (ism)')).toBe(true);
+    expect(textAlignFor('«اسْمٌ» (ism)')).toBe('right');
+    expect(startsRightToLeft('Ism (اسْمٌ)')).toBe(false);
+    expect(textAlignFor('Ism (اسْمٌ)')).toBe('left');
+  });
+
+  test('in a right-to-left UI the sides are written the other way round (React Native flips them)', () => {
+    jest.replaceProperty(I18nManager, 'isRTL', true);
+    expect(textAlignFor('اسْمٌ')).toBe('left');
+    expect(textAlignFor('Ism')).toBe('right');
+  });
+
+  test('no letters yet: the start of the UI', () => {
+    jest.replaceProperty(I18nManager, 'isRTL', true);
+    expect(startsRightToLeft('12 ')).toBe(false);
+    expect(textAlignFor('')).toBe('left');
   });
 });
 

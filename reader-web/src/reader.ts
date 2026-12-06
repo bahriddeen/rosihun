@@ -84,9 +84,15 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
 
   root.addEventListener('click', (event) => {
     const target = event.target as Element | null;
-    // A tap on a highlight (or its note mark) opens it, unless text is being selected.
-    const highlight = target?.closest<HTMLElement>('.hl, .note-mark');
-    if (highlight?.dataset.hl && (win.getSelection()?.isCollapsed ?? true)) {
+    const collapsed = win.getSelection()?.isCollapsed ?? true;
+    // A tap on a note mark opens the note; on a highlight, its toolbar (unless text is being selected).
+    const noteMark = target?.closest<HTMLElement>('.note-mark');
+    if (noteMark?.dataset.hl && collapsed) {
+      post({ type: 'tapNote', id: noteMark.dataset.hl });
+      return;
+    }
+    const highlight = target?.closest<HTMLElement>('.hl');
+    if (highlight?.dataset.hl && collapsed) {
       const box = highlight.getBoundingClientRect();
       post({
         type: 'tapHighlight',

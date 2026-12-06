@@ -221,8 +221,20 @@
     "blue": "Kök",
     "rose": "Puşti",
     "empty": "Hali izoh yoki belgi yöq",
-    "emptyBody": "Matnni belgilaş va izoh yoziş keyingi yangilanişda qöşiladi.",
-    "search": "Qidiriş (tez orada)"
+    "emptyBody": "Belgilaş uçun matndagi söz ustiga bosib turing.",
+    "search": "Qidiriş (tez orada)",
+    "add": "Izoh qöşiş",
+    "edit": "Izohni tahrirlaş",
+    "newNote": "Yangi izoh",
+    "field": "Izoh matni",
+    "placeholder": "Izohingizni yozing…",
+    "save": "Saqlaş",
+    "delete": "Belgini öçiriş",
+    "colourGroup": "Belgi rangi",
+    "today": "Bugun, {{time}}",
+    "yesterday": "Keça, {{time}}",
+    "markOnly": "faqat belgi",
+    "allNotes": "Barça izohlar"
   },
   "tests": {
     "title": "Testlar",

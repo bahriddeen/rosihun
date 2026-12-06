@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { type Edge, SafeAreaView } from 'react-native-safe-area-context';
 
+import { TABLET_MIN_WIDTH } from '@/lib/layout';
+
 /** Widest the content of a single-column screen gets on tablets, so lines stay readable. */
 export const MAX_CONTENT_WIDTH = 720;
-const TABLET_WIDTH = 768;
 
 export type ScreenProps = {
   children: ReactNode;
@@ -29,7 +30,7 @@ export function Screen({
   testID,
 }: ScreenProps) {
   const { width } = useWindowDimensions();
-  const capped = width >= TABLET_WIDTH;
+  const capped = width >= TABLET_MIN_WIDTH;
   const column = {
     width: '100%' as const,
     maxWidth: capped ? MAX_CONTENT_WIDTH : undefined,

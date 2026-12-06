@@ -2,14 +2,22 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useUiLanguage } from '@/components/AppText';
 import { IconButton } from '@/components/IconButton';
 import { Sheet } from '@/components/Sheet';
 import { StateView } from '@/components/StateView';
 import { getChapter } from '@/content/queries';
 import { bookmarkExcerpt, deleteBookmark, listBookmarks, toggleBookmark } from '@/db/bookmarks';
+import {
+  addHighlight,
+  deleteHighlight,
+  type Highlight,
+  type HighlightColor,
+  updateHighlight,
+} from '@/db/highlights';
 import { notifyUserDataChanged, useUserDb, useUserQuery } from '@/db/userQuery';
 import { reportError } from '@/lib/reportError';
 import { useSameValue } from '@/lib/useSameValue';
@@ -21,16 +29,17 @@ import { useResolvedColorScheme } from '@/theme/useResolvedColorScheme';
 
 import { lessonNumberLabel, type LibraryBook } from '../library/library';
 import { useLibrary } from '../library/useLibrary';
+import { NoteEditor, type NoteEditorProps } from '../notes/NoteEditor';
+import { NoteSheet } from '../notes/NoteSheet';
 import { paywallHref } from '../premium/access';
-import type { AppToPage, PageToApp, ScrollTarget } from './bridge';
-import { ContentsList } from './ContentsList';
+import type { Anchor, AppToPage, PageToApp, ScrollTarget } from './bridge';
 import { DisplaySheet } from './DisplaySheet';
 import { type Footnote, FootnoteSheet } from './FootnoteSheet';
 import { chapterNeighbours } from './paragraphs';
 import { ReaderBottomBar } from './ReaderBottomBar';
 import { ReaderHeader } from './ReaderHeader';
+import { type PanelTab, ReaderPanel } from './ReaderPanel';
 import { readerLook } from './readerLook';
-import { ReaderSidePanel, type SidePanelTab } from './ReaderSidePanel';
 import { ReaderSelection, type ToolbarTarget } from './ReaderSelection';
 import { useChapterHighlights } from './useChapterHighlights';
 import { usePositionSaver } from './usePositionSaver';
@@ -74,6 +83,10 @@ const FIRST_PAGE: PageState = {
 };
 const NO_BOOKMARKS: readonly string[] = [];
 
+/** The note being written: on new text (from the toolbar) or on a saved highlight. */
+type NoteTarget =
+  { kind: 'new'; anchor: Anchor; quote: string } | { kind: 'edit'; highlight: Highlight };
+
 /** The paragraphs from `first` to `last` in reading order (just `first` if `last` is not found). */
 function paragraphsBetween(ids: readonly string[], first: string, last: string | null): string[] {
   const start = ids.indexOf(first);
@@ -97,6 +110,7 @@ type ReaderProps = {
  */
 function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   const { t } = useTranslation();
+  const language = useUiLanguage();
   const { kind, wide } = useLayout();
   const tablet = kind === 'tablet';
   const bookId = entry.book.id;
@@ -110,9 +124,10 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   const state = useContentQuery(`chapter:${chapterId}`, (db) => getChapter(db, chapterId));
   const page = useRef<ReaderPageHandle>(null);
   const [display, setDisplay] = useState(false);
-  const [contents, setContents] = useState(false);
+  // Phone: notes, bookmarks and contents in a sheet. Tablet: the same beside the text.
+  const [panelSheet, setPanelSheet] = useState(false);
   const [panelOpen, setPanelOpen] = useState(wide);
-  const [panelTab, setPanelTab] = useState<SidePanelTab>('notes');
+  const [panelTab, setPanelTab] = useState<PanelTab>('notes');
   // The page's last position report; another chapter's report counts as the first page.
   const [reported, setReported] = useState<PageState & { chapterId: string | null }>({
     ...FIRST_PAGE,
@@ -124,6 +139,23 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   const [toolbar, setToolbar] = useState<{ chapterId: string; target: ToolbarTarget } | null>(null);
   const toolbarTarget = toolbar?.chapterId === chapterId ? toolbar.target : null;
   const closeToolbar = useCallback(() => setToolbar(null), []);
+  // The note being written; another chapter's counts as none.
+  const [noteState, setNoteState] = useState<{ chapterId: string; target: NoteTarget } | null>(
+    null,
+  );
+  const noteTarget = noteState?.chapterId === chapterId ? noteState.target : null;
+  const closeNote = useCallback(() => setNoteState(null), []);
+  // Phone: a sheet. Tablet: the panel's Notes tab, opened if it was closed (Tab-Reader.dc.html).
+  const openNote = useCallback(
+    (target: NoteTarget) => {
+      setNoteState({ chapterId, target });
+      if (tablet) {
+        setPanelOpen(true);
+        setPanelTab('notes');
+      }
+    },
+    [chapterId, tablet],
+  );
   const send = useCallback((message: AppToPage) => page.current?.send(message), []);
 
   const saved = useSavedPosition(chapterId);
@@ -207,9 +239,74 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
         if (highlight)
           setToolbar({ chapterId, target: { kind: 'highlight', highlight, rect: message.rect } });
       }
+      if (message.type === 'tapNote') {
+        const highlight = highlightRows?.find((row) => row.id === message.id);
+        if (highlight) openNote({ kind: 'edit', highlight });
+      }
     },
-    [chapterId, savePlace, highlightRows],
+    [chapterId, savePlace, highlightRows, openNote],
   );
+  const noteFromToolbar = useCallback(
+    (target: ToolbarTarget) => {
+      if (target.kind === 'highlight') openNote({ kind: 'edit', highlight: target.highlight });
+      else if (target.anchor) openNote({ kind: 'new', anchor: target.anchor, quote: target.text });
+    },
+    [openNote],
+  );
+
+  const saveNote = async (color: HighlightColor, note: string) => {
+    if (!noteTarget) return;
+    try {
+      // An empty note keeps a plain highlight.
+      if (noteTarget.kind === 'new') {
+        const { anchor } = noteTarget;
+        await addHighlight(userDb, { bookId, chapterId, anchor, color, ...(note ? { note } : {}) });
+      } else {
+        await updateHighlight(userDb, noteTarget.highlight.id, { color, note: note || null });
+      }
+      notifyUserDataChanged();
+      setNoteState(null);
+    } catch (error) {
+      reportError(error, 'reader.saveNote');
+    }
+  };
+  const deleteNote = () => {
+    if (noteTarget?.kind !== 'edit') return;
+    const { id, note } = noteTarget.highlight;
+    const remove = () =>
+      deleteHighlight(userDb, id).then(
+        () => {
+          notifyUserDataChanged();
+          setNoteState(null);
+        },
+        (error: unknown) => reportError(error, 'reader.deleteNote'),
+      );
+    Alert.alert(t('reader.deleteTitle'), note?.trim() ? t('reader.deleteBody') : undefined, [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('reader.toolbar.delete'), style: 'destructive', onPress: remove },
+    ]);
+  };
+  const editor: (Omit<NoteEditorProps, 'compact' | 'title'> & { key: string }) | null = noteTarget
+    ? noteTarget.kind === 'new'
+      ? {
+          key: `new:${noteTarget.anchor.startParagraphId}:${noteTarget.anchor.startOffset}:${noteTarget.anchor.endOffset}`,
+          quote: noteTarget.quote,
+          color: 0,
+          note: '',
+          onSave: saveNote,
+          onCancel: closeNote,
+        }
+      : {
+          key: `edit:${noteTarget.highlight.id}`,
+          quote: noteTarget.highlight.anchor.quote,
+          color: noteTarget.highlight.color,
+          note: noteTarget.highlight.note ?? '',
+          onSave: saveNote,
+          onCancel: closeNote,
+          onDelete: deleteNote,
+        }
+    : null;
+  const editorTitle = noteTarget?.kind === 'edit' ? t('notes.edit') : t('notes.add');
   // The bookmark button: on when a bookmark lies on the paragraphs on screen (Reader.dc.html).
   const first = position.visible.first;
   const onScreen =
@@ -244,9 +341,32 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
   };
 
   const go = (id: string) => {
-    setContents(false);
+    setPanelSheet(false);
     // Same screen, same web page: only the chapter changes (Back still returns to the book).
     router.setParams({ chapterId: id, paragraph: undefined, mark: undefined });
+  };
+  const panelProps = {
+    entry,
+    chapterId,
+    tab: panelTab,
+    onTabChange: setPanelTab,
+    onSelectChapter: go,
+    highlights: highlightRows,
+    bookmarks: bookmarkRows,
+    // Tapping a note or bookmark scrolls the page to it (closing the phone's sheet first).
+    onOpenHighlight: (highlight: Highlight) => {
+      setPanelSheet(false);
+      send({ type: 'scrollTo', target: { highlightId: highlight.id } });
+    },
+    onOpenBookmark: (paragraphId: string) => {
+      setPanelSheet(false);
+      send({ type: 'scrollTo', target: { paragraphId, offset: 0 } });
+    },
+    onAllNotes: () => {
+      setPanelSheet(false);
+      router.push({ pathname: '/notes', params: { book: bookId } });
+    },
+    colors,
   };
   if (!chapter) return null;
 
@@ -270,7 +390,10 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
             if (tablet) {
               setPanelOpen(true);
               setPanelTab('contents');
-            } else setContents(true);
+            } else {
+              setPanelTab('contents');
+              setPanelSheet(true);
+            }
           }}
           panelOpen={panelOpen}
           onTogglePanel={() => setPanelOpen((value) => !value)}
@@ -293,6 +416,7 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
               target={toolbarTarget}
               onClose={closeToolbar}
               send={send}
+              onNote={noteFromToolbar}
             />
             {state.status === 'ready' && content ? null : (
               <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]}>
@@ -322,13 +446,19 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
           />
         </View>
         {tablet && panelOpen ? (
-          <ReaderSidePanel
-            entry={entry}
-            chapterId={chapterId}
-            tab={panelTab}
-            onTabChange={setPanelTab}
-            onSelect={go}
-            colors={colors}
+          <ReaderPanel
+            variant="side"
+            {...panelProps}
+            editor={
+              editor ? (
+                <NoteEditor
+                  {...editor}
+                  key={editor.key}
+                  compact
+                  title={noteTarget?.kind === 'edit' ? t('notes.edit') : t('notes.newNote')}
+                />
+              ) : undefined
+            }
           />
         ) : null}
       </View>
@@ -339,16 +469,17 @@ function Reader({ entry, chapterId, paragraph, mark }: ReaderProps) {
         onClose={() => setFootnote(null)}
       />
       {tablet ? null : (
-        <Sheet visible={contents} onClose={() => setContents(false)} title={t('reader.contents')}>
-          <FlatList
-            data={[entry]}
-            keyExtractor={(item) => item.book.id}
-            renderItem={({ item }) => (
-              <ContentsList entry={item} currentId={chapterId} onSelect={go} />
-            )}
-          />
+        <Sheet
+          visible={panelSheet}
+          onClose={() => setPanelSheet(false)}
+          title={entry.book.titles[language]}
+        >
+          <ReaderPanel variant="sheet" {...panelProps} />
         </Sheet>
       )}
+      {!tablet && editor ? (
+        <NoteSheet {...editor} key={editor.key} visible title={editorTitle} />
+      ) : null}
     </SchemeScope>
   );
 }

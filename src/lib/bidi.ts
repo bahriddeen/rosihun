@@ -37,3 +37,20 @@ export function stripHarakat(text: string): string {
 export function arabicTextAlign(): 'left' | 'right' {
   return isLayoutRTL() ? 'left' : 'right';
 }
+
+/** Whether the first letter of `text` is right-to-left (Arabic). Digits, spaces and marks are skipped. */
+export function startsRightToLeft(text: string): boolean {
+  const first = /\p{L}/u.exec(text)?.[0];
+  return first !== undefined && RTL_LETTER.test(first);
+}
+
+/**
+ * Where text the user typed (a note) sits: on the side its first letter reads from, like a phone's own
+ * notes app; before any letter, at the start of the UI. Written the React Native way (`left` is the
+ * start edge in a right-to-left UI).
+ */
+export function textAlignFor(text: string): 'left' | 'right' {
+  if (!/\p{L}/u.test(text)) return 'left';
+  if (startsRightToLeft(text)) return arabicTextAlign();
+  return isLayoutRTL() ? 'right' : 'left';
+}

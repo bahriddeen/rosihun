@@ -108,6 +108,8 @@ const PageToAppSchema = z.discriminatedUnion('type', [
     rect: RectSchema.nullable(),
   }),
   z.object({ type: z.literal('tapHighlight'), id: z.string(), rect: RectSchema }),
+  /** The note mark at the end of a highlight with a note: opens the note. */
+  z.object({ type: z.literal('tapNote'), id: z.string() }),
   z.object({ type: z.literal('footnote'), number: z.number().int(), html: z.string() }),
   z.object({ type: z.literal('error'), message: z.string() }),
 ]);

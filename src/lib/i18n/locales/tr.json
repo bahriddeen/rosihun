@@ -221,8 +221,20 @@
     "blue": "Mavi",
     "rose": "Pembe",
     "empty": "Henüz not veya vurgu yok",
-    "emptyBody": "Metni işaretleme ve not yazma bir sonraki güncellemede gelecek.",
-    "search": "Ara (yakında)"
+    "emptyBody": "Vurgulamak için metindeki bir kelimeye basılı tutun.",
+    "search": "Ara (yakında)",
+    "add": "Not ekle",
+    "edit": "Notu düzenle",
+    "newNote": "Yeni not",
+    "field": "Not metni",
+    "placeholder": "Notunuzu yazın…",
+    "save": "Kaydet",
+    "delete": "Vurguyu sil",
+    "colourGroup": "Vurgu rengi",
+    "today": "Bugün, {{time}}",
+    "yesterday": "Dün, {{time}}",
+    "markOnly": "yalnızca vurgu",
+    "allNotes": "Tüm notlar"
   },
   "tests": {
     "title": "Testler",
