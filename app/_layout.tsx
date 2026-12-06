@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ContentProvider } from '@/content/ContentProvider';
+import { UserDbProvider } from '@/db/UserDbProvider';
 import { bootstrap } from '@/lib/bootstrap';
 import { reportError } from '@/lib/reportError';
 import { AppStack } from '@/navigation/AppStack';
@@ -22,7 +23,7 @@ import { useResolvedColorScheme } from '@/theme/useResolvedColorScheme';
 // Error reporting starts first, so problems during startup are captured too.
 initSentry();
 
-// Keep the splash screen up until the fonts and the content database are ready.
+// Keep the splash screen up until the fonts and both databases are ready.
 SplashScreen.preventAutoHideAsync().catch((error: unknown) => reportError(error, 'splash'));
 
 // Language, saved app theme and layout direction are set before the first render.
@@ -33,6 +34,13 @@ function RootLayout() {
   const fontsSettled = fontsLoaded || fontError !== null;
   const [contentSettled, setContentSettled] = useState(false);
   const onContentSettled = useCallback(() => setContentSettled(true), []);
+  // user.db opens first (a few milliseconds); content.db opens once it is there.
+  const [userDb, setUserDb] = useState<'opening' | 'open' | 'failed'>('opening');
+  const onUserDbSettled = useCallback(
+    (opened: boolean) => setUserDb(opened ? 'open' : 'failed'),
+    [],
+  );
+  const databasesSettled = userDb === 'failed' || (userDb === 'open' && contentSettled);
 
   // The app-theme setting (System / Light / Dark) resolved against the device's scheme.
   // bootstrap() also passes the setting to NativeWind, so native pickers and alerts match.
@@ -50,18 +58,20 @@ function RootLayout() {
   }, [fontError]);
 
   useEffect(() => {
-    if (fontsSettled && contentSettled) {
+    if (fontsSettled && databasesSettled) {
       SplashScreen.hide();
     }
-  }, [fontsSettled, contentSettled]);
+  }, [fontsSettled, databasesSettled]);
 
   return (
     <ThemeProvider value={navigationTheme}>
       <View style={[styles.root, themeStyle]}>
-        {/* The content database opens while the fonts load; screens appear once both are ready. */}
-        <ContentProvider onSettled={onContentSettled}>
-          {fontsSettled ? <AppStack /> : null}
-        </ContentProvider>
+        {/* The databases open while the fonts load; screens appear once all are ready. */}
+        <UserDbProvider onSettled={onUserDbSettled}>
+          <ContentProvider onSettled={onContentSettled}>
+            {fontsSettled ? <AppStack /> : null}
+          </ContentProvider>
+        </UserDbProvider>
       </View>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
     </ThemeProvider>

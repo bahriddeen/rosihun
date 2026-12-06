@@ -33,6 +33,12 @@
     "errorBody": "Ilovani qayta oçib köring. Muammo takrorlansa, bizga xabar bering.",
     "retry": "Qayta urinib köriş"
   },
+  "userDb": {
+    "errorTitle": "Yozuvlaringiz oçilmadi",
+    "errorBody": "Belgilar, izohlar va qayerda qolganingiz saqlanadigan fayl oçilmadi. Qayta urinib köring.",
+    "tooNewTitle": "Ilovani yangilang",
+    "tooNewBody": "Yozuvlaringiz ilovaning yangiroq versiyasida saqlangan. Ularni oçiş uçun ilovani yangilang."
+  },
   "common": {
     "back": "Orqaga",
     "close": "Yopiş",

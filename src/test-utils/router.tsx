@@ -4,21 +4,18 @@ import type { ComponentType } from 'react';
 import { I18nManager } from 'react-native';
 import * as WindowDimensions from 'react-native/Libraries/Utilities/useWindowDimensions';
 
-import { ContentDbContext } from '@/content/ContentDbContext';
-import type { ContentDb } from '@/content/queries';
 import { i18n, initI18n } from '@/lib/i18n';
 import { isRTL } from '@/lib/i18n/languages';
 
-import './render';
-import type { RenderOptions } from './render';
+import { Databases, type RenderOptions } from './render';
 
 export type RouterRenderOptions = RenderOptions & { initialUrl?: string };
 
 /**
  * Renders route components with Expo Router (so `router.push` and links really navigate), plus the same
- * translations, direction, window size and content database as `renderWithProviders`.
+ * translations, direction, window size and databases as `renderWithProviders`.
  * Pass only the routes a test needs: `{ index: HomeRoute, 'book/[bookId]': () => null }`.
- * (render.tsx, imported for its type, also registers the after-each mock restore.)
+ * (render.tsx also registers the after-each mock restore.)
  */
 export async function renderRoutes(
   routes: Record<string, ComponentType>,
@@ -32,14 +29,10 @@ export async function renderRoutes(
   jest
     .spyOn(WindowDimensions, 'default')
     .mockReturnValue({ width, height, scale: 2, fontScale: 1 });
-  const db: ContentDb | undefined = options.db;
-  const Layout = () =>
-    db ? (
-      <ContentDbContext.Provider value={db}>
-        <Slot />
-      </ContentDbContext.Provider>
-    ) : (
+  const Layout = () => (
+    <Databases db={options.db} userDb={options.userDb}>
       <Slot />
-    );
+    </Databases>
+  );
   return renderRouter({ _layout: Layout, ...routes }, { initialUrl: options.initialUrl ?? '/' });
 }

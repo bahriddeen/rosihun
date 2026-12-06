@@ -8,12 +8,16 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ContentDbContext } from '@/content/ContentDbContext';
 import type { ContentDb } from '@/content/queries';
+import { UserDbContext } from '@/db/UserDbContext';
+import type { UserDb } from '@/db/userDb';
 import { i18n, initI18n } from '@/lib/i18n';
 import { isRTL, type Language } from '@/lib/i18n/languages';
 
 export type RenderOptions = {
   /** The content database screens read from (see `fixtureContentDb()`); omitted = no provider. */
   db?: ContentDb;
+  /** The user database (see `memoryUserDb()`); omitted = no provider. */
+  userDb?: UserDb;
   /** UI language; Arabic also turns the layout right-to-left (I18nManager.isRTL). Default: Uzbek. */
   language?: Language;
   /** Window size seen by `useWindowDimensions`. Default: a phone, 390 × 844. */
@@ -26,6 +30,24 @@ const PHONE = { width: 390, height: 844 };
 afterEach(() => {
   jest.restoreAllMocks();
 });
+
+/** The content and user databases a test passes, each only when given. */
+export function Databases({
+  db,
+  userDb,
+  children,
+}: Pick<RenderOptions, 'db' | 'userDb'> & { children: ReactNode }) {
+  const withUser = userDb ? (
+    <UserDbContext.Provider value={userDb}>{children}</UserDbContext.Provider>
+  ) : (
+    children
+  );
+  return db ? (
+    <ContentDbContext.Provider value={db}>{withUser}</ContentDbContext.Provider>
+  ) : (
+    withUser
+  );
+}
 
 /** Renders a component the way the app does: translated, with safe areas and (optionally) content. */
 export async function renderWithProviders(ui: ReactElement, options: RenderOptions = {}) {
@@ -45,11 +67,12 @@ export async function renderWithProviders(ui: ReactElement, options: RenderOptio
     frame: { x: 0, y: 0, width, height },
     insets: { top: 47, left: 0, right: 0, bottom: 34 },
   };
-  const { db } = options;
   // A wrapper (not a parent element) so `rerender` keeps the providers.
   const wrapper = ({ children }: { children: ReactNode }) => (
     <SafeAreaProvider initialMetrics={metrics}>
-      {db ? <ContentDbContext.Provider value={db}>{children}</ContentDbContext.Provider> : children}
+      <Databases db={options.db} userDb={options.userDb}>
+        {children}
+      </Databases>
     </SafeAreaProvider>
   );
   return render(ui, { wrapper });
