@@ -410,7 +410,24 @@
       "hideBasis": "أخفِ الدليل",
       "nextIssue": "المسألة التالية",
       "restart": "ابدأ من جديد",
-      "rulingsScore": "الأحكام الصحيحة: {{fraction}}"
+      "rulingsScore": "الأحكام الصحيحة: {{fraction}}",
+      "empty": "لا توجد مادة لهذا التمرين بعد",
+      "matchHelp": "اختر أولًا عنصرًا من العمود الأول، ثم ما يطابقه من الثاني.",
+      "matchProgress": "✓ {{fraction}} مطابقة · ✗ {{mistakes}} خطأ",
+      "allMatched": "🎉 اكتملت المطابقة!",
+      "flawless": "بلا خطأ!",
+      "reshuffle": "خلط وإعادة",
+      "cardMatched": "{{text}}، مطابَق",
+      "firstColumn": "العمود الأول",
+      "secondColumn": "العمود الثاني",
+      "sortHelp": "انظر إلى البطاقة واضغط زرّ مجموعتها.",
+      "sortProgress": "✓ {{ok}} · ✗ {{bad}} · المتبقي: {{left}}",
+      "sortQuestion": "إلى أي مجموعة ينتمي هذا؟",
+      "sortDone": "انتهى!",
+      "sortResult": "{{fraction}} صحيحة · {{percent}}",
+      "sortRightBin": "الصواب: {{bin}}",
+      "sortLogRight": "{{text}}، صحيح",
+      "sortLogWrong": "{{text}}، خطأ، الصواب: {{bin}}"
     }
   },
   "practice": {

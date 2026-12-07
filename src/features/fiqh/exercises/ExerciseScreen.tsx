@@ -4,21 +4,73 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AppText } from '@/components/AppText';
+import { AppText, useUiLanguage } from '@/components/AppText';
 import { IconButton } from '@/components/IconButton';
 import { StateView } from '@/components/StateView';
+import { listFiqhItems } from '@/content/queries';
+import { QueryView } from '@/content/QueryView';
 import { type FiqhChapter, FiqhChapterSchema } from '@/content/schema/fiqh';
+import { useContentQuery } from '@/content/useContentQuery';
 
 import { leaveChapter } from '../ChapterHeader';
 import { ChapterAccess } from '../ChapterPage';
 import { type ExerciseKind, exercisesOf, isExerciseKind } from './data';
+import { matchingSets } from './matching';
+import { MatchingExercise } from './MatchingExercise';
 import { RulingsExercise } from './RulingsExercise';
+import { sortingSets } from './sorting';
+import { SortingExercise } from './SortingExercise';
 import { WorkshopExercise } from './WorkshopExercise';
+
+function NoMaterial() {
+  const { t } = useTranslation();
+  return <StateView kind="empty" title={t('fiqh.exercise.empty')} />;
+}
+
+/** The chapter's matching pairs from content.db, grouped into sets (a set needs two pairs). */
+function Matching({ chapter }: { chapter: FiqhChapter }) {
+  const language = useUiLanguage();
+  const state = useContentQuery(`fiqh:matching:${chapter}`, (db) =>
+    listFiqhItems(db, chapter, 'matching'),
+  );
+  return (
+    <QueryView
+      state={state}
+      render={(pairs) => {
+        const sets = matchingSets(pairs, language).filter((set) => set.pairs.length > 1);
+        return sets.length > 0 ? (
+          <MatchingExercise chapter={chapter} sets={sets} />
+        ) : (
+          <NoMaterial />
+        );
+      }}
+    />
+  );
+}
+
+/** The chapter's sorting items from content.db, grouped into sets (a set needs two groups). */
+function Sorting({ chapter }: { chapter: FiqhChapter }) {
+  const language = useUiLanguage();
+  const state = useContentQuery(`fiqh:sorting:${chapter}`, (db) =>
+    listFiqhItems(db, chapter, 'sorting'),
+  );
+  return (
+    <QueryView
+      state={state}
+      render={(items) => {
+        const sets = sortingSets(items, language).filter((set) => set.bins.length > 1);
+        return sets.length > 0 ? <SortingExercise chapter={chapter} sets={sets} /> : <NoMaterial />;
+      }}
+    />
+  );
+}
 
 function Exercise({ chapter, kind }: { chapter: FiqhChapter; kind: ExerciseKind }) {
   const { t } = useTranslation();
   if (kind === 'workshop' && chapter !== 'najasat') return <WorkshopExercise chapter={chapter} />;
   if (kind === 'rulings') return <RulingsExercise />;
+  if (kind === 'matching') return <Matching chapter={chapter} />;
+  if (kind === 'sorting') return <Sorting chapter={chapter} />;
   return (
     <StateView
       kind="soon"

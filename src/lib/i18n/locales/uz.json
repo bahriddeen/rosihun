@@ -410,7 +410,24 @@
       "hideBasis": "Asosni yaşiriş",
       "nextIssue": "Keyingi masala",
       "restart": "Qaytadan boşlaş",
-      "rulingsScore": "Töğri hukmlar: {{fraction}}"
+      "rulingsScore": "Töğri hukmlar: {{fraction}}",
+      "empty": "Bu maşq uçun hali material yöq",
+      "matchHelp": "Avval çapdan atamani, keyin öngdan uning ma’nosini tanlang.",
+      "matchProgress": "✓ {{fraction}} mos keldi · ✗ {{mistakes}} xato",
+      "allMatched": "🎉 Hammasi mos keldi!",
+      "flawless": "Xatosiz!",
+      "reshuffle": "Aralaştirib qayta",
+      "cardMatched": "{{text}}, mos keldi",
+      "firstColumn": "Birinçi ustun",
+      "secondColumn": "Ikkinçi ustun",
+      "sortHelp": "Kartaga qarang va u tegişli guruh tugmasini bosing.",
+      "sortProgress": "✓ {{ok}} · ✗ {{bad}} · Qoldi: {{left}}",
+      "sortQuestion": "Bu qaysi guruhga kiradi?",
+      "sortDone": "Tugadi!",
+      "sortResult": "{{fraction}} töğri · {{percent}}",
+      "sortRightBin": "töğrisi: {{bin}}",
+      "sortLogRight": "{{text}}, töğri",
+      "sortLogWrong": "{{text}}, xato, töğrisi: {{bin}}"
     }
   },
   "practice": {

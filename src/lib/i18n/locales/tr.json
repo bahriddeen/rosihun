@@ -410,7 +410,24 @@
       "hideBasis": "Dayanağı gizle",
       "nextIssue": "Sonraki mesele",
       "restart": "Baştan başla",
-      "rulingsScore": "Doğru hükümler: {{fraction}}"
+      "rulingsScore": "Doğru hükümler: {{fraction}}",
+      "empty": "Bu alıştırma için henüz içerik yok",
+      "matchHelp": "Önce soldan bir terime, sonra sağdan karşılığına dokun.",
+      "matchProgress": "✓ {{fraction}} eşleşti · ✗ {{mistakes}} yanlış",
+      "allMatched": "🎉 Hepsi eşleşti!",
+      "flawless": "Hatasız!",
+      "reshuffle": "Karıştırıp yeniden",
+      "cardMatched": "{{text}}, eşleşti",
+      "firstColumn": "Birinci sütun",
+      "secondColumn": "İkinci sütun",
+      "sortHelp": "Karta bak ve ait olduğu grubun düğmesine dokun.",
+      "sortProgress": "✓ {{ok}} · ✗ {{bad}} · Kalan: {{left}}",
+      "sortQuestion": "Bu hangi gruba girer?",
+      "sortDone": "Bitti!",
+      "sortResult": "{{fraction}} doğru · {{percent}}",
+      "sortRightBin": "doğrusu: {{bin}}",
+      "sortLogRight": "{{text}}, doğru",
+      "sortLogWrong": "{{text}}, yanlış, doğrusu: {{bin}}"
     }
   },
   "practice": {
