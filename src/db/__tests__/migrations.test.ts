@@ -69,6 +69,53 @@ const SAMPLE_ROWS: Record<
       },
     },
   ],
+  2: [
+    {
+      table: 'attempts',
+      row: {
+        id: 'a1',
+        kind: 'fiqh',
+        chapter: 'zakat',
+        mode: 'exam',
+        topic_ids: '["zakat-nisab"]',
+        total: 20,
+        correct: 16,
+        wrong: 3,
+        skipped: 1,
+        percent: 80,
+        time_limit_ms: 600000,
+        timed_out: 0,
+        started_at: 1765000000000,
+        finished_at: 1765000500000,
+      },
+    },
+    {
+      table: 'question_stats',
+      row: {
+        question_id: 'q-1-0057',
+        topic_id: 'quduri-t01',
+        answered: 2,
+        correct: 1,
+        ever_correct: 1,
+        last_correct: 0,
+        last_answered_at: 1765000500000,
+      },
+    },
+    {
+      table: 'activity_days',
+      row: { day: '2026-12-07', answered: 20, correct: 16, reading_ms: 125000 },
+    },
+    {
+      table: 'exercise_results',
+      row: {
+        chapter: 'zakat',
+        exercise: 'truefalse',
+        best: 14,
+        last: 9,
+        updated_at: 1765000500000,
+      },
+    },
+  ],
 };
 
 let db: TestUserDb;
@@ -78,14 +125,22 @@ beforeEach(() => {
 afterEach(() => db.close());
 
 describe('migrate', () => {
-  test('a fresh database reaches version 1 with exactly the planned tables', async () => {
+  test('a fresh database reaches the last version with exactly the planned tables', async () => {
     expect(await migrate(db)).toEqual({ from: 0, to: MIGRATIONS.length });
     expect(await version(db)).toBe(MIGRATIONS.length);
     const tables = await db.all<{ name: string }>(
       "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
       [],
     );
-    expect(tables.map((t) => t.name)).toEqual(['bookmarks', 'chapter_progress', 'highlights']);
+    expect(tables.map((t) => t.name)).toEqual([
+      'activity_days',
+      'attempts',
+      'bookmarks',
+      'chapter_progress',
+      'exercise_results',
+      'highlights',
+      'question_stats',
+    ]);
     expect(await columns(db, 'chapter_progress')).toEqual([
       'chapter_id TEXT PK',
       'book_id TEXT NOT NULL',
@@ -127,6 +182,46 @@ describe('migrate', () => {
       'highlights_by_chapter',
       'highlights_by_start',
     ]);
+    expect(await columns(db, 'attempts')).toEqual([
+      'id TEXT PK',
+      'kind TEXT NOT NULL',
+      'chapter TEXT',
+      'mode TEXT NOT NULL',
+      'topic_ids TEXT NOT NULL',
+      'total INTEGER NOT NULL',
+      'correct INTEGER NOT NULL',
+      'wrong INTEGER NOT NULL',
+      'skipped INTEGER NOT NULL',
+      'percent INTEGER NOT NULL',
+      'time_limit_ms INTEGER',
+      'timed_out INTEGER NOT NULL',
+      'started_at INTEGER NOT NULL',
+      'finished_at INTEGER NOT NULL',
+    ]);
+    expect(await columns(db, 'question_stats')).toEqual([
+      'question_id TEXT PK',
+      'topic_id TEXT NOT NULL',
+      'answered INTEGER NOT NULL',
+      'correct INTEGER NOT NULL',
+      'ever_correct INTEGER NOT NULL',
+      'last_correct INTEGER NOT NULL',
+      'last_answered_at INTEGER NOT NULL',
+    ]);
+    expect(await columns(db, 'activity_days')).toEqual([
+      'day TEXT PK',
+      'answered INTEGER NOT NULL',
+      'correct INTEGER NOT NULL',
+      'reading_ms INTEGER NOT NULL',
+    ]);
+    expect(await columns(db, 'exercise_results')).toEqual([
+      'chapter TEXT NOT NULL PK',
+      'exercise TEXT NOT NULL PK',
+      'best INTEGER NOT NULL',
+      'last INTEGER NOT NULL',
+      'updated_at INTEGER NOT NULL',
+    ]);
+    expect(await indexes(db, 'attempts')).toEqual(['attempts_by_scope']);
+    expect(await indexes(db, 'question_stats')).toEqual(['question_stats_by_topic']);
   });
 
   test('one bookmark per paragraph, and only the four colours', async () => {

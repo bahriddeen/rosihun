@@ -5,9 +5,9 @@ import type { BindValue } from '@/content/queries';
 import { migrate } from './migrations';
 
 /**
- * The user's own data (reading positions, bookmarks, highlights and notes) in `user.db`. The app talks
- * to it only through this small interface; tests run the same code on Node's SQLite
- * (src/test-utils/userDb.ts).
+ * The user's own data (reading positions, bookmarks, highlights and notes, test results and statistics)
+ * in `user.db`. The app talks to it only through this small interface; tests run the same code on
+ * Node's SQLite (src/test-utils/userDb.ts).
  */
 export type UserDb = {
   exec(sql: string): Promise<void>;

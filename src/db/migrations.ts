@@ -50,6 +50,54 @@ export const MIGRATIONS: readonly string[] = [
   CREATE INDEX highlights_by_start ON highlights (start_paragraph_id);
   CREATE INDEX highlights_by_book ON highlights (book_id, created_at);
   `,
+  // Version 2 (Phase 4): finished tests, what each Quduri question's answers were, the days the user
+  // was active (answers and reading time), and the fiqh exercises' best scores.
+  `
+  CREATE TABLE attempts (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL CHECK (kind IN ('quduri', 'fiqh')),
+    chapter TEXT,                                   -- fiqh chapter, null for Quduri
+    mode TEXT NOT NULL CHECK (mode IN ('practice', 'exam')),
+    topic_ids TEXT NOT NULL,                        -- JSON array, in the order chosen
+    total INTEGER NOT NULL,
+    correct INTEGER NOT NULL,
+    wrong INTEGER NOT NULL,
+    skipped INTEGER NOT NULL,
+    percent INTEGER NOT NULL,
+    time_limit_ms INTEGER,                          -- null = no time limit
+    timed_out INTEGER NOT NULL DEFAULT 0,
+    started_at INTEGER NOT NULL,
+    finished_at INTEGER NOT NULL
+  );
+  CREATE INDEX attempts_by_scope ON attempts (kind, chapter, finished_at);
+
+  CREATE TABLE question_stats (                     -- Quduri questions only (fiqh ones are generated)
+    question_id TEXT PRIMARY KEY,
+    topic_id TEXT NOT NULL,
+    answered INTEGER NOT NULL,
+    correct INTEGER NOT NULL,
+    ever_correct INTEGER NOT NULL,                  -- 1 = solved
+    last_correct INTEGER NOT NULL,                  -- 0 = a mistake to review
+    last_answered_at INTEGER NOT NULL
+  );
+  CREATE INDEX question_stats_by_topic ON question_stats (topic_id);
+
+  CREATE TABLE activity_days (
+    day TEXT PRIMARY KEY,                           -- the phone's local date, YYYY-MM-DD
+    answered INTEGER NOT NULL DEFAULT 0,
+    correct INTEGER NOT NULL DEFAULT 0,
+    reading_ms INTEGER NOT NULL DEFAULT 0
+  );
+
+  CREATE TABLE exercise_results (
+    chapter TEXT NOT NULL,
+    exercise TEXT NOT NULL,
+    best INTEGER NOT NULL,
+    last INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (chapter, exercise)
+  );
+  `,
 ];
 
 /** The database was written by a newer version of the app (e.g. restored from a newer backup). */
