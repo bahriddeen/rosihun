@@ -133,4 +133,29 @@ describe('ContentsList', () => {
       scrollToIndex.mockRestore();
     }
   });
+  test('a jump still waiting for the next frame is cancelled when the list closes', async () => {
+    const frames = new Set<number>();
+    let next = 1;
+    const request = jest
+      .spyOn(globalThis, 'requestAnimationFrame')
+      .mockImplementation(() => frames.add(next) && next++);
+    const cancel = jest.spyOn(globalThis, 'cancelAnimationFrame').mockImplementation((id) => {
+      if (typeof id === 'number') frames.delete(id);
+    });
+    try {
+      const { done } = renderList({ currentId: 'quduri-k02-1' });
+      await done;
+      await fireEvent(screen.getByTestId('contents-list'), 'scrollToIndexFailed', {
+        index: 1,
+        averageItemLength: 48,
+        highestMeasuredFrameIndex: 0,
+      });
+      expect(frames.size).toBe(1);
+      await screen.unmount();
+      expect(frames.size).toBe(0);
+    } finally {
+      request.mockRestore();
+      cancel.mockRestore();
+    }
+  });
 });

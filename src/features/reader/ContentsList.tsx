@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View, type ViewStyle } from 'react-native';
 
@@ -201,12 +201,22 @@ export function ContentsList({
     jumped.current = true;
     list.current?.scrollToIndex({ index: currentIndex, animated: false });
   };
+  const retryFrame = useRef<number | null>(null);
   const retryJump = (info: { index: number; averageItemLength: number }) => {
     list.current?.scrollToOffset({ offset: info.averageItemLength * info.index, animated: false });
-    requestAnimationFrame(() =>
-      list.current?.scrollToIndex({ index: info.index, animated: false }),
-    );
+    if (retryFrame.current !== null) cancelAnimationFrame(retryFrame.current);
+    retryFrame.current = requestAnimationFrame(() => {
+      retryFrame.current = null;
+      list.current?.scrollToIndex({ index: info.index, animated: false });
+    });
   };
+  // A retry still waiting when the list closes is dropped.
+  useEffect(
+    () => () => {
+      if (retryFrame.current !== null) cancelAnimationFrame(retryFrame.current);
+    },
+    [],
+  );
 
   return (
     <FlatList
