@@ -477,5 +477,30 @@
     "noResults": "Heç narsa topilmadi",
     "noResultsBody": "Boşqa söz bilan yoki qisqaroq yozib köring.",
     "search": "Qidiriş"
+  },
+  "exam": {
+    "subtitle": "{{topics}} mavzu · {{questions}} savol",
+    "finish": "Yakunlaş",
+    "questionN": "{{n}}-savol",
+    "flag": "Keyinroq qaytiş",
+    "note": "Imtihon rejimida töğri javob test oxirida körsatiladi.",
+    "previous": "Oldingi",
+    "map": "Savollar",
+    "answeredOf": "{{fraction}} javob berildi",
+    "answered": "Javob berilgan",
+    "current": "Joriy savol",
+    "unanswered": "Javobsiz",
+    "flagged": "Keyinroq qaytiş uçun belgilangan",
+    "timeLeft": "Qolgan vaqt: {{minutes}} daqiqa",
+    "timeLeftUnderMinute": "Qolgan vaqt: 1 daqiqadan kam",
+    "timeSpent": "Ketgan vaqt: {{minutes}} daqiqa",
+    "finishTitle": "Imtihonni yakunlaysizmi?",
+    "finishUnanswered": "{{count}} ta savolga javob berilmagan.",
+    "finishAllAnswered": "Hamma savollarga javob berildi."
+  },
+  "leave": {
+    "title": "Testdan çiqasizmi?",
+    "body": "Javoblaringiz saqlanmaydi.",
+    "confirm": "Çiqiş"
   }
 }

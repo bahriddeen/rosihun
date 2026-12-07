@@ -70,6 +70,8 @@ type PracticeState = {
   tick: (now?: number) => void;
   finish: () => void;
   markSaved: (attemptId: string) => void;
+  /** Throws the test away (the user left it). */
+  discard: () => void;
   /** A new practice session with the questions answered wrong or skipped. */
   reviewMistakes: () => void;
 };
@@ -180,6 +182,7 @@ export const usePractice = create<PracticeState>()((set, get) => {
       const session = get().session;
       if (session) set({ session: { ...session, savedAttemptId: attemptId } });
     },
+    discard: () => set({ session: null }),
     reviewMistakes: () => {
       const session = get().session;
       if (!session) return;

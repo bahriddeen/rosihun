@@ -477,5 +477,30 @@
     "noResults": "Hiçbir şey bulunamadı",
     "noResultsBody": "Başka bir kelimeyle ya da daha kısa yazarak deneyin.",
     "search": "Ara"
+  },
+  "exam": {
+    "subtitle": "{{topics}} konu · {{questions}} soru",
+    "finish": "Bitir",
+    "questionN": "{{n}}. soru",
+    "flag": "Sonra dön",
+    "note": "Sınav modunda doğru cevap testin sonunda gösterilir.",
+    "previous": "Önceki",
+    "map": "Sorular",
+    "answeredOf": "{{fraction}} cevaplandı",
+    "answered": "Cevaplandı",
+    "current": "Şu anki soru",
+    "unanswered": "Cevapsız",
+    "flagged": "Sonra dönmek için işaretlendi",
+    "timeLeft": "Kalan süre: {{minutes}} dakika",
+    "timeLeftUnderMinute": "Kalan süre: 1 dakikadan az",
+    "timeSpent": "Geçen süre: {{minutes}} dakika",
+    "finishTitle": "Sınavı bitirmek istiyor musunuz?",
+    "finishUnanswered": "{{count}} soru cevaplanmadı.",
+    "finishAllAnswered": "Bütün sorular cevaplandı."
+  },
+  "leave": {
+    "title": "Testten çıkılsın mı?",
+    "body": "Cevaplarınız kaydedilmez.",
+    "confirm": "Çık"
   }
 }

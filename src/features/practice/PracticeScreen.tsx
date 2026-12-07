@@ -14,35 +14,14 @@ import { StateView } from '@/components/StateView';
 import { isolate } from '@/lib/bidi';
 import { type PracticeSession, usePractice } from '@/stores/practice';
 
+import { ExamScreen } from './ExamScreen';
 import { ExplanationCard } from './ExplanationCard';
+import { LeaveTestSheet, useLeaveGuard } from './LeaveTestSheet';
 import { OptionButton, type OptionState } from './OptionButton';
-import type { PracticeTopic } from './practice';
 import { RichTextView } from './RichTextView';
+import { TopicChip, useSessionTitle } from './sessionParts';
 
 const COLUMN = { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' } as const;
-
-/** The header line: the practice mode, or the fiqh chapter's name. */
-export function useSessionTitle(session: PracticeSession): string {
-  const { t } = useTranslation();
-  return session.kind === 'fiqh' && session.chapter
-    ? t(`fiqh.chapters.${session.chapter}.name`)
-    : t('practice.mode');
-}
-
-function TopicChip({ topic }: { topic: PracticeTopic }) {
-  return (
-    <View className="flex-row items-center gap-1.5 self-start rounded-full bg-surface2 px-2.5 py-1">
-      {topic.icon ? (
-        <AppText size={14}>{topic.icon}</AppText>
-      ) : (
-        <View className="rounded-full bg-primary" style={{ width: 8, height: 8 }} />
-      )}
-      <AppText weight="semibold" size={12} className="shrink text-ink2">
-        {topic.label}
-      </AppText>
-    </View>
-  );
-}
 
 function EndSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { t } = useTranslation();
@@ -65,6 +44,7 @@ function Practice({ session }: { session: PracticeSession }) {
   const naskh = useUiLanguage() === 'ar';
   const { choose, skip, next } = usePractice();
   const [ending, setEnding] = useState(false);
+  const guard = useLeaveGuard(true);
   const title = useSessionTitle(session);
   const total = session.questions.length;
   const question = session.questions[session.index];
@@ -156,13 +136,15 @@ function Practice({ session }: { session: PracticeSession }) {
         </View>
       </View>
       <EndSheet visible={ending} onClose={() => setEnding(false)} />
+      <LeaveTestSheet guard={guard} />
     </SafeAreaView>
   );
 }
 
 /**
- * A practice test (Question.dc.html, Q-Savol.dc.html): one question at a time; choosing shows right and
- * wrong at once, with the explanation and the book passage. Finishing (or ending early) opens the result.
+ * The test in progress. Practice (Question.dc.html, Q-Savol.dc.html): one question at a time; choosing
+ * shows right and wrong at once, with the explanation and the book passage. An exam: ExamScreen.
+ * Finishing (or ending early) opens the result; Back asks before throwing the test away.
  */
 export function PracticeScreen() {
   const { t } = useTranslation();
@@ -180,5 +162,9 @@ export function PracticeScreen() {
       </Screen>
     );
   }
-  return <Practice session={session} />;
+  return session.mode === 'exam' ? (
+    <ExamScreen session={session} />
+  ) : (
+    <Practice session={session} />
+  );
 }

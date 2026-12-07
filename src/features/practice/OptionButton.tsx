@@ -7,8 +7,8 @@ import { plainText, type RichText } from '@/features/fiqh/richText';
 
 import { RichTextView } from './RichTextView';
 
-/** idle = not answered yet (or another option of an answered question). */
-export type OptionState = 'idle' | 'correct' | 'wrong';
+/** idle = not answered yet (or another option of an answered question); chosen = an exam's choice. */
+export type OptionState = 'idle' | 'chosen' | 'correct' | 'wrong';
 
 const LOOK: Record<OptionState, { box: string; badge: string; badgeText: string; mark: string }> = {
   idle: {
@@ -16,6 +16,12 @@ const LOOK: Record<OptionState, { box: string; badge: string; badgeText: string;
     badge: 'bg-surface2',
     badgeText: 'text-ink2',
     mark: 'text-ink2',
+  },
+  chosen: {
+    box: 'bg-primary-tint border-primary',
+    badge: 'bg-primary',
+    badgeText: 'text-on-primary',
+    mark: 'text-primary',
   },
   correct: {
     box: 'bg-correct-bg border-correct-line',

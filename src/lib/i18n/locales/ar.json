@@ -477,5 +477,30 @@
     "noResults": "لم يُعثر على شيء",
     "noResultsBody": "جرّب كلمة أخرى أو اكتبها أقصر.",
     "search": "بحث"
+  },
+  "exam": {
+    "subtitle": "{{topics}} موضوعات · {{questions}} سؤالًا",
+    "finish": "إنهاء",
+    "questionN": "السؤال {{n}}",
+    "flag": "العودة لاحقًا",
+    "note": "في وضع الامتحان تظهر الإجابة الصحيحة في نهاية الاختبار.",
+    "previous": "السابق",
+    "map": "الأسئلة",
+    "answeredOf": "أُجيب عن {{fraction}}",
+    "answered": "مُجاب عنه",
+    "current": "السؤال الحالي",
+    "unanswered": "بلا إجابة",
+    "flagged": "مُعلَّم للعودة لاحقًا",
+    "timeLeft": "الوقت المتبقي: {{minutes}} دقيقة",
+    "timeLeftUnderMinute": "الوقت المتبقي: أقل من دقيقة",
+    "timeSpent": "الوقت المنقضي: {{minutes}} دقيقة",
+    "finishTitle": "هل تريد إنهاء الامتحان؟",
+    "finishUnanswered": "لم يُجب عن {{count}} من الأسئلة.",
+    "finishAllAnswered": "أُجيب عن جميع الأسئلة."
+  },
+  "leave": {
+    "title": "الخروج من الاختبار؟",
+    "body": "لن تُحفظ إجاباتك.",
+    "confirm": "خروج"
   }
 }
