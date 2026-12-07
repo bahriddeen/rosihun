@@ -102,6 +102,7 @@ function Practice({ session }: { session: PracticeSession }) {
             {question.options.map((text, i) => (
               <OptionButton
                 key={i}
+                testID={`option-${i}`}
                 letter={letters[i] ?? String(i + 1)}
                 text={text}
                 state={stateOf(i)}

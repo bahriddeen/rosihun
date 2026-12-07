@@ -1,0 +1,65 @@
+# Test flow (Phase 4): build a 10-question practice test from the first topic of volume 1, answer
+# every question, see the result, close it and find the day on Home's streak. Needs Metro running
+# and reachable at METRO_URL. See e2e/README.md.
+appId: app.rosihun.dev
+env:
+  METRO_URL: ${METRO_URL || 'http://localhost:8081'}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Development Build
+    timeout: 30000
+- openLink: rosihun-dev://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+- extendedWaitUntil:
+    visible: Continue
+    timeout: 120000
+    optional: true
+- tapOn:
+    text: Continue
+    optional: true
+- runFlow:
+    when:
+      visible: Performance monitor
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Boşlaş
+    timeout: 30000
+- tapOn: Özbekça
+- tapOn: Boşlaş
+- assertVisible: Bugun nimani örganamiz\?
+
+# Tests → Books: volume 1 is chosen; pick its first topic. 10 questions is the default count.
+- tapOn:
+    id: tab-tests
+- extendedWaitUntil:
+    visible: .*Tahorat kitobi.*
+    timeout: 20000
+- tapOn: .*Tahorat kitobi.*
+- tapOn: Boşlaş · 10 savol
+
+# Answer every question with its first option; Next, and on the last one "See the result".
+- repeat:
+    times: 9
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: option-0
+          timeout: 20000
+      - tapOn:
+          id: option-0
+      - tapOn: Keyingi
+- tapOn:
+    id: option-0
+- tapOn: Natijani köriş
+
+# The result, then Home counts today. "Solved" counts the questions answered right, so it varies.
+- extendedWaitUntil:
+    visible: .*10 ta savoldan .* töğri javob berdingiz.*
+    timeout: 20000
+- tapOn: Yopiş
+- extendedWaitUntil:
+    visible: 1 kun ketma-ket
+    timeout: 20000
+- assertVisible: '[0-9]+ savol yeçildi'

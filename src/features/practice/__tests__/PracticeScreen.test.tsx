@@ -79,6 +79,14 @@ describe('PracticeScreen', () => {
     expectEveryPressableLabelled(screen);
   });
 
+  test('each option has a test ID by its place, for the end-to-end tests', async () => {
+    start();
+    await open();
+    await screen.findByText(isolate('1 / 2'));
+    expect(screen.getByTestId('option-0')).toBeTruthy();
+    expect(screen.getByTestId('option-3')).toBeTruthy();
+  });
+
   test('a right choice says so', async () => {
     start();
     await open();
