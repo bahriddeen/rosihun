@@ -1,0 +1,69 @@
+# Reader flow (Phase 3): open a book, highlight a word with a note, find the note on the book page,
+# and go back to the text. Needs Metro running and reachable at METRO_URL. See e2e/README.md.
+appId: app.rosihun.dev
+env:
+  METRO_URL: ${METRO_URL || 'http://localhost:8081'}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Development Build
+    timeout: 30000
+- openLink: rosihun-dev://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+- extendedWaitUntil:
+    visible: Continue
+    timeout: 120000
+    optional: true
+- tapOn:
+    text: Continue
+    optional: true
+- runFlow:
+    when:
+      visible: Performance monitor
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Boşlaş
+    timeout: 30000
+- tapOn: Özbekça
+- tapOn: Boşlaş
+- assertVisible: Bugun nimani örganamiz\?
+
+# Books → Quduri → lesson 1 in the reader
+- tapOn:
+    id: tab-library
+- tapOn: Muxtasar al-Quduriy
+- tapOn:
+    text: .*Tahorat kitobi.*
+- extendedWaitUntil:
+    visible: .*كِتَابُ الط[َّ]+هَارَةِ.*
+    timeout: 30000
+
+# Long-press a word in the first paragraph: the toolbar opens with Note. The development build can
+# take several seconds, and a long-press on a web page sometimes misses the first time: try twice.
+- retry:
+    maxRetries: 2
+    commands:
+      - longPressOn:
+          point: 50%,35%
+      - extendedWaitUntil:
+          visible:
+            id: toolbar-note
+          timeout: 20000
+- tapOn:
+    id: toolbar-note
+- tapOn: Izoh matni
+- inputText: Maestro izoh
+- tapOn: Saqlaş
+- extendedWaitUntil:
+    notVisible: Saqlaş
+    timeout: 10000
+
+# Back to the book page: its Notes tab lists the note.
+- back
+- tapOn: Izohlar · 1
+- assertVisible: Maestro izoh
+- tapOn: Matnga ötiş
+- extendedWaitUntil:
+    visible: .*كِتَابُ الط[َّ]+هَارَةِ.*
+    timeout: 30000

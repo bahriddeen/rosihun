@@ -68,7 +68,7 @@ function ItemLine({ item }: { item: AccessItem }) {
 }
 
 /**
- * Premium (Paywall.dc.html), with the one lifetime plan of PLAN.md §8 Q1. Purchases come in Phase 5:
+ * Premium (Paywall.dc.html), with the one lifetime plan of PLAN.md §8 Q1. Purchases come in Phase 6:
  * until then the price shows "—" and the Buy button stays disabled with a note saying so.
  */
 export function PaywallScreen() {

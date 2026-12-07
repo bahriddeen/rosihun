@@ -7,7 +7,7 @@ type DevPremiumState = { enabled: boolean; setEnabled: (enabled: boolean) => voi
 
 /**
  * Development and preview builds only: a switch (Profile → developer section) that pretends Premium is
- * unlocked, to test locked screens both ways before the real purchase arrives (Phase 5).
+ * unlocked, to test locked screens both ways before the real purchase arrives (Phase 6).
  * Production builds ignore it (usePremium).
  */
 export const useDevPremium = create<DevPremiumState>()(

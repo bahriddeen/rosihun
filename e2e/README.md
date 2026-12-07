@@ -2,6 +2,8 @@
 
 `smoke.yaml` opens the development build, finishes Welcome in Uzbek and visits every tab, a book, a chapter in the reader and the fiqh chapters list, checking one real text on each screen.
 
+`reader.yaml` (Phase 3) opens lesson 1 of al-Quduri in the reader, long-presses a word, adds a note from the selection toolbar, finds the note on the book page's Notes tab and goes back to the text with "Matnga ötiş". Run it with `npm run e2e:reader`.
+
 ## One-time setup (Mac)
 
 1. Maestro: unzip the release from <https://github.com/mobile-dev-inc/maestro/releases> into `~/.maestro` (so the command is `~/.maestro/bin/maestro`).
@@ -17,17 +19,20 @@
 1. Start an emulator with the development build installed (`Medium_Phone_API_37.0` or `Tablet_API_37`).
 2. Start Metro: `npm start` (port 8081).
 3. Let the emulator reach it: `adb reverse tcp:8081 tcp:8081`.
-4. `npm run e2e`
+4. `npm run e2e` (smoke) and `npm run e2e:reader` (reader)
 
 The test clears the app's data first (`clearState`), so it always starts at Welcome (and switches off the development "Premium preview").
 
 - **Two emulators running:** name one, e.g. `npm run e2e -- --device emulator-5554`.
 - **Metro on another port:** `npm run e2e -- -e METRO_URL=http://localhost:8082` (and `adb reverse` that port).
-- Passed on 2 Dec 2026 on `Medium_Phone_API_37.0` and on `Tablet_API_37` held upright.
+- Passed on 2 Dec 2026 (smoke) and 7 Dec 2026 (smoke and reader) on `Medium_Phone_API_37.0` and on `Tablet_API_37` held upright (`adb shell settings put system user_rotation 1`).
+- **The emulator needs the Phase 3 development build** (with the WebView and clipboard): an older build stops at "Cannot find native module 'ExpoClipboard'".
+- **A slow Mac:** a busy emulator shows "System UI isn't responding" and the flow fails at its first step. Start the emulator without a window (`-no-window -no-snapshot-load`) and wait until it settles before running.
 
 ## Writing steps
 
 - Tabs are tapped by ID (`tab-index`, `tab-library`, `tab-tests`, `tab-resources`, `tab-profile`, set in `TabBar` and `Rail`): their words also appear on screens, such as Home's "Kitoblar" shelf.
 - Text selectors are regular expressions: escape `?` and `.` (`Biz kimmiz\?`).
 - Arabic marks may be stored in another order (shadda before fatha): match with a class, `الط[َّ]+هَارَةِ`.
+- The selection toolbar's Note button has the ID `toolbar-note`. A long-press can land between words, so `reader.yaml` retries it.
 - The development launcher drops a link sent while it is still starting, so the flow waits for "Development Build" first. After a fresh start the development menu explains itself; the flow taps Continue and closes the menu with Back.

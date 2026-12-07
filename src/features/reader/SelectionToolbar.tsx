@@ -107,6 +107,7 @@ export function SelectionToolbar({
       ) : null}
       {onNote ? (
         <Tap
+          testID="toolbar-note"
           label={t('reader.toolbar.note')}
           onPress={onNote}
           hitSlop={4}
