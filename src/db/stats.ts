@@ -19,6 +19,8 @@ export type UserStats = {
   /** Monday to Sunday of this week. */
   week: { day: string; active: boolean }[];
   activeThisWeek: number;
+  /** The local date these numbers were counted on. */
+  today: string;
 };
 
 /** Adds reading time to today's total. Quiet: the caller decides when screens should read again. */
@@ -77,6 +79,7 @@ export async function userStats(db: UserDb, now: number = Date.now()): Promise<U
     lessonsRead: read?.n ?? 0,
     week,
     activeThisWeek: week.filter((d) => d.active).length,
+    today,
   };
 }
 

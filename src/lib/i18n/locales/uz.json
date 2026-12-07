@@ -97,7 +97,6 @@
     "solved": "savol yeçildi",
     "correct": "töğri javob",
     "lessonsRead": "dars öqildi",
-    "statsSoon": "Natijalar keyingi yangilanişda saqlana boşlaydi.",
     "topicTest": "Mavzu böyiça test",
     "topicTestStart": "Mavzularni tanlang va boşlang",
     "books": "Kitoblar",
@@ -113,7 +112,10 @@
     "flashcards": "Kartoçkalar",
     "flashcardsSub": "Manbalar böliminda",
     "booksSummary": "{{free}} ta bepul · {{premium}} ta Premium",
-    "lockedBook": "{{title}}, Premium bilan oçiladi"
+    "lockedBook": "{{title}}, Premium bilan oçiladi",
+    "today": "bugun",
+    "dayActive": "faol",
+    "dayInactive": "faol emas"
   },
   "library": {
     "title": "Kitoblar",
@@ -427,7 +429,9 @@
     "instagram": "Instagram",
     "versionLine": "v{{version}} · internetsiz",
     "dev": "Sinov uçun",
-    "statesPreview": "Holatlar körinişi"
+    "statesPreview": "Holatlar körinişi",
+    "progress": "Natijalar",
+    "history": "Natijalar tarixi"
   },
   "fontsScreen": {
     "sample": "Namuna",
@@ -516,5 +520,13 @@
   "answers": {
     "title": "Javoblar",
     "missed": "Töğri javob (belgilanmagan)"
+  },
+  "history": {
+    "title": "Natijalar tarixi",
+    "quduri": "Muxtasar al-Quduriy",
+    "emptyTitle": "Hali natija yöq",
+    "emptyBody": "Test yeçing — natijalar şu yerda saqlanadi.",
+    "start": "Test boşlaş",
+    "score": "{{correct}} / {{total}}"
   }
 }

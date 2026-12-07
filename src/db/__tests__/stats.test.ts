@@ -92,6 +92,7 @@ test('the week runs Monday to Sunday with the active days marked', async () => {
   ]);
   expect(week.filter((d) => d.active).map((d) => d.day)).toEqual(['2026-12-07', '2026-12-09']);
   expect(activeThisWeek).toBe(2);
+  expect((await userStats(db, at(13))).today).toBe('2026-12-13');
 });
 
 test('percent correct covers every saved answer; none yet → null', async () => {

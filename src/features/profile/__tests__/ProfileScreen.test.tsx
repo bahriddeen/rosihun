@@ -11,6 +11,9 @@ import { DEFAULT_READING, useSettings } from '@/stores/settings';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { memoryUserDb } from '@/test-utils/userDb';
+import { localDay } from '@/db/localDay';
+import { savePosition } from '@/db/progress';
 
 import { openNodeContentDb } from '../../../../scripts/content/db/nodeContentDb';
 import { ProfileScreen } from '../ProfileScreen';
@@ -36,6 +39,7 @@ const routes = {
   about: () => null,
   'settings/fonts': () => null,
   'dev/states': () => null,
+  history: () => null,
 };
 const open = (contentDb = db) => renderRoutes(routes, { db: contentDb, initialUrl: '/profile' });
 
@@ -59,6 +63,23 @@ describe('ProfileScreen', () => {
     expect(screen.getByText('Zaxira nusxa (fayl)')).toBeTruthy();
     expect(screen.getByText(/^· v.+ · internetsiz$/)).toBeTruthy();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('the week: days active, today marked, lessons read; Results history opens', async () => {
+    const userDb = await memoryUserDb();
+    await userDb.run('INSERT INTO activity_days (day, reading_ms) VALUES (?, 130000)', [
+      localDay(Date.now()),
+    ]);
+    const position = { bookId: 'quduri' as const, paragraphId: null, offset: 0 };
+    await savePosition(userDb, { ...position, chapterId: 'c1', progress: 0.96 });
+    await savePosition(userDb, { ...position, chapterId: 'c2', progress: 0.94 });
+    await renderRoutes(routes, { db, userDb, initialUrl: '/profile' });
+    expect(await screen.findByText('1 / 5 kun')).toBeTruthy();
+    expect(screen.getByLabelText('1 dars öqildi')).toBeTruthy();
+    expect(screen.getByLabelText(/, bugun, faol$/)).toBeTruthy();
+    expect(screen.getByLabelText('1 kun ketma-ket')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Natijalar tarixi' }));
+    expect(screen).toHavePathname('/history');
   });
 
   test('Language opens a sheet; Türkçe switches the language', async () => {

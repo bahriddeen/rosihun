@@ -97,7 +97,6 @@
     "solved": "سؤالًا محلولًا",
     "correct": "إجابات صحيحة",
     "lessonsRead": "درسًا مقروءًا",
-    "statsSoon": "ستُحفظ النتائج بدءًا من التحديث القادم.",
     "topicTest": "اختبار حسب الموضوع",
     "topicTestStart": "اختر المواضيع وابدأ",
     "books": "الكتب",
@@ -113,7 +112,10 @@
     "flashcards": "البطاقات",
     "flashcardsSub": "في قسم المصادر",
     "booksSummary": "{{free}} مجاني · {{premium}} بريميوم",
-    "lockedBook": "{{title}}، يُفتح مع بريميوم"
+    "lockedBook": "{{title}}، يُفتح مع بريميوم",
+    "today": "اليوم",
+    "dayActive": "نشط",
+    "dayInactive": "غير نشط"
   },
   "library": {
     "title": "الكتب",
@@ -427,7 +429,9 @@
     "instagram": "إنستغرام",
     "versionLine": "الإصدار {{version}} · بلا إنترنت",
     "dev": "للاختبار",
-    "statesPreview": "معاينة الحالات"
+    "statesPreview": "معاينة الحالات",
+    "progress": "النتائج",
+    "history": "سجل النتائج"
   },
   "fontsScreen": {
     "sample": "نموذج",
@@ -516,5 +520,13 @@
   "answers": {
     "title": "الإجابات",
     "missed": "الإجابة الصحيحة (لم تُختر)"
+  },
+  "history": {
+    "title": "سجل النتائج",
+    "quduri": "مختصر القدوري",
+    "emptyTitle": "لا نتائج بعد",
+    "emptyBody": "حُلَّ اختبارًا وستُحفظ النتائج هنا.",
+    "start": "ابدأ اختبارًا",
+    "score": "{{correct}} / {{total}}"
   }
 }

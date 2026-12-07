@@ -45,6 +45,7 @@ import { readerLook } from './readerLook';
 import { ReaderSelection, type ToolbarTarget } from './ReaderSelection';
 import { useChapterHighlights } from './useChapterHighlights';
 import { usePositionSaver } from './usePositionSaver';
+import { useReadingTimer } from './useReadingTimer';
 import { useReading } from './useReading';
 import { type SavedPlace, useSavedPosition } from './useSavedPosition';
 import { type PageChapterLoad, type ReaderPageHandle, ReaderWebView } from './web/ReaderWebView';
@@ -170,6 +171,7 @@ function Reader({ entry, chapterId, paragraph, mark, highlight, find }: ReaderPr
 
   const saved = useSavedPosition(chapterId);
   const savePlace = usePositionSaver(bookId, chapterId);
+  useReadingTimer(true);
   const userDb = useUserDb();
   const bookmarkState = useUserQuery(`bookmarks:${chapterId}`, (db) =>
     listBookmarks(db, { chapterId }),

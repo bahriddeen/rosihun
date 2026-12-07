@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { addDays, localDay } from '@/db/localDay';
 import { savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
@@ -35,6 +36,31 @@ describe('HomeScreen (phone)', () => {
     expect(screen.getByText('Mavzularni tanlang va boşlang')).toBeTruthy();
     expect(screen.queryByText(/%/)).toBeNull();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('stats from saved results: streak, solved, % correct', async () => {
+    const userDb = await memoryUserDb();
+    const today = localDay(Date.now());
+    await userDb.run(
+      'INSERT INTO activity_days (day, answered, correct, reading_ms) VALUES (?, 4, 3, 0), (?, 0, 0, 130000)',
+      [addDays(today, -1), today],
+    );
+    await userDb.run(
+      "INSERT INTO question_stats VALUES ('q1', 't', 1, 1, 1, 1, 1), ('q2', 't', 1, 0, 0, 0, 1)",
+      [],
+    );
+    await renderRoutes(routes, { db, userDb });
+    expect(await screen.findByLabelText('2 kun ketma-ket')).toBeTruthy();
+    expect(screen.getByLabelText('1 savol yeçildi')).toBeTruthy();
+    expect(screen.getByLabelText('75% töğri javob')).toBeTruthy();
+    expect(screen.queryByText('Natijalar keyingi yangilanişda saqlana boşlaydi.')).toBeNull();
+  });
+
+  test('no results yet: 0, 0 and a dash', async () => {
+    await renderRoutes(routes, { db });
+    expect(await screen.findByLabelText('0 kun ketma-ket')).toBeTruthy();
+    expect(screen.getByLabelText('0 savol yeçildi')).toBeTruthy();
+    expect(screen.getByLabelText('— töğri javob')).toBeTruthy();
   });
 
   test('a locked book opens the paywall for that book', async () => {

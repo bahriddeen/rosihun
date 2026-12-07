@@ -107,8 +107,8 @@ function DevGroup() {
 }
 
 /**
- * Profile (Profile.dc.html; the Arabic tab is «الإعدادات», AR-Settings.dc.html): the week (results are
- * saved from Phase 4), Premium, the app settings, data, about us, and test switches in test builds.
+ * Profile (Profile.dc.html; the Arabic tab is «الإعدادات», AR-Settings.dc.html): the week, Premium, the
+ * results history, the app settings, data, about us, and test switches in test builds.
  */
 export function ProfileScreen() {
   const { t } = useTranslation();
@@ -128,6 +128,18 @@ export function ProfileScreen() {
         <WeeklyGoalCard />
       </View>
       {premium ? null : <PremiumBanner />}
+
+      <Group
+        title={t('profile.progress')}
+        rows={[
+          {
+            title: t('profile.history'),
+            icon: 'list',
+            iconTone: TONES.green,
+            onPress: () => router.push('/history'),
+          },
+        ]}
+      />
 
       <Group
         title={t('profile.app')}
