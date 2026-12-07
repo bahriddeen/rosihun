@@ -2,6 +2,7 @@ import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import { isolate } from '@/lib/bidi';
 import { usePractice } from '@/stores/practice';
+import { practiceSession } from '@/test-utils/practiceSession';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { renderRoutes } from '@/test-utils/router';
 
@@ -131,7 +132,7 @@ describe('PracticeScreen', () => {
 
   test('a generated fiqh question: chapter name, marked text and the explanation', async () => {
     usePractice.setState({
-      session: {
+      session: practiceSession({
         kind: 'fiqh',
         chapter: 'zakat',
         questions: [
@@ -148,7 +149,7 @@ describe('PracticeScreen', () => {
         index: 0,
         startedAt: 0,
         finishedAt: null,
-      },
+      }),
     });
     await open();
     expect(await screen.findByText('Zakot bobi')).toBeTruthy();

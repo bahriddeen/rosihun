@@ -4,6 +4,7 @@ import { clearContentQueryCache } from '@/content/useContentQuery';
 import type { FiqhChapter } from '@/content/schema/fiqh';
 import { isolate } from '@/lib/bidi';
 import { usePractice } from '@/stores/practice';
+import { practiceSession } from '@/test-utils/practiceSession';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
@@ -43,7 +44,7 @@ function finished(
   chapter: FiqhChapter | null = null,
 ) {
   usePractice.setState({
-    session: {
+    session: practiceSession({
       kind: chapter ? 'fiqh' : 'quduri',
       chapter,
       questions,
@@ -51,7 +52,7 @@ function finished(
       index: questions.length - 1,
       startedAt: 1_000,
       finishedAt: 1_000 + (9 * 60 + 24) * 1000,
-    },
+    }),
   });
 }
 
