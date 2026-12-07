@@ -4,10 +4,11 @@ import { View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
-import { SoonTag } from '@/components/Chip';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import type { ColorToken } from '@/theme/tokens';
+
+import { useMistakes } from './useMistakes';
 
 function ActionBody({
   icon,
@@ -50,9 +51,12 @@ function ActionBody({
   );
 }
 
-/** Tablet: topic test, mistakes (Phase 4), flashcards (Tab-Home.dc.html). */
+/** Tablet: topic test, mistakes, flashcards (Tab-Home.dc.html). */
 export function QuickActions() {
   const { t } = useTranslation();
+  const mistakes = useMistakes();
+  const mistakesSub =
+    mistakes.count > 0 ? t('home.mistakesReview', { count: mistakes.count }) : t('home.noMistakes');
   const cardStyle = { flex: 1, paddingVertical: 22, paddingHorizontal: 20 };
   return (
     <View className="flex-row" style={{ gap: 20 }}>
@@ -70,13 +74,17 @@ export function QuickActions() {
           sub={t('home.topicTestStart')}
         />
       </Card>
-      <Card style={cardStyle}>
+      <Card
+        onPress={mistakes.count > 0 ? mistakes.start : undefined}
+        label={mistakes.count > 0 ? `${t('home.mistakes')}, ${mistakesSub}` : undefined}
+        style={cardStyle}
+      >
         <ActionBody
           icon="refresh"
           box="bg-wrong-bg"
           fg="wrongInk"
           title={t('home.mistakes')}
-          sub={<SoonTag />}
+          sub={mistakesSub}
         />
       </Card>
       <Card

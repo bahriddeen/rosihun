@@ -68,6 +68,10 @@ describe('tests', () => {
     expect(await listQuestions(db, { volume: 2 })).toEqual([]);
     expect(await listQuestions(db, { topicIds: ['quduri-k01'] })).toHaveLength(1);
     expect(await listQuestions(db, { topicIds: [] })).toEqual([]);
+    expect((await listQuestions(db, { ids: ['qd-0001', 'gone'] })).map((q) => q.id)).toEqual([
+      'qd-0001',
+    ]);
+    expect(await listQuestions(db, { ids: [] })).toEqual([]);
   });
 
   it('gets one question', async () => {

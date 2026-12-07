@@ -115,7 +115,9 @@
     "lockedBook": "{{title}}, Premium ile açılır",
     "today": "bugün",
     "dayActive": "aktif",
-    "dayInactive": "aktif değil"
+    "dayInactive": "aktif değil",
+    "mistakesReview": "{{count}} yanlış soruyu tekrar edin",
+    "noMistakes": "Tekrar edilecek yanlış yok"
   },
   "library": {
     "title": "Kitaplar",

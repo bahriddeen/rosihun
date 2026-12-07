@@ -115,7 +115,9 @@
     "lockedBook": "{{title}}, Premium bilan oçiladi",
     "today": "bugun",
     "dayActive": "faol",
-    "dayInactive": "faol emas"
+    "dayInactive": "faol emas",
+    "mistakesReview": "{{count}} ta xato savolni takrorlang",
+    "noMistakes": "Takrorlaş uçun xato yöq"
   },
   "library": {
     "title": "Kitoblar",

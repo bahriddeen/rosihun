@@ -23,6 +23,7 @@ import { ContinueCard } from './ContinueCard';
 import { continueTarget } from './home';
 import { QuickActions } from './QuickActions';
 import { StatsRow } from './StatsRow';
+import { useMistakes } from './useMistakes';
 import { WeeklyGoalCard } from './WeeklyGoalCard';
 
 function PremiumChip({ large = false }: { large?: boolean }) {
@@ -67,13 +68,25 @@ function Greeting({ large = false }: { large?: boolean }) {
   );
 }
 
+/**
+ * The test card (Home.dc.html): "choose topics and start" before the first test; afterwards it offers
+ * to review the questions last answered wrong, or says there are none.
+ */
 function TopicTestCard() {
   const { t } = useTranslation();
+  const mistakes = useMistakes();
+  const review = mistakes.attempted;
+  const sub = !review
+    ? t('home.topicTestStart')
+    : mistakes.count > 0
+      ? t('home.mistakesReview', { count: mistakes.count })
+      : t('home.noMistakes');
+  const pressable = !review || mistakes.count > 0;
   return (
     <Card
       tone="tint"
-      onPress={() => router.push('/tests')}
-      label={`${t('home.topicTest')}, ${t('home.topicTestStart')}`}
+      onPress={pressable ? (review ? mistakes.start : () => router.push('/tests')) : undefined}
+      label={pressable ? `${t('home.topicTest')}, ${sub}` : undefined}
       style={{ marginTop: 12 }}
     >
       <View className="flex-row items-center" style={{ gap: 14 }}>
@@ -81,17 +94,17 @@ function TopicTestCard() {
           className="items-center justify-center bg-surface"
           style={{ width: 48, height: 48, borderRadius: 14 }}
         >
-          <Icon name="tests" size={24} tone="primary" />
+          <Icon name={review ? 'refresh' : 'tests'} size={24} tone="primary" />
         </View>
         <View className="flex-1">
           <AppText weight="semibold" size={16} className="text-primary">
             {t('home.topicTest')}
           </AppText>
           <AppText size={13} className="mt-0.5 text-ink2">
-            {t('home.topicTestStart')}
+            {sub}
           </AppText>
         </View>
-        <Icon name="arrow-end" size={20} tone="primary" />
+        {pressable ? <Icon name="arrow-end" size={20} tone="primary" /> : null}
       </View>
     </Card>
   );

@@ -1,7 +1,9 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { type AnswerRecord, saveAttempt } from '@/db/attempts';
 import { addDays, localDay } from '@/db/localDay';
+import { usePractice } from '@/stores/practice';
 import { savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
@@ -22,7 +24,35 @@ const routes = {
   tests: () => null,
   search: () => null,
   'reader/[chapterId]': () => null,
+  practice: () => null,
+  resources: () => null,
 };
+
+/** A finished Quduri test with the fixture's one question answered this way. */
+const answered = async (
+  userDb: Awaited<ReturnType<typeof memoryUserDb>>,
+  outcome: AnswerRecord['outcome'],
+  finishedAt: number,
+) =>
+  saveAttempt(
+    userDb,
+    {
+      kind: 'quduri',
+      chapter: null,
+      mode: 'practice',
+      topicIds: ['quduri-k01'],
+      total: 1,
+      correct: outcome === 'correct' ? 1 : 0,
+      wrong: outcome === 'wrong' ? 1 : 0,
+      skipped: 0,
+      percent: outcome === 'correct' ? 100 : 0,
+      timeLimitMs: null,
+      timedOut: false,
+      startedAt: finishedAt - 1000,
+      finishedAt,
+    },
+    [{ questionId: 'qd-0001', topicId: 'quduri-k01', source: 'quduri', outcome }],
+  );
 
 beforeEach(() => {
   clearContentQueryCache();
@@ -61,6 +91,29 @@ describe('HomeScreen (phone)', () => {
     expect(await screen.findByLabelText('0 kun ketma-ket')).toBeTruthy();
     expect(screen.getByLabelText('0 savol yeçildi')).toBeTruthy();
     expect(screen.getByLabelText('— töğri javob')).toBeTruthy();
+  });
+
+  test('after a test with a mistake the card offers to review it, as a practice test', async () => {
+    usePractice.setState({ session: null });
+    const userDb = await memoryUserDb();
+    await answered(userDb, 'wrong', 1000);
+    await renderRoutes(routes, { db, userDb });
+    await fireEvent.press(
+      await screen.findByRole('button', { name: /1 ta xato savolni takrorlang/ }),
+    );
+    expect(screen).toHavePathname('/practice');
+    expect(usePractice.getState().session).toMatchObject({ mode: 'practice', kind: 'quduri' });
+    expect(usePractice.getState().session?.questions.map((q) => q.id)).toEqual(['qd-0001']);
+  });
+
+  test('no mistakes → the card says so and is not pressable', async () => {
+    const userDb = await memoryUserDb();
+    await answered(userDb, 'wrong', 1000);
+    await answered(userDb, 'correct', 2000);
+    await renderRoutes(routes, { db, userDb });
+    expect(await screen.findByText('Takrorlaş uçun xato yöq')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /takrorla/ })).toBeNull();
+    expectEveryPressableLabelled(screen);
   });
 
   test('a locked book opens the paywall for that book', async () => {
@@ -103,6 +156,17 @@ describe('HomeScreen (tablet)', () => {
     expect(screen.getByText('Xatolar ustida işlaş')).toBeTruthy();
     expect(screen.getByRole('button', { name: /Kartoçkalar/ })).toBeTruthy();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('the mistakes quick action starts a review of the wrong answers', async () => {
+    usePractice.setState({ session: null });
+    const userDb = await memoryUserDb();
+    await answered(userDb, 'wrong', 1000);
+    await renderRoutes(routes, { db, userDb, layout: { width: 1194, height: 834 } });
+    await fireEvent.press(
+      await screen.findByRole('button', { name: /Xatolar ustida işlaş, 1 ta xato savolni/ }),
+    );
+    expect(screen).toHavePathname('/practice');
   });
 
   test('a free book opens in the library split view', async () => {

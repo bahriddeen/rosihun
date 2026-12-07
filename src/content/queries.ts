@@ -128,7 +128,13 @@ export async function listTopics(db: ContentDb): Promise<Topic[]> {
   return rows.map((r) => parseRecord(TopicSchema, r.data, `topics ${r.id}`));
 }
 
-export type QuestionFilter = { volume?: number; topicIds?: readonly string[]; sectionId?: string };
+export type QuestionFilter = {
+  volume?: number;
+  topicIds?: readonly string[];
+  sectionId?: string;
+  /** Only these questions (unknown IDs are skipped). */
+  ids?: readonly string[];
+};
 
 export async function listQuestions(db: ContentDb, filter: QuestionFilter = {}): Promise<Question[]> {
   const where: string[] = [];
@@ -141,6 +147,11 @@ export async function listQuestions(db: ContentDb, filter: QuestionFilter = {}):
     if (filter.topicIds.length === 0) return [];
     where.push(`topic_id IN (${filter.topicIds.map(() => '?').join(', ')})`);
     params.push(...filter.topicIds);
+  }
+  if (filter.ids !== undefined) {
+    if (filter.ids.length === 0) return [];
+    where.push(`id IN (${filter.ids.map(() => '?').join(', ')})`);
+    params.push(...filter.ids);
   }
   if (filter.sectionId !== undefined) {
     where.push('section_id = ?');

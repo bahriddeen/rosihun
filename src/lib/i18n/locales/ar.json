@@ -115,7 +115,9 @@
     "lockedBook": "{{title}}، يُفتح مع بريميوم",
     "today": "اليوم",
     "dayActive": "نشط",
-    "dayInactive": "غير نشط"
+    "dayInactive": "غير نشط",
+    "mistakesReview": "راجِع {{count}} من الأسئلة الخاطئة",
+    "noMistakes": "لا أخطاء للمراجعة"
   },
   "library": {
     "title": "الكتب",
