@@ -254,7 +254,7 @@ Development build (6 Dec, with the WebView: **the phone needs this one**): <http
 | Page colour, text size | 0.05–0.15 s | ≤ 0.3 s |
 | Search results | under 4 s on the emulator (the development build takes ~26 s); on the computer 13 ms (Latin) and 269 ms (Arabic) | — |
 
-Preview build (release mode), 7 Dec: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/160f1ab1-d5f3-4cd8-b51f-822fd83c1dd4>
+Preview build (release mode, what store users get), 7 Dec: <https://expo.dev/artifacts/eas/YegebWIBzNuhpInXc-ptvxPvdF7JcV_0WIjBqVRiYbA.apk>. Checked on the tablet emulator: the reader opens, a note saves, search finds the lesson.
 
 ### Checks at the end of Phase 3
 
