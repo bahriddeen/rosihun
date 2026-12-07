@@ -1,5 +1,5 @@
 // Shared by the app and the reader page (reader-web/ bundles it): keep it free of app imports.
-import { findMatches, normalizeForSearch } from '../../content/text/match';
+import { matchesIn, type Normalized, normalizeForSearch } from '../../content/text/match';
 import type { Anchor } from './bridge';
 
 export type { Anchor };
@@ -11,15 +11,29 @@ export type TextPoint = { paragraphId: string; offset: number };
 /** Letters of context kept on each side of a quote. */
 const CONTEXT = 32;
 
+type ChapterText = { text: string; starts: number[]; normalized?: Normalized };
+// Finding a chapter's highlights again passes the same paragraphs for each: built once per chapter.
+const built = new WeakMap<readonly AnchorParagraph[], ChapterText>();
+
 /** The chapter as one text (paragraphs joined by "\n") and where each paragraph starts in it. */
-function chapterText(paragraphs: readonly AnchorParagraph[]): { text: string; starts: number[] } {
+function chapterText(paragraphs: readonly AnchorParagraph[]): ChapterText {
+  const known = built.get(paragraphs);
+  if (known) return known;
   const starts: number[] = [];
   let at = 0;
   for (const paragraph of paragraphs) {
     starts.push(at);
     at += paragraph.text.length + 1;
   }
-  return { text: paragraphs.map((p) => p.text).join('\n'), starts };
+  const chapter = { text: paragraphs.map((p) => p.text).join('\n'), starts };
+  built.set(paragraphs, chapter);
+  return chapter;
+}
+
+/** The chapter text without harakat and extra spaces, cleaned up once per chapter. */
+function normalizedText(chapter: ChapterText): Normalized {
+  chapter.normalized ??= normalizeForSearch(chapter.text, 'arabic');
+  return chapter.normalized;
 }
 
 function globalOffset(
@@ -59,6 +73,10 @@ function anchorAt(paragraphs: readonly AnchorParagraph[], start: number, end: nu
   const { text, starts } = chapterText(paragraphs);
   const from = localPoint(paragraphs, starts, start, 'start');
   const to = localPoint(paragraphs, starts, end, 'end');
+  // The quote runs between the points as stored: a line break they stepped over is left out, so the
+  // anchor is found in place next time (otherwise it "moves" and is saved again on every read).
+  start = globalOffset(paragraphs, starts, from) ?? start;
+  end = Math.max(start, globalOffset(paragraphs, starts, to) ?? end);
   return {
     startParagraphId: from.paragraphId,
     startOffset: from.offset,
@@ -124,7 +142,8 @@ export type Resolved = { status: 'exact' | 'moved'; anchor: Anchor } | { status:
  * occurrence with the most matching context); else the same ignoring harakat and spacing; else lost.
  */
 export function resolveAnchor(anchor: Anchor, paragraphs: readonly AnchorParagraph[]): Resolved {
-  const { text, starts } = chapterText(paragraphs);
+  const chapter = chapterText(paragraphs);
+  const { text, starts } = chapter;
   const { quote, prefix, suffix } = anchor;
   if (!quote) return { status: 'orphaned' };
 
@@ -144,14 +163,17 @@ export function resolveAnchor(anchor: Anchor, paragraphs: readonly AnchorParagra
     exact.push({ start: at, end: at + quote.length });
   const raw = best(
     exact,
-    (c) => ({ before: text.slice(0, c.start), after: text.slice(c.end) }),
+    (c) => ({
+      before: text.slice(Math.max(0, c.start - CONTEXT), c.start),
+      after: text.slice(c.end, c.end + CONTEXT),
+    }),
     prefix,
     suffix,
   );
   if (raw) return { status: 'moved', anchor: anchorAt(paragraphs, raw.start, raw.end) };
 
   // Harakat or spacing changed: compare the normalized texts.
-  const loose = findMatches(text, quote, 'arabic');
+  const loose = matchesIn(text, normalizedText(chapter), quote, 'arabic');
   const before = normalizeForSearch(prefix, 'arabic').text;
   const after = normalizeForSearch(suffix, 'arabic').text;
   const found = best(

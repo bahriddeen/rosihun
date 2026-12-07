@@ -95,9 +95,22 @@ export function findMatches(
   query: string,
   script: Script,
 ): { start: number; end: number }[] {
+  return matchesIn(original, normalizeForSearch(original, script), query, script);
+}
+
+/**
+ * `findMatches` with `original` already normalized (`normalizeForSearch(original, script)`): for
+ * many searches in the same long text, which is then cleaned up only once.
+ */
+export function matchesIn(
+  original: string,
+  normalized: Normalized,
+  query: string,
+  script: Script,
+): { start: number; end: number }[] {
   const needle = normalizeForSearch(query, script).text;
   if (!needle) return [];
-  const { text, map } = normalizeForSearch(original, script);
+  const { text, map } = normalized;
   const matches: { start: number; end: number }[] = [];
   for (let at = text.indexOf(needle); at >= 0; at = text.indexOf(needle, at + needle.length)) {
     const start = map[at] ?? 0;

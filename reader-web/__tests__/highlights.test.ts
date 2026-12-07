@@ -123,6 +123,23 @@ describe('selecting text', () => {
     });
   });
 
+  test('a selection of only the break between two paragraphs has no anchor (nothing to highlight)', () => {
+    const reader = open();
+    reader.receive(load());
+    const end = pointAt(paragraph('p1'), paragraph('p1').textContent!.length);
+    const start = pointAt(paragraph('p2'), 0);
+    const range = document.createRange();
+    range.setStart(end.node, end.offset);
+    range.setEnd(start.node, start.offset);
+    range.getBoundingClientRect = () => ({ x: 10, y: 200, width: 80, height: 30 }) as DOMRect;
+    window.getSelection()!.removeAllRanges();
+    window.getSelection()!.addRange(range);
+    document.dispatchEvent(new Event('selectionchange'));
+    jest.advanceTimersByTime(200);
+    const message = posted.filter((m) => m.type === 'selection').at(-1);
+    expect(message?.type === 'selection' && message.anchor).toBeNull();
+  });
+
   test('with harakat off the anchor still counts letters of the full text', () => {
     const reader = open();
     reader.receive(load({ look: { ...LOOK, harakat: false } }));

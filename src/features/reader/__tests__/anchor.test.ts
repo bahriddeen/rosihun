@@ -39,6 +39,35 @@ describe('makeAnchor', () => {
     );
     expect(anchor.quote).toBe(`${chapter[1]!.text.slice(41)}\n${chapter[2]!.text.slice(0, 8)}`);
   });
+
+  test('a selection ending at the very start of the next paragraph is found exactly again', () => {
+    const anchor = makeAnchor(
+      chapter,
+      { paragraphId: 'p2', offset: 22 },
+      { paragraphId: 'p3', offset: 0 },
+    );
+    expect(anchor).toMatchObject({ endParagraphId: 'p2', quote: chapter[1]!.text.slice(22) });
+    expect(resolveAnchor(anchor, chapter)).toEqual({ status: 'exact', anchor });
+  });
+
+  test('a selection starting at the very end of a paragraph is found exactly again', () => {
+    const anchor = makeAnchor(
+      chapter,
+      { paragraphId: 'p1', offset: chapter[0]!.text.length },
+      { paragraphId: 'p2', offset: 8 },
+    );
+    expect(anchor).toMatchObject({ startParagraphId: 'p2', startOffset: 0, quote: 'فَفَرْضُ' });
+    expect(resolveAnchor(anchor, chapter)).toEqual({ status: 'exact', anchor });
+  });
+
+  test('a selection of only the line break between two paragraphs quotes nothing', () => {
+    const anchor = makeAnchor(
+      chapter,
+      { paragraphId: 'p1', offset: chapter[0]!.text.length },
+      { paragraphId: 'p2', offset: 0 },
+    );
+    expect(anchor.quote).toBe('');
+  });
 });
 
 describe('resolveAnchor', () => {
@@ -95,6 +124,17 @@ describe('resolveAnchor', () => {
       status: 'moved',
       anchor: { startParagraphId: 'b2', startOffset: 5 },
     });
+  });
+
+  test('a quote ending in a line break (saved by an earlier build) settles after one move', () => {
+    const old = {
+      ...makeAnchor(chapter, { paragraphId: 'p2', offset: 22 }, { paragraphId: 'p2', offset: 28 }),
+    };
+    old.quote = `${chapter[1]!.text.slice(22)}\n`;
+    old.endOffset = chapter[1]!.text.length;
+    const first = resolveAnchor(old, chapter);
+    if (first.status === 'orphaned') throw new Error('not found');
+    expect(resolveAnchor(first.anchor, chapter)).toEqual({ status: 'exact', anchor: first.anchor });
   });
 
   test('paragraph and quote gone: orphaned', () => {
