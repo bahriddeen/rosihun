@@ -399,7 +399,7 @@ Versions checked on npm on 26 Nov 2026.
 
 | Item | Verdict | Reason |
 |---|---|---|
-| expo-sqlite + Drizzle ORM 0.45 (stable; 1.0 is still a release candidate) | **Keep** | Typed schema, migrations, live queries |
+| expo-sqlite + Drizzle ORM 0.45 (stable; 1.0 is still a release candidate) | **Changed in Phase 3: expo-sqlite with plain SQL, no Drizzle** (your decision, 6 Dec 2026) | `src/db/` reads and writes `user.db` with small typed functions and numbered migrations, the same way the app reads the books. One library fewer; users see no difference |
 | MMKV v4 (4.3.2) + Nitro | **Keep** | Settings, and persistence for Zustand |
 | Permanent storage location | **Keep, plus one rule** | The user database and MMKV live in the documents / files folder, which is backed up. **`content.db` goes in a cache / no-backup folder.** It's read-only and gets re-copied from the app if missing. Otherwise its size would exceed Android Auto Backup's 25 MB limit and break the user's backups |
 | Android Auto Backup, iOS backup, Export / Import | **Keep** | The design already has "Backup (file)" in Profile |
@@ -467,7 +467,10 @@ I'll confirm each one with you before installing.
 | expo-updates | For EAS Update, and to restart the app after switching to or from Arabic |
 | Build-time only (never in the app) | mammoth, exceljs, markdown-it (+ footnote), tsx. Node's built-in SQLite builds `content.db`. (markdown-it-attrs was tried in Phase 1 and removed: it lost paragraph IDs.) |
 
-### User data stored on the phone (draft)
+### User data stored on the phone
+
+Built in Phase 3 (`user.db`, `src/db/`): reading position per book and chapter, bookmarks, highlights and notes, with migration 1 and an upgrade test. The rest arrives with its phase (test attempts and stats in Phase 4, flashcards in Phase 5).
+
 
 - **SQLite (backed up):**
   - reading position per book and chapter
@@ -491,7 +494,7 @@ The schema can only change through a migration, and every release is tested by u
 ## 7. Risks and things the stack doesn't do well
 
 1. **Switching to or from Arabic restarts the app.** React Native applies right-to-left layout only at startup. After the user confirms, the app restarts automatically (about 1 second).
-2. **The text-selection menu in the WebView**, especially on iOS. The design's custom dark toolbar has to replace the system Copy / Look Up menu. I'll test this first in Phase 3.
+2. **The text-selection menu in the WebView**, especially on iOS. The design's custom dark toolbar has to replace the system Copy / Look Up menu. *Phase 3: done and checked on Android (no system menu; our toolbar follows the selection). iOS uses the same settings plus `suppressMenuItems` but is not checked yet (no iPhone, simulator check not done).*
 3. **Arabic search** needs our own normalization for harakat and alef forms. It will have tests.
 4. **al-Jawhara is very large.** It will be split by chapter, and by section where a chapter is huge, so each reader page stays fast.
 5. **NativeWind v4 with Reanimated 4.7.** I'll verify it in Phase 0, and the fallback is ready.
@@ -637,6 +640,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 3 — Reader
 
+**Status: ✅ built, waiting for your review (branch `phase-3-reader`).** Task plan: `docs/plans/2026-12-06-phase-3-reader.md`; notes in `docs/PROGRESS.md`. User data uses plain SQL on expo-sqlite, without Drizzle (your decision, 6 Dec 2026). iOS is not checked yet.
+
 **Tasks:**
 - Test the text-selection toolbar on iOS and Android first.
 - `reader-web/`: HTML / CSS / JS with the bundled fonts; themes, sizes, line spacing, harakat on / off, mixed-direction text.
@@ -649,7 +654,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - Table of contents.
 - Search inside a book and across all content, ignoring harakat and handling both Uzbek spellings.
 - "Read in book" links from questions, which open the passage with a temporary highlight.
-- The user-data database (Drizzle schema, first migration) and a migration-upgrade test.
+- The user-data database (`user.db`: schema, first migration) and a migration-upgrade test.
 
 **Done when:**
 - On both phones you can open a chapter and change theme, font, size and harakat.

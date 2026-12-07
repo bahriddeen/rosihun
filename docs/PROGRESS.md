@@ -54,7 +54,7 @@ Development-build note: on first launch, the development launcher (not the store
 | Switch to Arabic | ✅ Exactly one restart; tab bar and button rows mirrored (right-to-left) |
 | Switch back to Uzbek | ✅ Exactly one restart; left-to-right again |
 | Settings storage (MMKV) | ✅ `/data/user/0/app.rosihun.dev/files/mmkv/rosihun`: the permanent files folder, not the cache, and included in Android Auto Backup |
-| Database storage (SQLite) | ⏳ Checked in Phase 3, when expo-sqlite arrives |
+| Database storage (SQLite) | ✅ Phase 3 (7 Dec 2026): `user.db` is in the app's own files folder (`files/SQLite`), which Android backs up; `content.db` stays in the cache folder |
 | Sentry | ✅ Test event "Rosihun: Sentry test error (Phase 0)" arrived in neco-uz / rosihun |
 | iOS | ⏳ Later (Android first); CI builds the iOS bundle on every push |
 
@@ -207,3 +207,59 @@ The owner found taps slow on their phone (2–3 s to switch tabs or open pages, 
 - **Most of the delay is the development build itself:** it runs unoptimised code with extra checks, and on its first launch fetches fonts from the computer. A real phone is slower than the emulator, so 2–3 s there is expected in development. Judge speed in a preview build.
 - **Fixed:** the book page drew all of its lessons (56 to 101) before it could appear. It is now one scrolling list that draws only what is on screen (`BookDetail.tsx`, tests in `BookDetail.test.tsx`).
 - Home's first query takes about 0.36 s while the first screen draws (the data is small: 3 books, 56 topics); acceptable for now.
+
+## Phase 3 — Reader (started 6 Dec 2026, branch `phase-3-reader`)
+
+**Built, waiting for the owner's review.** Task plan: `docs/plans/2026-12-06-phase-3-reader.md`.
+
+### What exists now
+
+| Part | Result |
+|---|---|
+| Reader | The book text in a web page inside the app (`reader-web/`): page colours (light, sepia, night), Arabic and Latin fonts per book, six sizes, line spacing, harakat on / off, footnotes, previous / next chapter on the same page, a progress slider ("5-bet / 13") |
+| Selection toolbar | Long-press a word: the design's dark toolbar instead of the phone's own menu: four highlight colours, Note, Copy; drag the handles to select more |
+| Highlights and notes | Four colours, readable in every page colour; a note on a highlight (a sheet on phones, a card on tablets); tap a highlight or its note mark to change or delete it. Saved on the phone; kept when the book files are rebuilt (automated test) |
+| Bookmarks | The header's bookmark button, a ribbon in the margin |
+| Reading position | Saved as you read; a chapter reopens where you stopped, also after the app is closed; Home's "Continue reading" and the book's progress use it |
+| Notes list | All highlights, notes and bookmarks, or one book's: filters (all / with a note / highlights only / bookmarks), colours, search in your notes, "Go to text" (opens the chapter at the highlight and flashes it). The book page's Notes and Bookmarks tabs list them too |
+| Contents | Chapters with read / current marks and each chapter's section headings; opens at the chapter you are reading |
+| Search | Across all books or inside one: book text (with or without harakat), lessons (in the app's language) and fiqh terms (both Uzbek spellings, oʻ / ö etc.); a text result opens the reader there with the words marked; locked books and terms open Premium |
+| "Read in book" | From a practice question: opens the passage and flashes it |
+| User data | `user.db` on the phone (plain SQL on expo-sqlite, no Drizzle, owner's decision): reading position, bookmarks, highlights and notes; numbered migrations with an upgrade test |
+| Libraries | react-native-webview 14.0.1, expo-clipboard ~58.0.4, expo-asset ~58.0.21, esbuild (Mac only, builds the reader page); owner's OK on 6 Dec |
+| Maestro | `npm run e2e:reader`: open a book → highlight → note → find it on the book page → back to the text |
+
+### Device check — Android emulators, development build, 6–7 Dec 2026
+
+Development build (6 Dec, with the WebView: **the phone needs this one**): <https://expo.dev/artifacts/eas/wEVW6rZ6zYAQBzQ3kHJ3hf37bzr6RddXox23BELBuXI.apk>. Nothing native changed after it.
+
+| Check | Result |
+|---|---|
+| Selection toolbar replaces the phone's menu | ✅ no system Copy / Share bar; our toolbar follows the selection and the handles |
+| Highlights, notes, bookmarks | ✅ all four colours in light, sepia and night; note sheet; survives an app restart |
+| Close and reopen the app | ✅ the chapter reopens at the same page (5 / 13) |
+| Tablet upright: sepia + largest size, night + side panel | ✅ |
+| Arabic interface (tablet) | ✅ book page and reader mirror; the saved page is restored |
+| Contents, search ("zakot", "omil": lessons and terms with Premium tags) | ✅ |
+| Maestro smoke and reader flows | ✅ both pass on the phone and on the tablet held upright |
+| user.db location | ✅ `files/SQLite/user.db` (backed up) |
+| Not checked on the emulator | typing Arabic in search (the emulator cannot type Arabic letters), the note sheet above a docked keyboard (the emulator's keyboard floats), iPhone (no iPhone; simulator check not done) |
+
+### Speed (release mode, phone emulator, 6 Dec 2026)
+
+| | Measured | Target |
+|---|---|---|
+| Book page → a 44-page al-Jawhara chapter on screen | 0.94 s | ≤ 1.0 s |
+| Next chapter | 0.16–0.24 s | ≤ 0.6 s |
+| Page colour, text size | 0.05–0.15 s | ≤ 0.3 s |
+| Search results | under 4 s on the emulator (the development build takes ~26 s); on the computer 13 ms (Latin) and 269 ms (Arabic) | — |
+
+Preview build (release mode), 7 Dec: <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/160f1ab1-d5f3-4cd8-b51f-822fd83c1dd4>
+
+### Checks at the end of Phase 3
+
+- 960 tests pass (139 files, in two Jest projects: the app and the reader page); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- `npm run reader:build` gives the committed reader page byte for byte.
+- The iOS and Android bundles build (`npx expo export`). The iPhone itself is not tested yet (no iPhone); CI builds the iOS bundle on every push.
+- Maestro smoke and reader flows pass on the phone and tablet emulators.
+
