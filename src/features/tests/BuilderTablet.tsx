@@ -67,21 +67,13 @@ export function BuilderTablet({
       onToggleTopic={builder.toggleTopic}
       onSelectAll={builder.selectAll}
       onClear={builder.clear}
+      solved={builder.solved}
     />
   );
   const settings = (
     <Column title={t('tests.stepSettings')} width={320} testID="builder-settings">
       <View style={{ marginTop: 8 }}>
-        <BuilderSettings
-          count={state.count}
-          onCount={builder.setCount}
-          onlyUnsolved={state.onlyUnsolved}
-          onOnlyUnsolved={builder.setOnlyUnsolved}
-          topicCount={state.topicIds.length}
-          available={builder.available}
-          startN={builder.startN}
-          onStart={builder.start}
-        />
+        <BuilderSettings builder={builder} />
       </View>
     </Column>
   );

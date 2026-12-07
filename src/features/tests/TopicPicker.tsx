@@ -17,9 +17,11 @@ export type TopicPickerProps = {
   onToggleTopic: (topicId: string) => void;
   onSelectAll: (volume: number) => void;
   onClear: (volume: number) => void;
+  /** Topic → questions solved. */
+  solved: ReadonlyMap<string, number>;
 };
 
-/** Step 2: the topics of each chosen volume, with "0 / N solved" (answers are saved from Phase 4). */
+/** Step 2: the topics of each chosen volume, with "X / N solved". */
 export function TopicPicker({
   topics,
   volumes,
@@ -27,6 +29,7 @@ export function TopicPicker({
   onToggleTopic,
   onSelectAll,
   onClear,
+  solved,
 }: TopicPickerProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
@@ -87,6 +90,8 @@ export function TopicPicker({
               const on = topicIds.includes(topic.id);
               const title = topic.titles[language];
               const available = t('tests.available', { count: topic.questionCount });
+              const done = Math.min(solved.get(topic.id) ?? 0, topic.questionCount);
+              const solvedText = t('tests.solved', { solved: done, total: topic.questionCount });
               return (
                 <Tap
                   key={topic.id}
@@ -117,12 +122,12 @@ export function TopicPicker({
                     <View className="flex-row items-center" style={{ gap: 8, marginTop: 5 }}>
                       <View className="flex-1">
                         <ProgressBar
-                          value={0}
-                          label={t('tests.solved', { solved: 0, total: topic.questionCount })}
+                          value={topic.questionCount > 0 ? done / topic.questionCount : 0}
+                          label={solvedText}
                         />
                       </View>
                       <AppText size={11} className="text-ink2">
-                        {t('tests.solved', { solved: 0, total: topic.questionCount })}
+                        {solvedText}
                       </AppText>
                     </View>
                   </View>

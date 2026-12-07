@@ -1,12 +1,15 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
+import * as queries from '@/content/queries';
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { saveAttempt } from '@/db/attempts';
 import { useDevPremium } from '@/stores/devPremium';
 import { usePractice } from '@/stores/practice';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { memoryUserDb } from '@/test-utils/userDb';
 
 import { TestsScreen } from '../TestsScreen';
 
@@ -79,13 +82,77 @@ describe('Tests: Quduri builder', () => {
     expect(push.mock.calls.filter(([href]) => href === '/practice')).toHaveLength(1);
   });
 
-  test('Exam mode is marked "soon" and cannot be picked', async () => {
-    await renderRoutes(routes, { db, layout: WIDE, initialUrl: '/tests' });
-    const exam = await screen.findByRole('radio', { name: /Imtihon/ });
-    expect(exam.props.accessibilityState).toMatchObject({ disabled: true });
-    expect(screen.getByRole('radio', { name: /Maşq/ }).props.accessibilityState).toMatchObject({
-      selected: true,
+  test('exam mode with a 20-minute limit starts an exam', async () => {
+    await renderRoutes(routes, { db, layout: WIDE, initialUrl: '/tests?topic=quduri-k01' });
+    expect(screen.queryByRole('radiogroup', { name: 'Vaqt çegarasi' })).toBeNull();
+    await fireEvent.press(await screen.findByRole('radio', { name: /Imtihon/ }));
+    await fireEvent.press(screen.getByRole('radio', { name: '20 daq' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Boşlaş · 1 savol' }));
+    await waitFor(() => expect(screen).toHavePathname('/practice'));
+    expect(usePractice.getState().session).toMatchObject({
+      mode: 'exam',
+      timeLimitMs: 1_200_000,
+      topicIds: ['quduri-k01'],
     });
+    expectEveryPressableLabelled(screen);
+  });
+
+  test('on a phone the mode sheet picks the exam and shows the time limit', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/tests?topic=quduri-k01' });
+    await fireEvent.press(await screen.findByRole('button', { name: /Maşq/ }));
+    await fireEvent.press(screen.getByRole('radio', { name: /Imtihon/ }));
+    await fireEvent.press(screen.getByRole('radio', { name: '10 daq' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Boşlaş · 1 savol' }));
+    await waitFor(() => expect(screen).toHavePathname('/practice'));
+    expect(usePractice.getState().session).toMatchObject({ mode: 'exam', timeLimitMs: 600_000 });
+  });
+
+  test('topics show how many are solved; only unsolved with all solved disables Start', async () => {
+    const userDb = await memoryUserDb();
+    await saveAttempt(
+      userDb,
+      {
+        kind: 'quduri',
+        chapter: null,
+        mode: 'practice',
+        topicIds: ['quduri-k01'],
+        total: 1,
+        correct: 1,
+        wrong: 0,
+        skipped: 0,
+        percent: 100,
+        timeLimitMs: null,
+        timedOut: false,
+        startedAt: 1,
+        finishedAt: 2,
+      },
+      [{ questionId: 'qd-0001', topicId: 'quduri-k01', source: 'quduri', outcome: 'correct' }],
+    );
+    await renderRoutes(routes, { db, userDb, initialUrl: '/tests?topic=quduri-k01' });
+    expect((await screen.findAllByText('1/1 yeçilgan')).length).toBeGreaterThan(0);
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Faqat yeçilmaganlar' }));
+    const start = await screen.findByRole('button', { name: 'Hammasi yeçilgan' });
+    expect(start.props.accessibilityState).toMatchObject({ disabled: true });
+  });
+
+  test('a failure loading the questions shows an error with Retry', async () => {
+    const list = jest.spyOn(queries, 'listQuestions').mockRejectedValueOnce(new Error('disk'));
+    await renderRoutes(routes, { db, initialUrl: '/tests?topic=quduri-k01' });
+    await fireEvent.press(await screen.findByRole('button', { name: 'Boşlaş · 1 savol' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Qayta urinib köriş' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Boşlaş · 1 savol' }));
+    await waitFor(() => expect(screen).toHavePathname('/practice'));
+    expect(list).toHaveBeenCalledTimes(2);
+  });
+
+  test("?volume= (a book's Test button) selects the whole volume", async () => {
+    await renderRoutes(routes, { db, initialUrl: '/tests?volume=1' });
+    expect(
+      (await screen.findByRole('checkbox', { name: /Tahorat kitobi/ })).props.accessibilityState,
+    ).toMatchObject({ checked: true });
+    expect(
+      screen.getByRole('button', { name: /^Boşlaş · / }).props.accessibilityState,
+    ).toMatchObject({ disabled: false });
   });
 
   test('wide tablets show volumes, topics and settings in three columns', async () => {

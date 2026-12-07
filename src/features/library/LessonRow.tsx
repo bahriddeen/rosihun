@@ -17,6 +17,8 @@ export type LessonRowProps = {
   withTests: boolean;
   /** Read, being read (holds the book's last chapter read), or not started. */
   status: LessonStatus;
+  /** Questions of the lesson's topic answered right at least once. */
+  solved?: number;
 };
 
 const STATUS_KEY = {
@@ -60,12 +62,17 @@ function LessonDot({ number, status }: { number: number | null; status: LessonSt
 }
 
 /** One lesson (kitab) of a book (BookDetail.dc.html): number, title, and for Quduri its test topic. */
-export function LessonRow({ lesson, withTests, status }: LessonRowProps) {
+export function LessonRow({ lesson, withTests, status, solved = 0 }: LessonRowProps) {
   const { t } = useTranslation();
   const statusLabel = t(STATUS_KEY[status]);
-  const solved = t('book.solved', { solved: 0, total: lesson.questionCount });
-  // As the design: the state, then for Quduri the questions solved (not started has no count yet).
-  const meta = withTests && status !== 'todo' ? `${statusLabel} · ${solved}` : statusLabel;
+  const solvedText = t('book.solved', {
+    solved: Math.min(solved, lesson.questionCount),
+    total: lesson.questionCount,
+  });
+  // As the design: the state, then for Quduri the questions solved (a lesson neither started nor
+  // practised has no count yet).
+  const meta =
+    withTests && (status !== 'todo' || solved > 0) ? `${statusLabel} · ${solvedText}` : statusLabel;
   const language = useUiLanguage();
   const translated = lesson.title?.[language];
   // ArabicText has no colour of its own (the reader sets the theme's): name it, or dark mode shows black.

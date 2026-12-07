@@ -281,7 +281,10 @@
     "fiqhExercises": "Alıştırmalar",
     "fiqhTables": "Tablolar",
     "notStarted": "Henüz başlanmadı",
-    "fiqhLocked": "{{name}}, Premium ile açılır"
+    "fiqhLocked": "{{name}}, Premium ile açılır",
+    "allSolved": "Hepsi çözüldü",
+    "noLimit": "Yok",
+    "minutes": "{{n}} dk"
   },
   "fiqh": {
     "chapters": {

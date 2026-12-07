@@ -8,7 +8,7 @@ import { FilterChip } from '@/components/Chip';
 import { Sheet } from '@/components/Sheet';
 import type { Topic } from '@/content/schema/tests';
 
-import { CountPicker, ModePicker, StartButton, Summary } from './BuilderSettings';
+import { CountPicker, ModeSettings, StartButton, Summary } from './BuilderSettings';
 import { TopicPicker } from './TopicPicker';
 import type { Builder } from './useBuilder';
 import { VolumePicker } from './VolumePicker';
@@ -61,6 +61,7 @@ export function BuilderPhoneBody({
         onToggleTopic={builder.toggleTopic}
         onSelectAll={builder.selectAll}
         onClear={builder.clear}
+        solved={builder.solved}
       />
     </View>
   );
@@ -83,19 +84,19 @@ export function BuilderPhoneFooter({ builder }: { builder: Builder }) {
       </View>
       <View className="flex-row" style={{ gap: 8, marginTop: 10 }}>
         <Button
-          label={t('tests.practice')}
+          label={builder.state.mode === 'exam' ? t('tests.exam') : t('tests.practice')}
           onPress={() => setModes(true)}
           variant="secondary"
           size="lg"
-          icon="book-closed"
+          icon={builder.state.mode === 'exam' ? 'clock' : 'book-closed'}
           menu
         />
         <View className="flex-1">
-          <StartButton startN={builder.startN} onStart={builder.start} />
+          <StartButton builder={builder} />
         </View>
       </View>
       <Sheet visible={modes} onClose={() => setModes(false)} title={t('tests.mode')}>
-        <ModePicker />
+        <ModeSettings builder={builder} />
       </Sheet>
     </View>
   );

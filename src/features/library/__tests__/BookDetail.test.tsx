@@ -12,6 +12,7 @@ import { useDevPremium } from '@/stores/devPremium';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { saveAttempt } from '@/db/attempts';
 import { memoryUserDb } from '@/test-utils/userDb';
 
 import { openNodeContentDb } from '../../../../scripts/content/db/nodeContentDb';
@@ -93,6 +94,31 @@ describe('Book page', () => {
     expect(await screen.findByText('42% öqildi')).toBeTruthy();
     expect(screen.getByText('Hozir öqilmoqda · 0 / 1 yeçilgan')).toBeTruthy();
     expect(screen.getByRole('button', { name: /Tahorat kitobi, Hozir öqilmoqda/ })).toBeTruthy();
+  });
+
+  test('a lesson shows the questions solved from saved answers', async () => {
+    const userDb = await readQuduri(0.42);
+    await saveAttempt(
+      userDb,
+      {
+        kind: 'quduri',
+        chapter: null,
+        mode: 'practice',
+        topicIds: ['quduri-k01'],
+        total: 1,
+        correct: 1,
+        wrong: 0,
+        skipped: 0,
+        percent: 100,
+        timeLimitMs: null,
+        timedOut: false,
+        startedAt: 1,
+        finishedAt: 2,
+      },
+      [{ questionId: 'qd-0001', topicId: 'quduri-k01', source: 'quduri', outcome: 'correct' }],
+    );
+    await renderRoutes(routes, { db, userDb, initialUrl: '/book/quduri' });
+    expect(await screen.findByText('Hozir öqilmoqda · 1 / 1 yeçilgan')).toBeTruthy();
   });
 
   test('a lesson read to the end is marked read', async () => {

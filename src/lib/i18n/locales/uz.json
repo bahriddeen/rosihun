@@ -281,7 +281,10 @@
     "fiqhExercises": "Maşqlar",
     "fiqhTables": "Jadvallar",
     "notStarted": "Hali boşlanmagan",
-    "fiqhLocked": "{{name}}, Premium bilan oçiladi"
+    "fiqhLocked": "{{name}}, Premium bilan oçiladi",
+    "allSolved": "Hammasi yeçilgan",
+    "noLimit": "Yöq",
+    "minutes": "{{n}} daq"
   },
   "fiqh": {
     "chapters": {

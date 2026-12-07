@@ -281,7 +281,10 @@
     "fiqhExercises": "تمارين",
     "fiqhTables": "جداول",
     "notStarted": "لم يبدأ بعد",
-    "fiqhLocked": "{{name}}، يُفتح مع بريميوم"
+    "fiqhLocked": "{{name}}، يُفتح مع بريميوم",
+    "allSolved": "حُلَّت كلها",
+    "noLimit": "بلا",
+    "minutes": "{{n}} د"
   },
   "fiqh": {
     "chapters": {

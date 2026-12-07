@@ -16,6 +16,7 @@ import { StateView } from '@/components/StateView';
 import { useContentDb } from '@/content/ContentProvider';
 import { QueryView } from '@/content/QueryView';
 import type { ReadingSummary } from '@/db/progress';
+import { solvedByTopic } from '@/db/attempts';
 import { useUserQuery } from '@/db/userQuery';
 import { useLayout } from '@/lib/layout';
 
@@ -249,6 +250,8 @@ function BookPage({
     loadNotes(db, contentDb, library, bookId),
   );
   const notes = notesState.status === 'ready' ? notesState.data : NO_NOTES;
+  const solvedState = useUserQuery('tests:solved-by-topic', solvedByTopic);
+  const solved = solvedState.status === 'ready' ? solvedState.data : NO_SOLVED;
   const [now] = useState(Date.now);
   const { highlights, bookmarks } = useMemo(() => {
     const newest = [...notes].sort((a, b) => b.createdAt - a.createdAt);
@@ -268,6 +271,7 @@ function BookPage({
             lesson={item}
             withTests={quduri}
             status={lessonStatus(item, summary.progress, lastChapterId)}
+            solved={item.topicId ? (solved.get(item.topicId) ?? 0) : 0}
           />
         );
       return item.kind === 'highlight' ? (
@@ -276,7 +280,7 @@ function BookPage({
         <BookmarkRow item={item} now={now} />
       );
     },
-    [quduri, summary.progress, lastChapterId, now],
+    [quduri, summary.progress, lastChapterId, now, solved],
   );
   const data: readonly (Lesson | NoteItem)[] =
     tab === 'lessons' ? entry.lessons : tab === 'notes' ? highlights : bookmarks;
@@ -288,7 +292,7 @@ function BookPage({
       renderItem={renderRow}
       ItemSeparatorComponent={tab === 'lessons' ? undefined : NoteGap}
       // A new reading summary (after reading) redraws the lessons' states.
-      extraData={summary}
+      extraData={renderRow}
       ListHeaderComponent={
         <BookHeader
           entry={entry}
@@ -363,6 +367,7 @@ function Body({
 }
 
 const NO_NOTES: NoteItem[] = [];
+const NO_SOLVED: ReadonlyMap<string, number> = new Map();
 
 function NoteGap() {
   return <View style={{ height: 10 }} />;

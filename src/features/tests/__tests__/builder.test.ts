@@ -7,6 +7,7 @@ import {
   initialBuilderState,
   selectAllTopics,
   startCount,
+  timeLimitMs,
   toggleTopic,
   toggleVolume,
   volumeLessonRange,
@@ -29,6 +30,8 @@ describe('initialBuilderState', () => {
       topicIds: [],
       count: 10,
       onlyUnsolved: false,
+      mode: 'practice',
+      timeLimit: 0,
     });
   });
 
@@ -39,8 +42,11 @@ describe('initialBuilderState', () => {
     });
   });
 
-  test('?volume=<n> preselects that volume', () => {
-    expect(initialBuilderState({ volume: '2' }, TOPICS).volumes).toEqual([2]);
+  test("?volume=<n> (a book's Test button) preselects that volume and all its topics", () => {
+    expect(initialBuilderState({ volume: '2' }, TOPICS)).toMatchObject({
+      volumes: [2],
+      topicIds: ['quduri-k03', 'quduri-k04'],
+    });
   });
 
   test('a locked volume or an unknown topic is ignored', () => {
@@ -85,11 +91,36 @@ describe('counts', () => {
     topicIds: ['quduri-k01', 'quduri-k02'],
     count: 20 as const,
     onlyUnsolved: false,
+    mode: 'practice' as const,
+    timeLimit: 0 as const,
   };
 
   test('available questions are those of the chosen topics', () => {
     expect(availableQuestions(state, TOPICS)).toBe(12);
     expect(availableQuestions({ ...state, onlyUnsolved: true }, TOPICS)).toBe(12);
+  });
+
+  test('only unsolved subtracts solved questions; all solved → Start disabled', () => {
+    const solved = new Map([
+      ['quduri-k01', 2],
+      ['quduri-k03', 4],
+    ]);
+    const unsolved = { ...state, onlyUnsolved: true };
+    expect(availableQuestions(state, TOPICS, solved)).toBe(12);
+    expect(availableQuestions(unsolved, TOPICS, solved)).toBe(10);
+    expect(startCount(unsolved, TOPICS, solved)).toBe(10);
+    const allSolved = new Map([
+      ['quduri-k01', 5],
+      ['quduri-k02', 9], // more than the topic has now (questions removed by an update)
+    ]);
+    expect(availableQuestions(unsolved, TOPICS, allSolved)).toBe(0);
+    expect(canStart(unsolved, TOPICS, allSolved)).toBe(false);
+  });
+
+  test('the exam time limit in milliseconds; none in practice', () => {
+    expect(timeLimitMs({ ...state, mode: 'exam', timeLimit: 20 })).toBe(1_200_000);
+    expect(timeLimitMs({ ...state, mode: 'exam', timeLimit: 0 })).toBeNull();
+    expect(timeLimitMs({ ...state, mode: 'practice', timeLimit: 20 })).toBeNull();
   });
 
   test('20 asked of 12 available starts 12; "all" starts every available question', () => {
@@ -99,8 +130,8 @@ describe('counts', () => {
   });
 
   test('no topic: cannot start', () => {
-    expect(canStart({ ...state, topicIds: [] })).toBe(false);
-    expect(canStart(state)).toBe(true);
+    expect(canStart({ ...state, topicIds: [] }, TOPICS)).toBe(false);
+    expect(canStart(state, TOPICS)).toBe(true);
   });
 
   test('a volume covers lessons from its first to its last topic', () => {

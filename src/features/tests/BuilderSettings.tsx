@@ -3,34 +3,42 @@ import { View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
-import { SoonTag } from '@/components/Chip';
 import { Tap } from '@/components/Pressable';
+import { RadioDot } from '@/components/RadioDot';
 import { Segmented } from '@/components/Segmented';
 import { Toggle } from '@/components/Toggle';
 import { useColors } from '@/theme/useColors';
 
-import { QUESTION_COUNTS, type QuestionCount } from './builder';
+import type { TestMode } from '@/stores/practice';
 
-/** Practice (selected) and Exam (comes later): the test modes. */
-export function ModePicker() {
+import { QUESTION_COUNTS, type QuestionCount, TIME_LIMITS, type TimeLimit } from './builder';
+import type { Builder } from './useBuilder';
+
+/** Practice and Exam: the test modes. */
+export function ModePicker({
+  value,
+  onChange,
+}: {
+  value: TestMode;
+  onChange: (mode: TestMode) => void;
+}) {
   const { t } = useTranslation();
   const colors = useColors();
   const modes = [
-    { key: 'practice', name: t('tests.practice'), note: t('tests.practiceNote'), soon: false },
-    { key: 'exam', name: t('tests.exam'), note: t('tests.examNote'), soon: true },
+    { key: 'practice' as const, name: t('tests.practice'), note: t('tests.practiceNote') },
+    { key: 'exam' as const, name: t('tests.exam'), note: t('tests.examNote') },
   ];
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={t('tests.mode')} style={{ gap: 8 }}>
       {modes.map((mode) => {
-        const selected = !mode.soon;
+        const selected = mode.key === value;
         return (
           <Tap
             key={mode.key}
             label={`${mode.name}, ${mode.note}`}
             role="radio"
             selected={selected}
-            disabled={mode.soon}
-            onPress={() => undefined}
+            onPress={() => onChange(mode.key)}
             className={`flex-row items-center ${selected ? 'bg-primary-tint' : 'bg-surface'}`}
             style={{
               gap: 12,
@@ -38,23 +46,9 @@ export function ModePicker() {
               borderRadius: 14,
               borderWidth: selected ? 1.5 : 1,
               borderColor: selected ? colors.primary : colors.line,
-              opacity: mode.soon ? 0.75 : 1,
             }}
           >
-            <View
-              className="items-center justify-center"
-              style={{
-                width: 20,
-                height: 20,
-                borderRadius: 10,
-                borderWidth: 1.5,
-                borderColor: selected ? colors.primary : colors.lineStrong,
-              }}
-            >
-              {selected ? (
-                <View className="bg-primary" style={{ width: 10, height: 10, borderRadius: 5 }} />
-              ) : null}
-            </View>
+            <RadioDot on={selected} />
             <View className="flex-1">
               <AppText weight="semibold" size={15} className="text-ink">
                 {mode.name}
@@ -63,14 +57,51 @@ export function ModePicker() {
                 {mode.note}
               </AppText>
             </View>
-            {mode.soon ? (
-              <View>
-                <SoonTag />
-              </View>
-            ) : null}
           </Tap>
         );
       })}
+    </View>
+  );
+}
+
+/** The exam's time limit: none, 10, 20 or 30 minutes. */
+export function TimeLimitPicker({
+  value,
+  onChange,
+}: {
+  value: TimeLimit;
+  onChange: (limit: TimeLimit) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Segmented
+      label={t('tests.timeLimit')}
+      fit
+      value={String(value)}
+      onChange={(next) => onChange(TIME_LIMITS.find((limit) => String(limit) === next) ?? 0)}
+      options={TIME_LIMITS.map((limit) => ({
+        value: String(limit),
+        label: limit === 0 ? t('tests.noLimit') : t('tests.minutes', { n: limit }),
+      }))}
+    />
+  );
+}
+
+/** The mode, and the time limit under it when the exam is chosen. */
+export function ModeSettings({ builder }: { builder: Builder }) {
+  const { t } = useTranslation();
+  const { state } = builder;
+  return (
+    <View style={{ gap: 14 }}>
+      <ModePicker value={state.mode} onChange={builder.setMode} />
+      {state.mode === 'exam' ? (
+        <View>
+          <AppText weight="semibold" size={13} className="text-ink2" style={{ marginBottom: 8 }}>
+            {t('tests.timeLimit')}
+          </AppText>
+          <TimeLimitPicker value={state.timeLimit} onChange={builder.setTimeLimit} />
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -100,31 +131,21 @@ export function CountPicker({
   );
 }
 
-export type BuilderSummaryProps = {
-  topicCount: number;
-  available: number;
-  startN: number;
-  onStart: () => void;
-};
-
-/** "N topics chosen · M questions available" and the Start button. */
-export function StartButton({ startN, onStart }: Pick<BuilderSummaryProps, 'startN' | 'onStart'>) {
+/** Start, saying how many questions it gives, or why it can't start. */
+export function StartButton({ builder }: { builder: Builder }) {
   const { t } = useTranslation();
-  return (
-    <Button
-      label={startN > 0 ? t('tests.start', { count: startN }) : t('tests.chooseTopic')}
-      onPress={onStart}
-      disabled={startN === 0}
-      size="lg"
-      block
-    />
-  );
+  const { startN } = builder;
+  const label =
+    startN > 0
+      ? t('tests.start', { count: startN })
+      : builder.allSolved
+        ? t('tests.allSolved')
+        : t('tests.chooseTopic');
+  return <Button label={label} onPress={builder.start} disabled={startN === 0} size="lg" block />;
 }
 
-export function Summary({
-  topicCount,
-  available,
-}: Pick<BuilderSummaryProps, 'topicCount' | 'available'>) {
+/** "N topics chosen · M questions available". */
+export function Summary({ topicCount, available }: { topicCount: number; available: number }) {
   const { t } = useTranslation();
   return (
     <View>
@@ -138,22 +159,10 @@ export function Summary({
   );
 }
 
-export type BuilderSettingsProps = BuilderSummaryProps & {
-  count: QuestionCount;
-  onCount: (count: QuestionCount) => void;
-  onlyUnsolved: boolean;
-  onOnlyUnsolved: (value: boolean) => void;
-};
-
-/** Step 3 on tablets (Tab-Tests.dc.html): mode, count, time limit (later), only unsolved, Start. */
-export function BuilderSettings({
-  count,
-  onCount,
-  onlyUnsolved,
-  onOnlyUnsolved,
-  ...summary
-}: BuilderSettingsProps) {
+/** Step 3 on tablets (Tab-Tests.dc.html): mode, time limit, count, only unsolved, Start. */
+export function BuilderSettings({ builder }: { builder: Builder }) {
   const { t } = useTranslation();
+  const { state } = builder;
   const label = (text: string) => (
     <AppText weight="semibold" size={13} className="text-ink2" style={{ marginBottom: 8 }}>
       {text}
@@ -163,33 +172,25 @@ export function BuilderSettings({
     <View style={{ gap: 18 }}>
       <View>
         {label(t('tests.mode'))}
-        <ModePicker />
+        <ModeSettings builder={builder} />
       </View>
       <View>
         {label(t('tests.count'))}
-        <CountPicker value={count} onChange={onCount} fit />
-      </View>
-      <View className="flex-row items-center justify-between">
-        <AppText weight="semibold" size={13} className="text-ink2">
-          {t('tests.timeLimit')}
-        </AppText>
-        <View>
-          <SoonTag />
-        </View>
+        <CountPicker value={state.count} onChange={builder.setCount} fit />
       </View>
       <View className="flex-row items-center justify-between" style={{ gap: 12 }}>
         <AppText weight="medium" size={14} className="flex-1 text-ink">
           {t('tests.onlyUnsolvedLong')}
         </AppText>
         <Toggle
-          value={onlyUnsolved}
-          onValueChange={onOnlyUnsolved}
+          value={state.onlyUnsolved}
+          onValueChange={builder.setOnlyUnsolved}
           label={t('tests.onlyUnsolvedLong')}
         />
       </View>
       <View className="border-t border-line" style={{ paddingTop: 14, gap: 12 }}>
-        <Summary topicCount={summary.topicCount} available={summary.available} />
-        <StartButton startN={summary.startN} onStart={summary.onStart} />
+        <Summary topicCount={state.topicIds.length} available={builder.available} />
+        <StartButton builder={builder} />
       </View>
     </View>
   );

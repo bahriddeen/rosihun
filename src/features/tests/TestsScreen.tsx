@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { PillTabs } from '@/components/PillTabs';
 import { Screen } from '@/components/Screen';
+import { StateView } from '@/components/StateView';
 import { getAccess, listTopics } from '@/content/queries';
 import type { Access } from '@/content/schema/access';
 import type { Topic } from '@/content/schema/tests';
@@ -67,6 +68,15 @@ function Builder({
   const isOpen = (volume: number) =>
     canAccess(access, { kind: 'volume', volume: volume as 1 | 2 | 3 | 4 }, premium);
   const builder = useBuilder(topics, params, isOpen);
+  const { t } = useTranslation();
+  if (builder.failed && tab === 'books') {
+    return (
+      <StateView
+        kind="error"
+        action={{ label: t('common.retry'), onPress: builder.dismissError }}
+      />
+    );
+  }
   if (kind === 'tablet') {
     return (
       <SafeAreaView edges={['top']} className="flex-1 bg-bg">
