@@ -1,4 +1,6 @@
-import { toolbarPosition } from '../toolbarPosition';
+import { I18nManager } from 'react-native';
+
+import { physicalLeft, toolbarPosition } from '../toolbarPosition';
 
 const viewport = { width: 390, height: 700 };
 const size = { width: 260, height: 46 };
@@ -27,4 +29,24 @@ test('a selection taller than the screen keeps the toolbar on screen', () => {
   expect(toolbarPosition({ x: 20, y: -400, width: 300, height: 1500 }, viewport, size).top).toBe(
     646,
   );
+});
+
+describe('physicalLeft', () => {
+  test('left to right: the left edge as is', () => {
+    const rtl = jest.replaceProperty(I18nManager, 'isRTL', false);
+    try {
+      expect(physicalLeft(30)).toEqual({ left: 30 });
+    } finally {
+      rtl.restore();
+    }
+  });
+
+  test('right to left (Arabic UI): React Native swaps left and right, so the value goes in `right`', () => {
+    const rtl = jest.replaceProperty(I18nManager, 'isRTL', true);
+    try {
+      expect(physicalLeft(30)).toEqual({ right: 30 });
+    } finally {
+      rtl.restore();
+    }
+  });
 });

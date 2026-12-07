@@ -19,7 +19,7 @@ import { HIGHLIGHT_COLOURS, type HighlightColour, READER_TOOLBAR } from '@/theme
 import type { Anchor, AppToPage, Rect } from './bridge';
 import { systemShowsCopyNotice } from './copyNotice';
 import { SelectionToolbar } from './SelectionToolbar';
-import { toolbarPosition } from './toolbarPosition';
+import { physicalLeft, toolbarPosition } from './toolbarPosition';
 
 /** What the toolbar is about: text just selected, or a highlight that was tapped. */
 export type ToolbarTarget =
@@ -161,7 +161,7 @@ export function ReaderSelection({
           // Physical left / top: the page reports where the selection is on screen. Hidden until measured.
           style={{
             position: 'absolute',
-            left: position?.left ?? 0,
+            ...physicalLeft(position?.left ?? 0),
             top: position?.top ?? 0,
             opacity: position ? 1 : 0,
           }}

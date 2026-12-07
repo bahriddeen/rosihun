@@ -1,3 +1,5 @@
+import { isLayoutRTL } from '@/lib/direction';
+
 import type { Rect } from './bridge';
 
 const GAP = 8;
@@ -28,4 +30,12 @@ export function toolbarPosition(
     left: Math.round(left),
     top: Math.round(clamp(top, GAP, viewport.height - size.height - GAP)),
   };
+}
+
+/**
+ * A physical left edge as a style. In a right-to-left layout React Native swaps `left` and `right`
+ * (they mean start and end), so there the value goes in `right`.
+ */
+export function physicalLeft(left: number): { left: number } | { right: number } {
+  return isLayoutRTL() ? { right: left } : { left };
 }
