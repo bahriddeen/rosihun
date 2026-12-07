@@ -469,16 +469,25 @@ I'll confirm each one with you before installing.
 
 ### User data stored on the phone
 
-Built in Phase 3 (`user.db`, `src/db/`): reading position per book and chapter, bookmarks, highlights and notes, with migration 1 and an upgrade test. The rest arrives with its phase (test attempts and stats in Phase 4, flashcards in Phase 5).
+Built in Phase 3 (`user.db`, `src/db/`): reading position per book and chapter, bookmarks, highlights and notes, with migration 1 and an upgrade test.
+
+Built in Phase 4 (migration 2, `src/db/attempts.ts`, `src/db/stats.ts`):
+- `attempts`: every finished test, Quduri or fiqh, practice or exam (score, wrong, skipped, time limit, timed out). Its answers are not kept one by one; the per-question stats below are.
+- `question_stats`: per Quduri question, how often answered and right, "ever right" (= solved, for "only unsolved") and "last right" (0 = a mistake for "work on mistakes"). Fiqh questions are generated afresh, so they have no per-question stats.
+- `activity_days`: the phone's local date with answers, right answers and reading time; the streak and the weekly goal come from it.
+- `exercise_results`: best and last score per fiqh chapter and exercise.
+
+Flashcards arrive in Phase 5.
 
 
 - **SQLite (backed up):**
   - reading position per book and chapter
   - bookmarks
   - highlights and notes
-  - test attempts and their answers
+  - test attempts (scores)
   - per-question stats (solved / last answer)
-  - active days (for the streak)
+  - active days (for the streak and weekly goal)
+  - fiqh exercise results (best / last)
   - flashcard review schedule
 - **MMKV (backed up):**
   - theme, font defaults and per-book overrides, language
@@ -665,6 +674,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - The Maestro flow "open book → highlight → comment" passes.
 
 ### Phase 4 — Tests
+
+**Status: ✅ built, waiting for your review (branch `phase-4-tests`).** Task plan: `docs/plans/2026-12-07-phase-4-tests.md`; notes in `docs/PROGRESS.md`. Everything in the app is done and checked on Android emulators (phone and tablet, Uzbek and Arabic, light and dark) and the iPhone simulator. **The closed test is not live yet:** the kit is ready in `docs/play/` (listing texts, privacy policy, Data safety and content rating answers, a step-by-step guide), and it waits for your Google Play account, the privacy policy page and the 12 testers. The app icon is still Expo's placeholder (the logo icon is a Phase 8 task; decide whether to bring it forward).
 
 **Your prerequisites:**
 - Your personal Google Play developer account.

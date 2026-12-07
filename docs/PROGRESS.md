@@ -290,3 +290,49 @@ Preview build (release mode, what store users get), 7 Dec: <https://expo.dev/art
 - The iOS and Android bundles build (`npx expo export`). Checked on the iPhone simulator (above); a real iPhone waits for the Apple account. CI builds the iOS bundle on every push.
 - Maestro smoke and reader flows pass on the phone and tablet emulators.
 
+
+## Phase 4 — Tests (started 7 Dec 2026, branch `phase-4-tests`)
+
+**Built; waiting for the owner's review.** Task plan: `docs/plans/2026-12-07-phase-4-tests.md`.
+
+### What exists now
+
+| Part | Result |
+|---|---|
+| Saved answers | Every finished test is saved on the phone (`user.db`, migration 2): score, wrong, skipped, time, mode. Each Quduri question remembers whether it was ever answered right ("solved") and whether the last answer was right |
+| Test builder | "Only unsolved", practice or exam mode, exam time limit (none, 10, 20, 30 minutes); the count on Start never promises more questions than exist |
+| Exam | A clock (counted from the start time, so it keeps running while the app is in the background and finishes the exam when time is up), flags, the question map (a sheet on phones, beside the question on wide tablets), "Finish?" with the number unanswered |
+| Result | Score ring, right / wrong / skipped, time, change from the previous attempt, by topic with "Review" links into the book or the tables, the wrong and skipped answers, "New test", "New questions" |
+| History and stats | Profile → "Natijalar tarixi"; Home's streak, solved and % right; the weekly-goal card with lessons read |
+| Work on mistakes | Home starts a test from the questions whose last answer was wrong |
+| Report a problem | On every question: the phone's mail app opens with the question's details (ID, place, topic, options, right answer, the user's answer unless in an exam, app version). The admins' address is still to come; until then the "Who we are" e-mail is used |
+| Fiqh chapters | Each chapter's test saves its result (last result on the chapter page, best score on the chapter list); the exercises page shows each exercise's best |
+| Fiqh exercises | Calculation workshop (zakat, fasting), the Najasat rulings table (three imams), matching, sorting, true or false (60-second round), memory cards (flip, know / again, shuffle, topics), class competition (2–4 teams on one phone) |
+| Maestro | `npm run e2e:test`: a 10-question test → result → Home's streak |
+| Libraries | none added |
+
+### Device check — Android emulators, development build, 7 Dec 2026
+
+The Phase 3 development build works for Phase 4 (nothing native changed).
+
+| Check | Result |
+|---|---|
+| Maestro test, smoke and reader flows | ✅ all three pass on the phone and on the tablet held upright |
+| Every fiqh exercise, Uzbek, light (phone) | ✅ workshop with "Show solution", matching, sorting, true or false, memory cards (flip), competition |
+| Arabic interface, dark (phone) | ✅ all exercises and the rulings table mirror; numbers like "1 / 10" stay in order |
+| Exam with a 10-minute limit | ✅ the answer and the clock (9:51) are kept after leaving the app and coming back; "Finish?" counts the unanswered; the result matches the answer given |
+| History, work on mistakes | ✅ the exam is listed; Home offers "1 ta xato savolni takrorlang" and opens the mistakes test |
+| Report a problem | ✅ opens the mail app (on the emulator Gmail's first-run tour, as it has no account) |
+| Development-only obstacle | Expo's floating dev-tools gear covers Welcome's language buttons and the exam's Finish button in development builds; store builds don't have it |
+
+### Device check — iPhone 17 simulator (iOS 26), development build, 7 Dec 2026
+
+| Check | Result |
+|---|---|
+| Home stats, Tests, fiqh chapter list | ✅ |
+| Memory cards | ✅ the card turns over |
+| Workshop, number answer | ✅ typing 10000 for 400 000 söm and Check gives "Töğri!" with the working |
+
+### Closed test on Google Play
+
+**Not live yet.** The kit is ready in `docs/play/`: listing texts in Uzbek, Turkish and Arabic, the privacy policy (English, Uzbek, Turkish, Arabic), Data safety and content rating answers checked against Google's help pages, and `closed-test.md`, a step-by-step guide. Waiting for the owner's Google Play account, the privacy policy page, the 12 testers and a decision on the app icon (still Expo's placeholder).
