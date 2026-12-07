@@ -3,11 +3,14 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { usePractice } from '@/stores/practice';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { practiceSession } from '@/test-utils/practiceSession';
+import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
 
 import { AnswersScreen } from '../AnswersScreen';
 import type { PracticeQuestion } from '../practice';
 
+const db = fixtureContentDb();
+afterAll(() => db.close());
 const asked = (n: number): PracticeQuestion => ({
   id: `q${n}`,
   source: 'quduri',
@@ -42,7 +45,7 @@ describe('AnswersScreen', () => {
         finishedAt: 5_000,
       }),
     });
-    await renderRoutes(routes, { initialUrl: '/practice/answers' });
+    await renderRoutes(routes, { db, initialUrl: '/practice/answers' });
     expect(await screen.findByText('Savol 1')).toBeTruthy();
     expect(screen.getByText('Savol 3')).toBeTruthy();
     expect(screen.getByTestId('q1-option-0-correct')).toBeTruthy();
@@ -55,7 +58,7 @@ describe('AnswersScreen', () => {
   });
 
   test('without a finished test: an empty state', async () => {
-    await renderRoutes(routes, { initialUrl: '/practice/answers' });
+    await renderRoutes(routes, { db, initialUrl: '/practice/answers' });
     expect(await screen.findByText('Hozir test yöq')).toBeTruthy();
   });
 });

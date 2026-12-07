@@ -7,6 +7,7 @@ import { AppText, useUiLanguage } from '@/components/AppText';
 import { IconButton } from '@/components/IconButton';
 import { MAX_CONTENT_WIDTH, Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
+import { ReportButton } from '@/features/report/ReportButton';
 import { usePractice } from '@/stores/practice';
 
 import { ExplanationCard } from './ExplanationCard';
@@ -72,6 +73,9 @@ function AnswerCard({
         })}
       </View>
       <ExplanationCard question={question} chosen={chosen ?? -1} naskh={naskh} />
+      <View className="mt-2">
+        <ReportButton question={question} chosen={chosen} hideAnswer={false} />
+      </View>
     </View>
   );
 }

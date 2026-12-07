@@ -5,11 +5,14 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { isolate } from '@/lib/bidi';
 import { usePractice } from '@/stores/practice';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
+import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
 
 import type { PracticeQuestion } from '../practice';
 import { PracticeScreen } from '../PracticeScreen';
 
+const db = fixtureContentDb();
+afterAll(() => db.close());
 const asked = (n: number): PracticeQuestion => ({
   id: `q${n}`,
   source: 'quduri',
@@ -39,7 +42,7 @@ const startExam = (timeLimitMs: number | null = null, startedAgo = 0) => {
     usePractice.setState({ session: { ...session, startedAt: Date.now() - startedAgo } });
 };
 const open = (options: { language?: 'uz' | 'ar'; layout?: typeof WIDE } = {}) =>
-  renderRoutes(routes, { initialUrl: '/practice', ...options });
+  renderRoutes(routes, { db, initialUrl: '/practice', ...options });
 const option = (name: RegExp) => screen.getByRole('button', { name });
 const mapItem = (n: number) => screen.getByTestId(`map-${n}`);
 
@@ -61,6 +64,7 @@ describe('ExamScreen', () => {
     await fireEvent.press(option(/^B: Be/));
     expect(usePractice.getState().session?.answers[0]).toBe(1);
     expect(screen.getByText(`${isolate('1 / 20')} javob berildi`)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Xato haqida xabar beriş' })).toBeTruthy();
     expectEveryPressableLabelled(screen);
   });
 
@@ -158,7 +162,7 @@ describe('ExamScreen', () => {
 
 describe('Leaving a test', () => {
   const openFromTests = async (mode: 'practice' | 'exam') => {
-    await renderRoutes(routes, { initialUrl: '/tests' });
+    await renderRoutes(routes, { db, initialUrl: '/tests' });
     if (mode === 'exam') startExam();
     else usePractice.getState().startQuduri(twenty);
     await act(async () => router.push('/practice'));

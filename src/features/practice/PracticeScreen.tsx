@@ -14,6 +14,8 @@ import { StateView } from '@/components/StateView';
 import { isolate } from '@/lib/bidi';
 import { type PracticeSession, usePractice } from '@/stores/practice';
 
+import { ReportButton } from '@/features/report/ReportButton';
+
 import { ExamScreen } from './ExamScreen';
 import { ExplanationCard } from './ExplanationCard';
 import { LeaveTestSheet, useLeaveGuard } from './LeaveTestSheet';
@@ -112,6 +114,14 @@ function Practice({ session }: { session: PracticeSession }) {
             ))}
           </View>
           {answered ? <ExplanationCard question={question} chosen={chosen} naskh={naskh} /> : null}
+          <View className="mt-3">
+            <ReportButton
+              question={question}
+              chosen={chosen}
+              hideAnswer={false}
+              chapterName={session.kind === 'fiqh' ? title : null}
+            />
+          </View>
         </View>
       </ScrollView>
 

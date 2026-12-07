@@ -4,11 +4,14 @@ import { isolate } from '@/lib/bidi';
 import { usePractice } from '@/stores/practice';
 import { practiceSession } from '@/test-utils/practiceSession';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
+import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
 
 import type { PracticeQuestion } from '../practice';
 import { PracticeScreen } from '../PracticeScreen';
 
+const db = fixtureContentDb();
+afterAll(() => db.close());
 const PASSAGE = 'وَالْمَفْرُوضُ فِي مَسْحِ الرَّأْسِ مِقْدَارُ النَّاصِيَةِ';
 const COMMENTARY = 'وَهُوَ رُبُعُ الرَّأْسِ';
 
@@ -43,7 +46,7 @@ const routes = {
 const start = (questions = [quduri('q1'), quduri('q2')]) =>
   usePractice.getState().startQuduri(questions);
 const open = (language: 'uz' | 'ar' = 'uz') =>
-  renderRoutes(routes, { initialUrl: '/practice', language });
+  renderRoutes(routes, { db, initialUrl: '/practice', language });
 const option = (name: RegExp) => screen.getByRole('button', { name });
 
 beforeEach(() => usePractice.setState({ session: null }));
@@ -57,6 +60,7 @@ describe('PracticeScreen', () => {
     expect(screen.getByText('Tahorat kitobi')).toBeTruthy();
     expect(screen.getByText('Savol q1')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Keyingi' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Xato haqida xabar beriş' })).toBeTruthy();
     expectEveryPressableLabelled(screen);
   });
 

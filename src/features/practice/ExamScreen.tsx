@@ -11,6 +11,7 @@ import { IconButton } from '@/components/IconButton';
 import { Tap } from '@/components/Pressable';
 import { MAX_CONTENT_WIDTH } from '@/components/Screen';
 import { Sheet } from '@/components/Sheet';
+import { ReportButton } from '@/features/report/ReportButton';
 import { isolate } from '@/lib/bidi';
 import { useLayout } from '@/lib/layout';
 import { type PracticeSession, remainingMs, usePractice } from '@/stores/practice';
@@ -192,6 +193,14 @@ export function ExamScreen({ session }: { session: PracticeSession }) {
               <AppText size={13} className="flex-1 text-ink2">
                 {t('exam.note')}
               </AppText>
+            </View>
+            <View className="mt-2">
+              <ReportButton
+                question={question}
+                chosen={chosen}
+                hideAnswer
+                chapterName={session.kind === 'fiqh' ? sessionTitle : null}
+              />
             </View>
           </View>
         </ScrollView>

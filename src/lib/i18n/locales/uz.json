@@ -530,5 +530,26 @@
     "emptyBody": "Test yeçing — natijalar şu yerda saqlanadi.",
     "start": "Test boşlaş",
     "score": "{{correct}} / {{total}}"
+  },
+  "report": {
+    "button": "Xato haqida xabar beriş",
+    "subject": "Rosihun: savoldagi xato ({{id}})",
+    "id": "Savol ID",
+    "where": "Joyi",
+    "volumeNumber": "{{volume}}-jild, {{number}}-savol",
+    "chapter": "Bob",
+    "topic": "Mavzu",
+    "question": "Savol",
+    "right": "Töğri javob",
+    "yours": "Sizning javobingiz",
+    "notAnswered": "javob berilmagan",
+    "hidden": "(imtihon: körsatilmaydi)",
+    "app": "Ilova",
+    "message": "Xabaringiz:",
+    "fallbackTitle": "Xabarni yuboriş",
+    "fallbackBody": "Poçta ilovasi oçilmadi. Matnni nusxalab, ustozlarga yuboring:",
+    "noAddress": "Manzil hali körsatilmagan.",
+    "copy": "Nusxa oliş",
+    "copied": "Nusxa olindi"
   }
 }

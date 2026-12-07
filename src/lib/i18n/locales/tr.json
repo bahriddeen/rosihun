@@ -530,5 +530,26 @@
     "emptyBody": "Bir test çözün — sonuçlar burada saklanır.",
     "start": "Test başlat",
     "score": "{{correct}} / {{total}}"
+  },
+  "report": {
+    "button": "Hata bildir",
+    "subject": "Rosihun: sorudaki hata ({{id}})",
+    "id": "Soru ID",
+    "where": "Yeri",
+    "volumeNumber": "{{volume}}. cilt, {{number}}. soru",
+    "chapter": "Bölüm",
+    "topic": "Konu",
+    "question": "Soru",
+    "right": "Doğru cevap",
+    "yours": "Sizin cevabınız",
+    "notAnswered": "cevaplanmadı",
+    "hidden": "(sınav: gösterilmez)",
+    "app": "Uygulama",
+    "message": "Mesajınız:",
+    "fallbackTitle": "Mesajı gönder",
+    "fallbackBody": "E-posta uygulaması açılamadı. Metni kopyalayıp hocalara gönderin:",
+    "noAddress": "Adres henüz belirtilmedi.",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
   }
 }
