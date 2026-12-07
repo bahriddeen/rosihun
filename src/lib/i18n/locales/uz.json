@@ -387,7 +387,17 @@
     "newTest": "Yangi test",
     "home": "Boş sahifa",
     "emptyTitle": "Natija yöq",
-    "emptyBody": "Test tugagaç natija şu yerda çiqadi."
+    "emptyBody": "Test tugagaç natija şu yerda çiqadi.",
+    "vsPrevious": "Oldingisidan {{diff}}",
+    "timedOut": "Vaqt tugadi",
+    "notSaved": "Natija saqlanmadi",
+    "wrongAnswers": "Xato javoblar · {{count}}",
+    "yourAnswerLabel": "Sizning javobingiz:",
+    "rightAnswerLabel": "Töğri javob:",
+    "notAnswered": "Javob berilmagan",
+    "showMore": "Yana {{count}} ta xatoni körsatiş",
+    "allAnswers": "Barça javoblarni köriş",
+    "newQuestions": "Yangi savollar bilan"
   },
   "resources": {
     "intro": "Boblarni mustahkamlaş uçun qöşimça materiallar",
@@ -502,5 +512,9 @@
     "title": "Testdan çiqasizmi?",
     "body": "Javoblaringiz saqlanmaydi.",
     "confirm": "Çiqiş"
+  },
+  "answers": {
+    "title": "Javoblar",
+    "missed": "Töğri javob (belgilanmagan)"
   }
 }

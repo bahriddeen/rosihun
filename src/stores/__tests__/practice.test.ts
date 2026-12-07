@@ -151,8 +151,11 @@ describe('usePractice', () => {
   test('a saved session remembers its attempt', () => {
     usePractice.getState().startQuduri([asked('q1')]);
     usePractice.getState().finish();
-    usePractice.getState().markSaved('a1');
-    expect(session()?.savedAttemptId).toBe('a1');
+    usePractice.getState().markSaved('another-session');
+    expect(session()?.savedAttemptId).toBeNull();
+    const id = session()?.id ?? '';
+    usePractice.getState().markSaved(id);
+    expect(session()?.savedAttemptId).toBe(id);
   });
 
   test('a fiqh session keeps its chosen topics', () => {

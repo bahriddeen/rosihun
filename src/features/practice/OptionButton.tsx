@@ -8,7 +8,7 @@ import { plainText, type RichText } from '@/features/fiqh/richText';
 import { RichTextView } from './RichTextView';
 
 /** idle = not answered yet (or another option of an answered question); chosen = an exam's choice. */
-export type OptionState = 'idle' | 'chosen' | 'correct' | 'wrong';
+export type OptionState = 'idle' | 'chosen' | 'correct' | 'wrong' | 'missed';
 
 const LOOK: Record<OptionState, { box: string; badge: string; badgeText: string; mark: string }> = {
   idle: {
@@ -29,6 +29,12 @@ const LOOK: Record<OptionState, { box: string; badge: string; badgeText: string;
     badgeText: 'text-bg',
     mark: 'text-correct-ink',
   },
+  missed: {
+    box: 'bg-missed-bg border-missed-line',
+    badge: 'bg-missed-line',
+    badgeText: 'text-bg',
+    mark: 'text-missed-ink',
+  },
   wrong: {
     box: 'bg-wrong-bg border-wrong-line',
     badge: 'bg-wrong-line',
@@ -47,6 +53,7 @@ export type OptionButtonProps = {
   disabled: boolean;
   naskh: boolean;
   onPress: () => void;
+  testID?: string;
 };
 
 /** One answer option (Question.dc.html): letter badge, text, and after answering its colour and mark. */
@@ -59,12 +66,14 @@ export function OptionButton({
   disabled,
   naskh,
   onPress,
+  testID,
 }: OptionButtonProps) {
   const { t } = useTranslation();
   const look = LOOK[state];
   const label = t('practice.optionLabel', { letter, text: plainText(text) });
   return (
     <Tap
+      testID={testID}
       label={mark ? `${label}, ${mark}` : label}
       selected={chosen}
       disabled={disabled}

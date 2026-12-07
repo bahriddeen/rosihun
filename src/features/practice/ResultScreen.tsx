@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AppText } from '@/components/AppText';
+import { AppText, useUiLanguage } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { IconButton } from '@/components/IconButton';
@@ -14,10 +14,14 @@ import { MAX_CONTENT_WIDTH, Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import { listChapters } from '@/content/queries';
 import { useContentQuery } from '@/content/useContentQuery';
+import { previousAttempt } from '@/db/attempts';
+import { useUserQuery } from '@/db/userQuery';
 import { isolate } from '@/lib/bidi';
 import { type PracticeSession, usePractice } from '@/stores/practice';
 
+import { AnswersList } from './AnswersList';
 import { formatDuration, type PracticeScore, scorePractice, type TopicScore } from './practice';
+import { attemptScope, type SaveState, useSaveAttempt } from './useSaveAttempt';
 
 const COLUMN = { width: '100%', maxWidth: MAX_CONTENT_WIDTH, alignSelf: 'center' } as const;
 
@@ -50,7 +54,23 @@ function Legend({ count, label, color }: { count: number; label: string; color: 
   );
 }
 
-function ScoreCard({ score, session }: { score: PracticeScore; session: Session }) {
+/** "+10%", "−5%" or "0%": the change since the previous attempt of the same kind. */
+function signed(diff: number): string {
+  return diff > 0 ? `+${diff}%` : diff < 0 ? `−${Math.abs(diff)}%` : '0%';
+}
+
+function ScoreCard({
+  score,
+  session,
+  previous,
+  save,
+}: {
+  score: PracticeScore;
+  session: Session;
+  /** The previous attempt's percent, or null for the first attempt. */
+  previous: number | null;
+  save: SaveState;
+}) {
   const { t } = useTranslation();
   const time = formatDuration(session.finishedAt - session.startedAt);
   const parts = [
@@ -78,6 +98,20 @@ function ScoreCard({ score, session }: { score: PracticeScore; session: Session 
           <AppText size={13} leading={1.4} className="mt-1 text-ink2">
             {t('result.summary', { total: score.total, correct: score.correct })}
           </AppText>
+          {previous !== null ? (
+            <AppText
+              weight="semibold"
+              size={13}
+              className={`mt-1 ${score.percent >= previous ? 'text-correct-ink' : 'text-wrong-ink'}`}
+            >
+              {t('result.vsPrevious', { diff: isolate(signed(score.percent - previous)) })}
+            </AppText>
+          ) : null}
+          {save === 'failed' ? (
+            <AppText size={12} className="mt-1 text-wrong-ink">
+              {t('result.notSaved')}
+            </AppText>
+          ) : null}
         </View>
       </View>
       <View
@@ -108,9 +142,17 @@ function ScoreCard({ score, session }: { score: PracticeScore; session: Session 
         <View className="flex-row items-center gap-1.5">
           <Icon name="target" size={14} tone="ink2" />
           <AppText size={12} className="text-ink2">
-            {t('tests.practice')}
+            {t(session.mode === 'exam' ? 'tests.exam' : 'tests.practice')}
           </AppText>
         </View>
+        {session.timedOut ? (
+          <View className="flex-row items-center gap-1.5">
+            <Icon name="timer" size={14} tone="wrongInk" />
+            <AppText size={12} className="text-wrong-ink">
+              {t('result.timedOut')}
+            </AppText>
+          </View>
+        ) : null}
         <View
           accessible
           accessibilityLabel={t('result.timeLabel', { time })}
@@ -188,6 +230,16 @@ function TopicRow({
 function Result({ session }: { session: Session }) {
   const { t } = useTranslation();
   const reviewMistakes = usePractice((s) => s.reviewMistakes);
+  const startFiqh = usePractice((s) => s.startFiqh);
+  const language = useUiLanguage();
+  const save = useSaveAttempt(session);
+  const savedId = session.savedAttemptId;
+  const scope = attemptScope(session);
+  const previousState = useUserQuery(`tests:previous:${savedId ?? 'unsaved'}`, (db) =>
+    savedId ? previousAttempt(db, scope, savedId) : Promise.resolve(null),
+  );
+  const previous =
+    previousState.status === 'ready' && previousState.data ? previousState.data.percent : null;
   const score = scorePractice(session.questions, session.answers);
   const mistakes = score.wrong + score.skipped;
   const fiqh = session.kind === 'fiqh' && session.chapter !== null;
@@ -223,7 +275,7 @@ function Result({ session }: { session: Session }) {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24 }}
       >
         <View style={COLUMN}>
-          <ScoreCard score={score} session={session} />
+          <ScoreCard score={score} session={session} previous={previous} save={save} />
           <AppText weight="semibold" size={12} className="mt-5 text-ink2">
             {t('result.byTopic')}
           </AppText>
@@ -238,6 +290,18 @@ function Result({ session }: { session: Session }) {
               />
             ))}
           </View>
+          <AnswersList questions={session.questions} answers={session.answers} />
+          {session.mode === 'exam' ? (
+            <View className="mt-3">
+              <Button
+                label={t('result.allAnswers')}
+                variant="secondary"
+                icon="list"
+                onPress={() => router.push('/practice/answers')}
+                block
+              />
+            </View>
+          ) : null}
         </View>
       </ScrollView>
       <View className="px-5 pb-2 pt-3">
@@ -252,12 +316,29 @@ function Result({ session }: { session: Session }) {
           ) : null}
           <View className="flex-row gap-2.5">
             <View className="flex-1">
-              <Button
-                label={t('result.newTest')}
-                variant="secondary"
-                onPress={() => router.dismissTo(builderHref(session))}
-                block
-              />
+              {fiqh && session.chapter ? (
+                <Button
+                  label={t('result.newQuestions')}
+                  variant="secondary"
+                  onPress={() => {
+                    if (session.chapter)
+                      startFiqh(
+                        session.chapter,
+                        session.topicIds,
+                        session.questions.length,
+                        language,
+                      );
+                  }}
+                  block
+                />
+              ) : (
+                <Button
+                  label={t('result.newTest')}
+                  variant="secondary"
+                  onPress={() => router.dismissTo(builderHref(session))}
+                  block
+                />
+              )}
             </View>
             <View className="flex-1">
               <Button
@@ -275,8 +356,9 @@ function Result({ session }: { session: Session }) {
 }
 
 /**
- * The result of a practice test (Result.dc.html, Q-Natija.dc.html): score, right / wrong / skipped,
- * time, score per topic with "Review" under 70 %, and a new test of the mistakes. Not saved (Phase 4).
+ * The result of a test (Result.dc.html, Q-Natija.dc.html): score and the change since the previous
+ * attempt, right / wrong / skipped, time, score per topic with "Review" under 70 %, the wrong answers,
+ * all answers after an exam, and a new test of the mistakes. The test is saved once on arrival.
  */
 export function ResultScreen() {
   const { t } = useTranslation();

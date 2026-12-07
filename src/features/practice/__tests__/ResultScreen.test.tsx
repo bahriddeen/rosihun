@@ -1,4 +1,9 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+
+import * as attempts from '@/db/attempts';
+import { listAttempts, saveAttempt } from '@/db/attempts';
+import * as errors from '@/lib/reportError';
+import { memoryUserDb } from '@/test-utils/userDb';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import type { FiqhChapter } from '@/content/schema/fiqh';
@@ -64,8 +69,10 @@ const routes = {
   'reader/[chapterId]': () => null,
   'fiqh/[chapter]/index': () => null,
   'fiqh/[chapter]/tables': () => null,
+  'practice/answers': () => null,
 };
-const open = () => renderRoutes(routes, { db, initialUrl: '/practice/result' });
+const open = (userDb?: Awaited<ReturnType<typeof memoryUserDb>>) =>
+  renderRoutes(routes, { db, userDb, initialUrl: '/practice/result' });
 
 beforeEach(() => {
   clearContentQueryCache();
@@ -124,7 +131,8 @@ describe('ResultScreen', () => {
     const camel = { id: 'deve', label: 'Tuya', icon: '🐪' };
     finished([asked('z1', camel), asked('z2', camel)], [1, 0], 'zakat');
     await open();
-    expect(await screen.findByText('🐪')).toBeTruthy();
+    // The topic row and the wrong answer's topic both show the camel.
+    expect((await screen.findAllByText('🐪')).length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByRole('button', { name: 'Tuya: jadvalni takrorlang' }));
     expect(screen).toHavePathname('/fiqh/zakat/tables');
   });
@@ -154,5 +162,144 @@ describe('ResultScreen', () => {
     expect(await screen.findByText('Natija yöq')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Testlarga' }));
     expect(screen).toHavePathname('/tests');
+  });
+});
+
+describe('Saving and comparing', () => {
+  const previous = async (userDb: Awaited<ReturnType<typeof memoryUserDb>>, percent: number) =>
+    saveAttempt(
+      userDb,
+      {
+        kind: 'quduri',
+        chapter: null,
+        mode: 'practice',
+        topicIds: ['quduri-k01'],
+        total: 10,
+        correct: percent / 10,
+        wrong: 10 - percent / 10,
+        skipped: 0,
+        percent,
+        timeLimitMs: null,
+        timedOut: false,
+        startedAt: 1,
+        finishedAt: 2,
+      },
+      [],
+    );
+
+  test('the attempt is saved once', async () => {
+    const userDb = await memoryUserDb();
+    finished(FIVE, [0, 0, 0, 2, null]);
+    await open(userDb);
+    await waitFor(() => expect(usePractice.getState().session?.savedAttemptId).toBe('session-1'));
+    // A second result screen for the same test (opened twice, or remounted).
+    usePractice.setState({
+      session: { ...usePractice.getState().session!, savedAttemptId: null },
+    });
+    const second = await open(userDb);
+    expect(await second.findByText('60%')).toBeTruthy();
+    const rows = await listAttempts(userDb, {});
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      id: 'session-1',
+      correct: 3,
+      wrong: 1,
+      skipped: 1,
+      percent: 60,
+    });
+  });
+
+  test('80 % after 70 % shows "+10 %"; the first attempt shows no comparison', async () => {
+    const userDb = await memoryUserDb();
+    await previous(userDb, 70);
+    finished(
+      [...FIVE, ...FIVE].map((q, i) => ({ ...q, id: `q${i}` })),
+      [0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+    );
+    await open(userDb);
+    expect(await screen.findByText(`Oldingisidan ${isolate('+10%')}`)).toBeTruthy();
+  });
+
+  test('no previous attempt: no comparison', async () => {
+    finished(FIVE, [0, 0, 0, 2, null]);
+    await open();
+    await waitFor(() => expect(usePractice.getState().session?.savedAttemptId).not.toBeNull());
+    expect(screen.queryByText(/Oldingisidan/)).toBeNull();
+  });
+
+  test('a save failure is reported and the result still shows', async () => {
+    const report = jest.spyOn(errors, 'reportError').mockImplementation(() => undefined);
+    jest.spyOn(attempts, 'saveAttempt').mockRejectedValueOnce(new Error('disk full'));
+    finished(FIVE, [0, 0, 0, 2, null]);
+    await open();
+    expect(await screen.findByText('Natija saqlanmadi')).toBeTruthy();
+    expect(screen.getByText('60%')).toBeTruthy();
+    expect(report).toHaveBeenCalledWith(expect.any(Error), 'tests.save');
+  });
+});
+
+describe('Wrong answers and the exam review', () => {
+  const explained = (id: string, topic: PracticeTopic): PracticeQuestion => ({
+    ...asked(id, topic),
+    text: [{ text: `Savol ${id}` }],
+    options: [
+      [{ text: `right ${id}` }],
+      [{ text: `wrong ${id}` }],
+      [{ text: 'c' }],
+      [{ text: 'd' }],
+    ],
+    explanation: [{ text: `Izoh ${id}` }],
+  });
+
+  test('a fiqh result lists its wrong answers with the right one; "show more" reveals the rest', async () => {
+    const questions = ['w1', 'w2', 'w3', 'w4', 'ok'].map((id) => ({
+      ...explained(id, TAHORAT),
+      source: 'fiqh' as const,
+    }));
+    finished(questions, [1, 1, 1, 1, 0], 'zakat');
+    await open();
+    expect(await screen.findByText('Xato javoblar · 4')).toBeTruthy();
+    expect(screen.getByText('Savol w1')).toBeTruthy();
+    expect(screen.getByText('wrong w1')).toBeTruthy();
+    expect(screen.getByText('right w1')).toBeTruthy();
+    expect(screen.getByText('Izoh w1')).toBeTruthy();
+    expect(screen.queryByText('Savol w3')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Yana 2 ta xatoni körsatiş' }));
+    expect(screen.getByText('Savol w4')).toBeTruthy();
+    expect(screen.queryByText('Savol ok')).toBeNull();
+    expectEveryPressableLabelled(screen);
+  });
+
+  test('an exam result names the mode, says the time ran out, and offers all answers', async () => {
+    finished(FIVE, [0, null, 0, 1, null]);
+    const session = usePractice.getState().session!;
+    usePractice.setState({
+      session: { ...session, mode: 'exam', timeLimitMs: 600_000, timedOut: true },
+    });
+    await open();
+    expect(await screen.findByText('Imtihon')).toBeTruthy();
+    expect(screen.getByText('Vaqt tugadi')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Barça javoblarni köriş' }));
+    expect(screen).toHavePathname('/practice/answers');
+  });
+
+  test('a fiqh result starts new questions of the same chapter and topics', async () => {
+    const questions = ['w1', 'ok'].map((id) => ({
+      ...explained(id, TAHORAT),
+      source: 'fiqh' as const,
+    }));
+    finished(questions, [1, 0], 'zakat');
+    const session = usePractice.getState().session!;
+    usePractice.setState({ session: { ...session, topicIds: ['deve'] } });
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Yangi savollar bilan' }));
+    await waitFor(() => expect(screen).toHavePathname('/practice'));
+    expect(usePractice.getState().session).toMatchObject({
+      kind: 'fiqh',
+      chapter: 'zakat',
+      topicIds: ['deve'],
+      finishedAt: null,
+    });
+    expect(usePractice.getState().session?.questions).toHaveLength(2);
   });
 });

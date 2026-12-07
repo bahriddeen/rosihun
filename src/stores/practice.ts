@@ -69,6 +69,7 @@ type PracticeState = {
   /** Ends an exam whose time has run out; call it every second and when the app comes back. */
   tick: (now?: number) => void;
   finish: () => void;
+  /** The finished session with this id is in user.db (ignored for any other session). */
   markSaved: (attemptId: string) => void;
   /** Throws the test away (the user left it). */
   discard: () => void;
@@ -179,8 +180,9 @@ export const usePractice = create<PracticeState>()((set, get) => {
       }),
     finish: () => update(() => ({ finishedAt: Date.now() })),
     markSaved: (attemptId) => {
+      // Attempts are saved under their session's id; a newer test is left alone.
       const session = get().session;
-      if (session) set({ session: { ...session, savedAttemptId: attemptId } });
+      if (session?.id === attemptId) set({ session: { ...session, savedAttemptId: attemptId } });
     },
     discard: () => set({ session: null }),
     reviewMistakes: () => {

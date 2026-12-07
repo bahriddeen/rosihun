@@ -387,7 +387,17 @@
     "newTest": "Yeni test",
     "home": "Ana sayfa",
     "emptyTitle": "Sonuç yok",
-    "emptyBody": "Test bitince sonuç burada görünür."
+    "emptyBody": "Test bitince sonuç burada görünür.",
+    "vsPrevious": "Öncekinden {{diff}}",
+    "timedOut": "Süre doldu",
+    "notSaved": "Sonuç kaydedilemedi",
+    "wrongAnswers": "Yanlış cevaplar · {{count}}",
+    "yourAnswerLabel": "Sizin cevabınız:",
+    "rightAnswerLabel": "Doğru cevap:",
+    "notAnswered": "Cevaplanmadı",
+    "showMore": "{{count}} yanlışı daha göster",
+    "allAnswers": "Bütün cevapları gör",
+    "newQuestions": "Yeni sorularla"
   },
   "resources": {
     "intro": "Bölümleri pekiştirmek için ek materyaller",
@@ -502,5 +512,9 @@
     "title": "Testten çıkılsın mı?",
     "body": "Cevaplarınız kaydedilmez.",
     "confirm": "Çık"
+  },
+  "answers": {
+    "title": "Cevaplar",
+    "missed": "Doğru cevap (işaretlenmedi)"
   }
 }

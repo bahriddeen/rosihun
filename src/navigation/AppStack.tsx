@@ -13,6 +13,7 @@ export const STACK_SCREENS: readonly { name: string; options?: ScreenOptions }[]
   { name: 'notes' },
   { name: 'practice/index' },
   { name: 'practice/result' },
+  { name: 'practice/answers' },
   { name: 'fiqh/[chapter]/index' },
   { name: 'fiqh/[chapter]/exercises' },
   { name: 'fiqh/[chapter]/tables' },
