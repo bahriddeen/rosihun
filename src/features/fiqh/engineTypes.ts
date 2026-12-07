@@ -26,7 +26,7 @@ export type QuizEngine = {
   /** One question maker per category, e.g. `GENS.deve()` for camels. */
   GENS: Record<string, () => RawQuestion>;
   CAT_IC: Record<string, string>;
-  UI: Record<EngineLang, { cats: Record<string, string> }>;
+  UI: Record<EngineLang, { cats: Record<string, string>; hints?: Record<string, string> }>;
   concepts(): unknown;
   matchSets(): unknown;
   sortSets(): unknown;

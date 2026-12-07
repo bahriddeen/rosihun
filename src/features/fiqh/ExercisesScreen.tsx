@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
@@ -7,28 +7,29 @@ import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
 import { Tap } from '@/components/Pressable';
 import { MAX_CONTENT_WIDTH } from '@/components/Screen';
-import { Sheet } from '@/components/Sheet';
-import { StateView } from '@/components/StateView';
 import type { FiqhChapter } from '@/content/schema/fiqh';
+import { exerciseResults } from '@/db/stats';
+import { useUserQuery } from '@/db/userQuery';
 import type { ColorToken } from '@/theme/tokens';
 
 import { ChapterPage } from './ChapterPage';
+import { type ExerciseKind, exercisesOf } from './exercises/data';
 
-type Exercise = 'workshop' | 'matching' | 'sorting' | 'truefalse' | 'flashcards' | 'competition';
-
-/** The six exercises of Q-Mashqlar.dc.html, with the design's tile and icon colours. */
-const EXERCISES: { key: Exercise; icon: IconName; box: string; tone: ColorToken }[] = [
-  { key: 'workshop', icon: 'calculator', box: 'bg-primary-tint', tone: 'primary' },
-  { key: 'matching', icon: 'link', box: 'bg-blue-tint', tone: 'blueInk' },
-  { key: 'sorting', icon: 'folder', box: 'bg-red-tint', tone: 'redInk' },
-  { key: 'truefalse', icon: 'bolt', box: 'bg-surface2', tone: 'accentInk' },
-  { key: 'flashcards', icon: 'cards', box: 'bg-blue-tint', tone: 'blueInk' },
-  { key: 'competition', icon: 'trophy', box: 'bg-primary-tint', tone: 'primary' },
-];
+/** The exercises' tiles (Q-Mashqlar.dc.html), with the design's tile and icon colours. */
+const TILES: Record<ExerciseKind, { icon: IconName; box: string; tone: ColorToken }> = {
+  workshop: { icon: 'calculator', box: 'bg-primary-tint', tone: 'primary' },
+  rulings: { icon: 'table', box: 'bg-primary-tint', tone: 'primary' },
+  matching: { icon: 'link', box: 'bg-blue-tint', tone: 'blueInk' },
+  sorting: { icon: 'folder', box: 'bg-red-tint', tone: 'redInk' },
+  truefalse: { icon: 'bolt', box: 'bg-surface2', tone: 'accentInk' },
+  flashcards: { icon: 'cards', box: 'bg-blue-tint', tone: 'blueInk' },
+  competition: { icon: 'trophy', box: 'bg-primary-tint', tone: 'primary' },
+};
 
 function Exercises({ chapter }: { chapter: FiqhChapter }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState<Exercise | null>(null);
+  const results = useUserQuery(`fiqh:exercises:${chapter}`, (db) => exerciseResults(db, chapter));
+  const bests = results.status === 'ready' ? results.data : null;
   return (
     <ScrollView
       className="flex-1"
@@ -39,14 +40,22 @@ function Exercises({ chapter }: { chapter: FiqhChapter }) {
           {t('fiqh.exercises.intro')}
         </AppText>
         <View className="mt-3.5 flex-row flex-wrap justify-between" style={{ rowGap: 10 }}>
-          {EXERCISES.map(({ key, icon, box, tone }) => {
-            const title = t(`fiqh.exercises.${key}`);
-            const body = t(`fiqh.exercises.${key}Body`);
+          {exercisesOf(chapter).map((kind) => {
+            const { icon, box, tone } = TILES[kind];
+            const title = t(`fiqh.exercises.${kind}`);
+            const body = t(`fiqh.exercises.${kind}Body`);
+            const best = bests?.get(kind)?.best;
+            const bestText = best === undefined ? null : t('fiqh.best', { value: best });
             return (
               <Tap
-                key={key}
-                label={`${title}. ${body}`}
-                onPress={() => setOpen(key)}
+                key={kind}
+                label={[title, body, bestText].filter(Boolean).join('. ')}
+                onPress={() =>
+                  router.push({
+                    pathname: '/fiqh/[chapter]/exercise/[kind]',
+                    params: { chapter, kind },
+                  })
+                }
                 className="rounded-[18px] border border-line bg-surface p-3.5"
                 style={{ width: '48.5%', minHeight: 148 }}
               >
@@ -62,38 +71,21 @@ function Exercises({ chapter }: { chapter: FiqhChapter }) {
                 <AppText size={12} leading={1.45} className="mt-1 text-ink2">
                   {body}
                 </AppText>
+                {bestText ? (
+                  <AppText weight="semibold" size={12} className="mt-2 text-primary">
+                    {bestText}
+                  </AppText>
+                ) : null}
               </Tap>
             );
           })}
         </View>
-        {chapter === 'najasat' ? (
-          <View className="mt-3.5 flex-row items-start gap-2.5 rounded-[14px] bg-surface2 px-3.5 py-3">
-            <Icon name="info" size={18} tone="ink2" />
-            <AppText size={13} leading={1.5} className="flex-1 text-ink2">
-              {t('fiqh.exercises.matrixNote')}
-            </AppText>
-          </View>
-        ) : null}
       </View>
-      <Sheet
-        visible={open !== null}
-        onClose={() => setOpen(null)}
-        title={open ? t(`fiqh.exercises.${open}`) : undefined}
-      >
-        {open ? (
-          <StateView
-            kind="soon"
-            title={t('fiqh.exercises.soon')}
-            body={t(`fiqh.exercises.${open}Body`)}
-            compact
-          />
-        ) : null}
-      </Sheet>
     </ScrollView>
   );
 }
 
-/** A fiqh chapter's exercises (Q-Mashqlar.dc.html): six cards; the exercises themselves are Phase 4. */
+/** A fiqh chapter's exercises (Q-Mashqlar.dc.html): one tile per exercise, with its best result. */
 export function ExercisesScreen() {
   return (
     <ChapterPage active="exercises">{(chapter) => <Exercises chapter={chapter} />}</ChapterPage>

@@ -12,3 +12,6 @@ export function createRng(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** A fresh random sequence (a new test, a new workshop problem). */
+export const randomRng = (): (() => number) => createRng(Math.floor(Math.random() * 2 ** 32));

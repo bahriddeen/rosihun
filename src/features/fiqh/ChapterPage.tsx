@@ -14,6 +14,33 @@ import { canAccess, paywallHref } from '../premium/access';
 import { usePremium } from '../premium/usePremium';
 import { ChapterHeader, type ChapterTab, leaveChapter } from './ChapterHeader';
 
+/** A chapter's page, or instead of it: loading, an error, or a Premium chapter (locked → paywall). */
+export function ChapterAccess({
+  chapter,
+  children,
+}: {
+  chapter: FiqhChapter;
+  children: (chapter: FiqhChapter) => ReactNode;
+}) {
+  const { t } = useTranslation();
+  const premium = usePremium();
+  const access = useContentQuery('access', getAccess);
+  if (access.status === 'loading') return <StateView kind="loading" />;
+  if (access.status === 'error')
+    return <StateView kind="error" action={{ label: t('common.retry'), onPress: access.retry }} />;
+  if (!canAccess(access.data, { kind: 'fiqh', chapter }, premium))
+    return (
+      <StateView
+        kind="locked"
+        action={{
+          label: t('book.seePremium'),
+          onPress: () => router.push(paywallHref({ kind: 'fiqh', chapter })),
+        }}
+      />
+    );
+  return children(chapter);
+}
+
 /**
  * The frame of a fiqh chapter's pages: header and tabs, then the page — or the state instead of it:
  * an unknown chapter in a link, loading, an error, or a Premium chapter (locked).
@@ -28,8 +55,6 @@ export function ChapterPage({
   const { t } = useTranslation();
   const params = useLocalSearchParams<{ chapter?: string }>();
   const parsed = FiqhChapterSchema.safeParse(params.chapter);
-  const premium = usePremium();
-  const access = useContentQuery('access', getAccess);
 
   if (!parsed.success) {
     return (
@@ -44,26 +69,12 @@ export function ChapterPage({
     );
   }
   const chapter = parsed.data;
-  let body: ReactNode;
-  if (access.status === 'loading') body = <StateView kind="loading" />;
-  else if (access.status === 'error')
-    body = <StateView kind="error" action={{ label: t('common.retry'), onPress: access.retry }} />;
-  else if (!canAccess(access.data, { kind: 'fiqh', chapter }, premium))
-    body = (
-      <StateView
-        kind="locked"
-        action={{
-          label: t('book.seePremium'),
-          onPress: () => router.push(paywallHref({ kind: 'fiqh', chapter })),
-        }}
-      />
-    );
-  else body = children(chapter);
-
   return (
     <SafeAreaView edges={['top']} className="flex-1 bg-bg">
       <ChapterHeader chapter={chapter} active={active} />
-      <View className="flex-1">{body}</View>
+      <View className="flex-1">
+        <ChapterAccess chapter={chapter}>{children}</ChapterAccess>
+      </View>
     </SafeAreaView>
   );
 }

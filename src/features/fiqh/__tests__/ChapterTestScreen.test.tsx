@@ -1,13 +1,17 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
+import { isolate } from '@/lib/bidi';
 import { clearContentQueryCache } from '@/content/useContentQuery';
+import { type NewAttempt, saveAttempt } from '@/db/attempts';
+import { saveExerciseResult } from '@/db/stats';
 import { reportError } from '@/lib/reportError';
 import { useDevPremium } from '@/stores/devPremium';
 import { usePractice } from '@/stores/practice';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { memoryUserDb } from '@/test-utils/userDb';
 
 import { ChapterTestScreen } from '../ChapterTestScreen';
 import { ExercisesScreen } from '../ExercisesScreen';
@@ -24,8 +28,26 @@ const routes = {
   'fiqh/[chapter]/index': ChapterTestScreen,
   'fiqh/[chapter]/exercises': ExercisesScreen,
   'fiqh/[chapter]/tables': () => null,
+  'fiqh/[chapter]/exercise/[kind]': () => null,
+  history: () => null,
 };
-const open = (url: string) => renderRoutes(routes, { db, initialUrl: url });
+const open = (url: string, userDb?: Awaited<ReturnType<typeof memoryUserDb>>) =>
+  renderRoutes(routes, { db, userDb, initialUrl: url });
+const zakatAttempt = (correct: number, finishedAt: number): NewAttempt => ({
+  kind: 'fiqh',
+  chapter: 'zakat',
+  mode: 'practice',
+  topicIds: ['deve', 'inek'],
+  total: 20,
+  correct,
+  wrong: 20 - correct,
+  skipped: 0,
+  percent: Math.round((correct / 20) * 100),
+  timeLimitMs: null,
+  timedOut: false,
+  startedAt: finishedAt - 60_000,
+  finishedAt,
+});
 const checked = () =>
   screen.getAllByRole('checkbox').filter((box) => box.props.accessibilityState?.checked === true)
     .length;
@@ -93,11 +115,36 @@ describe('ChapterTestScreen (Zakat, free)', () => {
     expect(screen).toHavePathname('/fiqh/zakat');
   });
 
-  test('the last result is marked "soon", and the tabs open the other pages', async () => {
+  test('the tabs open the other pages', async () => {
     await open('/fiqh/zakat');
     expect(await screen.findByText('Oxirgi natija')).toBeTruthy();
     await fireEvent.press(screen.getByRole('tab', { name: 'Jadvallar' }));
     expect(screen).toHavePathname('/fiqh/zakat/tables');
+  });
+
+  test('no test yet: the last result says so', async () => {
+    await open('/fiqh/zakat');
+    expect(await screen.findByText('Bu bobdan hali test yeçilmagan')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Köriş/ })).toBeNull();
+  });
+
+  test('after saved tests the newest result shows, and "View" opens the history', async () => {
+    const userDb = await memoryUserDb();
+    await saveAttempt(userDb, zakatAttempt(12, 1_000_000), []);
+    await saveAttempt(userDb, zakatAttempt(16, 2_000_000), []);
+    await open('/fiqh/zakat', userDb);
+    expect(await screen.findByText(`${isolate('16 / 20')} · 80%`)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /Köriş/ }));
+    expect(screen).toHavePathname('/history');
+  });
+
+  test('Start promises only the questions there are (21 "who receives zakat" questions)', async () => {
+    await open('/fiqh/zakat');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Hammasini olib taşlaş' }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Kimlarga beriladi' }));
+    await fireEvent.press(screen.getByRole('radio', { name: '30' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Boşlaş · 21 savol' }));
+    expect(usePractice.getState().session?.questions).toHaveLength(21);
   });
 });
 
@@ -125,7 +172,7 @@ describe('locked chapters', () => {
 });
 
 describe('ExercisesScreen', () => {
-  test('six exercises; each says it comes in Phase 4', async () => {
+  test('Zakat: the workshop first, then five more; a tile opens its exercise', async () => {
     await open('/fiqh/zakat/exercises');
     expect(await screen.findByText('Hisob ustaxonasi')).toBeTruthy();
     for (const name of [
@@ -136,8 +183,33 @@ describe('ExercisesScreen', () => {
       'Sinf musobaqasi',
     ])
       expect(screen.getByText(name)).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: /Moslaştiriş/ }));
-    expect(screen.getByText('4-bosqiçda qöşiladi')).toBeTruthy();
+    expect(screen.queryByText('Hukmlar jadvali')).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: /Hisob ustaxonasi/ }));
+    expect(screen).toHavePathname('/fiqh/zakat/exercise/workshop');
     expectEveryPressableLabelled(screen);
+  });
+
+  test('Najasat: the rulings table takes the workshop’s place', async () => {
+    useDevPremium.setState({ enabled: true });
+    await open('/fiqh/najasat/exercises');
+    expect(await screen.findByText('Hukmlar jadvali')).toBeTruthy();
+    expect(screen.queryByText('Hisob ustaxonasi')).toBeNull();
+    const tiles = screen
+      .getAllByRole('button')
+      .filter((b) => /\. /.test(b.props.accessibilityLabel ?? ''));
+    expect(tiles[0]!.props.accessibilityLabel).toMatch(/^Hukmlar jadvali/);
+    await fireEvent.press(screen.getByRole('button', { name: /Hukmlar jadvali/ }));
+    expect(screen).toHavePathname('/fiqh/najasat/exercise/rulings');
+  });
+
+  test('a tile shows its best result', async () => {
+    const userDb = await memoryUserDb();
+    await saveExerciseResult(userDb, 'zakat', 'workshop', 4);
+    await saveExerciseResult(userDb, 'zakat', 'workshop', 2);
+    await open('/fiqh/zakat/exercises', userDb);
+    expect(await screen.findByText('Eng yaxşi natija: 4')).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: /Hisob ustaxonasi.*Eng yaxşi natija: 4/ }),
+    ).toBeTruthy();
   });
 });

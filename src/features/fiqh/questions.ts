@@ -42,9 +42,26 @@ export type GeneratedQuestion = {
   /** Four options; the first is the right one, so shuffle them before showing. */
   options: [RichText, RichText, RichText, RichText];
   explanation: RichText;
-  /** Data for the calculation workshop exercise (Phase 4), or null. */
-  workshop: unknown;
+  /** What the calculation workshop asks for, when the question has a counted answer; else null. */
+  workshop: Workshop | null;
 };
+
+/**
+ * The calculation workshop's answer: animals to give from a herd (any listed solution is right; an empty
+ * one means nothing is due), or a number with its unit (null = nothing is due: the "none" button).
+ */
+export type Workshop =
+  | { type: 'herd'; keys: string[]; solutions: Record<string, number>[] }
+  | { type: 'num'; value: number | null; unit: string };
+
+const RawWorkSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('herd'),
+    keys: z.array(z.string()).min(1),
+    sol: z.array(z.record(z.string(), z.number())).min(1),
+  }),
+  z.object({ type: z.literal('num'), val: z.number().nullable(), unit: z.string().min(1) }),
+]);
 
 export type QuestionCategory = { key: string; name: string; icon: string };
 
@@ -68,7 +85,7 @@ function category(engine: QuizEngine, key: string, lang: Lang): QuestionCategory
   const name = engine.UI[lang]?.cats?.[key] ?? key;
   return {
     key,
-    name: lang === 'uz' ? toNewUzbek(name).text : name,
+    name: uzbek(name, lang),
     icon: engine.CAT_IC[key] ?? '',
   };
 }
@@ -105,9 +122,19 @@ function fromRaw(
     text: text(raw.q),
     options: [a, b, c, d],
     explanation: text(raw.e),
-    workshop: raw.work ?? null,
+    workshop: workshopOf(raw.work, lang),
   };
 }
+
+/** The engine's `work`, with its unit in `lang` (Uzbek letters, the app's money name). */
+function workshopOf(raw: unknown, lang: Lang): Workshop | null {
+  if (raw === undefined || raw === null) return null;
+  const work = RawWorkSchema.parse(raw);
+  if (work.type === 'herd') return { type: 'herd', keys: work.keys, solutions: work.sol };
+  return { type: 'num', value: work.val, unit: localizeMoney(uzbek(work.unit, lang), lang) };
+}
+
+const uzbek = (text: string, lang: Lang) => (lang === 'uz' ? toNewUzbek(text).text : text);
 
 export function generateQuestion(
   chapter: FiqhChapter,
@@ -135,4 +162,84 @@ export function fixedQuestions(chapter: FiqhChapter, lang: Lang): GeneratedQuest
       .parse(engine.concepts())
       .map((raw) => fromRaw(chapter, engine, raw, lang)),
   );
+}
+
+/** The categories of the calculation workshop: the question makers whose questions carry `work`. */
+const WORKSHOP_CATEGORIES: Record<FiqhChapter, readonly string[]> = {
+  zakat: ['deve', 'inek', 'koyun', 'ekin', 'nakit', 'fitre'],
+  fasting: ['ozur', 'mesail'],
+  najasat: [],
+};
+
+export function workshopCategories(chapter: FiqhChapter): string[] {
+  return [...WORKSHOP_CATEGORIES[chapter]];
+}
+
+/**
+ * A workshop problem: the engine is asked again until its question carries `work` (a few cow questions
+ * ask about the rule, not a count).
+ */
+export function workshopProblem(
+  chapter: FiqhChapter,
+  category: string,
+  lang: Lang,
+  rng: () => number,
+): { question: GeneratedQuestion; work: Workshop } {
+  if (!WORKSHOP_CATEGORIES[chapter].includes(category))
+    throw new Error(`The ${chapter} chapter has no workshop category "${category}"`);
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const question = generateQuestion(chapter, category, lang, rng);
+    if (question.workshop) return { question, work: question.workshop };
+  }
+  throw new Error(`No workshop problem from ${chapter}/${category}`);
+}
+
+/** The client's hint for a workshop category ("First look at which range the number is in…"). */
+export function hintFor(chapter: FiqhChapter, category: string, lang: Lang): string {
+  return uzbek(ENGINES[chapter].UI[lang]?.hints?.[category] ?? '', lang);
+}
+
+/** One issue of the Najasat rulings table and each imam's ruling on it. */
+export type RulingsItem = {
+  word: string;
+  icon: string;
+  /** Every imam's ruling and its basis, shown with "Show basis". */
+  why: string;
+  groups: { imam: string; options: string[]; answer: number }[];
+};
+export type RulingsSet = { name: string; items: RulingsItem[] };
+
+const RawMatrixSchema = z.array(
+  z.object({
+    name: z.string().min(1),
+    items: z.array(
+      z.object({
+        word: z.string().min(1),
+        ic: z.string().optional(),
+        why: z.string(),
+        groups: z
+          .array(z.object({ l: z.string().min(1), o: z.array(z.string()).min(2), a: z.number() }))
+          .min(1),
+      }),
+    ),
+  }),
+);
+
+/** The Najasat rulings table (the client's `matrixSets`): blood, animals, other. */
+export function rulingsSets(lang: Lang): RulingsSet[] {
+  return runEngine('najasat', lang, createRng(1), (engine) => {
+    if (!engine.matrixSets) return [];
+    const text = (value: string) => uzbek(value, lang);
+    return RawMatrixSchema.parse(engine.matrixSets()).map((set) => ({
+      name: text(set.name),
+      items: set.items.map((item) => ({
+        word: text(item.word),
+        icon: item.ic ?? '',
+        why: text(item.why),
+        groups: item.groups
+          .filter((group) => group.a >= 0 && group.a < group.o.length)
+          .map((group) => ({ imam: text(group.l), options: group.o.map(text), answer: group.a })),
+      })),
+    }));
+  });
 }

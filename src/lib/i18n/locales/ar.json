@@ -320,13 +320,14 @@
       "newNumbers": "تُبنى أسئلة الحساب في كل مرة بأعداد جديدة، وتُختار أسئلة المعرفة من الباب كله.",
       "count": "عدد الأسئلة",
       "lastResult": "آخر نتيجة",
-      "lastResultSoon": "تُحفظ النتائج في المرحلة الرابعة",
-      "chooseTopic": "اختر موضوعًا واحدًا على الأقل"
+      "chooseTopic": "اختر موضوعًا واحدًا على الأقل",
+      "lastResultNone": "لم يُحَلّ اختبار من هذا الباب بعد",
+      "lastResultValue": "{{fraction}} · {{percent}}",
+      "view": "عرض"
     },
     "exercises": {
       "intro": "ثبّت الباب بطرق أخرى إلى جانب حلّ الاختبار.",
       "soon": "تُضاف في المرحلة الرابعة",
-      "matrixNote": "في هذا الباب تمرين آخر: جدول أحكام الأئمة الثلاثة.",
       "workshop": "ورشة الحساب",
       "workshopBody": "احسب بنفسك وتحقّق",
       "matching": "المطابقة",
@@ -338,9 +339,79 @@
       "flashcards": "بطاقات الحفظ",
       "flashcardsBody": "اقلب البطاقة وانظر الجواب",
       "competition": "مسابقة الصف",
-      "competitionBody": "من فريقين إلى أربعة على جهاز واحد"
+      "competitionBody": "من فريقين إلى أربعة على جهاز واحد",
+      "rulings": "جدول الأحكام",
+      "rulingsBody": "اختر حكم كل إمام من الأئمة الثلاثة"
     },
-    "tablesChips": "الجداول"
+    "tablesChips": "الجداول",
+    "best": "أفضل نتيجة: {{value}}",
+    "exercise": {
+      "subtitle": "{{chapter}} · التمارين",
+      "notFound": "لم يُعثر على التمرين",
+      "categoriesLabel": "نوع المسألة",
+      "help": "اقرأ المسألة، أدخل جوابك، ثم اضغط «تحقّق».",
+      "problem": "المسألة",
+      "newProblem": "مسألة جديدة",
+      "yourAnswer": "جوابك",
+      "check": "تحقّق",
+      "hint": "تلميح",
+      "showSolution": "أظهر الحل",
+      "right": "أحسنت!",
+      "tryAgain": "ليس صحيحًا بعد، حاول مرة أخرى.",
+      "solution": "الحل",
+      "solved": "المسائل المحلولة: {{count}}",
+      "less": "{{name}}: إنقاص واحد",
+      "more": "{{name}}: زيادة واحد",
+      "countLabel": "{{name}}: {{count}}",
+      "valueLabel": "الجواب، {{unit}}",
+      "none": {
+        "zakat": "لا تجب الزكاة",
+        "fasting": "لا قضاء عليه"
+      },
+      "animals": {
+        "CZ": {
+          "name": "جذعة",
+          "age": "ناقة لها أربع سنين"
+        },
+        "HK": {
+          "name": "حقة",
+          "age": "ناقة لها ثلاث سنين"
+        },
+        "BL": {
+          "name": "بنت لبون",
+          "age": "ناقة لها سنتان"
+        },
+        "BM": {
+          "name": "بنت مخاض",
+          "age": "ناقة لها سنة"
+        },
+        "SH": {
+          "name": "شاة",
+          "age": "من الضأن أو المعز"
+        },
+        "TB": {
+          "name": "تبيع",
+          "age": "عجل له سنة"
+        },
+        "MS": {
+          "name": "مسنة",
+          "age": "بقرة لها سنتان"
+        }
+      },
+      "rulingsHelp": "اختر الحكم الصحيح لكل إمام.",
+      "setsLabel": "المجموعات",
+      "issueN": "المسألة {{n}}",
+      "marked": "حُدِّد {{fraction}}",
+      "statusRight": "صحيح",
+      "statusWrong": "خطأ",
+      "optionRight": "{{text}}، الجواب الصحيح",
+      "optionWrong": "{{text}}، جوابك، خطأ",
+      "showBasis": "أظهر الدليل",
+      "hideBasis": "أخفِ الدليل",
+      "nextIssue": "المسألة التالية",
+      "restart": "ابدأ من جديد",
+      "rulingsScore": "الأحكام الصحيحة: {{fraction}}"
+    }
   },
   "practice": {
     "mode": "وضع التدريب",

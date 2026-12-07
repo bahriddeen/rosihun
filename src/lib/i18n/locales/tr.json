@@ -320,13 +320,14 @@
       "newNumbers": "Hesap soruları her seferinde başka sayılarla yeniden kurulur. Bilgi soruları bölümün tamamından seçilir.",
       "count": "Soru sayısı",
       "lastResult": "Son sonuç",
-      "lastResultSoon": "Sonuçlar 4. aşamada kaydedilecek",
-      "chooseTopic": "En az bir konu seçin"
+      "chooseTopic": "En az bir konu seçin",
+      "lastResultNone": "Bu bölümden henüz test çözülmedi",
+      "lastResultValue": "{{fraction}} · {{percent}}",
+      "view": "Gör"
     },
     "exercises": {
       "intro": "Test çözmenin yanında bölümü başka yollarla da pekiştirin.",
       "soon": "4. aşamada eklenecek",
-      "matrixNote": "Bu bölümde bir alıştırma daha var: üç imamın hükümleri tablosu.",
       "workshop": "Hesap atölyesi",
       "workshopBody": "Kendiniz hesaplayın ve kontrol edin",
       "matching": "Eşleştirme",
@@ -338,9 +339,79 @@
       "flashcards": "Ezber kartları",
       "flashcardsBody": "Kartı çevirin, cevabı görün",
       "competition": "Sınıf yarışması",
-      "competitionBody": "2–4 takım, tek cihazda"
+      "competitionBody": "2–4 takım, tek cihazda",
+      "rulings": "Hüküm tablosu",
+      "rulingsBody": "Üç imamın hükmünü seç"
     },
-    "tablesChips": "Tablolar"
+    "tablesChips": "Tablolar",
+    "best": "En iyi sonuç: {{value}}",
+    "exercise": {
+      "subtitle": "{{chapter}} · Alıştırmalar",
+      "notFound": "Alıştırma bulunamadı",
+      "categoriesLabel": "Problem türü",
+      "help": "Problemi oku, cevabını gir ve “Kontrol et”e bas.",
+      "problem": "Problem",
+      "newProblem": "Yeni problem",
+      "yourAnswer": "Cevabın",
+      "check": "Kontrol et",
+      "hint": "İpucu",
+      "showSolution": "Çözümü göster",
+      "right": "Doğru!",
+      "tryAgain": "Henüz doğru değil, tekrar dene.",
+      "solution": "Çözüm",
+      "solved": "Çözülen problemler: {{count}}",
+      "less": "{{name}}: bir azalt",
+      "more": "{{name}}: bir artır",
+      "countLabel": "{{name}}: {{count}}",
+      "valueLabel": "Cevap, {{unit}}",
+      "none": {
+        "zakat": "Zekât gerekmez",
+        "fasting": "Kaza gerekmez"
+      },
+      "animals": {
+        "CZ": {
+          "name": "Ceza‘a",
+          "age": "4 yaşında deve"
+        },
+        "HK": {
+          "name": "Hıkka",
+          "age": "3 yaşında deve"
+        },
+        "BL": {
+          "name": "Bint-i Lebûn",
+          "age": "2 yaşında deve"
+        },
+        "BM": {
+          "name": "Bint-i Mahâd",
+          "age": "1 yaşında deve"
+        },
+        "SH": {
+          "name": "Koyun",
+          "age": "koyun veya keçi"
+        },
+        "TB": {
+          "name": "Tebî‘",
+          "age": "1 yaşında buzağı"
+        },
+        "MS": {
+          "name": "Müsinne",
+          "age": "2 yaşında sığır"
+        }
+      },
+      "rulingsHelp": "Her imam için doğru hükmü seç.",
+      "setsLabel": "Gruplar",
+      "issueN": "{{n}}. mesele",
+      "marked": "{{fraction}} işaretlendi",
+      "statusRight": "Doğru",
+      "statusWrong": "Yanlış",
+      "optionRight": "{{text}}, doğru cevap",
+      "optionWrong": "{{text}}, senin cevabın, yanlış",
+      "showBasis": "Dayanağı göster",
+      "hideBasis": "Dayanağı gizle",
+      "nextIssue": "Sonraki mesele",
+      "restart": "Baştan başla",
+      "rulingsScore": "Doğru hükümler: {{fraction}}"
+    }
   },
   "practice": {
     "mode": "Alıştırma modu",

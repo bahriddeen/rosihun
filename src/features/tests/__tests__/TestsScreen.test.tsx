@@ -182,6 +182,30 @@ describe('Tests: fiqh chapters', () => {
     expectEveryPressableLabelled(screen);
   });
 
+  test('each chapter shows its best score; one without tests says "not started"', async () => {
+    const userDb = await memoryUserDb();
+    const fiqh = (correct: number, finishedAt: number) => ({
+      kind: 'fiqh' as const,
+      chapter: 'zakat' as const,
+      mode: 'practice' as const,
+      topicIds: ['deve'],
+      total: 20,
+      correct,
+      wrong: 20 - correct,
+      skipped: 0,
+      percent: Math.round((correct / 20) * 100),
+      timeLimitMs: null,
+      timedOut: false,
+      startedAt: finishedAt - 60_000,
+      finishedAt,
+    });
+    await saveAttempt(userDb, fiqh(17, 2_000_000), []);
+    await saveAttempt(userDb, fiqh(12, 3_000_000), []);
+    await renderRoutes(routes, { db, userDb, initialUrl: '/tests?tab=fiqh' });
+    expect(await screen.findByText('Eng yaxşi natija: 85%')).toBeTruthy();
+    expect(screen.getAllByText('Hali boşlanmagan')).toHaveLength(2);
+  });
+
   test('the Arabic chapter badges keep their size with large system text (56 pt boxes)', async () => {
     await renderRoutes(routes, { db, initialUrl: '/tests?tab=fiqh' });
     expect(await screen.findByText('Zakot bobi')).toBeTruthy();

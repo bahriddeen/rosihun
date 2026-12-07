@@ -1,17 +1,21 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
 import { Button } from '@/components/Button';
-import { SoonTag } from '@/components/Chip';
 import { Icon } from '@/components/Icon';
 import { Tap } from '@/components/Pressable';
 import { MAX_CONTENT_WIDTH } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
 import type { FiqhChapter } from '@/content/schema/fiqh';
+import { lastAttempt } from '@/db/attempts';
+import { useUserQuery } from '@/db/userQuery';
+import { fiqhQuestionLimit } from '@/features/practice/fiqhSession';
+import { percentText } from '@/features/stats/useUserStats';
+import { isolate } from '@/lib/bidi';
 import { reportError } from '@/lib/reportError';
 import { usePractice } from '@/stores/practice';
 
@@ -59,6 +63,47 @@ function TopicTile({
   );
 }
 
+/** The chapter's newest saved test ("16 / 20 · 80%"), with "View" leading to the history. */
+function LastResult({ chapter }: { chapter: FiqhChapter }) {
+  const { t } = useTranslation();
+  const last = useUserQuery(`fiqh:last:${chapter}`, (db) =>
+    lastAttempt(db, { kind: 'fiqh', chapter }),
+  );
+  const attempt = last.status === 'ready' ? last.data : null;
+  return (
+    <View className="mt-5 flex-row items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3">
+      <View
+        className="items-center justify-center rounded-full bg-primary-tint"
+        style={{ width: 40, height: 40 }}
+      >
+        <Icon name="trophy" size={20} tone="primary" />
+      </View>
+      <View className="flex-1">
+        <AppText weight="semibold" size={15} className="text-ink">
+          {t('fiqh.test.lastResult')}
+        </AppText>
+        {last.status === 'loading' ? null : (
+          <AppText size={12} className="mt-0.5 text-ink2">
+            {attempt
+              ? t('fiqh.test.lastResultValue', {
+                  fraction: isolate(`${attempt.correct} / ${attempt.total}`),
+                  percent: percentText(attempt.percent),
+                })
+              : t('fiqh.test.lastResultNone')}
+          </AppText>
+        )}
+      </View>
+      {attempt ? (
+        <Button
+          label={t('fiqh.test.view')}
+          variant="secondary"
+          onPress={() => router.push('/history')}
+        />
+      ) : null}
+    </View>
+  );
+}
+
 function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
   const { t } = useTranslation();
   const language = useUiLanguage();
@@ -67,6 +112,12 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
   const [selected, setSelected] = useState<string[]>(() => topics.map((topic) => topic.key));
   const [count, setCount] = useState<Count>('20');
   const all = selected.length === topics.length;
+  // Topics with only fixed questions can give fewer than asked; Start says how many there will be.
+  const limit = useMemo(
+    () => fiqhQuestionLimit(chapter, selected, language),
+    [chapter, selected, language],
+  );
+  const questions = Math.min(Number(count), limit);
   // One test per tap: a second tap while the first is opening is ignored, until this screen shows again.
   const starting = useRef(false);
   useFocusEffect(
@@ -143,25 +194,7 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
               options={COUNTS.map((value) => ({ value, label: value }))}
             />
           </View>
-          <View className="mt-5 flex-row items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3">
-            <View
-              className="items-center justify-center rounded-full bg-primary-tint"
-              style={{ width: 40, height: 40 }}
-            >
-              <Icon name="trophy" size={20} tone="primary" />
-            </View>
-            <View className="flex-1">
-              <AppText weight="semibold" size={15} className="text-ink">
-                {t('fiqh.test.lastResult')}
-              </AppText>
-              <AppText size={12} className="mt-0.5 text-ink2">
-                {t('fiqh.test.lastResultSoon')}
-              </AppText>
-            </View>
-            <View>
-              <SoonTag />
-            </View>
-          </View>
+          <LastResult chapter={chapter} />
         </View>
       </ScrollView>
       <View
@@ -172,7 +205,7 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
           <Button
             label={
               selected.length > 0
-                ? t('tests.start', { count: Number(count) })
+                ? t('tests.start', { count: questions })
                 : t('fiqh.test.chooseTopic')
             }
             size="lg"

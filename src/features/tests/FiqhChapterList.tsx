@@ -10,11 +10,14 @@ import { Tap } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import type { Access } from '@/content/schema/access';
 import type { FiqhChapter } from '@/content/schema/fiqh';
+import { bestAttempt } from '@/db/attempts';
+import { useUserQuery } from '@/db/userQuery';
 import { useLayout } from '@/lib/layout';
 import { COVER_COLORS, FIQH_COLORS } from '@/theme/tokens';
 
 import { testCategories } from '../fiqh/questions';
 import { canAccess, paywallHref } from '../premium/access';
+import { percentText } from '../stats/useUserStats';
 
 /** The design's order (Q-Boblar.dc.html) and each chapter's Arabic name. */
 export const FIQH_ORDER: readonly FiqhChapter[] = ['zakat', 'fasting', 'najasat'];
@@ -30,6 +33,12 @@ export function FiqhChapterList({ access, premium }: { access: Access; premium: 
   const language = useUiLanguage();
   const { kind } = useLayout();
   const tablet = kind === 'tablet';
+  const bests = useUserQuery('fiqh:best', async (db) => {
+    const found = await Promise.all(
+      FIQH_ORDER.map((chapter) => bestAttempt(db, { kind: 'fiqh', chapter })),
+    );
+    return new Map(FIQH_ORDER.map((chapter, i) => [chapter, found[i]?.percent ?? null]));
+  });
   return (
     <View>
       <AppText size={14} className="text-ink2" style={{ marginTop: 14, lineHeight: 21 }}>
@@ -45,10 +54,13 @@ export function FiqhChapterList({ access, premium }: { access: Access; premium: 
           const meta = t(`fiqh.chapters.${chapter}.meta`, {
             count: testCategories(chapter, language).length,
           });
+          const best = bests.status === 'ready' ? (bests.data.get(chapter) ?? null) : null;
+          const progress =
+            best === null ? t('tests.notStarted') : t('fiqh.best', { value: percentText(best) });
           return (
             <Tap
               key={chapter}
-              label={open ? `${name}, ${meta}` : t('tests.fiqhLocked', { name })}
+              label={open ? `${name}, ${meta}, ${progress}` : t('tests.fiqhLocked', { name })}
               onPress={() =>
                 open
                   ? router.push({ pathname: '/fiqh/[chapter]', params: { chapter } })
@@ -99,10 +111,10 @@ export function FiqhChapterList({ access, premium }: { access: Access; premium: 
               </View>
               <View className="flex-row items-center" style={{ gap: 10, marginTop: 14 }}>
                 <View className="flex-1">
-                  <ProgressBar value={0} label={t('tests.notStarted')} height={6} />
+                  <ProgressBar value={(best ?? 0) / 100} label={progress} height={6} />
                 </View>
                 <AppText size={12} className="text-ink2">
-                  {t('tests.notStarted')}
+                  {progress}
                 </AppText>
               </View>
               <View className="flex-row flex-wrap items-center" style={{ gap: 6, marginTop: 12 }}>

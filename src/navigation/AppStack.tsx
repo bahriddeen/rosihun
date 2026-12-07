@@ -18,6 +18,7 @@ export const STACK_SCREENS: readonly { name: string; options?: ScreenOptions }[]
   { name: 'fiqh/[chapter]/index' },
   { name: 'fiqh/[chapter]/exercises' },
   { name: 'fiqh/[chapter]/tables' },
+  { name: 'fiqh/[chapter]/exercise/[kind]' },
   { name: 'paywall', options: { presentation: 'modal' } },
   { name: 'settings/fonts' },
   { name: 'about' },

@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import type { Lang } from '@/content/schema/common';
 import type { FiqhChapter } from '@/content/schema/fiqh';
 import { newId } from '@/db/ids';
-import { createRng } from '@/features/fiqh/rng';
+import { randomRng } from '@/features/fiqh/rng';
 import { fiqhPracticeQuestions } from '@/features/practice/fiqhSession';
 import type { PracticeQuestion } from '@/features/practice/practice';
 
@@ -76,8 +76,6 @@ type PracticeState = {
   /** A new practice session with the questions answered wrong or skipped. */
   reviewMistakes: () => void;
 };
-
-const randomRng = () => createRng(Math.floor(Math.random() * 2 ** 32));
 
 const uniqueTopics = (questions: readonly PracticeQuestion[]) => [
   ...new Set(questions.map((q) => q.topic.id)),

@@ -320,13 +320,14 @@
       "newNumbers": "Hisob savollari har safar boşqa sonlar bilan qayta tuziladi. Bilim savollari bobning hammasidan tanlanadi.",
       "count": "Savollar soni",
       "lastResult": "Oxirgi natija",
-      "lastResultSoon": "Natijalar 4-bosqiçda saqlanadi",
-      "chooseTopic": "Kamida bitta mavzu tanlang"
+      "chooseTopic": "Kamida bitta mavzu tanlang",
+      "lastResultNone": "Bu bobdan hali test yeçilmagan",
+      "lastResultValue": "{{fraction}} · {{percent}}",
+      "view": "Köriş"
     },
     "exercises": {
       "intro": "Test yeçişdan taşqari bobni boşqa yöllar bilan mustahkamlang.",
       "soon": "4-bosqiçda qöşiladi",
-      "matrixNote": "Bu bobda yana bitta maşq bor: uç imomning hukmlari jadvali.",
       "workshop": "Hisob ustaxonasi",
       "workshopBody": "Özingiz hisoblang va tekşiring",
       "matching": "Moslaştiriş",
@@ -338,9 +339,79 @@
       "flashcards": "Yodlaş kartalari",
       "flashcardsBody": "Kartani aylantiring, javobni köring",
       "competition": "Sinf musobaqasi",
-      "competitionBody": "2–4 jamoa, bitta qurilmada"
+      "competitionBody": "2–4 jamoa, bitta qurilmada",
+      "rulings": "Hukmlar jadvali",
+      "rulingsBody": "Uç imomning hukmini tanlang"
     },
-    "tablesChips": "Jadvallar"
+    "tablesChips": "Jadvallar",
+    "best": "Eng yaxşi natija: {{value}}",
+    "exercise": {
+      "subtitle": "{{chapter}} · Maşqlar",
+      "notFound": "Maşq topilmadi",
+      "categoriesLabel": "Masala turi",
+      "help": "Masalani öqing, javobingizni kiriting va “Tekşiriş”ni bosing.",
+      "problem": "Masala",
+      "newProblem": "Yangi masala",
+      "yourAnswer": "Javobingiz",
+      "check": "Tekşiriş",
+      "hint": "Maslahat",
+      "showSolution": "Yeçimni körsatiş",
+      "right": "Töğri!",
+      "tryAgain": "Hali töğri emas, yana urinib köring.",
+      "solution": "Yeçim",
+      "solved": "Yeçilgan masalalar: {{count}}",
+      "less": "{{name}}: bittaga kamaytiriş",
+      "more": "{{name}}: bittaga köpaytiriş",
+      "countLabel": "{{name}}: {{count}}",
+      "valueLabel": "Javob, {{unit}}",
+      "none": {
+        "zakat": "Zakot lozim emas",
+        "fasting": "Qazo lozim emas"
+      },
+      "animals": {
+        "CZ": {
+          "name": "Jaza’a",
+          "age": "4 yoşli tuya"
+        },
+        "HK": {
+          "name": "Hiqqa",
+          "age": "3 yoşli tuya"
+        },
+        "BL": {
+          "name": "Bint labun",
+          "age": "2 yoşli tuya"
+        },
+        "BM": {
+          "name": "Bint maxoz",
+          "age": "1 yoşli tuya"
+        },
+        "SH": {
+          "name": "Qöy",
+          "age": "qöy yoki eçki"
+        },
+        "TB": {
+          "name": "Tabi’",
+          "age": "1 yoşli buzoq"
+        },
+        "MS": {
+          "name": "Musinna",
+          "age": "2 yoşli sigir"
+        }
+      },
+      "rulingsHelp": "Har bir imom uçun töğri hukmni tanlang.",
+      "setsLabel": "Bölimlar",
+      "issueN": "{{n}}-masala",
+      "marked": "{{fraction}} belgilandi",
+      "statusRight": "Töğri",
+      "statusWrong": "Xato",
+      "optionRight": "{{text}}, töğri javob",
+      "optionWrong": "{{text}}, sizning javobingiz, xato",
+      "showBasis": "Asosni körsatiş",
+      "hideBasis": "Asosni yaşiriş",
+      "nextIssue": "Keyingi masala",
+      "restart": "Qaytadan boşlaş",
+      "rulingsScore": "Töğri hukmlar: {{fraction}}"
+    }
   },
   "practice": {
     "mode": "Maşq rejimi",
