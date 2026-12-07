@@ -15,12 +15,49 @@ import { useContentQuery } from '@/content/useContentQuery';
 import { leaveChapter } from '../ChapterHeader';
 import { ChapterAccess } from '../ChapterPage';
 import { type ExerciseKind, exercisesOf, isExerciseKind } from './data';
+import { flashcardDeck } from './flashcards';
+import { FlashcardsExercise } from './FlashcardsExercise';
 import { matchingSets } from './matching';
 import { MatchingExercise } from './MatchingExercise';
 import { RulingsExercise } from './RulingsExercise';
 import { sortingSets } from './sorting';
 import { SortingExercise } from './SortingExercise';
+import { TrueFalseExercise } from './TrueFalseExercise';
 import { WorkshopExercise } from './WorkshopExercise';
+
+/** The written true / false list (Zakat, Najasat; Fasting has none, and plays from its questions). */
+function TrueFalse({ chapter }: { chapter: FiqhChapter }) {
+  const state = useContentQuery(`fiqh:truefalse:${chapter}`, (db) =>
+    listFiqhItems(db, chapter, 'truefalse'),
+  );
+  return (
+    <QueryView
+      state={state}
+      render={(bank) => <TrueFalseExercise chapter={chapter} bank={bank} />}
+    />
+  );
+}
+
+/** The chapter's memory cards from content.db. */
+function Flashcards({ chapter }: { chapter: FiqhChapter }) {
+  const language = useUiLanguage();
+  const state = useContentQuery(`fiqh:flashcards:${chapter}`, (db) =>
+    listFiqhItems(db, chapter, 'flashcard'),
+  );
+  return (
+    <QueryView
+      state={state}
+      render={(cards) => {
+        const deck = flashcardDeck(cards, language);
+        return deck.length > 0 ? (
+          <FlashcardsExercise chapter={chapter} deck={deck} />
+        ) : (
+          <NoMaterial />
+        );
+      }}
+    />
+  );
+}
 
 function NoMaterial() {
   const { t } = useTranslation();
@@ -71,6 +108,8 @@ function Exercise({ chapter, kind }: { chapter: FiqhChapter; kind: ExerciseKind 
   if (kind === 'rulings') return <RulingsExercise />;
   if (kind === 'matching') return <Matching chapter={chapter} />;
   if (kind === 'sorting') return <Sorting chapter={chapter} />;
+  if (kind === 'truefalse') return <TrueFalse chapter={chapter} />;
+  if (kind === 'flashcards') return <Flashcards chapter={chapter} />;
   return (
     <StateView
       kind="soon"
