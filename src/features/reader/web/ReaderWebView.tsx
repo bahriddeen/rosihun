@@ -12,6 +12,7 @@ import {
   type PageToApp,
   parsePageMessage,
   type ReaderLook,
+  type ScrollTarget,
   toPageScript,
 } from '../bridge';
 import { pagePlatformProps } from './platformProps';
@@ -84,6 +85,10 @@ export function ReaderWebView({
   const [instance, setInstance] = useState(0);
   const ready = useRef(false);
   const sent = useRef<Sent>(NOTHING_SENT);
+  // The chapter an earlier page showed and where its reader last was: a fresh page (after the system
+  // ended or reloaded it) opens there, not where the chapter was opened, and flashes nothing again.
+  const shown = useRef<PageChapterLoad | null>(null);
+  const place = useRef<{ chapterId: string; target: ScrollTarget } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -110,9 +115,12 @@ export function ReaderWebView({
   const sync = useCallback(() => {
     if (!ready.current) return;
     if (chapter && chapter !== sent.current.chapter) {
+      const again = chapter === shown.current && place.current?.chapterId === chapter.chapterId;
+      shown.current = chapter;
       send({
         type: 'load',
         ...chapter,
+        ...(again && place.current ? { target: place.current.target, mark: [] } : {}),
         look,
         bookmarks: [...bookmarks],
         highlights: [...highlights],
@@ -152,6 +160,14 @@ export function ReaderWebView({
       sent.current = NOTHING_SENT;
       sync();
     }
+    if (message.type === 'position')
+      place.current = {
+        chapterId: message.chapterId,
+        target:
+          message.paragraphId !== null
+            ? { paragraphId: message.paragraphId, offset: message.offset }
+            : { progress: message.progress },
+      };
     if (message.type === 'error') reportError(new Error(message.message), 'reader.pageScript');
     onMessage(message);
   };

@@ -141,6 +141,30 @@ describe('Reader (fixture content)', () => {
     expect(StyleSheet.flatten(page.props.style).backgroundColor).toBe(READER_THEMES.light.bg);
   });
 
+  test('after the system ends the page, the new page opens where the reader was, without the marks', async () => {
+    await openReader('/reader/quduri-k01-1?paragraph=quduri-k01-p0003&mark=quduri-k01-p0003');
+    expect(loads().at(-1)).toMatchObject({ mark: ['quduri-k01-p0003'] });
+    await sendFromPage(screen, position('quduri-k01-1', 'quduri-k01-p0005', 0.6, 0.2), PAGE_ID);
+    await act(async () => screen.getByTestId(PAGE_ID).props.onContentProcessDidTerminate());
+    await sendFromPage(screen, { type: 'ready' }, PAGE_ID);
+    expect(loads().at(-1)).toMatchObject({
+      chapterId: 'quduri-k01-1',
+      target: { paragraphId: 'quduri-k01-p0005', offset: 0.2 },
+      mark: [],
+    });
+  });
+
+  test('a page reloaded by the system (ready again) also opens where the reader was', async () => {
+    await openReader('/reader/quduri-k01-1');
+    await sendFromPage(screen, position('quduri-k01-1', 'quduri-k01-p0005', 0.6, 0.2), PAGE_ID);
+    await sendFromPage(screen, { type: 'ready' }, PAGE_ID);
+    expect(loads()).toHaveLength(2);
+    expect(loads().at(-1)).toMatchObject({
+      target: { paragraphId: 'quduri-k01-p0005', offset: 0.2 },
+      mark: [],
+    });
+  });
+
   test('choosing text size step 4 sends the new look, without reloading the chapter', async () => {
     await openReader('/reader/quduri-k01-1');
     await fireEvent.press(screen.getByRole('button', { name: 'Köriniş sozlamalari' }));
