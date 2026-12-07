@@ -51,8 +51,17 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
     post,
   );
 
+  // The paragraph on top at the last report. When the page changes width (rotation, the tablet's
+  // panel) the text reflows before the page hears of it, so it is not measured again then.
+  let kept: { paragraphId: string; offset: number } | null = null;
+
   const report = () => {
-    if (chapter) post(readPosition(root, chapter.chapterId));
+    if (!chapter) return;
+    const position = readPosition(root, chapter.chapterId);
+    kept = position.paragraphId
+      ? { paragraphId: position.paragraphId, offset: position.offset }
+      : null;
+    post(position);
   };
 
   /** After the browser has laid out the text (and loaded the fonts it needs). */
@@ -73,6 +82,21 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
     },
     { passive: true },
   );
+
+  win.addEventListener('resize', () => {
+    const keep = kept;
+    if (!keep) return;
+    // A report still waiting would measure the reflowed text: the place is put back first.
+    if (timer !== null) {
+      win.clearTimeout(timer);
+      timer = null;
+    }
+    scrollToTarget(root, keep);
+    afterLayout(() => {
+      scrollToTarget(root, keep);
+      report();
+    });
+  });
 
   /** Marks paragraphs for a moment (CSS fades the mark out when the class goes). */
   const flash = (ids: string[]) => {
@@ -116,6 +140,7 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
     switch (message.type) {
       case 'load': {
         chapter = message;
+        kept = null;
         look = message.look;
         applyLook(doc.documentElement, message.look);
         renderChapter(root, message, message.look.harakat);
@@ -139,7 +164,7 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
       }
       case 'look': {
         // Keep the paragraph at the top of the screen where it is while the text reflows.
-        const keep = topParagraph(root);
+        const keep = kept ?? topParagraph(root);
         const harakatChanged = look !== null && look.harakat !== message.look.harakat;
         look = message.look;
         applyLook(doc.documentElement, message.look);

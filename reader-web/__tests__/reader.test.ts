@@ -162,6 +162,43 @@ describe('the reader page', () => {
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1575);
   });
 
+  /** Scrolls to `y` and lets the page report it, as a reader scrolling would. */
+  function scrollAndReport(y: number) {
+    layout.scrollY = y;
+    window.dispatchEvent(new Event('scroll'));
+    jest.advanceTimersByTime(250);
+  }
+
+  test('a width change (rotation, side panel) keeps the top paragraph in place and reports it', () => {
+    const reader = open();
+    reader.receive(load());
+    stubLayout();
+    jest.runOnlyPendingTimers();
+    scrollAndReport(1050); // p3 (1000–1200) on top, a quarter in
+    posted.length = 0;
+    // The page got narrower: the text reflows (p3 now 1500–1800) while the scroll offset stays.
+    document.documentElement.style.setProperty('--size', '28px');
+    window.dispatchEvent(new Event('resize'));
+    jest.runOnlyPendingTimers();
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1575);
+    expect(posted.filter((m) => m.type === 'position').at(-1)).toMatchObject({
+      paragraphId: 'p3',
+      offset: 0.25,
+    });
+  });
+
+  test('a look change that arrives after the text reflowed still keeps the last reported paragraph', () => {
+    const reader = open();
+    reader.receive(load());
+    stubLayout();
+    jest.runOnlyPendingTimers();
+    scrollAndReport(1050);
+    // A tablet rotated: the page reflowed before the new margins arrive.
+    document.documentElement.style.setProperty('--size', '28px');
+    reader.receive({ type: 'look', look: { ...LOOK, fontSize: 28 } });
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1575);
+  });
+
   test('bookmarks come with the chapter and are updated by a bookmarks message', () => {
     const reader = open();
     const marked = () =>
