@@ -67,9 +67,21 @@ Every decision taken while building Phase 3 where the plan left a choice, in the
 - **Task 11:** a Latin query does not search the books' Arabic text (it cannot match); lessons in an Arabic UI match only Arabic titles — cost if wrong: none.
 - **Task 11:** search results are cached for the session by useContentQuery like other content reads — content never changes while the app runs — cost if wrong: a little memory per distinct query.
 - **Task 11:** the reader page now bundles match.ts (and the Uzbek converter): 16 → 19 KB — one matcher on both sides — cost if wrong: 3 KB.
-- **Task 12:** page count "N-bet / M" stays stale after the side panel opens until the next scroll (6 → 20 on the first swipe) — not fixed in Phase 3 — cost if wrong: a wrong total for a moment after opening the panel.
+- **Task 12:** page count "N-bet / M" stays stale after the side panel opens until the next scroll (6 → 20 on the first swipe) — not fixed in Phase 3 — cost if wrong: a wrong total for a moment after opening the panel. *(Superseded by the final review: the page now reports again when its width changes, so the count follows.)*
+- **Final review:** a selection of only the line break between two paragraphs — the page already sends it with no anchor (empty text), so only Copy is offered; a guard test was added, no code change — cost if wrong: none.
+
+## Final review (fresh reviewer, 7 Dec 2026)
+
+Fixed, each with a test that failed first: a highlight at a paragraph break saved again without end (critical); the reading place lost when the width changes; the Arabic toolbar on the wrong side; highlights found again slowly after a content update; a page restarted by Android going back to where the chapter was opened.
 
 ## Small things left for later
 
-- page count stale after the tablet side panel opens until the next scroll (see Task 12 ruling).
+- the development tools button covers the tablet reader's Notes button (development builds only).
+- the reader's side panel lists notes and bookmarks without a virtualized list and redraws them while scrolling (only noticeable with very many highlights on a wide tablet).
+- extra web view hardening: a content security policy on the page, and a stricter check of the page's address.
+- a failed save (note, bookmark, highlight) is reported to Sentry but the reader is not told.
+- bookmarks are not moved to their new chapter after a content update (highlights are).
+- the selection toolbar does not follow the text while it is scrolled.
+- moving a highlight after a content update marks its note as edited just now.
+- a selection that starts or ends between paragraphs (not inside one) can only be copied.
 - the development tools button covers the tablet reader's Notes button (development builds only).

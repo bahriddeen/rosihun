@@ -494,7 +494,7 @@ The schema can only change through a migration, and every release is tested by u
 ## 7. Risks and things the stack doesn't do well
 
 1. **Switching to or from Arabic restarts the app.** React Native applies right-to-left layout only at startup. After the user confirms, the app restarts automatically (about 1 second).
-2. **The text-selection menu in the WebView**, especially on iOS. The design's custom dark toolbar has to replace the system Copy / Look Up menu. *Phase 3: done and checked on Android (no system menu; our toolbar follows the selection). iOS uses the same settings plus `suppressMenuItems` but is not checked yet (no iPhone, simulator check not done).*
+2. **The text-selection menu in the WebView**, especially on iOS. The design's custom dark toolbar has to replace the system Copy / Look Up menu. *Phase 3: done and checked on Android (no system menu; our toolbar follows the selection). iOS: checked on the iPhone simulator on 7 Dec (no system menu; our toolbar shows). A real iPhone is still to come.*
 3. **Arabic search** needs our own normalization for harakat and alef forms. It will have tests.
 4. **al-Jawhara is very large.** It will be split by chapter, and by section where a chapter is huge, so each reader page stays fast.
 5. **NativeWind v4 with Reanimated 4.7.** I'll verify it in Phase 0, and the fallback is ready.
@@ -640,7 +640,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 3 — Reader
 
-**Status: ✅ built, waiting for your review (branch `phase-3-reader`).** Task plan: `docs/plans/2026-12-06-phase-3-reader.md`; notes in `docs/PROGRESS.md`. User data uses plain SQL on expo-sqlite, without Drizzle (your decision, 6 Dec 2026). iOS is not checked yet.
+**Status: ✅ built, waiting for your review (branch `phase-3-reader`).** Task plan: `docs/plans/2026-12-06-phase-3-reader.md`; notes in `docs/PROGRESS.md`. User data uses plain SQL on expo-sqlite, without Drizzle (your decision, 6 Dec 2026). Checked on Android emulators and the iPhone simulator; a fresh reviewer's critical and important findings are fixed.
 
 **Tasks:**
 - Test the text-selection toolbar on iOS and Android first.

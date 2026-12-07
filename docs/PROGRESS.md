@@ -243,7 +243,34 @@ Development build (6 Dec, with the WebView: **the phone needs this one**): <http
 | Contents, search ("zakot", "omil": lessons and terms with Premium tags) | ✅ |
 | Maestro smoke and reader flows | ✅ both pass on the phone and on the tablet held upright |
 | user.db location | ✅ `files/SQLite/user.db` (backed up) |
-| Not checked on the emulator | typing Arabic in search (the emulator cannot type Arabic letters), the note sheet above a docked keyboard (the emulator's keyboard floats), iPhone (no iPhone; simulator check not done) |
+| Not checked on the emulator | typing Arabic in search (the emulator cannot type Arabic letters) and the note sheet above a docked keyboard (the emulator's keyboard floats): both checked on the iPhone simulator below |
+
+### Device check — iPhone 17 simulator (iOS 26), development build, 7 Dec 2026
+
+| Check | Result |
+|---|---|
+| Welcome, Home, reader with its fonts | ✅ |
+| Selection toolbar replaces the iPhone's menu | ✅ a long press shows our dark toolbar and no Copy / Look Up menu |
+| Highlight, note, note mark | ✅ the note sheet stays above the docked keyboard with Save visible; the note is saved (checked in `user.db`) and its mark opens it again |
+| Night theme, Amiri font | ✅ |
+| Search | ✅ "tahorat" finds the lesson; Arabic "مقدار" typed **without** harakat finds the text with harakat, and a result opens the reader at that page (15 / 19) with both words marked |
+| Close and reopen the app | ✅ "Continue" opens the lesson at the same page (15 / 19) |
+| Turn the phone sideways and back | ✅ the same paragraph stays at the top (after the review fix below); the page count follows (24 / 31 sideways) |
+| Small things seen | the search field starts with a capital letter, and the note field autocorrects (iPhone defaults; Phase 3 leaves them) |
+
+A real iPhone still needs the Apple Developer account (PLAN.md Q14a).
+
+### Final review, 7 Dec 2026
+
+A fresh reviewer read the whole branch. It found one critical problem and four important ones, now fixed, each with a test that failed first:
+
+- **Critical:** a highlight ending exactly at the start of the next paragraph (or starting at the end of one) was never found "in place", so the phone saved it again and again while its chapter was open (battery, no visible sign). Fixed.
+- The reading place is kept when the screen changes width: turning the phone, the tablet's side panel, the note editor.
+- In the Arabic interface the selection toolbar appeared on the opposite side of the selection. Fixed.
+- After a content update, finding many highlights again could freeze the screen for seconds on a slow phone; the chapter is now prepared once instead of once per highlight.
+- After Android closes the reader page in the background, coming back opens it where you were, not where the chapter was first opened.
+
+Seven small points are left for later (listed in `docs/plans/phase-3-decisions.md`).
 
 ### Speed (release mode, phone emulator, 6 Dec 2026)
 
@@ -258,8 +285,8 @@ Preview build (release mode, what store users get), 7 Dec: <https://expo.dev/art
 
 ### Checks at the end of Phase 3
 
-- 960 tests pass (139 files, in two Jest projects: the app and the reader page); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- 973 tests pass (140 files, in two Jest projects: the app and the reader page); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
 - `npm run reader:build` gives the committed reader page byte for byte.
-- The iOS and Android bundles build (`npx expo export`). The iPhone itself is not tested yet (no iPhone); CI builds the iOS bundle on every push.
+- The iOS and Android bundles build (`npx expo export`). Checked on the iPhone simulator (above); a real iPhone waits for the Apple account. CI builds the iOS bundle on every push.
 - Maestro smoke and reader flows pass on the phone and tablet emulators.
 
