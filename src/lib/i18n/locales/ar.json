@@ -327,7 +327,6 @@
     },
     "exercises": {
       "intro": "ثبّت الباب بطرق أخرى إلى جانب حلّ الاختبار.",
-      "soon": "تُضاف في المرحلة الرابعة",
       "workshop": "ورشة الحساب",
       "workshopBody": "احسب بنفسك وتحقّق",
       "matching": "المطابقة",
@@ -455,7 +454,28 @@
       "know": "أعرفها",
       "shuffle": "خلط",
       "cardsDone": "عرفتها كلها!",
-      "cardsDoneBody": "علّمت {{count}} بطاقة بأنك تعرفها."
+      "cardsDoneBody": "علّمت {{count}} بطاقة بأنك تعرفها.",
+      "raceHelp": "جهاز واحد والأسئلة بالتناوب. يجيب الفريق صاحب الدور، ولكل جواب صحيح نقطة.",
+      "teams": "عدد الفرق",
+      "perTeam": "عدد الأسئلة لكل فريق",
+      "raceTotal": "المجموع: {{count}} سؤالًا",
+      "raceStart": "ابدأ المسابقة",
+      "scoreboard": "لوحة النتائج",
+      "teamN": "الفريق {{n}}",
+      "teamScore": "{{team}}: {{points}} نقطة",
+      "raceTurnNow": "الدور",
+      "points": "نقطة",
+      "turn": "الدور: {{team}}",
+      "questionOf": "السؤال {{fraction}}",
+      "raceRight": "صحيح! +1 نقطة لـ{{team}}.",
+      "raceWrong": "خطأ. الجواب الصحيح: {{answer}}.",
+      "raceNext": "إلى {{team}}",
+      "raceSeeResult": "عرض النتيجة",
+      "raceFinish": "إنهاء",
+      "raceOver": "🏆 انتهت المسابقة",
+      "winner": "الفائز: {{team}}",
+      "tie": "تعادل",
+      "backToExercises": "العودة إلى التمارين"
     }
   },
   "practice": {

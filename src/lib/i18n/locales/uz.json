@@ -327,7 +327,6 @@
     },
     "exercises": {
       "intro": "Test yeçişdan taşqari bobni boşqa yöllar bilan mustahkamlang.",
-      "soon": "4-bosqiçda qöşiladi",
       "workshop": "Hisob ustaxonasi",
       "workshopBody": "Özingiz hisoblang va tekşiring",
       "matching": "Moslaştiriş",
@@ -455,7 +454,28 @@
       "know": "Bilaman",
       "shuffle": "Aralaştiriş",
       "cardsDone": "Hammasini bilasiz!",
-      "cardsDoneBody": "{{count}} ta kartani «bilaman» deb belgiladingiz."
+      "cardsDoneBody": "{{count}} ta kartani «bilaman» deb belgiladingiz.",
+      "raceHelp": "Bitta qurilma, savollar navbat bilan. Navbatdagi jamoa javob beradi; töğri javob 1 ball.",
+      "teams": "Jamoalar soni",
+      "perTeam": "Har jamoaga neçta savol",
+      "raceTotal": "Jami: {{count}} ta savol",
+      "raceStart": "Musobaqani boşlaş",
+      "scoreboard": "Hisob",
+      "teamN": "{{n}}-jamoa",
+      "teamScore": "{{team}}: {{points}} ball",
+      "raceTurnNow": "navbat",
+      "points": "ball",
+      "turn": "Navbat: {{team}}",
+      "questionOf": "Savol {{fraction}}",
+      "raceRight": "Töğri! {{team}}ga +1 ball.",
+      "raceWrong": "Xato. Töğri javob: {{answer}}.",
+      "raceNext": "{{team}}ga ötiş",
+      "raceSeeResult": "Natijani köriş",
+      "raceFinish": "Yakunlaş",
+      "raceOver": "🏆 Musobaqa tugadi",
+      "winner": "Ğolib: {{team}}",
+      "tie": "Durang",
+      "backToExercises": "Maşqlarga qaytiş"
     }
   },
   "practice": {

@@ -327,7 +327,6 @@
     },
     "exercises": {
       "intro": "Test çözmenin yanında bölümü başka yollarla da pekiştirin.",
-      "soon": "4. aşamada eklenecek",
       "workshop": "Hesap atölyesi",
       "workshopBody": "Kendiniz hesaplayın ve kontrol edin",
       "matching": "Eşleştirme",
@@ -455,7 +454,28 @@
       "know": "Biliyorum",
       "shuffle": "Karıştır",
       "cardsDone": "Hepsini biliyorsun!",
-      "cardsDoneBody": "{{count}} kartı «biliyorum» diye işaretledin."
+      "cardsDoneBody": "{{count}} kartı «biliyorum» diye işaretledin.",
+      "raceHelp": "Tek cihaz, sırayla soru. Sıradaki takım cevap verir; doğru cevap 1 puan.",
+      "teams": "Takım sayısı",
+      "perTeam": "Her takıma kaç soru",
+      "raceTotal": "Toplam: {{count}} soru",
+      "raceStart": "Yarışı başlat",
+      "scoreboard": "Skor tablosu",
+      "teamN": "{{n}}. takım",
+      "teamScore": "{{team}}: {{points}} puan",
+      "raceTurnNow": "sıra",
+      "points": "puan",
+      "turn": "Sıra: {{team}}",
+      "questionOf": "Soru {{fraction}}",
+      "raceRight": "Doğru! {{team}} +1 puan.",
+      "raceWrong": "Yanlış. Doğru cevap: {{answer}}.",
+      "raceNext": "Sıra: {{team}}",
+      "raceSeeResult": "Sonucu gör",
+      "raceFinish": "Bitir",
+      "raceOver": "🏆 Yarış bitti",
+      "winner": "Kazanan: {{team}}",
+      "tie": "Berabere",
+      "backToExercises": "Alıştırmalara dön"
     }
   },
   "practice": {

@@ -15,6 +15,7 @@ import { useContentQuery } from '@/content/useContentQuery';
 import { leaveChapter } from '../ChapterHeader';
 import { ChapterAccess } from '../ChapterPage';
 import { type ExerciseKind, exercisesOf, isExerciseKind } from './data';
+import { CompetitionExercise } from './CompetitionExercise';
 import { flashcardDeck } from './flashcards';
 import { FlashcardsExercise } from './FlashcardsExercise';
 import { matchingSets } from './matching';
@@ -103,20 +104,23 @@ function Sorting({ chapter }: { chapter: FiqhChapter }) {
 }
 
 function Exercise({ chapter, kind }: { chapter: FiqhChapter; kind: ExerciseKind }) {
-  const { t } = useTranslation();
-  if (kind === 'workshop' && chapter !== 'najasat') return <WorkshopExercise chapter={chapter} />;
-  if (kind === 'rulings') return <RulingsExercise />;
-  if (kind === 'matching') return <Matching chapter={chapter} />;
-  if (kind === 'sorting') return <Sorting chapter={chapter} />;
-  if (kind === 'truefalse') return <TrueFalse chapter={chapter} />;
-  if (kind === 'flashcards') return <Flashcards chapter={chapter} />;
-  return (
-    <StateView
-      kind="soon"
-      title={t('fiqh.exercises.soon')}
-      body={t(`fiqh.exercises.${kind}Body`)}
-    />
-  );
+  switch (kind) {
+    case 'workshop':
+      // Najasat has no workshop (exercisesOf never lists it there).
+      return chapter === 'najasat' ? null : <WorkshopExercise chapter={chapter} />;
+    case 'rulings':
+      return <RulingsExercise />;
+    case 'matching':
+      return <Matching chapter={chapter} />;
+    case 'sorting':
+      return <Sorting chapter={chapter} />;
+    case 'truefalse':
+      return <TrueFalse chapter={chapter} />;
+    case 'flashcards':
+      return <Flashcards chapter={chapter} />;
+    case 'competition':
+      return <CompetitionExercise chapter={chapter} />;
+  }
 }
 
 /** The exercise's header (QExHead.dc.html): back to the exercises, "Zakot bobi · Maşqlar", the name. */
