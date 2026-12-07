@@ -3,6 +3,7 @@ import { plainText } from '@/features/fiqh/richText';
 import { createRng } from '@/features/fiqh/rng';
 
 import {
+  answerRecords,
   formatDuration,
   type PracticeQuestion,
   quduriPracticeQuestions,
@@ -131,6 +132,16 @@ describe('scorePractice', () => {
     asked('q4', 'k02', 'Namoz'),
     asked('q5', 'k02', 'Namoz'),
   ];
+
+  test('answer records: right, wrong, and unanswered as skipped', () => {
+    const fiqh = { ...asked('zakat:nisab:0', 'nisab', 'Nisob'), source: 'fiqh' as const };
+    expect(answerRecords([...questions.slice(0, 3), fiqh], [0, 2, null, 0])).toEqual([
+      { questionId: 'q1', topicId: 'k01', source: 'quduri', outcome: 'correct' },
+      { questionId: 'q2', topicId: 'k01', source: 'quduri', outcome: 'wrong' },
+      { questionId: 'q3', topicId: 'k01', source: 'quduri', outcome: 'skipped' },
+      { questionId: 'zakat:nisab:0', topicId: 'nisab', source: 'fiqh', outcome: 'correct' },
+    ]);
+  });
 
   test('3 right, 1 wrong, 1 skipped → 60 %, and the weak topic is flagged', () => {
     const score = scorePractice(questions, [0, 0, 0, 2, null]);

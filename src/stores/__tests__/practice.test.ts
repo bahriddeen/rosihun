@@ -1,7 +1,7 @@
 import type { PracticeQuestion } from '@/features/practice/practice';
 import { createRng } from '@/features/fiqh/rng';
 
-import { usePractice } from '../practice';
+import { remainingMs, usePractice } from '../practice';
 
 const asked = (id: string, answer = 0): PracticeQuestion => ({
   id,
@@ -52,5 +52,111 @@ describe('usePractice', () => {
     usePractice.getState().startFiqh('zakat', ['deve', 'kimler'], 10, 'uz', createRng(4));
     expect(session()).toMatchObject({ kind: 'fiqh', chapter: 'zakat', index: 0 });
     expect(session()?.questions).toHaveLength(10);
+  });
+
+  test('a new session has its own id, practice mode, its topics and no time limit', () => {
+    usePractice.getState().startQuduri([asked('q1'), asked('q2')]);
+    const first = session();
+    expect(first).toMatchObject({
+      mode: 'practice',
+      topicIds: ['k01'],
+      timeLimitMs: null,
+      flags: [false, false],
+      timedOut: false,
+      savedAttemptId: null,
+    });
+    usePractice.getState().startQuduri([asked('q1')]);
+    expect(session()?.id).toEqual(expect.any(String));
+    expect(session()?.id).not.toBe(first?.id);
+  });
+
+  test('an exam replaces the choice; practice keeps the first one', () => {
+    usePractice.getState().startQuduri([asked('q1')], {
+      mode: 'exam',
+      topicIds: ['k01'],
+      timeLimitMs: null,
+    });
+    usePractice.getState().answer(1);
+    usePractice.getState().answer(2);
+    expect(session()?.answers[0]).toBe(2);
+    usePractice.getState().startQuduri([asked('q1')]);
+    usePractice.getState().answer(1);
+    usePractice.getState().answer(2);
+    expect(session()?.answers[0]).toBe(1);
+  });
+
+  test('an exam can go to any question; practice cannot', () => {
+    const six = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].map((id) => asked(id));
+    usePractice.getState().startQuduri(six, { mode: 'exam', topicIds: [], timeLimitMs: null });
+    usePractice.getState().goTo(5);
+    expect(session()?.index).toBe(5);
+    usePractice.getState().goTo(9);
+    expect(session()?.index).toBe(5);
+    usePractice.getState().startQuduri(six);
+    usePractice.getState().goTo(5);
+    expect(session()?.index).toBe(0);
+  });
+
+  test('a flag goes on and off', () => {
+    usePractice.getState().startQuduri([asked('q1'), asked('q2')], {
+      mode: 'exam',
+      topicIds: [],
+      timeLimitMs: null,
+    });
+    usePractice.getState().toggleFlag();
+    expect(session()?.flags).toEqual([true, false]);
+    usePractice.getState().toggleFlag();
+    expect(session()?.flags).toEqual([false, false]);
+  });
+
+  test('an exam whose time ran out finishes on the next tick as timed out', () => {
+    usePractice.getState().startQuduri([asked('q1'), asked('q2')], {
+      mode: 'exam',
+      topicIds: [],
+      timeLimitMs: 600_000,
+    });
+    const startedAt = session()?.startedAt ?? 0;
+    expect(remainingMs(session()!, startedAt + 1000)).toBe(599_000);
+    usePractice.getState().answer(0);
+    usePractice.getState().tick(startedAt + 599_999);
+    expect(session()?.finishedAt).toBeNull();
+    usePractice.getState().tick(startedAt + 650_000);
+    expect(session()).toMatchObject({ finishedAt: startedAt + 600_000, timedOut: true });
+    expect(session()?.answers).toEqual([0, null]);
+    expect(remainingMs(session()!, startedAt + 700_000)).toBe(0);
+  });
+
+  test('without a time limit the clock never finishes the test', () => {
+    usePractice.getState().startQuduri([asked('q1')], {
+      mode: 'exam',
+      topicIds: [],
+      timeLimitMs: null,
+    });
+    usePractice.getState().tick(Date.now() + 10 * 3_600_000);
+    expect(session()?.finishedAt).toBeNull();
+    expect(remainingMs(session()!, Date.now())).toBeNull();
+  });
+
+  test('reviewing the mistakes of an exam is a practice session', () => {
+    usePractice.getState().startQuduri([asked('q1'), asked('q2')], {
+      mode: 'exam',
+      topicIds: ['k01'],
+      timeLimitMs: 600_000,
+    });
+    usePractice.getState().finish();
+    usePractice.getState().reviewMistakes();
+    expect(session()).toMatchObject({ mode: 'practice', timeLimitMs: null, topicIds: ['k01'] });
+  });
+
+  test('a saved session remembers its attempt', () => {
+    usePractice.getState().startQuduri([asked('q1')]);
+    usePractice.getState().finish();
+    usePractice.getState().markSaved('a1');
+    expect(session()?.savedAttemptId).toBe('a1');
+  });
+
+  test('a fiqh session keeps its chosen topics', () => {
+    usePractice.getState().startFiqh('zakat', ['deve', 'kimler'], 5, 'uz', createRng(4));
+    expect(session()?.topicIds).toEqual(['deve', 'kimler']);
   });
 });

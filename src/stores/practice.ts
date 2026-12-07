@@ -2,28 +2,50 @@ import { create } from 'zustand';
 
 import type { Lang } from '@/content/schema/common';
 import type { FiqhChapter } from '@/content/schema/fiqh';
+import { newId } from '@/db/ids';
 import { createRng } from '@/features/fiqh/rng';
 import { fiqhPracticeQuestions } from '@/features/practice/fiqhSession';
 import type { PracticeQuestion } from '@/features/practice/practice';
 
+export type TestMode = 'practice' | 'exam';
+
 /**
- * The practice test in progress. Memory only: practice results are not saved in Phase 2 (history and
- * statistics arrive with the user database in Phase 4), so closing the app ends the test.
+ * The test in progress, in memory: closing the app ends it. The result screen saves it to user.db
+ * once it has finished (src/features/practice/useSaveAttempt.ts).
+ *
+ * Practice shows each answer at once and keeps the first choice. An exam shows nothing until the end:
+ * answers can be changed, questions flagged and visited in any order, and a time limit can end it.
  */
 export type PracticeSession = {
+  /** Also the saved attempt's id, so the same test is never saved twice. */
+  id: string;
   kind: 'quduri' | 'fiqh';
   chapter: FiqhChapter | null;
+  mode: TestMode;
+  /** The topics chosen in the builder, in order. */
+  topicIds: string[];
   questions: PracticeQuestion[];
   /** The option chosen for each question; null = skipped or not reached yet. */
   answers: (number | null)[];
+  /** "Come back later" marks (exam). */
+  flags: boolean[];
   index: number;
+  /** Null = no time limit. */
+  timeLimitMs: number | null;
   startedAt: number;
   finishedAt: number | null;
+  /** The exam ended because its time ran out. */
+  timedOut: boolean;
+  /** Set once the finished test is in user.db. */
+  savedAttemptId: string | null;
 };
+
+export type QuduriOptions = { mode: TestMode; topicIds: string[]; timeLimitMs: number | null };
 
 type PracticeState = {
   session: PracticeSession | null;
-  startQuduri: (questions: PracticeQuestion[]) => void;
+  /** Without options: a practice test over the questions' own topics, with no time limit. */
+  startQuduri: (questions: PracticeQuestion[], options?: QuduriOptions) => void;
   startFiqh: (
     chapter: FiqhChapter,
     keys: readonly string[],
@@ -31,33 +53,62 @@ type PracticeState = {
     lang: Lang,
     rng?: () => number,
   ) => void;
-  /** Answers the current question. The first choice stays: practice mode shows the answer at once. */
+  /** Answers the current question: practice keeps the first choice, an exam the last one. */
+  answer: (option: number) => void;
+  /** The same as `answer` (the name the Phase 2 screens use). */
   choose: (option: number) => void;
-  /** Leaves the current question unanswered and moves on (finishing after the last). */
+  /** Leaves the current question unanswered and moves on (practice finishes after the last). */
   skip: () => void;
-  /** Moves on (finishing after the last). */
+  /** Moves on; practice finishes after the last question, an exam stays there until Finish. */
   next: () => void;
+  /** Goes back one question (exam). */
+  previous: () => void;
+  /** Opens any question (exam). */
+  goTo: (index: number) => void;
+  toggleFlag: () => void;
+  /** Ends an exam whose time has run out; call it every second and when the app comes back. */
+  tick: (now?: number) => void;
   finish: () => void;
-  /** A new session with the questions answered wrong or skipped. */
+  markSaved: (attemptId: string) => void;
+  /** A new practice session with the questions answered wrong or skipped. */
   reviewMistakes: () => void;
 };
 
 const randomRng = () => createRng(Math.floor(Math.random() * 2 ** 32));
 
+const uniqueTopics = (questions: readonly PracticeQuestion[]) => [
+  ...new Set(questions.map((q) => q.topic.id)),
+];
+
 function newSession(
   kind: PracticeSession['kind'],
   chapter: FiqhChapter | null,
   questions: PracticeQuestion[],
+  options: QuduriOptions,
 ): PracticeSession {
   return {
+    id: newId(),
     kind,
     chapter,
+    mode: options.mode,
+    topicIds: options.topicIds,
     questions,
     answers: questions.map(() => null),
+    flags: questions.map(() => false),
     index: 0,
+    timeLimitMs: options.timeLimitMs,
     startedAt: Date.now(),
     finishedAt: null,
+    timedOut: false,
+    savedAttemptId: null,
   };
+}
+
+/** Time left in an exam with a limit (never below 0); null without a limit. */
+export function remainingMs(session: PracticeSession, now: number = Date.now()): number | null {
+  if (session.timeLimitMs === null) return null;
+  const end = session.finishedAt ?? now;
+  return Math.max(0, session.startedAt + session.timeLimitMs - end);
 }
 
 export const usePractice = create<PracticeState>()((set, get) => {
@@ -67,38 +118,80 @@ export const usePractice = create<PracticeState>()((set, get) => {
     if (session && session.finishedAt === null)
       set({ session: { ...session, ...change(session) } });
   };
-  const advance = (session: PracticeSession): Partial<PracticeSession> =>
-    session.index + 1 < session.questions.length
-      ? { index: session.index + 1 }
-      : { finishedAt: Date.now() };
+  const advance = (session: PracticeSession): Partial<PracticeSession> => {
+    if (session.index + 1 < session.questions.length) return { index: session.index + 1 };
+    return session.mode === 'exam' ? {} : { finishedAt: Date.now() };
+  };
+  const answer = (option: number) =>
+    update((session) => {
+      if (session.mode === 'practice' && session.answers[session.index] !== null) return {};
+      const answers = session.answers.slice();
+      answers[session.index] = option;
+      return { answers };
+    });
 
   return {
     session: null,
-    startQuduri: (questions) => set({ session: newSession('quduri', null, questions) }),
+    startQuduri: (questions, options) =>
+      set({
+        session: newSession(
+          'quduri',
+          null,
+          questions,
+          options ?? { mode: 'practice', topicIds: uniqueTopics(questions), timeLimitMs: null },
+        ),
+      }),
     startFiqh: (chapter, keys, count, lang, rng = randomRng()) =>
       set({
         session: newSession(
           'fiqh',
           chapter,
           fiqhPracticeQuestions(chapter, keys, lang, count, rng),
+          {
+            mode: 'practice',
+            topicIds: [...keys],
+            timeLimitMs: null,
+          },
         ),
       }),
-    choose: (option) =>
-      update((session) => {
-        if (session.answers[session.index] !== null) return {};
-        const answers = session.answers.slice();
-        answers[session.index] = option;
-        return { answers };
-      }),
+    answer,
+    choose: answer,
     skip: () => update(advance),
     next: () => update(advance),
+    previous: () => update((session) => ({ index: Math.max(0, session.index - 1) })),
+    goTo: (index) =>
+      update((session) =>
+        session.mode === 'exam' && index >= 0 && index < session.questions.length ? { index } : {},
+      ),
+    toggleFlag: () =>
+      update((session) => {
+        const flags = session.flags.slice();
+        flags[session.index] = !flags[session.index];
+        return { flags };
+      }),
+    tick: (now = Date.now()) =>
+      update((session) => {
+        if (session.timeLimitMs === null) return {};
+        const end = session.startedAt + session.timeLimitMs;
+        return now >= end ? { finishedAt: end, timedOut: true } : {};
+      }),
     finish: () => update(() => ({ finishedAt: Date.now() })),
+    markSaved: (attemptId) => {
+      const session = get().session;
+      if (session) set({ session: { ...session, savedAttemptId: attemptId } });
+    },
     reviewMistakes: () => {
       const session = get().session;
       if (!session) return;
       const mistakes = session.questions.filter((q, i) => session.answers[i] !== q.answer);
       if (mistakes.length > 0)
-        set({ session: newSession(session.kind, session.chapter, mistakes) });
+        set({
+          session: newSession(session.kind, session.chapter, mistakes, {
+            mode: 'practice',
+            topicIds: session.topicIds,
+            timeLimitMs: null,
+          }),
+        });
     },
   };
 });

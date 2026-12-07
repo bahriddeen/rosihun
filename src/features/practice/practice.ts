@@ -1,10 +1,11 @@
 import type { Lang } from '@/content/schema/common';
+import type { AnswerRecord } from '@/db/attempts';
 import type { PassageLink, Question, Topic } from '@/content/schema/tests';
 import type { RichText } from '@/features/fiqh/richText';
 
 /**
- * A practice test (Phase 2: practice mode only, nothing saved). Quduri questions and generated fiqh
- * questions become the same `PracticeQuestion`, so one screen asks them and one result scores them.
+ * A test in practice or exam mode. Quduri questions and generated fiqh questions become the same
+ * `PracticeQuestion`, so the same screens ask them and one result scores them.
  */
 
 export type PracticeTopic = { id: string; label: string; icon: string | null };
@@ -141,6 +142,22 @@ export function scorePractice(
       return { ...topic, correct: c, total: t, percent, weak: percent < WEAK_BELOW };
     }),
   };
+}
+
+/** What each question's answer was, for saving a finished test (null = skipped / not reached). */
+export function answerRecords(
+  questions: readonly PracticeQuestion[],
+  answers: readonly (number | null | undefined)[],
+): AnswerRecord[] {
+  return questions.map((question, i) => {
+    const chosen = answers[i] ?? null;
+    return {
+      questionId: question.id,
+      topicId: question.topic.id,
+      source: question.source,
+      outcome: chosen === null ? 'skipped' : chosen === question.answer ? 'correct' : 'wrong',
+    };
+  });
 }
 
 /** Time taken, as on a clock: "9:24", or "1:02:03" past an hour. */
