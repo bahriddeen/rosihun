@@ -88,6 +88,14 @@ describe('ExamScreen', () => {
     expect(screen.getByText('Savol 11')).toBeTruthy();
   });
 
+  test('each option has a test ID by its place, for the end-to-end tests', async () => {
+    startExam();
+    await open();
+    await screen.findByText('Savol 1');
+    expect(screen.getByTestId('option-0')).toBeTruthy();
+    expect(screen.getByTestId('option-3')).toBeTruthy();
+  });
+
   test('phone: "Questions" opens the map in a sheet', async () => {
     startExam();
     await open();
