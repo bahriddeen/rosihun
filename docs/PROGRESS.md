@@ -210,7 +210,7 @@ The owner found taps slow on their phone (2–3 s to switch tabs or open pages, 
 
 ## Phase 3 — Reader (started 6 Dec 2026, branch `phase-3-reader`)
 
-**Built, waiting for the owner's review.** Task plan: `docs/plans/2026-12-06-phase-3-reader.md`.
+**✅ Approved by the owner on 7 Dec 2026**, after the final review and the iPhone simulator check. Merged into `main` the same day. Task plan: `docs/plans/2026-12-06-phase-3-reader.md`.
 
 ### What exists now
 

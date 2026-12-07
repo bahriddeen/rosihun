@@ -640,7 +640,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 3 — Reader
 
-**Status: ✅ built, waiting for your review (branch `phase-3-reader`).** Task plan: `docs/plans/2026-12-06-phase-3-reader.md`; notes in `docs/PROGRESS.md`. User data uses plain SQL on expo-sqlite, without Drizzle (your decision, 6 Dec 2026). Checked on Android emulators and the iPhone simulator; a fresh reviewer's critical and important findings are fixed.
+**Status: ✅ done, approved 7 Dec 2026 (branch `phase-3-reader`, merged into `main`).** Task plan: `docs/plans/2026-12-06-phase-3-reader.md`; notes in `docs/PROGRESS.md`. User data uses plain SQL on expo-sqlite, without Drizzle (your decision, 6 Dec 2026). Checked on Android emulators and the iPhone simulator; a fresh reviewer's critical and important findings are fixed.
 
 **Tasks:**
 - Test the text-selection toolbar on iOS and Android first.
