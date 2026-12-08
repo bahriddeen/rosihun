@@ -234,7 +234,9 @@ export async function searchBooks(
   params.push(options.limit ?? 50);
   const rows = await db.getAllAsync<{ id: string; chapterId: string; bookId: string; html: string }>(
     'SELECT p.id AS id, p.chapter_id AS chapterId, p.book_id AS bookId, p.html AS html ' +
-      'FROM search_paragraphs s JOIN paragraphs p ON p.seq = s.rowid ' +
+      // CROSS JOIN keeps the search index first: with a book filter SQLite otherwise walks the book's
+      // paragraphs and re-runs the match on each (minutes for «ال»).
+      'FROM search_paragraphs s CROSS JOIN paragraphs p ON p.seq = s.rowid ' +
       `WHERE search_paragraphs MATCH ?${options.bookId !== undefined ? ' AND p.book_id = ?' : ''} ` +
       'ORDER BY s.rank LIMIT ?',
     params,

@@ -1,4 +1,4 @@
-import { copyFileSync, mkdtempSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -140,5 +140,23 @@ describe('broken data', () => {
     const broken = openNodeContentDb(copy);
     await expect(getQuestion(broken, 'qd-0001')).rejects.toThrow(/questions qd-0001/);
     broken.close();
+  });
+});
+
+const REAL_DB = join(__dirname, '../../../content/content.db');
+const describeReal = existsSync(REAL_DB) ? describe : describe.skip;
+
+describeReal('search speed (real content.db)', () => {
+  const real = existsSync(REAL_DB) ? openNodeContentDb(REAL_DB) : null;
+  afterAll(() => real?.close());
+
+  it('searches a common Arabic word inside one book through the search index', async () => {
+    if (!real) throw new Error('unreachable');
+    // Before the fix SQLite walked every al-Jawhara paragraph (2 s here; minutes for «ال»).
+    const start = Date.now();
+    const hits = await searchBooks(real, 'قال', { bookId: 'jawhara' });
+    expect(Date.now() - start).toBeLessThan(500);
+    expect(hits).toHaveLength(50);
+    expect(hits.every((hit) => hit.bookId === 'jawhara')).toBe(true);
   });
 });
