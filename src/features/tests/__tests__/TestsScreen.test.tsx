@@ -130,8 +130,12 @@ describe('Tests: Quduri builder', () => {
       [{ questionId: 'qd-0001', topicId: 'quduri-k01', source: 'quduri', outcome: 'correct' }],
     );
     await renderRoutes(routes, { db, userDb, initialUrl: '/tests?topic=quduri-k01' });
-    expect((await screen.findAllByText('1/1 yeçilgan')).length).toBeGreaterThan(0);
+    // TestBuilder.dc.html: a topic with every question solved says "Completed".
+    expect((await screen.findAllByText('Tugallangan')).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('checkbox', { name: /, 1 ta$/ }).length).toBeGreaterThan(0);
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Faqat yeçilmaganlar' }));
+    // Only unsolved: each topic counts what is left to solve.
+    expect(screen.getAllByRole('checkbox', { name: /, 0 ta$/ }).length).toBeGreaterThan(0);
     const start = await screen.findByRole('button', { name: 'Hammasi yeçilgan' });
     expect(start.props.accessibilityState).toMatchObject({ disabled: true });
   });

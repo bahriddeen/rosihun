@@ -68,6 +68,7 @@ export function BuilderTablet({
       onSelectAll={builder.selectAll}
       onClear={builder.clear}
       solved={builder.solved}
+      onlyUnsolved={state.onlyUnsolved}
     />
   );
   const settings = (

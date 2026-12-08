@@ -266,6 +266,7 @@
     "clearAll": "Bekor qiliş",
     "solved": "{{solved}}/{{total}} yeçilgan",
     "available": "{{count}} ta",
+    "completed": "Tugallangan",
     "chooseVolume": "Kamida bitta jild tanlang",
     "summaryTopics": "{{count}} mavzu tanlandi",
     "summaryQuestions": "{{count}} ta savol mavjud",

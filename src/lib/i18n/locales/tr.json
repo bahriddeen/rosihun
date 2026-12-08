@@ -266,6 +266,7 @@
     "clearAll": "Temizle",
     "solved": "{{solved}}/{{total}} çözüldü",
     "available": "{{count}} soru",
+    "completed": "Tamamlandı",
     "chooseVolume": "En az bir cilt seçin",
     "summaryTopics": "{{count}} konu seçildi",
     "summaryQuestions": "{{count}} soru mevcut",

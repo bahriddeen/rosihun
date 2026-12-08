@@ -266,6 +266,7 @@
     "clearAll": "إلغاء",
     "solved": "المحلول: {{solved}}/{{total}}",
     "available": "الأسئلة: {{count}}",
+    "completed": "مكتمل",
     "chooseVolume": "اختر مجلدًا واحدًا على الأقل",
     "summaryTopics": "المواضيع المختارة: {{count}}",
     "summaryQuestions": "الأسئلة المتاحة: {{count}}",

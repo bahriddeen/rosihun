@@ -19,6 +19,8 @@ export type TopicPickerProps = {
   onClear: (volume: number) => void;
   /** Topic → questions solved. */
   solved: ReadonlyMap<string, number>;
+  /** "Only unsolved" is on: each topic counts the questions left to solve. */
+  onlyUnsolved: boolean;
 };
 
 /** Step 2: the topics of each chosen volume, with "X / N solved". */
@@ -30,6 +32,7 @@ export function TopicPicker({
   onSelectAll,
   onClear,
   solved,
+  onlyUnsolved,
 }: TopicPickerProps) {
   const { t } = useTranslation();
   const language = useUiLanguage();
@@ -89,9 +92,13 @@ export function TopicPicker({
             {own.map((topic) => {
               const on = topicIds.includes(topic.id);
               const title = topic.titles[language];
-              const available = t('tests.available', { count: topic.questionCount });
               const done = Math.min(solved.get(topic.id) ?? 0, topic.questionCount);
-              const solvedText = t('tests.solved', { solved: done, total: topic.questionCount });
+              const left = onlyUnsolved ? topic.questionCount - done : topic.questionCount;
+              const available = t('tests.available', { count: left });
+              const complete = topic.questionCount > 0 && done === topic.questionCount;
+              const solvedText = complete
+                ? t('tests.completed')
+                : t('tests.solved', { solved: done, total: topic.questionCount });
               return (
                 <Tap
                   key={topic.id}
@@ -124,6 +131,7 @@ export function TopicPicker({
                         <ProgressBar
                           value={topic.questionCount > 0 ? done / topic.questionCount : 0}
                           label={solvedText}
+                          tone={complete ? 'correct' : 'primary'}
                         />
                       </View>
                       <AppText size={11} className="text-ink2">
@@ -134,7 +142,7 @@ export function TopicPicker({
                   <AppText
                     weight="semibold"
                     size={13}
-                    className="text-ink"
+                    className={left === 0 ? 'text-ink2' : 'text-ink'}
                     style={{ minWidth: 40, textAlign: 'right' }}
                   >
                     {available}
