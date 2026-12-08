@@ -253,8 +253,13 @@ export function WorkshopExercise({ chapter }: { chapter: Chapter }) {
 
   return (
     <ScrollView
+      testID="workshop-page"
       className="flex-1"
       keyboardShouldPersistTaps="handled"
+      // The answer field stays above the keyboard (iOS); dragging puts away the number keypad, which
+      // has no Done key.
+      automaticallyAdjustKeyboardInsets
+      keyboardDismissMode="on-drag"
       contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 14, paddingBottom: 28 }}
     >
       <View style={COLUMN}>

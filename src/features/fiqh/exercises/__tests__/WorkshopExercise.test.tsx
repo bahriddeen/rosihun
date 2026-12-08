@@ -126,6 +126,16 @@ describe('Calculation workshop (Q7)', () => {
     expect(screen.getByLabelText(`Javob, ${work.unit}`).props.value).toBe('');
   });
 
+  test('the keyboard never covers the answer: the page moves it up, and scrolling closes the keyboard', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/fiqh/zakat/exercise/workshop' });
+    const page = await screen.findByTestId('workshop-page');
+    // iOS's number keypad has no Done key: dragging the page puts the keyboard away.
+    expect(page.props).toMatchObject({
+      automaticallyAdjustKeyboardInsets: true,
+      keyboardDismissMode: 'on-drag',
+    });
+  });
+
   test('"No zakat" is a switch beside the number', async () => {
     await renderRoutes(routes, { db, initialUrl: '/fiqh/zakat/exercise/workshop' });
     await fireEvent.press(await screen.findByRole('radio', { name: /Ekin/ }));
