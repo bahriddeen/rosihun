@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { localDay } from '@/db/localDay';
+import * as stats from '@/db/stats';
+import * as userQuery from '@/db/userQuery';
 import { UserDbContext } from '@/db/UserDbContext';
 import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 
@@ -27,6 +29,7 @@ beforeEach(async () => {
 afterEach(() => {
   if (ORIGINAL_STATE) Object.defineProperty(AppState, 'currentState', ORIGINAL_STATE);
   jest.useRealTimers();
+  jest.restoreAllMocks();
   db.close();
 });
 
@@ -79,4 +82,18 @@ test('nothing is counted while not active', async () => {
   await advance(90_000);
   await view.unmount();
   expect(await readingMs()).toBe(0);
+});
+
+test('closing the reader tells the screens only after the time is written', async () => {
+  let finishWrite: () => void = () => undefined;
+  jest
+    .spyOn(stats, 'addReadingTime')
+    .mockImplementation(() => new Promise<void>((resolve) => (finishWrite = resolve)));
+  const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
+  const view = await renderHook(() => useReadingTimer(true), { wrapper });
+  await advance(10_000);
+  await view.unmount();
+  expect(notify).not.toHaveBeenCalled();
+  await act(async () => finishWrite());
+  expect(notify).toHaveBeenCalledTimes(1);
 });

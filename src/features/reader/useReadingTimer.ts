@@ -20,29 +20,29 @@ export function useReadingTimer(active: boolean): void {
   useEffect(() => {
     if (!active) return;
     let since: number | null = AppState.currentState === 'active' ? Date.now() : null;
-    const flush = () => {
-      if (since === null) return;
+    const flush = (): Promise<void> => {
+      if (since === null) return Promise.resolve();
       const now = Date.now();
       const piece = Math.min(Math.max(0, now - since), MAX_PIECE_MS);
       since = now;
-      addReadingTime(db, piece, now).catch((error: unknown) =>
+      return addReadingTime(db, piece, now).catch((error: unknown) =>
         reportError(error, 'reader.readingTime'),
       );
     };
-    const timer = setInterval(flush, FLUSH_EVERY_MS);
+    const timer = setInterval(() => void flush(), FLUSH_EVERY_MS);
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
         since ??= Date.now();
       } else {
-        flush();
+        void flush();
         since = null;
       }
     });
     return () => {
       clearInterval(timer);
       subscription.remove();
-      flush();
-      notifyUserDataChanged();
+      // Home and Profile read again once the last piece is written.
+      void flush().then(notifyUserDataChanged);
     };
   }, [active, db]);
 }
