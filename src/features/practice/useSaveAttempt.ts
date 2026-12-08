@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { type AttemptScope, type NewAttempt, saveAttempt } from '@/db/attempts';
 import { notifyUserDataChanged, useUserDb } from '@/db/userQuery';
@@ -39,12 +39,17 @@ function toAttempt(session: PracticeSession & { finishedAt: number }): NewAttemp
 
 /**
  * Saves a finished test to user.db once, under the session's id (saving that id again changes
- * nothing, so even two screens racing save it once). Failures are reported; the result still shows.
+ * nothing, so even two screens racing save it once). Failures are reported; the result still shows,
+ * and the returned retry saves again.
  */
-export function useSaveAttempt(session: PracticeSession & { finishedAt: number }): SaveState {
+export function useSaveAttempt(
+  session: PracticeSession & { finishedAt: number },
+): [SaveState, retry: () => void] {
   const db = useUserDb();
   const markSaved = usePractice((s) => s.markSaved);
   const [failed, setFailed] = useState(false);
+  // Each Retry is a new try: the effect runs again.
+  const [tries, setTries] = useState(0);
   const saved = session.savedAttemptId !== null;
   // A timed-out exam counts even without answers: the time ran out on the user.
   const skipped = !session.timedOut && session.answers.every((answer) => answer === null);
@@ -70,7 +75,11 @@ export function useSaveAttempt(session: PracticeSession & { finishedAt: number }
         setFailed(true);
       })
       .finally(() => inFlight.delete(id));
-  }, [db, id, saved, skipped, markSaved]);
-  if (skipped) return 'skipped';
-  return saved ? 'saved' : failed ? 'failed' : 'saving';
+  }, [db, id, saved, skipped, markSaved, tries]);
+  const retry = useCallback(() => {
+    setFailed(false);
+    setTries((n) => n + 1);
+  }, []);
+  const state: SaveState = skipped ? 'skipped' : saved ? 'saved' : failed ? 'failed' : 'saving';
+  return [state, retry];
 }

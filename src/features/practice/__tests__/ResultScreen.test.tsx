@@ -255,6 +255,17 @@ describe('Saving and comparing', () => {
     expect(screen.getByText('60%')).toBeTruthy();
     expect(report).toHaveBeenCalledWith(expect.any(Error), 'tests.save');
   });
+
+  test('after a save failure, Retry saves the result', async () => {
+    jest.spyOn(errors, 'reportError').mockImplementation(() => undefined);
+    jest.spyOn(attempts, 'saveAttempt').mockRejectedValueOnce(new Error('disk full'));
+    const userDb = await memoryUserDb();
+    finished(FIVE, [0, 0, 0, 2, null]);
+    await open(userDb);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Qayta urinib köriş' }));
+    await waitFor(async () => expect(await listAttempts(userDb, {})).toHaveLength(1));
+    expect(screen.queryByText('Natija saqlanmadi')).toBeNull();
+  });
 });
 
 describe('Wrong answers and the exam review', () => {

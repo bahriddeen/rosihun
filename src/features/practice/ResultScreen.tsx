@@ -64,12 +64,14 @@ function ScoreCard({
   session,
   previous,
   save,
+  onRetrySave,
 }: {
   score: PracticeScore;
   session: Session;
   /** The previous attempt's percent, or null for the first attempt. */
   previous: number | null;
   save: SaveState;
+  onRetrySave: () => void;
 }) {
   const { t } = useTranslation();
   const time = formatDuration(session.finishedAt - session.startedAt);
@@ -108,9 +110,16 @@ function ScoreCard({
             </AppText>
           ) : null}
           {save === 'failed' ? (
-            <AppText size={12} className="mt-1 text-wrong-ink">
-              {t('result.notSaved')}
-            </AppText>
+            <View className="mt-1 flex-row flex-wrap items-center gap-x-2">
+              <AppText size={12} className="text-wrong-ink">
+                {t('result.notSaved')}
+              </AppText>
+              <Tap label={t('common.retry')} onPress={onRetrySave}>
+                <AppText weight="semibold" size={12} className="text-accent">
+                  {t('common.retry')}
+                </AppText>
+              </Tap>
+            </View>
           ) : null}
         </View>
       </View>
@@ -232,7 +241,7 @@ function Result({ session }: { session: Session }) {
   const reviewMistakes = usePractice((s) => s.reviewMistakes);
   const startFiqh = usePractice((s) => s.startFiqh);
   const language = useUiLanguage();
-  const save = useSaveAttempt(session);
+  const [save, retrySave] = useSaveAttempt(session);
   const savedId = session.savedAttemptId;
   const scope = attemptScope(session);
   const previousState = useUserQuery(`tests:previous:${savedId ?? 'unsaved'}`, (db) =>
@@ -275,7 +284,13 @@ function Result({ session }: { session: Session }) {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24 }}
       >
         <View style={COLUMN}>
-          <ScoreCard score={score} session={session} previous={previous} save={save} />
+          <ScoreCard
+            score={score}
+            session={session}
+            previous={previous}
+            save={save}
+            onRetrySave={retrySave}
+          />
           <AppText weight="semibold" size={12} className="mt-5 text-ink2">
             {t('result.byTopic')}
           </AppText>
