@@ -1,4 +1,5 @@
 import { type FiqhChapter, FiqhChapterSchema } from '@/content/schema/fiqh';
+import { reportError } from '@/lib/reportError';
 
 import { newId } from './ids';
 import { localDay } from './localDay';
@@ -63,8 +64,9 @@ function topicList(json: string): string[] {
   try {
     const value: unknown = JSON.parse(json);
     return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
-  } catch {
+  } catch (error) {
     // A broken list (written by hand, or by a future version) only loses the topic names.
+    reportError(error, 'db.attempts.topics');
     return [];
   }
 }

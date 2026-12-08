@@ -1,3 +1,4 @@
+import { reportError } from '@/lib/reportError';
 import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 
 import {
@@ -12,6 +13,8 @@ import {
   solvedByTopic,
   solvedQuestionIds,
 } from '../attempts';
+
+jest.mock('@/lib/reportError', () => ({ reportError: jest.fn() }));
 
 let db: TestUserDb;
 beforeEach(async () => {
@@ -186,4 +189,12 @@ test('mistakes are the questions whose last answer was wrong, newest first', asy
   expect(mistakes[0]).toBe('q3');
   expect(mistakes).toHaveLength(2);
   expect(mistakes).toContain('q1');
+});
+
+test('a broken topic list only loses the topics, and the error is reported', async () => {
+  const id = await saveAttempt(db, attempt(), []);
+  await db.run('UPDATE attempts SET topic_ids = ? WHERE id = ?', ['[broken', id]);
+  const [row] = await listAttempts(db, {});
+  expect(row).toMatchObject({ id, topicIds: [], percent: 70 });
+  expect(reportError).toHaveBeenCalledWith(expect.any(SyntaxError), 'db.attempts.topics');
 });
