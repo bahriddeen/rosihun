@@ -7,6 +7,7 @@ import { usePractice } from '@/stores/practice';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { colorsFor } from '@/theme/tokens';
 
 import type { PracticeQuestion } from '../practice';
 import { PracticeScreen } from '../PracticeScreen';
@@ -77,6 +78,11 @@ describe('ExamScreen', () => {
     }
     expect(mapItem(1).props.accessibilityLabel).toBe('1-savol, Javob berilgan');
     expect(mapItem(4).props.accessibilityLabel).toBe('4-savol, Joriy savol');
+    // Tab-Question.dc.html: the current number is solid green, answered ones pale green.
+    const fill = (n: number) => StyleSheet.flatten(mapItem(n).props.style).backgroundColor;
+    expect(fill(4)).toBe(colorsFor('light').primary);
+    expect(fill(1)).toBe(colorsFor('light').primaryTint);
+    expect(fill(5)).toBe(colorsFor('light').surface);
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Keyinroq qaytiş' }));
     expect(mapItem(4).props.accessibilityLabel).toBe(
       '4-savol, Joriy savol, Keyinroq qaytiş uçun belgilangan',

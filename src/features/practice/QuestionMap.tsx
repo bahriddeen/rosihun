@@ -5,14 +5,19 @@ import { AppText } from '@/components/AppText';
 import { Icon } from '@/components/Icon';
 import { Tap } from '@/components/Pressable';
 import type { PracticeSession } from '@/stores/practice';
+import type { ColorToken } from '@/theme/tokens';
+import { useColors } from '@/theme/useColors';
 
 type ItemState = 'answered' | 'current' | 'unanswered';
+type Look = { backgroundColor: string; borderColor: string; color: string };
 
-const LOOK: Record<ItemState, { box: string; text: string }> = {
-  answered: { box: 'bg-primary border-primary', text: 'text-on-primary' },
-  current: { box: 'bg-primary-tint border-primary', text: 'text-primary' },
-  unanswered: { box: 'bg-surface border-line', text: 'text-ink2' },
-};
+/** Tab-Question.dc.html: the current number solid green, answered ones pale green with a soft edge. */
+const looks = (c: Record<ColorToken, string>): Record<ItemState, Look> => ({
+  // "73" is 45 % opacity: the design's #8DB8A8 edge, from the primary colour.
+  answered: { backgroundColor: c.primaryTint, borderColor: `${c.primary}73`, color: c.primary },
+  current: { backgroundColor: c.primary, borderColor: c.primary, color: c.onPrimary },
+  unanswered: { backgroundColor: c.surface, borderColor: c.line, color: c.ink2 },
+});
 
 const SIZE = 44;
 
@@ -28,6 +33,7 @@ export function QuestionMap({
   onPick: (index: number) => void;
 }) {
   const { t } = useTranslation();
+  const look = looks(useColors());
   const states: ItemState[] = session.questions.map((_, i) =>
     i === session.index ? 'current' : session.answers[i] !== null ? 'answered' : 'unanswered',
   );
@@ -46,10 +52,16 @@ export function QuestionMap({
               testID={`map-${n}`}
               label={label}
               onPress={() => onPick(i)}
-              className={`items-center justify-center rounded-xl ${LOOK[state].box}`}
-              style={{ width: SIZE, height: SIZE, borderWidth: state === 'current' ? 2 : 1 }}
+              className="items-center justify-center rounded-xl"
+              style={{
+                width: SIZE,
+                height: SIZE,
+                borderWidth: 1,
+                backgroundColor: look[state].backgroundColor,
+                borderColor: look[state].borderColor,
+              }}
             >
-              <AppText weight="semibold" size={14} className={LOOK[state].text}>
+              <AppText weight="semibold" size={14} style={{ color: look[state].color }}>
                 {n}
               </AppText>
               {flagged ? (
@@ -65,8 +77,14 @@ export function QuestionMap({
         {(['answered', 'current', 'unanswered'] as const).map((state) => (
           <View key={state} className="flex-row items-center" style={{ gap: 8 }}>
             <View
-              className={`rounded ${LOOK[state].box}`}
-              style={{ width: 14, height: 14, borderWidth: 1 }}
+              className="rounded"
+              style={{
+                width: 14,
+                height: 14,
+                borderWidth: 1,
+                backgroundColor: look[state].backgroundColor,
+                borderColor: look[state].borderColor,
+              }}
             />
             <AppText size={12} className="text-ink2">
               {t(`exam.${state}`)}
