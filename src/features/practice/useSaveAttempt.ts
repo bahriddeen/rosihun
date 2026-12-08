@@ -7,7 +7,8 @@ import { type PracticeSession, usePractice } from '@/stores/practice';
 
 import { answerRecords, scorePractice } from './practice';
 
-export type SaveState = 'saving' | 'saved' | 'failed';
+/** 'skipped': a test ended without a single answer is not worth keeping (0% in History, "+80%" next). */
+export type SaveState = 'saving' | 'saved' | 'failed' | 'skipped';
 
 /** Sessions being saved right now: a second result screen (or a re-render) does not save again. */
 const inFlight = new Set<string>();
@@ -45,11 +46,14 @@ export function useSaveAttempt(session: PracticeSession & { finishedAt: number }
   const markSaved = usePractice((s) => s.markSaved);
   const [failed, setFailed] = useState(false);
   const saved = session.savedAttemptId !== null;
+  // A timed-out exam counts even without answers: the time ran out on the user.
+  const skipped = !session.timedOut && session.answers.every((answer) => answer === null);
   const { id } = session;
   useEffect(() => {
     // A finished session never changes; its id says which test this is (read it from the store).
     const current = usePractice.getState().session;
-    if (saved || inFlight.has(id) || current?.id !== id || current.finishedAt === null) return;
+    if (skipped || saved || inFlight.has(id) || current?.id !== id || current.finishedAt === null)
+      return;
     inFlight.add(id);
     saveAttempt(
       db,
@@ -66,6 +70,7 @@ export function useSaveAttempt(session: PracticeSession & { finishedAt: number }
         setFailed(true);
       })
       .finally(() => inFlight.delete(id));
-  }, [db, id, saved, markSaved]);
+  }, [db, id, saved, skipped, markSaved]);
+  if (skipped) return 'skipped';
   return saved ? 'saved' : failed ? 'failed' : 'saving';
 }

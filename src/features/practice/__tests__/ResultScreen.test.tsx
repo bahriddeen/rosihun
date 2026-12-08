@@ -209,6 +209,25 @@ describe('Saving and comparing', () => {
     });
   });
 
+  test('a test ended without a single answer is not saved, and says nothing about saving', async () => {
+    const userDb = await memoryUserDb();
+    finished(FIVE, [null, null, null, null, null]);
+    await open(userDb);
+    expect((await screen.findAllByText('0%')).length).toBeGreaterThan(0);
+    expect(await listAttempts(userDb, {})).toHaveLength(0);
+    expect(screen.queryByText('Natija saqlanmadi')).toBeNull();
+  });
+
+  test('an exam whose time ran out is saved even without answers', async () => {
+    const userDb = await memoryUserDb();
+    finished(FIVE, [null, null, null, null, null]);
+    usePractice.setState({
+      session: { ...usePractice.getState().session!, mode: 'exam', timedOut: true },
+    });
+    await open(userDb);
+    await waitFor(async () => expect(await listAttempts(userDb, {})).toHaveLength(1));
+  });
+
   test('80 % after 70 % shows "+10 %"; the first attempt shows no comparison', async () => {
     const userDb = await memoryUserDb();
     await previous(userDb, 70);
