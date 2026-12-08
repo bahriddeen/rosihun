@@ -50,6 +50,17 @@ describe('Class competition (Q13)', () => {
     expectEveryPressableLabelled(screen);
   });
 
+  test('the total is the questions the game will really have (Najasat "Other" makes 14 → 12 for 4 teams)', async () => {
+    await renderWithProviders(<CompetitionExercise chapter="najasat" />);
+    await fireEvent.press(teams(4));
+    await fireEvent.press(perTeam(10));
+    await fireEvent.press(screen.getByRole('button', { name: 'Hammasini olib taşlaş' }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Boşqa hukmlar' }));
+    expect(screen.getByText('Jami: 12 ta savol')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Musobaqani boşlaş' }));
+    expect(screen.getByText(`Savol ${isolate('1 / 12')}`)).toBeTruthy();
+  });
+
   test('3 teams × 5: turns pass from team to team; a right answer scores for that team only', async () => {
     const questions = questionsFor(15);
     await renderWithProviders(<CompetitionExercise chapter="zakat" />);

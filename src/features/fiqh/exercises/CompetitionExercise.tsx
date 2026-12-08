@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
@@ -21,7 +21,7 @@ import { useColors } from '@/theme/useColors';
 import { deviceEmoji } from '../emoji';
 import { testCategories } from '../questions';
 import { plainText } from '../richText';
-import { randomRng } from '../rng';
+import { createRng, randomSeed } from '../rng';
 import {
   answerCompetition,
   buildCompetition,
@@ -109,18 +109,32 @@ function Setup({
   const [selected, setSelected] = useState<string[]>(() => topics.map((topic) => topic.key));
   const [failed, setFailed] = useState(false);
   const all = selected.length === topics.length;
-
-  const start = () => {
-    try {
-      const questions = buildCompetition(
+  // Built here with the seed Start uses, so the total is the game's real length (topics can run out).
+  const [seed] = useState(randomSeed);
+  const build = useCallback(
+    () =>
+      buildCompetition(
         chapter,
         selected,
         language,
         Number(teams),
         Number(perTeam),
-        randomRng(),
-      );
-      onStart(startCompetition(questions, Number(teams)));
+        createRng(seed),
+      ),
+    [chapter, selected, language, teams, perTeam, seed],
+  );
+  const total = useMemo(() => {
+    try {
+      return build().length;
+    } catch (error) {
+      reportError(error, 'fiqh.competition.count');
+      return Number(teams) * Number(perTeam);
+    }
+  }, [build, teams, perTeam]);
+
+  const start = () => {
+    try {
+      onStart(startCompetition(build(), Number(teams)));
     } catch (error) {
       reportError(error, 'fiqh.competition');
       setFailed(true);
@@ -195,7 +209,7 @@ function Setup({
             ))}
           </View>
           <AppText size={13} className="mt-4 text-ink2">
-            {t('fiqh.exercise.raceTotal', { count: Number(teams) * Number(perTeam) })}
+            {t('fiqh.exercise.raceTotal', { count: total })}
           </AppText>
         </View>
       </ScrollView>

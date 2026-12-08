@@ -13,5 +13,8 @@ export function createRng(seed: number): () => number {
   };
 }
 
+/** A fresh seed for `createRng`. */
+export const randomSeed = (): number => Math.floor(Math.random() * 2 ** 32);
+
 /** A fresh random sequence (a new test, a new workshop problem). */
-export const randomRng = (): (() => number) => createRng(Math.floor(Math.random() * 2 ** 32));
+export const randomRng = (): (() => number) => createRng(randomSeed());

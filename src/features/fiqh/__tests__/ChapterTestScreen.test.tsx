@@ -158,6 +158,16 @@ describe('locked chapters', () => {
     expect(screen).toHaveSearchParams({ item: 'fiqh:najasat' });
   });
 
+  test('Start promises the questions the test will really have (Najasat "Other" makes 14)', async () => {
+    useDevPremium.setState({ enabled: true });
+    await open('/fiqh/najasat');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Hammasini olib taşlaş' }));
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Boşqa hukmlar' }));
+    await fireEvent.press(screen.getByRole('radio', { name: '50' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Boşlaş · 14 savol' }));
+    expect(usePractice.getState().session?.questions).toHaveLength(14);
+  });
+
   test('with the Premium preview it opens', async () => {
     useDevPremium.setState({ enabled: true });
     await open('/fiqh/najasat');

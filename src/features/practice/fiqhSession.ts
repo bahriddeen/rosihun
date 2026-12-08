@@ -84,18 +84,3 @@ export function fiqhPracticeQuestions(
     };
   });
 }
-
-/**
- * How many questions a test of these topics can have: no limit when one of them is generated; else
- * only the fixed questions there are (Zakat's 21 "who receives zakat" questions).
- */
-export function fiqhQuestionLimit(
-  chapter: FiqhChapter,
-  categoryKeys: readonly string[],
-  lang: Lang,
-): number {
-  const makers = new Set(questionCategories(chapter, lang).map((c) => c.key));
-  if (categoryKeys.some((key) => makers.has(key))) return Infinity;
-  const keys = new Set(categoryKeys);
-  return fixedQuestions(chapter, lang).filter((q) => keys.has(q.category)).length;
-}

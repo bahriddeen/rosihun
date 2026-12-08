@@ -13,7 +13,7 @@ import { Segmented } from '@/components/Segmented';
 import type { FiqhChapter } from '@/content/schema/fiqh';
 import { lastAttempt } from '@/db/attempts';
 import { useUserQuery } from '@/db/userQuery';
-import { fiqhQuestionLimit } from '@/features/practice/fiqhSession';
+import { fiqhPracticeQuestions } from '@/features/practice/fiqhSession';
 import { percentText } from '@/features/stats/useUserStats';
 import { isolate } from '@/lib/bidi';
 import { reportError } from '@/lib/reportError';
@@ -22,6 +22,7 @@ import { usePractice } from '@/stores/practice';
 import { ChapterPage } from './ChapterPage';
 import { deviceEmoji } from './emoji';
 import { type QuestionCategory, testCategories } from './questions';
+import { createRng, randomSeed } from './rng';
 
 const COUNTS = ['10', '20', '30', '50'] as const;
 type Count = (typeof COUNTS)[number];
@@ -112,12 +113,18 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
   const [selected, setSelected] = useState<string[]>(() => topics.map((topic) => topic.key));
   const [count, setCount] = useState<Count>('20');
   const all = selected.length === topics.length;
-  // Topics with only fixed questions can give fewer than asked; Start says how many there will be.
-  const limit = useMemo(
-    () => fiqhQuestionLimit(chapter, selected, language),
-    [chapter, selected, language],
-  );
-  const questions = Math.min(Number(count), limit);
+  // Some topics run out of new questions (Najasat's "Other" makes 14): the test is built here with
+  // the seed Start will use, so the button promises exactly the questions the test gets.
+  const [seed, setSeed] = useState(randomSeed);
+  const questions = useMemo(() => {
+    try {
+      return fiqhPracticeQuestions(chapter, selected, language, Number(count), createRng(seed))
+        .length;
+    } catch (error) {
+      reportError(error, 'fiqh.count');
+      return Number(count);
+    }
+  }, [chapter, selected, language, count, seed]);
   // One test per tap: a second tap while the first is opening is ignored, until this screen shows again.
   const starting = useRef(false);
   useFocusEffect(
@@ -129,7 +136,8 @@ function ChapterTest({ chapter }: { chapter: FiqhChapter }) {
     if (selected.length === 0 || starting.current) return;
     starting.current = true;
     try {
-      usePractice.getState().startFiqh(chapter, selected, Number(count), language);
+      usePractice.getState().startFiqh(chapter, selected, Number(count), language, createRng(seed));
+      setSeed(randomSeed()); // the next test gets new numbers
       router.push('/practice');
     } catch (error) {
       starting.current = false;
