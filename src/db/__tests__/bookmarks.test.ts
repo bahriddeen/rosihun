@@ -76,3 +76,13 @@ test('the excerpt is the first 80 letters of the paragraph as the page shows it'
   expect(bookmarkExcerpt(`<p>${long}<sup class="footnote-ref">1</sup></p>\n`)).toBe('ب'.repeat(80));
   expect(bookmarkExcerpt('<p>قَالَ &amp; هُوَ</p>')).toBe('قَالَ & هُوَ');
 });
+
+test('two taps at the same moment run one after the other (a double tap)', async () => {
+  // expo-sqlite's transactions interleave: the second BEGIN failed and its ROLLBACK undid the first.
+  const results = await Promise.all([
+    toggleBookmark(db, mark('quduri-k01-p0003')),
+    toggleBookmark(db, mark('quduri-k01-p0003')),
+  ]);
+  expect(results).toEqual(['added', 'removed']);
+  expect(await listBookmarks(db, {})).toEqual([]);
+});

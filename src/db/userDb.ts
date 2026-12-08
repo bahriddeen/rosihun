@@ -20,6 +20,21 @@ export type UserDb = {
 
 export const USER_DB_NAME = 'user.db';
 
+/**
+ * Runs transactions one after another. expo-sqlite's are not exclusive: a second one started while the
+ * first awaits fails at BEGIN, and its ROLLBACK undoes the first (a double tap on the bookmark button).
+ */
+export function oneAtATime(
+  run: (task: () => Promise<void>) => Promise<void>,
+): (task: () => Promise<void>) => Promise<void> {
+  let last: Promise<void> = Promise.resolve();
+  return (task) => {
+    const next = last.then(() => run(task));
+    last = next.catch(() => undefined);
+    return next;
+  };
+}
+
 function wrap(db: SQLiteDatabase): UserDb {
   return {
     exec: (sql) => db.execAsync(sql),
@@ -28,7 +43,7 @@ function wrap(db: SQLiteDatabase): UserDb {
     },
     all: (sql, params) => db.getAllAsync(sql, params),
     first: (sql, params) => db.getFirstAsync(sql, params),
-    transaction: (task) => db.withTransactionAsync(task),
+    transaction: oneAtATime((task) => db.withTransactionAsync(task)),
   };
 }
 

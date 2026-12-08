@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 
 import { migrate } from '@/db/migrations';
-import type { UserDb } from '@/db/userDb';
+import { oneAtATime, type UserDb } from '@/db/userDb';
 
 export type TestUserDb = UserDb & { close(): void };
 
@@ -19,7 +19,8 @@ export function emptyMemoryUserDb(): TestUserDb {
       db.prepare(sql).all(...params) as T[],
     first: async <T>(sql: string, params: Parameters<UserDb['first']>[1]) =>
       (db.prepare(sql).get(...params) as T | undefined) ?? null,
-    transaction: async (task) => {
+    // The app's queue around a transaction that interleaves the way expo-sqlite's does.
+    transaction: oneAtATime(async (task) => {
       db.exec('BEGIN');
       try {
         await task();
@@ -28,7 +29,7 @@ export function emptyMemoryUserDb(): TestUserDb {
         db.exec('ROLLBACK');
         throw error;
       }
-    },
+    }),
     close: () => db.close(),
   };
   return userDb;
