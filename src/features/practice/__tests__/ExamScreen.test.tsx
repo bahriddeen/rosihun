@@ -1,6 +1,6 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AppState, type AppStateStatus, StyleSheet } from 'react-native';
 
 import { isolate } from '@/lib/bidi';
 import { usePractice } from '@/stores/practice';
@@ -94,6 +94,17 @@ describe('ExamScreen', () => {
     await screen.findByText('Savol 1');
     expect(screen.getByTestId('option-0')).toBeTruthy();
     expect(screen.getByTestId('option-3')).toBeTruthy();
+  });
+
+  test('phone: Finish keeps the page margin at the end of the header (Tab-Question.dc.html)', async () => {
+    startExam(600_000);
+    await open();
+    await screen.findByText('Savol 1');
+    // The close icon brings its own room at the start; Finish is a word and needs the 20 pt.
+    expect(StyleSheet.flatten(screen.getByTestId('exam-header').props.style)).toMatchObject({
+      paddingStart: 8,
+      paddingEnd: 20,
+    });
   });
 
   test('phone: "Questions" opens the map in a sheet', async () => {

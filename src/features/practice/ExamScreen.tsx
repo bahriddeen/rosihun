@@ -143,8 +143,10 @@ export function ExamScreen({ session }: { session: PracticeSession }) {
   return (
     <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-bg">
       <View
-        className="flex-row items-center border-b border-line px-2 pb-2 pt-3"
-        style={{ gap: 8 }}
+        testID="exam-header"
+        className="flex-row items-center border-b border-line pb-2 pt-3"
+        // The close icon's own 44 pt brings room at the start; Finish needs the page's 20 pt.
+        style={{ gap: 8, paddingStart: 8, paddingEnd: 20 }}
       >
         <IconButton icon="close" label={t('common.close')} onPress={() => router.back()} />
         <View className="flex-1">
