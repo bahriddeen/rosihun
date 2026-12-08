@@ -16,12 +16,20 @@ export function sentryDsn(fromEnvironment: string | undefined): string {
 
 type SentryOptions = Pick<
   Sentry.ReactNativeOptions,
-  'dsn' | 'enabled' | 'sendDefaultPii' | 'environment' | 'tracesSampleRate'
+  | 'dsn'
+  | 'enabled'
+  | 'sendDefaultPii'
+  | 'environment'
+  | 'tracesSampleRate'
+  | 'enableAutoSessionTracking'
+  | 'beforeBreadcrumb'
+  | 'beforeSend'
 >;
 
 /**
  * Crash and error reporting. Off when no DSN is configured (local development, CI).
  * Never sends personal data; performance tracing is off to stay within the free plan.
+ * What a report leaves out is promised in docs/play/privacy-policy.md: keep the two in step.
  */
 export function buildSentryOptions(dsn: string | undefined, environment: string): SentryOptions {
   return {
@@ -30,6 +38,15 @@ export function buildSentryOptions(dsn: string | undefined, environment: string)
     sendDefaultPii: false,
     environment,
     tracesSampleRate: 0,
+    // No session report at every launch: something is sent only when an error happens.
+    enableAutoSessionTracking: false,
+    // Taps carry the button's label, and an answer button's label is the answer's text.
+    beforeBreadcrumb: (breadcrumb) => (breadcrumb.category === 'touch' ? null : breadcrumb),
+    // No user on a report (Sentry may fill one in with an installation ID).
+    beforeSend: (event) => {
+      const { user: _user, ...rest } = event;
+      return rest;
+    },
   };
 }
 

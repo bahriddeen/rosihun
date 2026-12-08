@@ -19,6 +19,26 @@ describe('buildSentryOptions', () => {
   });
 });
 
+describe('what crash reports leave out (docs/play/privacy-policy.md)', () => {
+  const options = buildSentryOptions('https://key@o0.ingest.sentry.io/0', 'production');
+
+  test('no launch-time session reports: something is sent only when an error happens', () => {
+    expect(options.enableAutoSessionTracking).toBe(false);
+  });
+
+  test("taps are not recorded (an answer button's label is the answer's text)", () => {
+    expect(options.beforeBreadcrumb?.({ category: 'touch', message: 'A) Nosiya' })).toBeNull();
+    const navigation = { category: 'navigation', message: '/practice' };
+    expect(options.beforeBreadcrumb?.(navigation)).toBe(navigation);
+  });
+
+  test('no user is attached to a report', async () => {
+    const event = { type: undefined, user: { id: 'abc', ip_address: '1.2.3.4' }, message: 'x' };
+    const sent = await options.beforeSend?.(event, {});
+    expect(sent).toEqual({ type: undefined, message: 'x' });
+  });
+});
+
 describe('sentryDsn', () => {
   test("uses the rosihun project's DSN by default", () => {
     expect(sentryDsn(undefined)).toBe(
