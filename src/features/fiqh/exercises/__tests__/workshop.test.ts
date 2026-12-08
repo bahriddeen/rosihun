@@ -54,6 +54,16 @@ describe('checkWorkshop (the client’s rule)', () => {
     ).toBe(true);
   });
 
+  test('"2,375" can be a decimal and "37.500" a thousands group (Uzbek and Turkish writing)', () => {
+    const exact = { type: 'num', value: 2.375, unit: 'kg' } as const;
+    expect(checkWorkshop(exact, { value: '2,375', none: false })).toBe(true);
+    expect(checkWorkshop(exact, { value: '2.375', none: false })).toBe(true);
+    const money = { type: 'num', value: 37500, unit: 'söm' } as const;
+    expect(checkWorkshop(money, { value: '37.500', none: false })).toBe(true);
+    expect(checkWorkshop(money, { value: '37,500', none: false })).toBe(true);
+    expect(checkWorkshop(money, { value: '37,5', none: false })).toBe(false);
+  });
+
   test('numbers typed with Arabic digits, the Arabic decimal mark, or commas between thousands', () => {
     const money = { type: 'num', value: 37500, unit: 'söm' } as const;
     expect(checkWorkshop(money, { value: '٣٧٥٠٠', none: false })).toBe(true);

@@ -13,16 +13,17 @@ function westernDigits(text: string): string {
 }
 
 /**
- * "12,5", "12.5", "37 500", "37,500" and "٣٧٥٠٠" are all numbers; anything else is not. A comma before
- * groups of exactly three digits separates thousands; otherwise it is the decimal mark.
+ * The ways a typed number can be read: "12,5", "12.5", "37 500" and "٣٧٥٠٠" have one reading. A comma
+ * or a dot before groups of exactly three digits has two: "2,375" is 2.375 in Uzbek and Turkish but
+ * 2375 in English, "37.500" is 37500 in Turkish. Empty when the text is not a number.
  */
-function parseNumber(text: string): number | null {
+function readNumber(text: string): number[] {
   const compact = westernDigits(text).replace(/\s/g, '');
-  const cleaned = /^-?\d{1,3}(,\d{3})+$/.test(compact)
-    ? compact.replace(/,/g, '')
-    : compact.replace(',', '.');
-  if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return null;
-  return Number(cleaned);
+  const readings: number[] = [];
+  const decimal = compact.replace(',', '.');
+  if (/^-?\d+(\.\d+)?$/.test(decimal)) readings.push(Number(decimal));
+  if (/^-?\d{1,3}([,.]\d{3})+$/.test(compact)) readings.push(Number(compact.replace(/[,.]/g, '')));
+  return readings;
 }
 
 /**
@@ -39,8 +40,8 @@ export function checkWorkshop(work: Workshop, answer: WorkshopAnswer): boolean {
   if (!('none' in answer)) return false;
   if (work.value === null) return answer.none;
   if (answer.none) return false;
-  const value = parseNumber(answer.value);
-  return value !== null && Math.abs(value - work.value) < 0.011;
+  const target = work.value;
+  return readNumber(answer.value).some((value) => Math.abs(value - target) < 0.011);
 }
 
 /** What "Show solution" shows: the first solution's animals, or the number (null = "none"). */
