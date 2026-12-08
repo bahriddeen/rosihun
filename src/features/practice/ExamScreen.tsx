@@ -112,7 +112,11 @@ export function ExamScreen({ session }: { session: PracticeSession }) {
   const { t } = useTranslation();
   const naskh = useUiLanguage() === 'ar';
   const { wide } = useLayout();
-  const { answer, next, previous, goTo, toggleFlag } = usePractice();
+  const answer = usePractice((s) => s.answer);
+  const next = usePractice((s) => s.next);
+  const previous = usePractice((s) => s.previous);
+  const goTo = usePractice((s) => s.goTo);
+  const toggleFlag = usePractice((s) => s.toggleFlag);
   const [finishing, setFinishing] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const guard = useLeaveGuard(true);

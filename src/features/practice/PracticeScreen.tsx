@@ -44,7 +44,9 @@ function EndSheet({ visible, onClose }: { visible: boolean; onClose: () => void 
 function Practice({ session }: { session: PracticeSession }) {
   const { t } = useTranslation();
   const naskh = useUiLanguage() === 'ar';
-  const { choose, skip, next } = usePractice();
+  const choose = usePractice((s) => s.choose);
+  const skip = usePractice((s) => s.skip);
+  const next = usePractice((s) => s.next);
   const [ending, setEnding] = useState(false);
   const guard = useLeaveGuard(true);
   const title = useSessionTitle(session);

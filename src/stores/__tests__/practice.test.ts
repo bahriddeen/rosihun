@@ -137,6 +137,18 @@ describe('usePractice', () => {
     expect(remainingMs(session()!, Date.now())).toBeNull();
   });
 
+  test('a tick that changes nothing keeps the same session, so screens do not redraw', () => {
+    usePractice.getState().startQuduri([asked('a'), asked('b')], {
+      mode: 'exam',
+      topicIds: ['quduri-k01'],
+      timeLimitMs: null,
+    });
+    const before = usePractice.getState().session;
+    usePractice.getState().tick();
+    usePractice.getState().goTo(0);
+    expect(usePractice.getState().session).toBe(before);
+  });
+
   test('reviewing the mistakes of an exam is a practice session', () => {
     usePractice.getState().startQuduri([asked('q1'), asked('q2')], {
       mode: 'exam',

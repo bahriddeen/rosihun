@@ -116,8 +116,10 @@ export const usePractice = create<PracticeState>()((set, get) => {
   /** Changes the session in progress; does nothing without one or after it finished. */
   const update = (change: (session: PracticeSession) => Partial<PracticeSession>) => {
     const session = get().session;
-    if (session && session.finishedAt === null)
-      set({ session: { ...session, ...change(session) } });
+    if (!session || session.finishedAt !== null) return;
+    const changes = change(session);
+    // An empty change (a clock tick without a time limit…) keeps the same object, so screens don't redraw.
+    if (Object.keys(changes).length > 0) set({ session: { ...session, ...changes } });
   };
   const advance = (session: PracticeSession): Partial<PracticeSession> => {
     if (session.index + 1 < session.questions.length) return { index: session.index + 1 };
@@ -162,7 +164,12 @@ export const usePractice = create<PracticeState>()((set, get) => {
     previous: () => update((session) => ({ index: Math.max(0, session.index - 1) })),
     goTo: (index) =>
       update((session) =>
-        session.mode === 'exam' && index >= 0 && index < session.questions.length ? { index } : {},
+        session.mode === 'exam' &&
+        index !== session.index &&
+        index >= 0 &&
+        index < session.questions.length
+          ? { index }
+          : {},
       ),
     toggleFlag: () =>
       update((session) => {
