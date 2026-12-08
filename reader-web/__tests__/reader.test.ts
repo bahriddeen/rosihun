@@ -119,6 +119,41 @@ describe('the reader page', () => {
     expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1150 - 800 / 3);
   });
 
+  test('a chapter without a saved place opens at the top, wherever the last one was', () => {
+    const reader = open();
+    reader.receive(load());
+    stubLayout();
+    jest.runOnlyPendingTimers();
+    layout.scrollY = 1600; // the end of the first chapter
+    posted.length = 0;
+    reader.receive(load({ chapterId: 'c2' }));
+    stubLayout();
+    jest.runOnlyPendingTimers();
+    expect(layout.scrollY).toBe(0);
+    const position = posted.find((m) => m.type === 'position');
+    expect(position).toMatchObject({ chapterId: 'c2', page: 1, progress: 0 });
+  });
+
+  test('at the very end of a chapter the page line says the last page', () => {
+    const reader = open();
+    reader.receive(load());
+    stubLayout();
+    // 2500 px is not a whole number of 800 px screens: 4 pages, the last one short.
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      get: () => 2500,
+    });
+    jest.runOnlyPendingTimers();
+    posted.length = 0;
+    layout.scrollY = 1700;
+    window.dispatchEvent(new Event('scroll'));
+    jest.advanceTimersByTime(250);
+    expect(posted.filter((m) => m.type === 'position').at(-1)).toMatchObject({
+      page: 4,
+      pages: 4,
+    });
+  });
+
   test('a target share of the chapter scrolls there', () => {
     const reader = open();
     reader.receive(load());

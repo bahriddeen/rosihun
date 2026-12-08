@@ -65,7 +65,8 @@ export function readPosition(
     paragraphId: top?.paragraphId ?? null,
     offset: top?.offset ?? 0,
     progress: max > 0 ? clamp(y / max, 0, 1) : 1,
-    page: Math.min(pages, Math.floor(y / height) + 1),
+    // The last screen is short unless the chapter is a whole number of screens: the end is the last page.
+    page: y >= max - 1 ? pages : Math.min(pages, Math.floor(y / height) + 1),
     pages,
     visible: { first: top?.paragraphId ?? null, last },
   };

@@ -157,6 +157,8 @@ export function createReader(win: Window, post: (message: PageToApp) => void) {
             find && target && 'paragraphId' in target ? firstFind(root, target.paragraphId) : null;
           if (match) scrollToElement(match);
           else if (target) scrollToTarget(root, target);
+          // No saved place: the top, not where the last chapter was scrolled to.
+          else win.scrollTo(0, 0);
           post({ type: 'loaded', chapterId, pages: pageCount() });
           report();
         });
