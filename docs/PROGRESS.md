@@ -351,8 +351,8 @@ Eight small points are left for later (listed in the owner summary; the main one
 - 1166 tests pass (163 files, two Jest projects); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
 - `npm run reader:build` gives the committed reader page byte for byte; the iOS and Android bundles build (`npx expo export`).
 - Maestro test, smoke and reader flows pass on the phone and tablet emulators.
-- Preview build (release mode, for the owner's Android phone): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/da042f15-e873-45c2-8fd0-fc196cc3e014>.
-- Production build (the `.aab` for Google Play): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/8e6b43a9-c992-415e-be24-ec5bed2ec8cc>. This first production build created the app's upload key, kept in the Expo account.
+- Preview build (release mode, for the owner's Android phone): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/da042f15-e873-45c2-8fd0-fc196cc3e014>; install file: <https://expo.dev/artifacts/eas/y5PteMWidrDQYup8JyiGABwWOShz7NvaHXpjhEeWvPk.apk>.
+- Production build (the `.aab` for Google Play): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/8e6b43a9-c992-415e-be24-ec5bed2ec8cc>; file: <https://expo.dev/artifacts/eas/8w3Qe4M3gaDEb5kN6YskXQf20wsnofybHYarDY4VxS0.aab>. This first production build created the app's upload key, kept in the Expo account.
 
 ### Closed test on Google Play
 
