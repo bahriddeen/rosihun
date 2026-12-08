@@ -52,6 +52,8 @@ export function ReaderSlider({ progress, page, pages, onSeek, colors }: ReaderSl
         if (event.nativeEvent.actionName === 'decrement') seekPage(page - 1);
       }}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      // locationX is measured from the view under the finger: the handle and track must not be it.
+      pointerEvents="box-only"
       onStartShouldSetResponder={() => true}
       onMoveShouldSetResponder={() => true}
       onResponderTerminationRequest={() => false}

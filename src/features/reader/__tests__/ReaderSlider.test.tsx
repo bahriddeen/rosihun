@@ -40,6 +40,13 @@ describe('ReaderSlider', () => {
     expect(onSeek).toHaveBeenCalledWith(0.5);
   });
 
+  test('the touch always lands on the slider, never on its handle or track', async () => {
+    // React Native measures locationX from the view under the finger: dragging the 16 pt handle read
+    // as 0–16 pt, so the handle jumped to the start of the chapter.
+    const { slider } = await renderSlider();
+    expect(slider.props.pointerEvents).toBe('box-only');
+  });
+
   test('a tap outside the track is kept within the chapter', async () => {
     const { onSeek, slider } = await renderSlider();
     await fireEvent(slider, 'layout', layout);
