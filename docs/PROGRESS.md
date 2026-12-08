@@ -291,7 +291,7 @@ Preview build (release mode, what store users get), 7 Dec: <https://expo.dev/art
 - Maestro smoke and reader flows pass on the phone and tablet emulators.
 
 
-## Phase 4 — Tests (started 7 Dec 2026, branch `phase-4-tests`)
+## Phase 4 — Tests (started 7 Dec 2026, approved 8 Dec 2026, branch `phase-4-tests` merged into `main`)
 
 **Built; waiting for the owner's review.** Task plan: `docs/plans/2026-12-07-phase-4-tests.md`.
 

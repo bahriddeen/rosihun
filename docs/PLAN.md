@@ -675,7 +675,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 4 — Tests
 
-**Status: ✅ built, waiting for your review (branch `phase-4-tests`).** Task plan: `docs/plans/2026-12-07-phase-4-tests.md`; notes in `docs/PROGRESS.md`. Everything in the app is done and checked on Android emulators (phone and tablet, Uzbek and Arabic, light and dark) and the iPhone simulator. **The closed test is not live yet:** the kit is ready in `docs/play/` (listing texts, privacy policy, Data safety and content rating answers, a step-by-step guide), and it waits for your Google Play account, the privacy policy page and the 12 testers. The app icon is still Expo's placeholder (the logo icon is a Phase 8 task; decide whether to bring it forward).
+**Status: ✅ app part done, approved 8 Dec 2026 (branch `phase-4-tests`, merged into `main`).** Task plan: `docs/plans/2026-12-07-phase-4-tests.md`; notes in `docs/PROGRESS.md`. Everything in the app is done and checked on Android emulators (phone and tablet, Uzbek and Arabic, light and dark) and the iPhone simulator. **The closed test is not live yet:** the kit is ready in `docs/play/` (listing texts, privacy policy, Data safety and content rating answers, a step-by-step guide), and it waits for your Google Play account, the privacy policy page and the 12 testers. The app icon is still Expo's placeholder (the logo icon is a Phase 8 task; decide whether to bring it forward).
 
 **Your prerequisites:**
 - Your personal Google Play developer account.
