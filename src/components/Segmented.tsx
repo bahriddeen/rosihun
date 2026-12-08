@@ -13,6 +13,11 @@ export type SegmentedProps<T extends string> = {
   onChange: (value: T) => void;
   /** Each choice at least as wide as its word, sharing what is left, instead of equal widths ("Hammasi" is never cut off). */
   fit?: boolean;
+  /**
+   * With `fit`: only as wide as the words, not filling the row, and a little smaller, so something can
+   * sit beside it (the phone test builder's summary, sized as TestBuilder.dc.html).
+   */
+  compact?: boolean;
 };
 
 /** A row of 2–4 exclusive choices (reader theme, test length…). */
@@ -22,13 +27,14 @@ export function Segmented<T extends string>({
   value,
   onChange,
   fit = false,
+  compact = false,
 }: SegmentedProps<T>) {
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
       className="flex-row bg-surface2"
-      style={{ borderRadius: 12, padding: 4, gap: 4 }}
+      style={{ borderRadius: compact ? 10 : 12, padding: compact ? 3 : 4, gap: compact ? 2 : 4 }}
     >
       {options.map((option) => {
         const selected = option.value === value;
@@ -43,16 +49,16 @@ export function Segmented<T extends string>({
             style={{
               // A plain style: the flex-1 class did not reach the choices inside a sheet on Android.
               flex: fit ? undefined : 1,
-              minHeight: 36,
-              borderRadius: 9,
-              paddingHorizontal: fit ? 10 : 8,
+              minHeight: compact ? 32 : 36,
+              borderRadius: compact ? 8 : 9,
+              paddingHorizontal: fit && !compact ? 10 : 8,
               minWidth: fit ? 40 : undefined,
-              flexGrow: fit ? 1 : undefined,
+              flexGrow: fit && !compact ? 1 : undefined,
             }}
           >
             <AppText
               weight={selected ? 'semibold' : 'medium'}
-              size={14}
+              size={compact ? 13 : 14}
               className={selected ? 'text-ink' : 'text-ink2'}
               numberOfLines={1}
             >

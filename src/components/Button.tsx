@@ -29,6 +29,8 @@ const VARIANTS: Record<
 const SIZES = {
   md: { height: 44, borderRadius: 10, paddingHorizontal: 16, text: 15, icon: 18 },
   lg: { height: 52, borderRadius: 14, paddingHorizontal: 20, text: 16, icon: 20 },
+  /** A bottom bar with two buttons side by side (the phone test builder). */
+  bar: { height: 50, borderRadius: 14, paddingHorizontal: 12, text: 15, icon: 18 },
 } as const;
 
 export type ButtonProps = {

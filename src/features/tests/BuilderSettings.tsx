@@ -110,17 +110,21 @@ export function CountPicker({
   value,
   onChange,
   fit,
+  compact,
 }: {
   value: QuestionCount;
   onChange: (count: QuestionCount) => void;
   /** Words decide the widths, so "Hammasi" fits in narrow places (phone footer, tablet column). */
   fit?: boolean;
+  /** Only as wide as the words (the phone footer, beside the summary). */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <Segmented
       label={t('tests.count')}
       fit={fit}
+      compact={compact}
       value={String(value)}
       onChange={(next) => onChange(next === 'all' ? 'all' : (Number(next) as QuestionCount))}
       options={QUESTION_COUNTS.map((count) => ({
@@ -132,7 +136,7 @@ export function CountPicker({
 }
 
 /** Start, saying how many questions it gives, or why it can't start. */
-export function StartButton({ builder }: { builder: Builder }) {
+export function StartButton({ builder, size = 'lg' }: { builder: Builder; size?: 'lg' | 'bar' }) {
   const { t } = useTranslation();
   const { startN } = builder;
   const label =
@@ -141,7 +145,7 @@ export function StartButton({ builder }: { builder: Builder }) {
       : builder.allSolved
         ? t('tests.allSolved')
         : t('tests.chooseTopic');
-  return <Button label={label} onPress={builder.start} disabled={startN === 0} size="lg" block />;
+  return <Button label={label} onPress={builder.start} disabled={startN === 0} size={size} block />;
 }
 
 /** "N topics chosen · M questions available". */

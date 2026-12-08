@@ -80,19 +80,19 @@ export function BuilderPhoneFooter({ builder }: { builder: Builder }) {
         <View className="flex-1">
           <Summary topicCount={builder.state.topicIds.length} available={builder.available} />
         </View>
-        <CountPicker value={builder.state.count} onChange={builder.setCount} fit />
+        <CountPicker value={builder.state.count} onChange={builder.setCount} fit compact />
       </View>
       <View className="flex-row" style={{ gap: 8, marginTop: 10 }}>
         <Button
           label={builder.state.mode === 'exam' ? t('tests.exam') : t('tests.practice')}
           onPress={() => setModes(true)}
           variant="secondary"
-          size="lg"
+          size="bar"
           icon={builder.state.mode === 'exam' ? 'clock' : 'book-closed'}
           menu
         />
         <View className="flex-1">
-          <StartButton builder={builder} />
+          <StartButton builder={builder} size="bar" />
         </View>
       </View>
       <Sheet visible={modes} onClose={() => setModes(false)} title={t('tests.mode')}>

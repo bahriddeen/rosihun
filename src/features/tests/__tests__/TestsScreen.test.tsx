@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { StyleSheet } from 'react-native';
 
 import * as queries from '@/content/queries';
 import { clearContentQueryCache } from '@/content/useContentQuery';
@@ -163,6 +164,24 @@ describe('Tests: Quduri builder', () => {
     const start = await screen.findByRole('button', { name: 'Hammasi yeçilgan' });
     expect(start.props.accessibilityState).toMatchObject({ disabled: true });
     expect(screen).toHavePathname('/tests');
+  });
+
+  test('the phone footer keeps room for the summary: the count choices are only as wide as their words', async () => {
+    const grows = () =>
+      StyleSheet.flatten(screen.getByRole('radio', { name: 'Hammasi' }).props.style)?.flexGrow;
+    await renderRoutes(routes, { db, initialUrl: '/tests?topic=quduri-k01' });
+    expect(await screen.findByText('1 mavzu tanlandi')).toBeTruthy();
+    expect(grows()).toBeUndefined();
+  });
+
+  test('the phone footer is as tight as the design (TestBuilder.dc.html), so a 390 pt phone shows every word', async () => {
+    const style = (role: 'radio' | 'button', name: string | RegExp) =>
+      StyleSheet.flatten(screen.getByRole(role, { name }).props.style);
+    await renderRoutes(routes, { db, initialUrl: '/tests?topic=quduri-k01' });
+    expect(await screen.findByText('1 mavzu tanlandi')).toBeTruthy();
+    expect(style('radio', 'Hammasi')).toMatchObject({ paddingHorizontal: 8, minHeight: 32 });
+    expect(style('button', /^Maşq/)).toMatchObject({ height: 50, paddingHorizontal: 12 });
+    expect(style('button', /^Boşlaş/)).toMatchObject({ height: 50 });
   });
 
   test('a failure loading the questions shows an error with Retry', async () => {

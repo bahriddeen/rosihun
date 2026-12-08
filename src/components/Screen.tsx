@@ -15,7 +15,7 @@ export type ScreenProps = {
   edges?: readonly Edge[];
   /** The design's 20 pt side padding. */
   padded?: boolean;
-  /** Fixed content under the scroll area (a start button). */
+  /** A fixed bar under the scroll area, edge to edge; it draws its own padding (the phone test builder). */
   footer?: ReactNode;
   testID?: string;
 };
@@ -52,7 +52,7 @@ export function Screen({
           {children}
         </View>
       )}
-      {footer ? <View style={[column, { paddingVertical: 12 }]}>{footer}</View> : null}
+      {footer ? <View testID="screen-footer">{footer}</View> : null}
     </SafeAreaView>
   );
 }
