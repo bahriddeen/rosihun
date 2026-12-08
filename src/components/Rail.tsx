@@ -29,8 +29,10 @@ export function Rail({ active, onSelect, onPremium }: RailProps) {
     <View
       accessibilityRole="tablist"
       accessibilityLabel={t('tabs.navLabel')}
+      testID="rail"
       className="border-e border-line bg-surface"
-      style={{ width: 96 + insets.left, paddingStart: insets.left }}
+      // The side insets (camera, rounded corners) are kept clear by the app frame (AppStack).
+      style={{ width: 96 }}
     >
       {/* Scrolls when the tabs do not fit (a phone on its side with large text). */}
       <ScrollView

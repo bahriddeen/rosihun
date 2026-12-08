@@ -76,6 +76,19 @@ describe('navigation', () => {
     expect(screen.getByRole('tab', { name: 'Boş sahifa' })).toBeSelected();
   });
 
+  test('every screen stays clear of the camera and rounded corners of a phone on its side', async () => {
+    useSettings.setState({ onboarded: true, language: 'uz' });
+    await renderRouter(routes, { initialUrl: '/' });
+    await waitFor(() => expect(screen).toHavePathname('/'));
+    // Safe-area insets are physical (the camera is on the left or the right), whatever the language.
+    expect(screen.getByTestId('app-frame').props.edges).toEqual({
+      top: 'off',
+      bottom: 'off',
+      left: 'additive',
+      right: 'additive',
+    });
+  });
+
   test('Welcome cannot be reopened once done', async () => {
     useSettings.setState({ onboarded: true, language: 'uz' });
     await renderRouter(routes, { initialUrl: '/welcome' });

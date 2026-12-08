@@ -24,6 +24,8 @@ export type RenderOptions = {
   language?: Language;
   /** Window size seen by `useWindowDimensions`. Default: a phone, 390 × 844. */
   layout?: { width: number; height: number };
+  /** Safe-area insets. Default: an iPhone held upright (47 top, 34 bottom). */
+  insets?: { top: number; left: number; right: number; bottom: number };
 };
 
 const PHONE = { width: 390, height: 844 };
@@ -67,7 +69,7 @@ export async function renderWithProviders(ui: ReactElement, options: RenderOptio
 
   const metrics = {
     frame: { x: 0, y: 0, width, height },
-    insets: { top: 47, left: 0, right: 0, bottom: 34 },
+    insets: options.insets ?? { top: 47, left: 0, right: 0, bottom: 34 },
   };
   const userDb = options.userDb ?? (await memoryUserDb());
   // A wrapper (not a parent element) so `rerender` keeps the providers.

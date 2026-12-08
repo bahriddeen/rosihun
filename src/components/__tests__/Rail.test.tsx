@@ -1,4 +1,5 @@
 import { fireEvent, screen, within } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { renderWithProviders } from '@/test-utils/render';
@@ -55,5 +56,13 @@ describe('Rail', () => {
     await renderWithProviders(<Rail active="index" onSelect={jest.fn()} />);
     for (const name of ['index', 'library', 'tests', 'resources', 'profile'])
       expect(screen.getByTestId(`tab-pill-${name}`).props.collapsable).toBe(false);
+  });
+
+  test('the side insets are left to the app frame: the rail is 96 pt wide on a phone on its side', async () => {
+    await renderWithProviders(<Rail active="index" onSelect={jest.fn()} />, {
+      layout: { width: 844, height: 390 },
+      insets: { top: 0, left: 59, right: 59, bottom: 21 },
+    });
+    expect(StyleSheet.flatten(screen.getByTestId('rail').props.style).width).toBe(96);
   });
 });

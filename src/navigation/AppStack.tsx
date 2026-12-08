@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router';
 import type { ComponentProps } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/stores/settings';
 
@@ -33,15 +34,19 @@ export const STACK_SCREENS: readonly { name: string; options?: ScreenOptions }[]
 export function AppStack() {
   const onboarded = useSettings((state) => state.onboarded);
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={!onboarded}>
-        <Stack.Screen name="welcome" />
-      </Stack.Protected>
-      <Stack.Protected guard={onboarded}>
-        {STACK_SCREENS.map(({ name, options }) => (
-          <Stack.Screen key={name} name={name} options={options} />
-        ))}
-      </Stack.Protected>
-    </Stack>
+    // A phone on its side: every screen stays clear of the camera and the rounded corners. The insets
+    // are physical sides, so left / right here (not start / end). Screens pad only top and bottom.
+    <SafeAreaView testID="app-frame" edges={['left', 'right']} className="flex-1 bg-bg">
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={!onboarded}>
+          <Stack.Screen name="welcome" />
+        </Stack.Protected>
+        <Stack.Protected guard={onboarded}>
+          {STACK_SCREENS.map(({ name, options }) => (
+            <Stack.Screen key={name} name={name} options={options} />
+          ))}
+        </Stack.Protected>
+      </Stack>
+    </SafeAreaView>
   );
 }
