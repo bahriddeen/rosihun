@@ -54,6 +54,16 @@ describe('checkWorkshop (the client’s rule)', () => {
     ).toBe(true);
   });
 
+  test('numbers typed with Arabic digits, the Arabic decimal mark, or commas between thousands', () => {
+    const money = { type: 'num', value: 37500, unit: 'söm' } as const;
+    expect(checkWorkshop(money, { value: '٣٧٥٠٠', none: false })).toBe(true);
+    expect(checkWorkshop(money, { value: '۳۷۵۰۰', none: false })).toBe(true);
+    expect(checkWorkshop(money, { value: '37,500', none: false })).toBe(true);
+    expect(checkWorkshop(money, { value: '1,234,5', none: false })).toBe(false);
+    expect(checkWorkshop(crop, { value: '١٢٫٥', none: false })).toBe(true);
+    expect(checkWorkshop(crop, { value: '12,50', none: false })).toBe(true);
+  });
+
   test('"none" is right only when nothing is due, and wrong when something is', () => {
     expect(checkWorkshop(none, { value: '', none: true })).toBe(true);
     expect(checkWorkshop(none, { value: '0', none: false })).toBe(false);

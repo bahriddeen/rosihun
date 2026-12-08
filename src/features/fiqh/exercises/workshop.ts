@@ -3,9 +3,24 @@ import type { Workshop } from '../questions';
 /** What the user entered: animals counted with − / +, or a number (or "none" chosen). */
 export type WorkshopAnswer = { counts: Record<string, number> } | { value: string; none: boolean };
 
-/** "12,5", "12.5" and "37 500" are all numbers; anything else is not. */
+/** Arabic-Indic (٠–٩) and Persian (۰–۹) digits as 0–9; the Arabic decimal mark ٫ as "."; ٬ dropped. */
+function westernDigits(text: string): string {
+  return text
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/\u066b/g, '.')
+    .replace(/\u066c/g, '');
+}
+
+/**
+ * "12,5", "12.5", "37 500", "37,500" and "٣٧٥٠٠" are all numbers; anything else is not. A comma before
+ * groups of exactly three digits separates thousands; otherwise it is the decimal mark.
+ */
 function parseNumber(text: string): number | null {
-  const cleaned = text.replace(/\s/g, '').replace(',', '.');
+  const compact = westernDigits(text).replace(/\s/g, '');
+  const cleaned = /^-?\d{1,3}(,\d{3})+$/.test(compact)
+    ? compact.replace(/,/g, '')
+    : compact.replace(',', '.');
   if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return null;
   return Number(cleaned);
 }
