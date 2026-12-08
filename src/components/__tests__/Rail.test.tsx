@@ -50,4 +50,10 @@ describe('Rail', () => {
     });
     expect(screen.queryByRole('button', { name: 'Premium' })).toBeNull();
   });
+
+  test('the pill behind every tab stays a real Android view, so its rounded corners survive a switch', async () => {
+    await renderWithProviders(<Rail active="index" onSelect={jest.fn()} />);
+    for (const name of ['index', 'library', 'tests', 'resources', 'profile'])
+      expect(screen.getByTestId(`tab-pill-${name}`).props.collapsable).toBe(false);
+  });
 });

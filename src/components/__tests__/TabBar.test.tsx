@@ -34,4 +34,10 @@ describe('TabBar', () => {
     await renderWithProviders(<TabBar active="index" onSelect={jest.fn()} />, { language: 'ar' });
     expect(screen.getByRole('tab', { name: 'الإعدادات' })).toBeTruthy();
   });
+
+  test('the pill behind every tab stays a real Android view, so its rounded corners survive a switch', async () => {
+    await renderWithProviders(<TabBar active="index" onSelect={jest.fn()} />);
+    for (const name of ['index', 'library', 'tests', 'resources', 'profile'])
+      expect(screen.getByTestId(`tab-pill-${name}`).props.collapsable).toBe(false);
+  });
 });

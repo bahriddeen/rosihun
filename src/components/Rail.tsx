@@ -64,6 +64,10 @@ export function Rail({ active, onSelect, onPremium }: RailProps) {
                 style={{ width: 80, gap: 4, paddingVertical: compactHeight ? 3 : 6 }}
               >
                 <View
+                  testID={`tab-pill-${tab.name}`}
+                  // Android flattens a view with no background out of its tree; given one later, it loses
+                  // its corner radius (a square pill). Keep it a real view.
+                  collapsable={false}
                   className={`items-center justify-center ${selected ? 'bg-primary-tint' : ''}`}
                   style={{ width: 56, height: 34, borderRadius: 17 }}
                 >
