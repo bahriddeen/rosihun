@@ -188,4 +188,22 @@ describe('Leaving a test', () => {
     await waitFor(() => expect(screen).toHavePathname('/tests'));
     expect(usePractice.getState().session).toBeNull();
   });
+
+  test('the test is thrown away only once its screen is gone (no "no test" flash)', async () => {
+    await openFromTests('practice');
+    let questionShownWhenDiscarded: boolean | null = null;
+    const unsubscribe = usePractice.subscribe((state) => {
+      if (state.session === null && questionShownWhenDiscarded === null)
+        questionShownWhenDiscarded = screen.queryByText('Savol 1') !== null;
+    });
+    try {
+      await act(async () => router.back());
+      await fireEvent.press(await screen.findByRole('button', { name: 'Çiqiş' }));
+      await waitFor(() => expect(usePractice.getState().session).toBeNull());
+      expect(questionShownWhenDiscarded).toBe(false);
+      expect(screen.queryByText('Hozir test yöq')).toBeNull();
+    } finally {
+      unsubscribe();
+    }
+  });
 });

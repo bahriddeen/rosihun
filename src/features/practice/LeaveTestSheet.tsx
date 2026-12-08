@@ -19,8 +19,13 @@ export function useLeaveGuard(active: boolean) {
   usePreventRemove(active && !leaving, ({ data }) => setPending(data.action));
   useEffect(() => {
     if (!leaving || !pending) return;
+    const left = usePractice.getState().session?.id;
     navigation.dispatch(pending);
-    usePractice.getState().discard();
+    // Thrown away once the screen is gone (discarding now would redraw the screen sliding out as
+    // "no test"), and only the test that was left.
+    return () => {
+      if (usePractice.getState().session?.id === left) usePractice.getState().discard();
+    };
   }, [leaving, pending, navigation]);
   return {
     asking: pending !== null && !leaving,
