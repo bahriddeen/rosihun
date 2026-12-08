@@ -154,7 +154,8 @@ describe('ResultScreen', () => {
   test('Arabic: the scores keep their left-to-right order', async () => {
     finished(FIVE, [0, 0, 0, 2, null]);
     await renderRoutes(routes, { db, initialUrl: '/practice/result', language: 'ar' });
-    expect(await screen.findByText('\u20680/2 · 0٪\u2069')).toBeTruthy();
+    // The whole line is isolated here; the Arabic translation isolates the fraction too.
+    expect(await screen.findByText('\u2068\u20680/2\u2069 · 0٪\u2069')).toBeTruthy();
   });
 
   test('without a finished test: an empty state leading to Tests', async () => {

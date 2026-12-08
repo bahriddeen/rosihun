@@ -32,6 +32,13 @@ describe('UI translations', () => {
     }
   });
 
+  test('Arabic keeps "1 / 13" in reading order: two numbers around a slash are isolated', () => {
+    const fractions = leafValues(ar).filter((value) => /\}\}\s*\/\s*\{\{/.test(value));
+    expect(fractions.length).toBeGreaterThan(0);
+    for (const value of fractions)
+      expect(value).toMatch(/\u2068\{\{\w+\}\}\s*\/\s*\{\{\w+\}\}\u2069/);
+  });
+
   test('tab labels match the design', () => {
     expect(uz.tabs.home).toBe('Boş sahifa');
     expect(uz.tabs.resources).toBe('Manbalar');
