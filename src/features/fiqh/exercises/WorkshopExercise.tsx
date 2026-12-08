@@ -212,6 +212,8 @@ export function WorkshopExercise({ chapter }: { chapter: Chapter }) {
   const [status, setStatus] = useState<Status>('idle');
   const [hint, setHint] = useState(false);
   const [solved, setSolved] = useState(0);
+  // Touching an answer after "Right!" asks for Check again; the problem still counts once.
+  const [counted, setCounted] = useState(false);
 
   const ask = (next: string) => {
     setCategory(next);
@@ -221,6 +223,7 @@ export function WorkshopExercise({ chapter }: { chapter: Chapter }) {
     setNone(false);
     setStatus('idle');
     setHint(false);
+    setCounted(false);
   };
   const edited = () => {
     if (status !== 'shown') setStatus('idle');
@@ -236,10 +239,11 @@ export function WorkshopExercise({ chapter }: { chapter: Chapter }) {
     if (status === 'right' || status === 'shown') return;
     const right = checkWorkshop(work, work.type === 'herd' ? { counts } : { value, none });
     setStatus(right ? 'right' : 'wrong');
-    if (right) {
+    if (right && !counted) {
+      setCounted(true);
       setSolved(solved + 1);
       record(solved + 1);
-    } else if (solved === 0) record(0);
+    } else if (!right && solved === 0) record(0);
   };
   const showSolution = () => {
     const solution = workshopSolution(work);

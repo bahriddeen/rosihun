@@ -91,6 +91,24 @@ describe('Calculation workshop (Q7)', () => {
     expect(screen.getByText('Yeçilgan masalalar: 1')).toBeTruthy();
   });
 
+  test('a solved problem counts once, even when touched and checked again', async () => {
+    const next = problems();
+    const { question, work } = next('deve');
+    if (work.type !== 'herd') throw new Error('camels are counted');
+    await renderRoutes(routes, { db, initialUrl: '/fiqh/zakat/exercise/workshop' });
+    await screen.findByText(plainText(question.text));
+    for (const [key, n] of Object.entries(work.solutions[0]!))
+      for (let i = 0; i < n; i++) await fireEvent.press(plus(key));
+    await fireEvent.press(screen.getByRole('button', { name: 'Tekşiriş' }));
+    expect(screen.getByText('Yeçilgan masalalar: 1')).toBeTruthy();
+    for (let round = 0; round < 3; round++) {
+      await fireEvent.press(plus('SH'));
+      await fireEvent.press(minus('SH'));
+      await fireEvent.press(screen.getByRole('button', { name: 'Tekşiriş' }));
+    }
+    expect(screen.getByText('Yeçilgan masalalar: 1')).toBeTruthy();
+  });
+
   test('Hint shows the category’s hint; Show solution fills the answer but solves nothing', async () => {
     const next = problems();
     const { question, work } = next('deve');
