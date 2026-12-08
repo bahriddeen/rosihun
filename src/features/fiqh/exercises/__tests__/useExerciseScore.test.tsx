@@ -1,0 +1,47 @@
+import { act, renderHook, waitFor } from '@testing-library/react-native';
+import type { ReactNode } from 'react';
+import { AppState, type AppStateStatus } from 'react-native';
+
+import { exerciseResults } from '@/db/stats';
+import { UserDbContext } from '@/db/UserDbContext';
+import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
+
+import { useExerciseScore } from '../useExerciseScore';
+
+let db: TestUserDb;
+let appStateListener: ((state: AppStateStatus) => void) | null;
+beforeEach(async () => {
+  db = await memoryUserDb();
+  appStateListener = null;
+  jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
+    appStateListener = listener as (state: AppStateStatus) => void;
+    return { remove: jest.fn() };
+  });
+});
+afterEach(() => db.close());
+
+const wrapper = ({ children }: { children: ReactNode }) => (
+  <UserDbContext.Provider value={db}>{children}</UserDbContext.Provider>
+);
+
+test('the score is saved when the app goes to the background (it may be closed there)', async () => {
+  const { result } = await renderHook(() => useExerciseScore('zakat', 'truefalse'), { wrapper });
+  await act(() => result.current(7));
+  await act(() => appStateListener?.('background'));
+  await waitFor(async () =>
+    expect((await exerciseResults(db, 'zakat')).get('truefalse')).toEqual({ best: 7, last: 7 }),
+  );
+});
+
+test('playing on after coming back saves the new score when the screen closes', async () => {
+  const { result, unmount } = await renderHook(() => useExerciseScore('zakat', 'truefalse'), {
+    wrapper,
+  });
+  await act(() => result.current(7));
+  await act(() => appStateListener?.('background'));
+  await act(() => result.current(9));
+  await unmount();
+  await waitFor(async () =>
+    expect((await exerciseResults(db, 'zakat')).get('truefalse')).toEqual({ best: 9, last: 9 }),
+  );
+});

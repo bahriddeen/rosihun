@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
 
 import type { FiqhChapter } from '@/content/schema/fiqh';
 import { saveExerciseResult } from '@/db/stats';
@@ -8,7 +9,8 @@ import { reportError } from '@/lib/reportError';
 import type { ExerciseKind } from './data';
 
 /**
- * Keeps an exercise's score for this sitting and saves it (best and last) when the screen closes.
+ * Keeps an exercise's score for this sitting and saves it (best and last) when the screen closes, and
+ * when the app goes to the background (the phone may close it there).
  * Nothing is saved when the user tried nothing: the exercise never called `record`.
  */
 export function useExerciseScore(
@@ -17,16 +19,25 @@ export function useExerciseScore(
 ): (score: number) => void {
   const db = useUserDb();
   const score = useRef<number | null>(null);
-  useEffect(
-    () => () => {
-      const value = score.current;
-      if (value === null) return;
-      saveExerciseResult(db, chapter, kind, value).then(notifyUserDataChanged, (error: unknown) =>
-        reportError(error, 'fiqh.exercise.save'),
-      );
-    },
-    [db, chapter, kind],
-  );
+  const saved = useRef<number | null>(null);
+
+  const save = useCallback(() => {
+    const value = score.current;
+    if (value === null || value === saved.current) return;
+    saved.current = value;
+    saveExerciseResult(db, chapter, kind, value).then(notifyUserDataChanged, (error: unknown) =>
+      reportError(error, 'fiqh.exercise.save'),
+    );
+  }, [db, chapter, kind]);
+
+  useEffect(() => save, [save]);
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'background') save();
+    });
+    return () => subscription.remove();
+  }, [save]);
+
   return useCallback((value: number) => {
     score.current = value;
   }, []);
