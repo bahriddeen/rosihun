@@ -43,6 +43,9 @@ export function useBuilder(
   // Until the statistics are read (or if they can't be), nothing counts as solved.
   const solved: SolvedByTopic = solvedState.status === 'ready' ? solvedState.data : NONE;
   const [failed, setFailed] = useState(false);
+  // The choice for which Start found no question after all (the counts were out of date); any change
+  // to the choice makes a new state object, which clears it.
+  const [emptyFor, setEmptyFor] = useState<BuilderState | null>(null);
   const [state, setState] = useState<BuilderState>(() =>
     initialBuilderState(params, topics, isOpen),
   );
@@ -55,14 +58,15 @@ export function useBuilder(
     }, []),
   );
   const available = availableQuestions(state, topics, solved);
-  const startN = canStart(state, topics, solved) ? startCount(state, topics, solved) : 0;
+  const empty = emptyFor === state;
+  const startN = !empty && canStart(state, topics, solved) ? startCount(state, topics, solved) : 0;
   return {
     state,
     solved,
     available,
     startN,
-    /** Every chosen question is solved, with "only unsolved" on. */
-    allSolved: state.onlyUnsolved && state.topicIds.length > 0 && available === 0,
+    /** Every chosen question is solved, with "only unsolved" on (or Start found none left after all). */
+    allSolved: empty || (state.onlyUnsolved && state.topicIds.length > 0 && available === 0),
     /** Loading the questions failed; the screen shows an error with Retry. */
     failed,
     dismissError: () => setFailed(false),
@@ -86,6 +90,7 @@ export function useBuilder(
         const questions = quduriPracticeQuestions(pool, topics, language, startN, rng);
         if (questions.length === 0) {
           starting.current = false;
+          setEmptyFor(state);
           return;
         }
         usePractice.getState().startQuduri(questions, {

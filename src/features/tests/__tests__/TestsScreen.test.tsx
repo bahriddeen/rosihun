@@ -135,6 +135,36 @@ describe('Tests: Quduri builder', () => {
     expect(start.props.accessibilityState).toMatchObject({ disabled: true });
   });
 
+  test('Start that finds no unsolved question after all says so instead of doing nothing', async () => {
+    const userDb = await memoryUserDb();
+    // Solved under another topic (a content update moved the question): the count says 1 unsolved.
+    await saveAttempt(
+      userDb,
+      {
+        kind: 'quduri',
+        chapter: null,
+        mode: 'practice',
+        topicIds: ['quduri-k02'],
+        total: 1,
+        correct: 1,
+        wrong: 0,
+        skipped: 0,
+        percent: 100,
+        timeLimitMs: null,
+        timedOut: false,
+        startedAt: 1,
+        finishedAt: 2,
+      },
+      [{ questionId: 'qd-0001', topicId: 'quduri-k02', source: 'quduri', outcome: 'correct' }],
+    );
+    await renderRoutes(routes, { db, userDb, initialUrl: '/tests?topic=quduri-k01' });
+    await fireEvent.press(await screen.findByRole('checkbox', { name: 'Faqat yeçilmaganlar' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Boşlaş · 1 savol' }));
+    const start = await screen.findByRole('button', { name: 'Hammasi yeçilgan' });
+    expect(start.props.accessibilityState).toMatchObject({ disabled: true });
+    expect(screen).toHavePathname('/tests');
+  });
+
   test('a failure loading the questions shows an error with Retry', async () => {
     const list = jest.spyOn(queries, 'listQuestions').mockRejectedValueOnce(new Error('disk'));
     await renderRoutes(routes, { db, initialUrl: '/tests?topic=quduri-k01' });
