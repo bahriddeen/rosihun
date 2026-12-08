@@ -333,6 +333,27 @@ The Phase 3 development build works for Phase 4 (nothing native changed).
 | Memory cards | ✅ the card turns over |
 | Workshop, number answer | ✅ typing 10000 for 400 000 söm and Check gives "Töğri!" with the working |
 
+### Final review, 8 Dec 2026
+
+A fresh reviewer read the whole branch. No critical problems. Six points were fixed, each with a test that failed first:
+
+- **Crash reports and the privacy text:** Sentry no longer sends a report at every launch, records no taps (an answer button's label is the answer) and attaches no user. The privacy policy and Data safety now mention the random installation ID Sentry may add.
+- **Exam speed:** the exam screen no longer redraws itself every second while the clock ticks.
+- **Workshop numbers:** answers typed with Arabic digits (٤٠٠), the Arabic decimal mark or commas between thousands (37,500) are accepted.
+- A test ended without a single answer is no longer saved as 0%.
+- A fiqh chapter test no longer changes Home's Quduri card.
+- A broken topic list is reported to Sentry instead of being silently ignored.
+
+Eight small points are left for later (listed in the owner summary; the main one to check on a real Android phone is "Report a problem").
+
+### Checks at the end of Phase 4
+
+- 1166 tests pass (163 files, two Jest projects); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- `npm run reader:build` gives the committed reader page byte for byte; the iOS and Android bundles build (`npx expo export`).
+- Maestro test, smoke and reader flows pass on the phone and tablet emulators.
+- Preview build (release mode, for the owner's Android phone): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/da042f15-e873-45c2-8fd0-fc196cc3e014>.
+- Production build (the `.aab` for Google Play): started 8 Dec on EAS; the first production build created the app's upload key, kept in the Expo account.
+
 ### Closed test on Google Play
 
 **Not live yet.** The kit is ready in `docs/play/`: listing texts in Uzbek, Turkish and Arabic, the privacy policy (English, Uzbek, Turkish, Arabic), Data safety and content rating answers checked against Google's help pages, and `closed-test.md`, a step-by-step guide. Waiting for the owner's Google Play account, the privacy policy page, the 12 testers and a decision on the app icon (still Expo's placeholder).
