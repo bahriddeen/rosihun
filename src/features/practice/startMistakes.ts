@@ -2,7 +2,7 @@ import type { Lang } from '@/content/schema/common';
 import type { Question } from '@/content/schema/tests';
 import type { ContentDb } from '@/content/queries';
 import { getAccess, listQuestions, listTopics } from '@/content/queries';
-import { listAttempts, mistakeQuestionIds } from '@/db/attempts';
+import { lastAttempt, mistakeQuestionIds } from '@/db/attempts';
 import type { UserDb } from '@/db/userDb';
 import { createRng } from '@/features/fiqh/rng';
 import { canAccess } from '@/features/premium/access';
@@ -28,7 +28,7 @@ export function pickMistakes(
 }
 
 export type Mistakes = {
-  /** At least one test has been saved (before that, Home keeps its "start a test" card). */
+  /** At least one Quduri test has been saved (before that, Home keeps its "start a test" card). */
   attempted: boolean;
   questions: Question[];
 };
@@ -39,15 +39,15 @@ export async function loadMistakes(
   contentDb: ContentDb,
   premium: boolean,
 ): Promise<Mistakes> {
-  const [attempts, ids, access] = await Promise.all([
-    listAttempts(userDb, { limit: 1 }),
+  const [lastQuduri, ids, access] = await Promise.all([
+    lastAttempt(userDb, { kind: 'quduri', chapter: null }),
     mistakeQuestionIds(userDb),
     getAccess(contentDb),
   ]);
   const pool = await listQuestions(contentDb, { ids });
   const isOpen = (volume: number) =>
     canAccess(access, { kind: 'volume', volume: volume as 1 | 2 | 3 | 4 }, premium);
-  return { attempted: attempts.length > 0, questions: pickMistakes(ids, pool, isOpen) };
+  return { attempted: lastQuduri !== null, questions: pickMistakes(ids, pool, isOpen) };
 }
 
 /** Starts a practice test of these mistakes; returns how many questions it asks. */

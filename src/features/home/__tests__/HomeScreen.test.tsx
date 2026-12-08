@@ -116,6 +116,32 @@ describe('HomeScreen (phone)', () => {
     expectEveryPressableLabelled(screen);
   });
 
+  test('only a fiqh test so far: the card still offers to start a topic test', async () => {
+    const userDb = await memoryUserDb();
+    await saveAttempt(
+      userDb,
+      {
+        kind: 'fiqh',
+        chapter: 'zakat',
+        mode: 'practice',
+        topicIds: ['deve'],
+        total: 1,
+        correct: 0,
+        wrong: 1,
+        skipped: 0,
+        percent: 0,
+        timeLimitMs: null,
+        timedOut: false,
+        startedAt: 1000,
+        finishedAt: 2000,
+      },
+      [],
+    );
+    await renderRoutes(routes, { db, userDb });
+    expect(await screen.findByText('Mavzularni tanlang va boşlang')).toBeTruthy();
+    expect(screen.queryByText('Takrorlaş uçun xato yöq')).toBeNull();
+  });
+
   test('a locked book opens the paywall for that book', async () => {
     await renderRoutes(routes, { db });
     await fireEvent.press(await screen.findByRole('button', { name: /jawhara uz/ }));
