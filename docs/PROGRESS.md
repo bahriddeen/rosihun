@@ -354,6 +354,23 @@ Eight small points are left for later (listed in the owner summary; the main one
 - Preview build (release mode, for the owner's Android phone): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/da042f15-e873-45c2-8fd0-fc196cc3e014>; install file: <https://expo.dev/artifacts/eas/y5PteMWidrDQYup8JyiGABwWOShz7NvaHXpjhEeWvPk.apk>.
 - Production build (the `.aab` for Google Play): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/8e6b43a9-c992-415e-be24-ec5bed2ec8cc>; file: <https://expo.dev/artifacts/eas/8w3Qe4M3gaDEb5kN6YskXQf20wsnofybHYarDY4VxS0.aab>. This first production build created the app's upload key, kept in the Expo account.
 
+### Re-check, 8 Dec 2026
+
+The owner asked for a second look at the fixes and a run on both simulators. Found and fixed, each with a test that failed first:
+
+- **Workshop numbers (a slip in the review fix):** "2,375" was read as 2375. A comma or dot now counts as a decimal mark, and also as a thousands mark when it is followed by exactly three digits ("37,500", "37.500"), so Uzbek and Turkish ways of writing both work.
+- **Start that found nothing:** with "only unsolved" on, Start could do nothing. It now says every question is solved.
+- **Saving a result failed:** the result page now has a Retry button.
+- **Leaving a test:** the "no test" screen no longer flashes for a moment.
+- **Reading time:** the screens are told about new reading time only after it is written.
+- **iPhone workshop:** the number keypad no longer covers the answer, and dragging the page puts it away (the keypad has no Done key).
+- **Test builder on phones (both platforms):** the summary ("1 mavzu tanlandi · 90 ta savol mavjud") was hidden and the Start label was cut off. The bottom panel now runs edge to edge with the design's sizes.
+- **Exam header on phones:** Finish now keeps the 20 pt page margin.
+
+Results: 1176 tests pass (164 files); typecheck, lint, Prettier, `content:check` and `expo-doctor` (20 of 20) are clean. The Maestro smoke, reader and test flows pass on the Android phone emulator. On the iPhone 17 simulator these were checked by hand: Home; the leave sheet; an exam with a 10-minute limit (the clock, the Finish sheet, the result page with wrong answers, Home's streak and its mistakes card); the zakat workshop keypad; and the builder footer.
+
+**Note:** the preview build listed below was made before this re-check, so it does not have these fixes. A new preview build is needed to try them on a phone.
+
 ### Closed test on Google Play
 
 **Not live yet.** The kit is ready in `docs/play/`: listing texts in Uzbek, Turkish and Arabic, the privacy policy (English, Uzbek, Turkish, Arabic), Data safety and content rating answers checked against Google's help pages, and `closed-test.md`, a step-by-step guide. Waiting for the owner's Google Play account, the privacy policy page, the 12 testers and a decision on the app icon (still Expo's placeholder).
