@@ -352,7 +352,7 @@ Eight small points are left for later (listed in the owner summary; the main one
 - `npm run reader:build` gives the committed reader page byte for byte; the iOS and Android bundles build (`npx expo export`).
 - Maestro test, smoke and reader flows pass on the phone and tablet emulators.
 - Preview build (release mode, for the owner's Android phone): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/da042f15-e873-45c2-8fd0-fc196cc3e014>.
-- Production build (the `.aab` for Google Play): started 8 Dec on EAS; the first production build created the app's upload key, kept in the Expo account.
+- Production build (the `.aab` for Google Play): <https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/8e6b43a9-c992-415e-be24-ec5bed2ec8cc>. This first production build created the app's upload key, kept in the Expo account.
 
 ### Closed test on Google Play
 
