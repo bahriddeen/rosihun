@@ -1,10 +1,12 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import type { FiqhTrueFalse } from '@/content/schema/fiqh';
 import { exerciseResults } from '@/db/stats';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { renderWithProviders } from '@/test-utils/render';
 import { memoryUserDb } from '@/test-utils/userDb';
+import { colorsFor } from '@/theme/tokens';
 
 import zakatBank from '../../../../../content/fiqh/zakat/truefalse.json';
 import { plainText } from '../../richText';
@@ -41,6 +43,22 @@ describe('True or false (Q11)', () => {
     expect(screen.getByText(plainText(first!.proposed))).toBeTruthy();
     expect(screen.getByText('Xato javob uçun 3 soniya jarima')).toBeTruthy();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('True is green and False red, as in Q-TF.dc.html', async () => {
+    await renderWithProviders(<TrueFalseExercise chapter="zakat" bank={bank} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Boşlaş' }));
+    const look = (name: string) =>
+      StyleSheet.flatten(screen.getByRole('button', { name }).props.style);
+    const colors = colorsFor('light');
+    expect(look('Töğri')).toMatchObject({
+      backgroundColor: colors.correctBg,
+      borderColor: colors.correctLine,
+    });
+    expect(look('Notöğri')).toMatchObject({
+      backgroundColor: colors.wrongBg,
+      borderColor: colors.wrongLine,
+    });
   });
 
   test('right: +1 and the streak; wrong: the streak resets and 3 seconds go', async () => {

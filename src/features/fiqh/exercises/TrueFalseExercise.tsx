@@ -6,11 +6,13 @@ import { AppText, useUiLanguage } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { Icon } from '@/components/Icon';
+import { Tap } from '@/components/Pressable';
 import { MAX_CONTENT_WIDTH } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import type { FiqhChapter, FiqhTrueFalse } from '@/content/schema/fiqh';
 import { RichTextView } from '@/features/practice/RichTextView';
 import { reportError } from '@/lib/reportError';
+import { useColors } from '@/theme/useColors';
 
 import { deviceEmoji } from '../emoji';
 import { randomRng } from '../rng';
@@ -98,6 +100,34 @@ function Missed({ item, answer }: { item: TrueFalseItem; answer: boolean }) {
         <RichTextView text={item.explanation} size={13} className="text-ink2" />
       </View>
     </View>
+  );
+}
+
+/** Q-TF.dc.html's answer buttons: True green, False red, 64 pt tall. */
+function VerdictButton({ verdict, onPress }: { verdict: boolean; onPress: () => void }) {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const ink = verdict ? colors.correctInk : colors.wrongInk;
+  const label = verdict ? t('fiqh.exercise.tfTrue') : t('fiqh.exercise.tfFalse');
+  return (
+    <Tap
+      label={label}
+      onPress={onPress}
+      className="flex-1 flex-row items-center justify-center"
+      style={{
+        minHeight: 64,
+        gap: 8,
+        borderRadius: 16,
+        borderWidth: 1.5,
+        backgroundColor: verdict ? colors.correctBg : colors.wrongBg,
+        borderColor: verdict ? colors.correctLine : colors.wrongLine,
+      }}
+    >
+      <Icon name={verdict ? 'check' : 'close'} size={22} color={ink} />
+      <AppText weight="semibold" size={17} style={{ color: ink }}>
+        {label}
+      </AppText>
+    </Tap>
   );
 }
 
@@ -301,25 +331,8 @@ export function TrueFalseExercise({
       <View className="border-t border-line bg-bg px-5 pb-2 pt-3">
         <View style={COLUMN}>
           <View className="flex-row" style={{ gap: 10 }}>
-            <View className="flex-1">
-              <Button
-                label={t('fiqh.exercise.tfTrue')}
-                size="lg"
-                icon="check"
-                onPress={() => say(true)}
-                block
-              />
-            </View>
-            <View className="flex-1">
-              <Button
-                label={t('fiqh.exercise.tfFalse')}
-                variant="outline"
-                size="lg"
-                icon="close"
-                onPress={() => say(false)}
-                block
-              />
-            </View>
+            <VerdictButton verdict onPress={() => say(true)} />
+            <VerdictButton verdict={false} onPress={() => say(false)} />
           </View>
           <AppText size={12} className="mt-2 text-center text-ink2">
             {t('fiqh.exercise.tfPenalty')}
