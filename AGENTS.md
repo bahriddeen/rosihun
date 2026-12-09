@@ -79,8 +79,9 @@ src/test-utils/           renderWithProviders, renderRoutes (Expo Router), fixtu
                           helpers (sendFromPage, injectedMessages), expectEveryPressableLabelled
 src/types/                ambient declarations
 src/db/                   user.db (expo-sqlite, plain SQL, no ORM): migrations, highlights, bookmarks, reading
-                          progress, attempts (tests, per-question stats, exercise results), stats (solved, %,
-                          streak, weekly goal from activity_days), UserDbProvider, useUserQuery (re-reads after
+                          progress, attempts (tests, per-question stats, exercise results; mistake reviews are
+                          marked and left out of best / last / vs previous), stats (solved, %, streak, weekly
+                          goal from activity_days), UserDbProvider, useUserQuery (re-reads after
                           notifyUserDataChanged)
 src/content/              schema/ (Zod, shared with the build), text/ (Arabic normalization, Uzbek letters, HTML,
                           match.ts = search/highlight matching with a map back to the original text),

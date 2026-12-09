@@ -538,6 +538,8 @@ On 26 Nov 2026 you chose **"use your picks"**, so every question is decided as I
 | Q14 | Store accounts | **Personal accounts in your own name**, on both Google Play and Apple; not an organization. No D-U-N-S number is needed. Because Google Play is a new personal account, we must run a closed test with at least 12 testers for 14 days in a row before production (Phase 4) |
 | — | Platform order | **Android first** (your decision, 26 Nov 2026). The Apple account and iPhone testing come later. Until then, CI builds the iOS bundle on every push, so iOS-breaking changes still show up early |
 | Q16 | Folder names | **Done:** renamed to `design/` and `resources/`. Only the two folder names changed |
+| R1-Q1 | Unsaved notes | **A changed note asks before it is thrown away** (your decision, 9 Dec 2026, Review 1): the note sheet's close button, the dimmed area, Android's Back and the tablet card's Cancel ask "Discard your changes?" (Discard / Keep writing). An untouched note closes at once |
+| R1-Q2 | Mistake reviews | **"Review mistakes" rounds are no result to compare with** (your decision, 9 Dec 2026, Review 1): they are left out of "best result", "last result" and "vs previous", and their result screen shows no comparison. Their answers still count (solved questions, mistakes, the streak) and they stay in History |
 
 ### Still needed from you
 
