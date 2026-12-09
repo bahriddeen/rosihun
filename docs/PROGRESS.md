@@ -375,7 +375,7 @@ Results: 1176 tests pass (164 files); typecheck, lint, Prettier, `content:check`
 
 **Not live yet.** The kit is ready in `docs/play/`: listing texts in Uzbek, Turkish and Arabic, the privacy policy (English, Uzbek, Turkish, Arabic), Data safety and content rating answers checked against Google's help pages, and `closed-test.md`, a step-by-step guide. Waiting for the owner's Google Play account, the privacy policy page, the 12 testers and a decision on the app icon (still Expo's placeholder).
 
-## Review 1 — quality pass over Phases 0–4 (8–9 Dec 2026, branch `review-1`)
+## Review 1 — quality pass over Phases 0–4 (8–9 Dec 2026, approved 9 Dec 2026, branch `review-1` merged into `main`)
 
 A full review of the code, the saved data and every screen against the design; the findings, their fixes and what is left are in `docs/reviews/2026-12-08-review.md`.
 
