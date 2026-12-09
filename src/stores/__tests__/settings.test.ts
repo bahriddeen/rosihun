@@ -1,3 +1,4 @@
+import { reportError } from '@/lib/reportError';
 import { storage } from '@/lib/storage/mmkv';
 
 import {
@@ -8,6 +9,9 @@ import {
   sanitizeSettings,
   useSettings,
 } from '../settings';
+import { useDevPremium } from '../devPremium';
+
+jest.mock('@/lib/reportError', () => ({ reportError: jest.fn() }));
 
 describe('sanitizeSettings', () => {
   test('keeps valid values', () => {
@@ -121,5 +125,19 @@ describe('useSettings', () => {
     expect(useSettings.getState().bookReading.lubab).toBeUndefined();
     useSettings.getState().setOnboarded();
     expect(useSettings.getState().onboarded).toBe(true);
+  });
+});
+
+describe('damaged saved settings', () => {
+  test('are reported (owner rule 5), not silently replaced by the defaults', async () => {
+    storage.set('settings', '{not json');
+    await useSettings.persist.rehydrate();
+    expect(reportError).toHaveBeenCalledWith(expect.any(Error), 'settings.hydrate');
+  });
+
+  test('the Premium preview switch too', async () => {
+    storage.set('dev-premium', '{not json');
+    await useDevPremium.persist.rehydrate();
+    expect(reportError).toHaveBeenCalledWith(expect.any(Error), 'devPremium.hydrate');
   });
 });

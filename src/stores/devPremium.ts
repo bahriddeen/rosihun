@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { reportError } from '@/lib/reportError';
 import { zustandStorage } from '@/lib/storage/mmkv';
 
 type DevPremiumState = { enabled: boolean; setEnabled: (enabled: boolean) => void };
@@ -23,5 +24,8 @@ export const useDevPremium = create<DevPremiumState>()(
         persisted !== null &&
         (persisted as { enabled?: unknown }).enabled === true,
     }),
+    onRehydrateStorage: () => (_state, error) => {
+      if (error) reportError(error, 'devPremium.hydrate');
+    },
   }),
 );

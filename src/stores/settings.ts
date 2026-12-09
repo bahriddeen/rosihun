@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { BookIdSchema, type BookId } from '@/content/schema/book';
 import { isLanguage, type Language } from '@/lib/i18n/languages';
+import { reportError } from '@/lib/reportError';
 import { zustandStorage } from '@/lib/storage/mmkv';
 import { ARABIC_FONTS, LATIN_FONTS, type ArabicFont, type LatinFont } from '@/theme/fonts';
 import type { ReaderTheme } from '@/theme/reader';
@@ -175,6 +176,10 @@ export const useSettings = create<SettingsState>()(
       }),
       migrate: (persisted, version) => migrateSettings(persisted, version),
       merge: (persisted, current) => ({ ...current, ...sanitizeSettings(persisted) }),
+      // Damaged saved settings leave the defaults in place: say so.
+      onRehydrateStorage: () => (_state, error) => {
+        if (error) reportError(error, 'settings.hydrate');
+      },
     },
   ),
 );
