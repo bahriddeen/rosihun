@@ -1,6 +1,7 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
 import type { BindValue } from '@/content/queries';
+import { reportError } from '@/lib/reportError';
 
 import { migrate } from './migrations';
 
@@ -60,7 +61,8 @@ export async function openUserDb(): Promise<UserDb> {
     return userDb;
   } catch (error) {
     // expo-sqlite reuses an open connection to the same file: close it so Retry really reopens.
-    await db.closeAsync();
+    // A failed close is reported on its own, so the real error is the one that goes on.
+    await db.closeAsync().catch((closing: unknown) => reportError(closing, 'userDb.close'));
     throw error;
   }
 }
