@@ -1,6 +1,7 @@
+import type { TFunction } from 'i18next';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TextInput, View } from 'react-native';
+import { Alert, TextInput, View } from 'react-native';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
 import { ArabicText } from '@/components/ArabicText';
@@ -15,6 +16,18 @@ import { useColors } from '@/theme/useColors';
 /** The longest note (letters). */
 export const NOTE_MAX_LENGTH = 2000;
 
+/** Closing without saving: a changed note asks first (Discard / Keep writing), an untouched one closes. */
+export function confirmDiscard(t: TFunction, changed: boolean, discard: () => void) {
+  if (!changed) return discard();
+  Alert.alert(t('notes.discardTitle'), t('notes.discardBody'), [
+    { text: t('notes.keepWriting'), style: 'cancel' },
+    { text: t('notes.discard'), style: 'destructive', onPress: discard },
+  ]);
+}
+
+/** Spaces alone are not a change. */
+export const noteChanged = (initial: string, now: string) => initial.trim() !== now.trim();
+
 export type NoteEditorProps = {
   /** The highlighted text the note is about. */
   quote: string;
@@ -24,6 +37,8 @@ export type NoteEditorProps = {
   /** Saves; an empty note keeps a plain highlight. The editor waits for it before Save works again. */
   onSave: (color: HighlightColor, note: string) => Promise<void>;
   onCancel: () => void;
+  /** Told of every change to the note's text (the phone's sheet asks before throwing it away). */
+  onChangeNote?: (note: string) => void;
   /** Editing a saved highlight: Delete removes it, note and all. */
   onDelete?: () => void;
   /** The smaller card of the tablet's side panel (Tab-Reader.dc.html), with its own title. */
@@ -41,6 +56,7 @@ export function NoteEditor({
   note: initialNote,
   onSave,
   onCancel,
+  onChangeNote,
   onDelete,
   compact = false,
   title,
@@ -124,7 +140,10 @@ export function NoteEditor({
           placeholder={t('notes.placeholder')}
           placeholderTextColor={colors.ink2}
           value={note}
-          onChangeText={setNote}
+          onChangeText={(text) => {
+            setNote(text);
+            onChangeNote?.(text);
+          }}
           multiline
           maxLength={NOTE_MAX_LENGTH}
           underlineColorAndroid="transparent"
@@ -186,7 +205,7 @@ export function NoteEditor({
           {compact ? (
             <Tap
               label={t('common.cancel')}
-              onPress={onCancel}
+              onPress={() => confirmDiscard(t, noteChanged(initialNote, note), onCancel)}
               className="items-center justify-center"
               style={{ height: buttonHeight, paddingHorizontal: 12, borderRadius: 10 }}
             >

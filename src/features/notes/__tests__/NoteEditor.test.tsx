@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { Alert, StyleSheet } from 'react-native';
 
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { renderWithProviders } from '@/test-utils/render';
@@ -81,10 +81,29 @@ describe('NoteEditor', () => {
     expect(screen.queryByRole('button', { name: 'Bekor qiliş' })).toBeNull();
     const { onSave, onCancel, result } = renderEditor({ compact: true, title: 'Yangi izoh' });
     await result;
-    await fireEvent.changeText(field(), 'yozildi');
+    await fireEvent.changeText(field(), '  ');
     await fireEvent.press(screen.getByRole('button', { name: 'Bekor qiliş' }));
     expect(onCancel).toHaveBeenCalled();
     expect(onSave).not.toHaveBeenCalled();
+  });
+
+  test('tablet: Cancel on a changed note asks first, and Keep writing keeps it', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    const { onSave, onCancel, result } = renderEditor({ compact: true, title: 'Yangi izoh' });
+    await result;
+    await fireEvent.changeText(field(), 'yozildi');
+    await fireEvent.press(screen.getByRole('button', { name: 'Bekor qiliş' }));
+    expect(onCancel).not.toHaveBeenCalled();
+    const buttons = alert.mock.calls[0]?.[2] ?? [];
+    buttons.find((b) => b.style === 'cancel')?.onPress?.();
+    expect(onCancel).not.toHaveBeenCalled();
+    expect(field().props.value).toBe('yozildi');
+    await act(async () => {
+      buttons.find((b) => b.style === 'destructive')?.onPress?.();
+    });
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onSave).not.toHaveBeenCalled();
+    alert.mockRestore();
   });
 
   test('the quote bar sits where the quote begins: the right edge for Arabic in an Uzbek UI', async () => {

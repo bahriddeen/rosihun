@@ -623,11 +623,18 @@ describe('Reader (fixture content)', () => {
     });
 
     test('an empty note saves a plain highlight; Cancel saves nothing', async () => {
+      const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
       await openReader('/reader/quduri-k01-1');
       await selectWord('مِقْدَارُ');
       await fireEvent.press(screen.getByRole('button', { name: 'Izoh' }));
       await fireEvent.changeText(field(), 'yozildi');
       await fireEvent.press(screen.getAllByRole('button', { name: 'Yopiş' }).at(-1)!);
+      // A typed note asks before it is thrown away.
+      expect(screen.getByTestId('note-sheet')).toBeTruthy();
+      await act(async () => {
+        alert.mock.calls[0]?.[2]?.find((b) => b.style === 'destructive')?.onPress?.();
+      });
+      alert.mockRestore();
       await settle();
       expect(await listHighlights(userDb, {})).toEqual([]);
       expect(screen.queryByTestId('note-sheet')).toBeNull();
