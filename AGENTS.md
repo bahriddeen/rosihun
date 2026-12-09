@@ -55,7 +55,8 @@ app/                      routes only (Expo Router, typed routes): each file ren
   (tabs)/                 index (home), library, tests, resources, profile
   book/ reader/ fiqh/ (chapter, exercises, exercise/[kind], tables) practice/ (index, result,
                           answers) history about notes paywall search settings/fonts welcome dev/states
-src/navigation/           AppStack (stack + onboarding guard, STACK_SCREENS), tabs.ts (the five tabs)
+src/navigation/           AppStack (stack + onboarding guard, STACK_SCREENS, inside the left / right safe area),
+                          tabs.ts (the five tabs)
 src/components/           the kit: AppText, ArabicText, Button, Card, Chip (+ SoonTag, PremiumTag), Cover, Icon
                           (+ icons.ts), IconButton, ListRow, Logo, MadrasaMark, PillTabs, Pressable (Tap),
                           ProgressBar/Ring, Rail, TabBar, Screen, ScreenHeader, SectionHeader, Segmented, Sheet,
@@ -210,6 +211,19 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
 - **Development builds only:** Expo's floating dev-tools gear sits in the top-right corner, over Welcome's language buttons and the exam's Finish button. Maestro then opens the developer menu instead: switch language from Profile, tap Finish by a point, or close the menu with Back. Store builds have no gear.
 - On the emulator, "Report a problem" opens Gmail's first-run tour (no account set up); that is the mail app working.
 - Maestro's `takeScreenshot` saves under `~/.maestro/tests/<run>/`, not the current folder.
+
+## Gotchas found so far (Review 1)
+
+- **Android flattens a plain view out of its native tree** (New Architecture): a `View` with a corner radius but no background, given a background later (the selected tab's pill), loses its radius and turns square. Give such a view `collapsable={false}`.
+- **expo-sqlite transactions are not exclusive:** a second `withTransactionAsync` started while the first awaits fails at BEGIN, and its ROLLBACK undoes the first. `userDb.transaction` runs them one after another (`oneAtATime`); never start a transaction inside another.
+- **A search index joined to a filtered table:** SQLite may walk the filtered rows and re-run MATCH on each (minutes for «ال»). `CROSS JOIN` keeps the index first (`searchBooks`).
+- React Native's `locationX` is measured from the view under the finger, a child included: a slider that reads it needs `pointerEvents="box-only"`.
+- **iOS shows a React Native `Modal` upright only by default:** without `supportedOrientations`, opening it turns a sideways iPhone or iPad upright. `Sheet` passes every orientation.
+- **Safe areas:** the app's stack sits in a `SafeAreaView` for the left and right sides (`AppStack`), so screens pad only top and bottom and the rail adds no side padding. Insets are physical sides (left / right, not start / end). A `Modal` sits outside that frame and pads itself (`Sheet`).
+- Every Arabic translation with two numbers around a slash is wrapped in U+2068 … U+2069 (written `\u2068` in `ar.json`; a test checks), so "1 / 13" keeps its order.
+- `renderRoutes` shows one screen at a time (a `Slot`): opening another screen removes the one below. To test focus (`useIsFocused`), pass a `_layout` with a `<Stack />`.
+- Some fiqh topics run out of new questions (Najasat's "Other" makes 14): the chapter test and the class competition build the test on the settings screen with the seed Start uses, so the number shown is the real one.
+- On the emulator a development build takes seconds to react to a tap; `adb shell input tap` taps queue and land late. Take a screenshot after each tap before the next one.
 
 ## Working through a phase
 

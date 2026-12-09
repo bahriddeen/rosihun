@@ -374,3 +374,13 @@ Results: 1176 tests pass (164 files); typecheck, lint, Prettier, `content:check`
 ### Closed test on Google Play
 
 **Not live yet.** The kit is ready in `docs/play/`: listing texts in Uzbek, Turkish and Arabic, the privacy policy (English, Uzbek, Turkish, Arabic), Data safety and content rating answers checked against Google's help pages, and `closed-test.md`, a step-by-step guide. Waiting for the owner's Google Play account, the privacy policy page, the 12 testers and a decision on the app icon (still Expo's placeholder).
+
+## Review 1 — quality pass over Phases 0–4 (8–9 Dec 2026, branch `review-1`)
+
+A full review of the code, the saved data and every screen against the design; the findings, their fixes and what is left are in `docs/reviews/2026-12-08-review.md`.
+
+- **No critical problems.** 13 important ones fixed: lessons opening in the middle, the reader slider jumping, a search that could spin for minutes, two saves at once tangling, the workshop counting a problem twice, exercise scores lost when the app was closed from the background, chapter tests promising more questions than they had, the topic list ignoring "only unsolved", the exam map's colours swapped, square tab pills on Android, invisible switches in dark mode, a sideways phone's camera covering the cards, and sheets turning a sideways iPhone or iPad upright.
+- 6 minor ones fixed (the last page's number, Arabic fractions, reading time on other screens, damaged settings and a failed database open reported to Sentry, True/False colours). The rest are listed in the review for later.
+- Two questions wait for the owner: asking before a changed note is thrown away, and leaving "review mistakes" rounds out of best and last results.
+
+Results: 1201 tests pass (167 files); typecheck, lint, Prettier and `content:check` are clean. The Maestro smoke, reader and test flows pass on the Android phone emulator. Fixes were also checked by hand on the Android phone and tablet emulators and the iPhone 17 simulator (screenshots in `docs/reviews/2026-12-08-screens/`). `expo-doctor` passes 19 of 20: Expo has published small package updates since Phase 4; updating them needs a new development build and waits for the owner's OK.
