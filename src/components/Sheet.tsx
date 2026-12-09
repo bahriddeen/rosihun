@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { isLayoutRTL } from '@/lib/direction';
 import { TABLET_MIN_WIDTH } from '@/lib/layout';
 import { OVERLAY_COLORS } from '@/theme/tokens';
 
@@ -29,6 +30,13 @@ export type SheetProps = {
 };
 
 const SIDE_SHEET_WIDTH = 400;
+const ALL_ORIENTATIONS = [
+  'portrait',
+  'portrait-upside-down',
+  'landscape',
+  'landscape-left',
+  'landscape-right',
+] as const;
 
 /**
  * A panel over the screen: slides up from the bottom on phones (radius 24), and sits at the end edge
@@ -47,13 +55,18 @@ export function Sheet({
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const side = width >= TABLET_MIN_WIDTH;
+  // The side sheet sits at the end edge: the right, or the left in Arabic.
+  const endInset = isLayoutRTL() ? insets.left : insets.right;
   return (
     <Modal
+      testID="sheet-modal"
       visible={visible}
       transparent
       animationType={side ? 'fade' : 'slide'}
       onRequestClose={onClose}
       statusBarTranslucent
+      // iOS shows a modal upright only unless told otherwise: a sideways phone or iPad turned upright.
+      supportedOrientations={ALL_ORIENTATIONS}
     >
       <KeyboardAvoidingView
         enabled={!!avoidKeyboard}
@@ -78,15 +91,18 @@ export function Sheet({
         {side ? <View className="flex-1" pointerEvents="none" /> : null}
         <View
           accessibilityViewIsModal
+          testID="sheet-panel"
           className="bg-surface"
+          // A modal sits outside the app's safe-area frame: it keeps clear of the camera itself.
           style={
             side
               ? {
-                  width: SIDE_SHEET_WIDTH,
+                  width: SIDE_SHEET_WIDTH + endInset,
                   borderTopStartRadius: 24,
                   borderBottomStartRadius: 24,
                   paddingTop: insets.top + 12,
                   paddingBottom: insets.bottom + 12,
+                  paddingEnd: endInset,
                 }
               : {
                   maxHeight: '90%',
@@ -94,6 +110,9 @@ export function Sheet({
                   borderTopEndRadius: 24,
                   paddingTop: 8,
                   paddingBottom: insets.bottom + 12,
+                  // Insets are physical sides.
+                  paddingLeft: insets.left,
+                  paddingRight: insets.right,
                 }
           }
         >

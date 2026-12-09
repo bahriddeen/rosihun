@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { renderWithProviders } from '@/test-utils/render';
@@ -19,6 +20,43 @@ describe('Sheet', () => {
       </Sheet>,
     );
     expect(screen.getByText('Özbekça')).toBeTruthy();
+  });
+
+  test('opening it never turns a sideways iPhone or iPad upright (iOS modals allow only upright by default)', async () => {
+    await renderWithProviders(
+      <Sheet visible title="Til" onClose={jest.fn()} testID="language-sheet">
+        <AppText>Özbekça</AppText>
+      </Sheet>,
+    );
+    expect(screen.getByTestId('sheet-modal').props.supportedOrientations).toEqual(
+      expect.arrayContaining(['portrait', 'landscape-left', 'landscape-right']),
+    );
+  });
+
+  test('on a sideways iPhone the side sheet keeps clear of the camera', async () => {
+    await renderWithProviders(
+      <Sheet visible title="Til" onClose={jest.fn()}>
+        <AppText>Özbekça</AppText>
+      </Sheet>,
+      { layout: { width: 874, height: 402 }, insets: { top: 0, left: 62, right: 62, bottom: 21 } },
+    );
+    expect(StyleSheet.flatten(screen.getByTestId('sheet-panel').props.style)).toMatchObject({
+      width: 462,
+      paddingEnd: 62,
+    });
+  });
+
+  test('a bottom sheet keeps clear of the camera on both sides', async () => {
+    await renderWithProviders(
+      <Sheet visible title="Til" onClose={jest.fn()}>
+        <AppText>Özbekça</AppText>
+      </Sheet>,
+      { layout: { width: 667, height: 375 }, insets: { top: 0, left: 44, right: 44, bottom: 21 } },
+    );
+    expect(StyleSheet.flatten(screen.getByTestId('sheet-panel').props.style)).toMatchObject({
+      paddingLeft: 44,
+      paddingRight: 44,
+    });
   });
 
   test('the close button closes it', async () => {
