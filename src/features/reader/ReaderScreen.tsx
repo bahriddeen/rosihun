@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -171,7 +171,8 @@ function Reader({ entry, chapterId, paragraph, mark, highlight, find }: ReaderPr
 
   const saved = useSavedPosition(chapterId);
   const savePlace = usePositionSaver(bookId, chapterId);
-  useReadingTimer(true);
+  // Only while the reader is in front: not on Search, Notes or the paywall opened from it.
+  useReadingTimer(useIsFocused());
   const userDb = useUserDb();
   const bookmarkState = useUserQuery(`bookmarks:${chapterId}`, (db) =>
     listBookmarks(db, { chapterId }),

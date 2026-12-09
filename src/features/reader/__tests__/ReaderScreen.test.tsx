@@ -1,5 +1,6 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as Clipboard from 'expo-clipboard';
+import { Stack } from 'expo-router';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Alert, BackHandler, Platform, StyleSheet } from 'react-native';
@@ -12,6 +13,7 @@ import { getPosition, lastRead, savePosition } from '@/db/progress';
 import { useDevPremium } from '@/stores/devPremium';
 import { DEFAULT_READING, DEFAULT_SETTINGS, useSettings } from '@/stores/settings';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
+import { Databases } from '@/test-utils/render';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
 import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
@@ -24,6 +26,7 @@ import type { AppToPage } from '../bridge';
 import { ReaderScreen } from '../ReaderScreen';
 import { readerLook } from '../readerLook';
 import { anchorText } from '../textModel';
+import * as readingTimer from '../useReadingTimer';
 import { preparedPage } from '../web/preparePage';
 
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }));
@@ -269,6 +272,25 @@ describe('Reader (fixture content)', () => {
     await openReader('/reader/quduri-k01-1', { layout: WIDE });
     await fireEvent.press(screen.getByRole('button', { name: 'Qidiriş' }));
     expect(screen).toHavePathname('/search');
+  });
+
+  test('reading time counts only while the reader is in front, not on Search opened from it', async () => {
+    const timer = jest.spyOn(readingTimer, 'useReadingTimer');
+    // A stack, as in the app, so the reader stays open under Search.
+    const StackLayout = () => (
+      <Databases db={db} userDb={userDb}>
+        <Stack screenOptions={{ headerShown: false }} />
+      </Databases>
+    );
+    await renderRoutes(
+      { ...routes, _layout: StackLayout },
+      { db, userDb, initialUrl: '/reader/quduri-k01-1' },
+    );
+    await screen.findByTestId(PAGE_ID);
+    expect(timer).toHaveBeenLastCalledWith(true);
+    await fireEvent.press(screen.getByRole('button', { name: 'Qidiriş' }));
+    expect(screen).toHavePathname('/search');
+    await waitFor(() => expect(timer).toHaveBeenLastCalledWith(false));
   });
 
   test('a saved position opens the chapter where the reader left it', async () => {
