@@ -244,8 +244,10 @@ function Result({ session }: { session: Session }) {
   const [save, retrySave] = useSaveAttempt(session);
   const savedId = session.savedAttemptId;
   const scope = attemptScope(session);
-  const previousState = useUserQuery(`tests:previous:${savedId ?? 'unsaved'}`, (db) =>
-    savedId ? previousAttempt(db, scope, savedId) : Promise.resolve(null),
+  // A mistakes review is compared with nothing (its score is over the mistakes only).
+  const compareWith = session.review ? null : savedId;
+  const previousState = useUserQuery(`tests:previous:${compareWith ?? 'none'}`, (db) =>
+    compareWith ? previousAttempt(db, scope, compareWith) : Promise.resolve(null),
   );
   const previous =
     previousState.status === 'ready' && previousState.data ? previousState.data.percent : null;

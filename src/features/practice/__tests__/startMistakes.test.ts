@@ -1,6 +1,9 @@
+import { listQuestions } from '@/content/queries';
 import type { Question } from '@/content/schema/tests';
+import { usePractice } from '@/stores/practice';
+import { fixtureContentDb } from '@/test-utils/fixtureDb';
 
-import { pickMistakes } from '../startMistakes';
+import { pickMistakes, startMistakes } from '../startMistakes';
 
 const question = (id: string, volume: 1 | 2 | 3 | 4): Question =>
   ({ id, volume, topicId: `t${volume}` }) as unknown as Question;
@@ -23,5 +26,18 @@ describe('pickMistakes', () => {
     const picked = pickMistakes(ids, many, () => true);
     expect(picked).toHaveLength(20);
     expect(picked[0]?.id).toBe('q0');
+  });
+});
+
+describe('startMistakes', () => {
+  test('starts a practice test marked as a mistakes review', async () => {
+    const db = fixtureContentDb();
+    const questions = await listQuestions(db);
+    expect(await startMistakes(db, questions, 'uz')).toBeGreaterThan(0);
+    expect(usePractice.getState().session).toMatchObject({
+      mode: 'practice',
+      timeLimitMs: null,
+      review: true,
+    });
   });
 });

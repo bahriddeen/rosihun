@@ -26,9 +26,11 @@ export type NewAttempt = {
   timedOut: boolean;
   startedAt: number;
   finishedAt: number;
+  /** A "review mistakes" round: its answers count, but it is no result to compare with. */
+  review?: boolean;
 };
 
-export type Attempt = NewAttempt & { id: string };
+export type Attempt = NewAttempt & { id: string; review: boolean };
 
 /** One question's answer in a finished test. */
 export type AnswerRecord = {
@@ -54,11 +56,12 @@ type AttemptRow = {
   timedOut: number;
   startedAt: number;
   finishedAt: number;
+  review: number;
 };
 
 const COLUMNS = `id, kind, chapter, mode, topic_ids AS topicIds, total, correct, wrong, skipped, percent,
   time_limit_ms AS timeLimitMs, timed_out AS timedOut, started_at AS startedAt,
-  finished_at AS finishedAt`;
+  finished_at AS finishedAt, review`;
 
 function topicList(json: string): string[] {
   try {
@@ -92,13 +95,15 @@ function toAttempt(row: AttemptRow): Attempt | null {
     timedOut: row.timedOut === 1,
     startedAt: row.startedAt,
     finishedAt: row.finishedAt,
+    review: row.review === 1,
   };
 }
 
 const toAttempts = (rows: AttemptRow[]) =>
   rows.map(toAttempt).filter((a): a is Attempt => a !== null);
 
-const scopeWhere = 'kind = ? AND chapter IS ?';
+// Best, last and "vs previous" compare full tests only: mistake reviews are left out.
+const scopeWhere = 'kind = ? AND chapter IS ? AND review = 0';
 const scopeParams = (scope: AttemptScope) => [scope.kind, scope.chapter];
 
 /**
@@ -117,8 +122,8 @@ export async function saveAttempt(
     if (existing) return;
     await db.run(
       `INSERT INTO attempts (id, kind, chapter, mode, topic_ids, total, correct, wrong, skipped,
-         percent, time_limit_ms, timed_out, started_at, finished_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         percent, time_limit_ms, timed_out, started_at, finished_at, review)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
         attempt.kind,
@@ -134,6 +139,7 @@ export async function saveAttempt(
         attempt.timedOut ? 1 : 0,
         attempt.startedAt,
         attempt.finishedAt,
+        attempt.review ? 1 : 0,
       ],
     );
     let answered = 0;

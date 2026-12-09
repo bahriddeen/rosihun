@@ -19,6 +19,7 @@ export function practiceSession(
     finishedAt: null,
     timedOut: false,
     savedAttemptId: null,
+    review: false,
     ...fields,
   };
 }

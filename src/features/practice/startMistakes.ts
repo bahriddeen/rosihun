@@ -59,6 +59,6 @@ export async function startMistakes(
   const topics = await listTopics(contentDb);
   const rng = createRng(Math.floor(Math.random() * 2 ** 32));
   const asked = quduriPracticeQuestions(questions, topics, lang, questions.length, rng);
-  if (asked.length > 0) usePractice.getState().startQuduri(asked);
+  if (asked.length > 0) usePractice.getState().startQuduri(asked, { review: true });
   return asked.length;
 }

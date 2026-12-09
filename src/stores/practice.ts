@@ -38,14 +38,21 @@ export type PracticeSession = {
   timedOut: boolean;
   /** Set once the finished test is in user.db. */
   savedAttemptId: string | null;
+  /** A "review mistakes" round: saved, but left out of best, last and "vs previous". */
+  review: boolean;
 };
 
-export type QuduriOptions = { mode: TestMode; topicIds: string[]; timeLimitMs: number | null };
+export type QuduriOptions = {
+  mode: TestMode;
+  topicIds: string[];
+  timeLimitMs: number | null;
+  review: boolean;
+};
 
 type PracticeState = {
   session: PracticeSession | null;
-  /** Without options: a practice test over the questions' own topics, with no time limit. */
-  startQuduri: (questions: PracticeQuestion[], options?: QuduriOptions) => void;
+  /** Options left out: a practice test over the questions' own topics, no time limit, no review. */
+  startQuduri: (questions: PracticeQuestion[], options?: Partial<QuduriOptions>) => void;
   startFiqh: (
     chapter: FiqhChapter,
     keys: readonly string[],
@@ -102,6 +109,7 @@ function newSession(
     finishedAt: null,
     timedOut: false,
     savedAttemptId: null,
+    review: options.review,
   };
 }
 
@@ -137,12 +145,13 @@ export const usePractice = create<PracticeState>()((set, get) => {
     session: null,
     startQuduri: (questions, options) =>
       set({
-        session: newSession(
-          'quduri',
-          null,
-          questions,
-          options ?? { mode: 'practice', topicIds: uniqueTopics(questions), timeLimitMs: null },
-        ),
+        session: newSession('quduri', null, questions, {
+          mode: 'practice',
+          topicIds: uniqueTopics(questions),
+          timeLimitMs: null,
+          review: false,
+          ...options,
+        }),
       }),
     startFiqh: (chapter, keys, count, lang, rng = randomRng()) =>
       set({
@@ -154,6 +163,7 @@ export const usePractice = create<PracticeState>()((set, get) => {
             mode: 'practice',
             topicIds: [...keys],
             timeLimitMs: null,
+            review: false,
           },
         ),
       }),
@@ -200,6 +210,7 @@ export const usePractice = create<PracticeState>()((set, get) => {
             mode: 'practice',
             topicIds: session.topicIds,
             timeLimitMs: null,
+            review: true,
           }),
         });
     },

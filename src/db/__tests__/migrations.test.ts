@@ -116,6 +116,28 @@ const SAMPLE_ROWS: Record<
       },
     },
   ],
+  3: [
+    {
+      table: 'attempts',
+      row: {
+        id: 'a2',
+        kind: 'quduri',
+        chapter: null,
+        mode: 'practice',
+        topic_ids: '["quduri-k01"]',
+        total: 8,
+        correct: 8,
+        wrong: 0,
+        skipped: 0,
+        percent: 100,
+        time_limit_ms: null,
+        timed_out: 0,
+        started_at: 1765000600000,
+        finished_at: 1765000700000,
+        review: 1,
+      },
+    },
+  ],
 };
 
 let db: TestUserDb;
@@ -197,6 +219,7 @@ describe('migrate', () => {
       'timed_out INTEGER NOT NULL',
       'started_at INTEGER NOT NULL',
       'finished_at INTEGER NOT NULL',
+      'review INTEGER NOT NULL',
     ]);
     expect(await columns(db, 'question_stats')).toEqual([
       'question_id TEXT PK',
@@ -232,6 +255,20 @@ describe('migrate', () => {
     const highlight =
       "INSERT INTO highlights (id, book_id, chapter_id, start_paragraph_id, start_offset, end_paragraph_id, end_offset, quote, prefix, suffix, color, created_at, updated_at) VALUES ('h', 'b', 'c', 'p', 0, 'p', 1, 'q', '', '', ?, 1, 1)";
     await expect(db.run(highlight, [4])).rejects.toThrow(/CHECK/);
+  });
+
+  test('version 3: tests saved before it are full tests, not mistake reviews', async () => {
+    await migrate(db, MIGRATIONS.slice(0, 2));
+    const row = SAMPLE_ROWS[2]?.find((sample) => sample.table === 'attempts')?.row ?? {};
+    const names = Object.keys(row);
+    await db.run(
+      `INSERT INTO attempts (${names.join(', ')}) VALUES (${names.map(() => '?').join(', ')})`,
+      Object.values(row),
+    );
+    await migrate(db);
+    expect(await db.first('SELECT review FROM attempts WHERE id = ?', ['a1'])).toEqual({
+      review: 0,
+    });
   });
 
   test('running it again changes nothing', async () => {

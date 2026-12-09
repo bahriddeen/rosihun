@@ -240,6 +240,17 @@ describe('Saving and comparing', () => {
     expect(await screen.findByText(`Oldingisidan ${isolate('+10%')}`)).toBeTruthy();
   });
 
+  test('a mistakes review is saved as one and compared with nothing', async () => {
+    const userDb = await memoryUserDb();
+    await previous(userDb, 70);
+    finished(FIVE, [0, 0, 0, 0, 0]);
+    usePractice.setState({ session: { ...usePractice.getState().session!, review: true } });
+    await open(userDb);
+    await waitFor(() => expect(usePractice.getState().session?.savedAttemptId).toBe('session-1'));
+    expect((await listAttempts(userDb, {}))[0]).toMatchObject({ id: 'session-1', review: true });
+    expect(screen.queryByText(/Oldingisidan/)).toBeNull();
+  });
+
   test('no previous attempt: no comparison', async () => {
     finished(FIVE, [0, 0, 0, 2, null]);
     await open();

@@ -34,6 +34,7 @@ function toAttempt(session: PracticeSession & { finishedAt: number }): NewAttemp
     timedOut: session.timedOut,
     startedAt: session.startedAt,
     finishedAt: session.finishedAt,
+    review: session.review,
   };
 }
 

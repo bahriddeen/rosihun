@@ -98,6 +98,11 @@ export const MIGRATIONS: readonly string[] = [
     PRIMARY KEY (chapter, exercise)
   );
   `,
+  // Version 3 (Review 1): a "review mistakes" round is marked, so it is left out of best, last and
+  // "vs previous" (its answers still count). Tests saved before were full tests.
+  `
+  ALTER TABLE attempts ADD COLUMN review INTEGER NOT NULL DEFAULT 0;
+  `,
 ];
 
 /** The database was written by a newer version of the app (e.g. restored from a newer backup). */

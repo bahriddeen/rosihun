@@ -43,9 +43,15 @@ describe('usePractice', () => {
     usePractice.getState().choose(3);
     usePractice.getState().next();
     usePractice.getState().skip();
+    expect(session()?.review).toBe(false);
     usePractice.getState().reviewMistakes();
     expect(session()?.questions.map((q) => q.id)).toEqual(['q2', 'q3']);
-    expect(session()).toMatchObject({ index: 0, answers: [null, null], finishedAt: null });
+    expect(session()).toMatchObject({
+      index: 0,
+      answers: [null, null],
+      finishedAt: null,
+      review: true,
+    });
   });
 
   test('a fiqh session builds its questions from the chapter', () => {

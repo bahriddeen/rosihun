@@ -38,6 +38,7 @@ const attempt = (overrides: Partial<NewAttempt> = {}): NewAttempt => ({
   timedOut: false,
   startedAt: at(7, 11),
   finishedAt: at(7, 12),
+  review: false,
   ...overrides,
 });
 
@@ -146,6 +147,30 @@ describe('attempts of one kind', () => {
     expect((await lastAttempt(db, { kind: 'fiqh', chapter: 'zakat' }))?.chapter).toBe('zakat');
     expect(await lastAttempt(db, { kind: 'fiqh', chapter: 'najasat' })).toBeNull();
     expect((await bestAttempt(db, scope))?.id).toBe(q2);
+  });
+
+  test('a mistakes review counts its answers but is left out of last, best and previous', async () => {
+    const scope = { kind: 'quduri', chapter: null } as const;
+    const test1 = await saveAttempt(db, attempt({ percent: 60, finishedAt: at(4) }), [
+      quduri('q1', 'wrong'),
+    ]);
+    const review = await saveAttempt(
+      db,
+      attempt({ percent: 100, review: true, finishedAt: at(5) }),
+      [quduri('q1', 'correct')],
+    );
+    const test2 = await saveAttempt(db, attempt({ percent: 70, finishedAt: at(6) }), []);
+    // Its answers count: q1 is solved and the day has the answer.
+    expect(await solvedQuestionIds(db)).toEqual(new Set(['q1']));
+    expect(await day('2026-12-05')).toEqual({ answered: 1, correct: 1 });
+    // But it is not a result to compare with.
+    expect((await bestAttempt(db, scope))?.id).toBe(test2);
+    expect((await previousAttempt(db, scope, test2))?.id).toBe(test1);
+    expect((await previousAttempt(db, scope, review))?.id).toBe(test1);
+    await saveAttempt(db, attempt({ percent: 100, review: true, finishedAt: at(7) }), []);
+    expect((await lastAttempt(db, scope))?.id).toBe(test2);
+    // History still lists it, marked.
+    expect((await listAttempts(db, {})).map((a) => a.review)).toEqual([true, false, true, false]);
   });
 
   test('best breaks a tie by recency', async () => {
