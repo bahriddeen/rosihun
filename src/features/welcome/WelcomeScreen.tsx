@@ -83,7 +83,7 @@ export function WelcomeScreen() {
         <View
           accessible
           accessibilityRole="image"
-          accessibilityLabel="Rosihun"
+          accessibilityLabel={t('common.appName')}
           className="items-center"
         >
           <LogoMark size={146} />

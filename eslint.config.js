@@ -3,6 +3,8 @@ const { defineConfig, globalIgnores } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommended');
 
+const noHardcodedUiText = require('./eslint/no-hardcoded-ui-text');
+
 module.exports = defineConfig([
   expoConfig,
   eslintPluginPrettierRecommended,
@@ -33,5 +35,12 @@ module.exports = defineConfig([
       // Project rule: no `any`.
       '@typescript-eslint/no-explicit-any': 'error',
     },
+  },
+  {
+    // Project rule: no hard-coded UI text (screens and components; tests and dev-only screens may).
+    files: ['app/**/*.tsx', 'src/**/*.tsx'],
+    ignores: ['**/__tests__/**', 'src/test-utils/**', 'src/features/dev/**'],
+    plugins: { rosihun: { rules: { 'no-hardcoded-ui-text': noHardcodedUiText } } },
+    rules: { 'rosihun/no-hardcoded-ui-text': 'error' },
   },
 ]);

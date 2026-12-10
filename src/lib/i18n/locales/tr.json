@@ -40,6 +40,7 @@
     "tooNewBody": "Kayıtlarınız uygulamanın daha yeni bir sürümüyle kaydedilmiş. Açmak için uygulamayı güncelleyin."
   },
   "common": {
+    "appName": "Rosihun",
     "back": "Geri",
     "close": "Kapat",
     "retry": "Tekrar dene",

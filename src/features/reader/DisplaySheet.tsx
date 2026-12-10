@@ -121,6 +121,7 @@ export function DisplaySheet({ visible, onClose, bookId }: DisplaySheetProps) {
                     fontFamily: latinReadingFamily('notoSerif', 'regular'),
                   }}
                 >
+                  {/* eslint-disable-next-line rosihun/no-hardcoded-ui-text -- a type sample in the theme colours, the same in every language */}
                   Aa
                 </AppText>
                 <AppText weight="medium" size={14} style={{ color: READER_THEMES[option].ink }}>
@@ -155,6 +156,7 @@ export function DisplaySheet({ visible, onClose, bookId }: DisplaySheetProps) {
                   className="text-ink"
                   style={{ textAlign: 'center' }}
                 >
+                  {/* eslint-disable-next-line rosihun/no-hardcoded-ui-text -- a type sample of the Arabic font, the same in every language */}
                   عِلْمٌ
                 </ArabicText>
                 <AppText
@@ -193,6 +195,7 @@ export function DisplaySheet({ visible, onClose, bookId }: DisplaySheetProps) {
                     className="text-ink"
                     style={{ fontFamily: latinReadingFamily(font, 'regular') }}
                   >
+                    {/* eslint-disable-next-line rosihun/no-hardcoded-ui-text -- a type sample of the font, the same in every language */}
                     Aa
                   </AppText>
                   <AppText

@@ -127,6 +127,7 @@ export function FontsScreen() {
                 className="text-ink"
                 style={{ fontFamily: latinReadingFamily(font, 'regular') }}
               >
+                {/* eslint-disable-next-line rosihun/no-hardcoded-ui-text -- a type sample with the Uzbek letters, the same in every language */}
                 Aa Öö Şş
               </AppText>
               <AppText weight="medium" size={12} className={on ? 'text-primary' : 'text-ink2'}>

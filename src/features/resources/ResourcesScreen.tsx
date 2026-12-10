@@ -80,6 +80,7 @@ function CardStack() {
       >
         {/* «ʿilm», knowledge: the same decorative word in every language, as in the design. */}
         <ArabicText font="naskh" size={30} leading={1.3} className="text-primary">
+          {/* eslint-disable-next-line rosihun/no-hardcoded-ui-text -- decorative «ʿilm» on the card pile, the same in every language (design) */}
           عِلْمٌ
         </ArabicText>
         <View className="bg-primary" style={{ width: 20, height: 2, borderRadius: 1, opacity: 0.45 }} />

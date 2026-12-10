@@ -150,7 +150,7 @@ function PhoneHome({ library, summary }: HomeProps) {
         <View
           accessible
           accessibilityRole="image"
-          accessibilityLabel="Rosihun"
+          accessibilityLabel={t('common.appName')}
           className="flex-row items-center"
           style={{ gap: 8 }}
         >

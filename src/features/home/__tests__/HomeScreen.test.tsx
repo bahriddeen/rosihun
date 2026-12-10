@@ -248,5 +248,7 @@ describe('HomeScreen (Arabic)', () => {
     await renderRoutes(routes, { db, language: 'ar' });
     expect(await screen.findByText('ماذا نتعلم اليوم؟')).toBeTruthy();
     expect(screen.getByText('الكتب')).toBeTruthy();
+    // Screen readers say the app's Arabic name, not the Latin wordmark.
+    expect(screen.getByLabelText('راسخون')).toBeTruthy();
   });
 });

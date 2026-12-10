@@ -46,7 +46,7 @@ export function Rail({ active, onSelect, onPremium }: RailProps) {
         }}
       >
         {compactHeight ? null : (
-          <View accessible accessibilityRole="image" accessibilityLabel="Rosihun">
+          <View accessible accessibilityRole="image" accessibilityLabel={t('common.appName')}>
             <LogoMark size={48} />
           </View>
         )}
