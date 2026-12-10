@@ -1,5 +1,6 @@
 import { act } from '@testing-library/react-native';
 
+import { reportError } from '@/lib/reportError';
 import { useSettings } from '@/stores/settings';
 
 import {
@@ -33,6 +34,8 @@ function fakeClient() {
   return { client, calls, createClient: jest.fn(() => client) };
 }
 
+jest.mock('@/lib/reportError', () => ({ reportError: jest.fn() }));
+
 const finished = { kind: 'quduri', mode: 'exam', total: 20, percent: 85, review: false } as const;
 
 let stop = () => {};
@@ -45,6 +48,17 @@ describe('analytics', () => {
     stop = startAnalytics({ createClient: fake.createClient, key: '', enabled: true });
     track('test_finished', finished);
     expect(fake.createClient).not.toHaveBeenCalled();
+  });
+
+  test('track never throws: a capture that fails is reported, not passed on', () => {
+    const fake = fakeClient();
+    const broken = new Error('disk full');
+    fake.client.capture = () => {
+      throw broken;
+    };
+    stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
+    expect(() => track('test_finished', finished)).not.toThrow();
+    expect(reportError).toHaveBeenCalledWith(broken, 'analytics.capture');
   });
 
   test('a development bundle never sends', () => {
