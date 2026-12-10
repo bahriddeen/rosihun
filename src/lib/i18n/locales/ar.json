@@ -557,6 +557,15 @@
     "tablesCount": "عدد الجداول: {{count}}",
     "tableLabel": "جداول {{chapter}}، {{status}}"
   },
+  "flashcards": {
+    "title": "البطاقات",
+    "allDecks": "كل الأبواب",
+    "progress": "تمت مراجعة {{fraction}}",
+    "saveError": "تعذّر الحفظ. حاول مرة أخرى.",
+    "doneTitle": "انتهت بطاقات اليوم",
+    "doneBody": "تأتي البطاقات الجديدة وبطاقات المراجعة غدًا.",
+    "practiseAll": "تدرّب على كل البطاقات"
+  },
   "profile": {
     "premiumTitle": "انتقل إلى بريميوم",
     "premiumBody": "كل الكتب ومجلدات الاختبارات وأبواب الفقه",

@@ -557,6 +557,15 @@
     "tablesCount": "{{count}} tablo",
     "tableLabel": "{{chapter}} tabloları, {{status}}"
   },
+  "flashcards": {
+    "title": "Kartlar",
+    "allDecks": "Tüm bölümler",
+    "progress": "{{fraction}} tekrar edildi",
+    "saveError": "Kaydedilemedi. Tekrar dene.",
+    "doneTitle": "Bugünün kartları bitti",
+    "doneBody": "Yeni kartlar ve tekrar edilecekler yarın gelecek.",
+    "practiseAll": "Tüm kartlarla alıştırma yap"
+  },
   "profile": {
     "premiumTitle": "Premium’a geçin",
     "premiumBody": "Tüm kitaplar, test ciltleri ve fıkıh bölümleri",

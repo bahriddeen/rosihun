@@ -557,6 +557,15 @@
     "tablesCount": "{{count}} ta jadval",
     "tableLabel": "{{chapter}} jadvallari, {{status}}"
   },
+  "flashcards": {
+    "title": "Kartoçkalar",
+    "allDecks": "Barça boblar",
+    "progress": "{{fraction}} takrorlandi",
+    "saveError": "Saqlab bölmadi. Qayta urinib köring.",
+    "doneTitle": "Bugungi kartoçkalar tugadi",
+    "doneBody": "Yangi va takrorlanadigan kartoçkalar ertaga keladi.",
+    "practiseAll": "Barça kartoçkalarni maşq qiliş"
+  },
   "profile": {
     "premiumTitle": "Premium’ga öting",
     "premiumBody": "Barça kitoblar, test jildlari va fiqh boblari",
