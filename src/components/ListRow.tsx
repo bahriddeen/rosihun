@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { useTranslation } from 'react-i18next';
 
@@ -45,6 +45,8 @@ export function ListRow({
   testID,
 }: ListRowProps) {
   const { t } = useTranslation();
+  // With very large text a value beside the title squeezes it to a letter or two a line: stack them.
+  const stacked = useWindowDimensions().fontScale >= 1.3;
   const body = (
     <>
       {icon ? (
@@ -64,8 +66,13 @@ export function ListRow({
             {subtitle}
           </AppText>
         ) : null}
+        {value && stacked ? (
+          <AppText size={14} className="mt-0.5 text-ink2">
+            {value}
+          </AppText>
+        ) : null}
       </View>
-      {value ? (
+      {value && !stacked ? (
         <AppText size={14} className="text-ink2" numberOfLines={1}>
           {value}
         </AppText>

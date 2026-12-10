@@ -24,6 +24,8 @@ export type RenderOptions = {
   language?: Language;
   /** Window size seen by `useWindowDimensions`. Default: a phone, 390 × 844. */
   layout?: { width: number; height: number };
+  /** The phone's text size (1 = normal, 2 = Android's largest). Default: 1. */
+  fontScale?: number;
   /** Safe-area insets. Default: an iPhone held upright (47 top, 34 bottom). */
   insets?: { top: number; left: number; right: number; bottom: number };
 };
@@ -65,7 +67,7 @@ export async function renderWithProviders(ui: ReactElement, options: RenderOptio
   jest.replaceProperty(I18nManager, 'isRTL', isRTL(language));
   jest
     .spyOn(WindowDimensions, 'default')
-    .mockReturnValue({ width, height, scale: 2, fontScale: 1 });
+    .mockReturnValue({ width, height, scale: 2, fontScale: options.fontScale ?? 1 });
 
   const metrics = {
     frame: { x: 0, y: 0, width, height },
