@@ -90,6 +90,13 @@ describe('app config shared settings', () => {
     expect(configFor('production').plugins).toContain('expo-asset');
   });
 
+  test('sets up local notifications for the daily reminder in the brand colour', () => {
+    expect(configFor('production').plugins).toContainEqual([
+      'expo-notifications',
+      { color: '#0E5A47' },
+    ]);
+  });
+
   test('allows right-to-left layout for Arabic without forcing it', () => {
     expect(configFor('production').plugins).toContainEqual([
       'expo-localization',
