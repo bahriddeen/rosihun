@@ -436,9 +436,9 @@ Six small points are left for later (listed in the owner summary). The main one 
 - Maestro resources, smoke, reader and test flows pass on the phone and tablet emulators (the resources flow again on the tablet after the review fixes).
 - Your phones need a new preview build to try Phase 5 (nothing native changed, so the development build from 9 Dec still loads it from Metro).
 
-## Phase 7 — Settings, translations, export / import, analytics, accessibility (started 10 Dec 2026, branch `phase-7-settings`)
+## Phase 7 — Settings, translations, export / import, analytics, accessibility (started 10 Dec 2026, approved 10 Dec 2026, branch `phase-7-settings` merged into `main`)
 
-**Built, waiting for the owner's review (not merged, not pushed).** Task plan: `docs/plans/2026-12-10-phase-7-settings.md`.
+**✅ Approved by the owner on 10 Dec 2026.** Task plan: `docs/plans/2026-12-10-phase-7-settings.md`.
 
 ### What exists now
 
@@ -481,6 +481,6 @@ Eleven small points are left for later (listed in the owner summary). The main o
 ### Checks at the end of Phase 7
 
 - 1359 tests pass (185 files, two Jest projects); typecheck, lint and Prettier are clean; `content:check` passes.
-- `expo-doctor`: 19 of 20. The one failure is React Native 0.88.1 vs 0.88.2, fixed on the separate `rn-0.88.2` branch (waiting for your OK to merge).
+- `expo-doctor`: 19 of 20 on the branch (React Native 0.88.1 vs 0.88.2). After the approval the `rn-0.88.2` update was merged into `main` too (owner's OK): 20 of 20, and the 1359 tests, typecheck, lint, Prettier and `content:check` pass on the combined code.
 - Maestro smoke, reader, test, resources and settings flows pass on the phone and tablet emulators.
 - Your phones need **new development or preview builds** for Phase 7 (new native libraries: notifications, sharing, file picker, PostHog).

@@ -754,7 +754,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - **Translations:** full pass in uz / tr / ar, with the client proofreading.
 - **Accessibility:** VoiceOver and TalkBack, large system font sizes, contrast, 44 pt targets.
 
-**Status: built 10 Dec 2026 on branch `phase-7-settings`, waiting for your review (not merged).** Task plan: `docs/plans/2026-12-10-phase-7-settings.md`; notes in `docs/PROGRESS.md`. Daily reminder, the language switch asks before the restart, backup file (save / restore, Merge or Replace), anonymous statistics with the off switch (sends nothing until you add the PostHog key), the lint rule against hard-coded text, the accessibility pass, and the proofreading sheet for the client. The intro sound is shown as "Soon" (no recording yet).
+**Status: ✅ done, approved 10 Dec 2026 (branch `phase-7-settings`, merged into `main`).** Task plan: `docs/plans/2026-12-10-phase-7-settings.md`; notes in `docs/PROGRESS.md`. Daily reminder, the language switch asks before the restart, backup file (save / restore, Merge or Replace), anonymous statistics with the off switch (sends nothing until you add the PostHog key), the lint rule against hard-coded text, the accessibility pass, and the proofreading sheet for the client. The intro sound is shown as "Soon" (no recording yet).
 
 **Done when:**
 - Exporting on one phone and importing on the other restores highlights, notes, bookmarks, progress and test history.
