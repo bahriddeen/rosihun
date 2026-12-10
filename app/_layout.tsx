@@ -12,6 +12,8 @@ import { StyleSheet, View } from 'react-native';
 import { ContentProvider } from '@/content/ContentProvider';
 import { UserDbProvider } from '@/db/UserDbProvider';
 import { useReminderSync } from '@/features/reminder/useReminderSync';
+import { startAnalytics } from '@/lib/analytics/analytics';
+import { useScreenTracking } from '@/lib/analytics/useScreenTracking';
 import { bootstrap } from '@/lib/bootstrap';
 import { reportError } from '@/lib/reportError';
 import { AppStack } from '@/navigation/AppStack';
@@ -53,6 +55,10 @@ function RootLayout() {
 
   // The daily reminder follows its setting and the language.
   useReminderSync();
+
+  // Anonymous usage counts (release builds with a PostHog key, while the Profile switch is on).
+  useEffect(() => startAnalytics(), []);
+  useScreenTracking();
 
   useEffect(() => {
     if (fontError) {

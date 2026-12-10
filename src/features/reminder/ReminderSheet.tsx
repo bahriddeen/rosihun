@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ChoiceList } from '@/components/ChoiceSheet';
 import { Sheet } from '@/components/Sheet';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 import { type ReminderTime, useSettings } from '@/stores/settings';
 
@@ -58,12 +59,14 @@ export function ReminderSheet({ visible, onClose }: { visible: boolean; onClose:
     const time = REMINDER_TIMES.find((option) => formatTime(option) === value) ?? null;
     if (value === OFF || !time) {
       setReminder(null);
+      track('reminder_off', {});
       close();
       return;
     }
     try {
       if ((await askPermission()) === 'granted') {
         setReminder(time);
+        track('reminder_set', { hour: time.hour });
         close();
       } else {
         setBlocked(true);

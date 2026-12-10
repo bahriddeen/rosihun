@@ -28,6 +28,7 @@ import { readerLook } from '../readerLook';
 import { anchorText } from '../textModel';
 import * as readingTimer from '../useReadingTimer';
 import { preparedPage } from '../web/preparePage';
+import * as analytics from '@/lib/analytics/analytics';
 
 jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }));
 jest.mock('../web/preparePage', () => ({
@@ -384,8 +385,10 @@ describe('Reader (fixture content)', () => {
     );
     expect(screen.getByLabelText('Belgilangan matn amallari')).toBeTruthy();
     expectEveryPressableLabelled(screen);
+    const track = jest.spyOn(analytics, 'track');
     await fireEvent.press(screen.getByRole('button', { name: 'Yaşil bilan belgilaş' }));
     const rows = await listHighlights(userDb, {});
+    expect(track.mock.calls).toEqual([['highlight_saved', { note: false }]]);
     expect(rows).toEqual([
       expect.objectContaining({ bookId: 'quduri', chapterId: 'quduri-k01-1', color: 1, anchor }),
     ]);
@@ -613,12 +616,14 @@ describe('Reader (fixture content)', () => {
       await fireEvent.changeText(field(), 'Boşning törtdan biri');
       await fireEvent.press(screen.getByRole('radio', { name: 'Kök' }));
       const save = screen.getByRole('button', { name: 'Saqlaş' });
+      const track = jest.spyOn(analytics, 'track');
       await fireEvent.press(save);
       await fireEvent.press(save);
       await settle();
       expect(await listHighlights(userDb, {})).toEqual([
         expect.objectContaining({ anchor, color: 2, note: 'Boşning törtdan biri' }),
       ]);
+      expect(track.mock.calls).toEqual([['highlight_saved', { note: true }]]);
       expect(screen.queryByTestId('note-sheet')).toBeNull();
     });
 

@@ -18,6 +18,7 @@ import { ChapterAccess } from '@/features/fiqh/ChapterPage';
 import { FlashcardCard } from '@/features/fiqh/exercises/FlashcardCard';
 import { flashcardDeck } from '@/features/fiqh/exercises/flashcards';
 import { isolate } from '@/lib/bidi';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 
 import { type Answer, nextReview } from './schedule';
@@ -86,6 +87,7 @@ function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter 
     try {
       await saveCardReview(db, review, now);
       markChanged();
+      track('flashcards_answered', { know: choice === 'know' });
       setFailed(false);
       setFlipped(false);
       shownAt.current = Date.now();

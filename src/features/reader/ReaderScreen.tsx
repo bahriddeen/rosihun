@@ -20,6 +20,7 @@ import {
   updateHighlight,
 } from '@/db/highlights';
 import { notifyUserDataChanged, useUserDb, useUserQuery } from '@/db/userQuery';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 import { useSameValue } from '@/lib/useSameValue';
 import { QueryView } from '@/content/QueryView';
@@ -312,6 +313,7 @@ function Reader({ entry, chapterId, paragraph, mark, highlight, find }: ReaderPr
         await updateHighlight(userDb, noteTarget.highlight.id, { color, note: note || null });
       }
       notifyUserDataChanged();
+      track('highlight_saved', { note: note !== '' });
       setNoteState(null);
     } catch (error) {
       reportError(error, 'reader.saveNote');

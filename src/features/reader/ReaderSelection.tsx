@@ -13,6 +13,7 @@ import {
   updateHighlight,
 } from '@/db/highlights';
 import { notifyUserDataChanged, useUserDb } from '@/db/userQuery';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 import { HIGHLIGHT_COLOURS, type HighlightColour, READER_TOOLBAR } from '@/theme/reader';
 
@@ -95,6 +96,7 @@ export function ReaderSelection({
       const anchor = target.anchor;
       run(async () => {
         await addHighlight(userDb, { bookId, chapterId, anchor, color: colourIndex(colour) });
+        track('highlight_saved', { note: false });
       }, 'reader.addHighlight');
     } else if (target?.kind === 'highlight') {
       const { id } = target.highlight;

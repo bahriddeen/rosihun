@@ -128,6 +128,8 @@ export function ProfileScreen() {
   const about = useAbout();
   const contacts = about.status === 'ready' ? about.data?.contacts : undefined;
   const reminder = useSettings((state) => state.reminder);
+  const analytics = useSettings((state) => state.analytics);
+  const setAnalytics = useSettings((state) => state.setAnalytics);
   const notificationsAllowed = useNotificationsAllowed(reminder);
   const [sheet, setSheet] = useState<'language' | 'theme' | 'reminder' | 'backup' | null>(null);
   const soon = <SoonTag />;
@@ -201,6 +203,18 @@ export function ProfileScreen() {
             onPress: () => setSheet('backup'),
           },
           { title: t('profile.restore'), icon: 'refresh', iconTone: TONES.gold, trailing: soon },
+          {
+            title: t('profile.analytics'),
+            icon: 'eye',
+            iconTone: TONES.grey,
+            trailing: (
+              <Toggle
+                value={analytics}
+                onValueChange={setAnalytics}
+                label={t('profile.analytics')}
+              />
+            ),
+          },
         ]}
       />
       <Group

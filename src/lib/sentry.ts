@@ -55,7 +55,7 @@ export function buildSentryOptions(dsn: string | undefined, environment: string)
 }
 
 /** The build variant (development / preview / production) tags every report. */
-function appVariant(): string {
+export function appVariant(): string {
   const variant: unknown = Constants.expoConfig?.extra?.appVariant;
   return typeof variant === 'string' ? variant : 'development';
 }

@@ -9,6 +9,7 @@ import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 
 import { BackupSheet } from '../BackupSheet';
 import { pickBackup, shareBackup } from '../backupFile';
+import * as analytics from '@/lib/analytics/analytics';
 
 jest.mock('../backupFile', () => ({ pickBackup: jest.fn(), shareBackup: jest.fn() }));
 jest.mock('@/lib/reportError', () => ({ reportError: jest.fn() }));
@@ -59,8 +60,10 @@ describe('BackupSheet', () => {
 
   test('Save hands the file to the share sheet', async () => {
     await open();
+    const track = jest.spyOn(analytics, 'track');
     await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxa oliş' }));
     expect(shareBackup).toHaveBeenCalledWith(db, 'Zaxira nusxani saqlaş');
+    expect(track.mock.calls).toEqual([['backup_saved', {}]]);
   });
 
   test('a failed save says so and is reported', async () => {
@@ -89,10 +92,12 @@ describe('BackupSheet', () => {
     expect(screen.getByText('Testlar · 1')).toBeTruthy();
     expect(screen.getByText('Kartoçkalar · 0')).toBeTruthy();
     expectEveryPressableLabelled(screen);
+    const track = jest.spyOn(analytics, 'track');
     await fireEvent.press(screen.getByRole('button', { name: /^Birlaştiriş/ }));
     expect(await screen.findByText('Ma’lumotlar tiklandi')).toBeTruthy();
     expect(await bookmarkIds(db)).toEqual([{ id: 'b1' }, { id: 'b9' }]);
     expect(notifyUserDataChanged).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls).toEqual([['backup_restored', { mode: 'merge' }]]);
   });
 
   test('Replace asks again, then the phone holds only the file’s data', async () => {

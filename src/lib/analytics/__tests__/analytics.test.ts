@@ -1,0 +1,101 @@
+import { act } from '@testing-library/react-native';
+
+import { useSettings } from '@/stores/settings';
+
+import {
+  type AnalyticsClient,
+  posthogOptions,
+  startAnalytics,
+  track,
+  trackScreen,
+} from '../analytics';
+
+/** Records what PostHog would have been asked to do. */
+function fakeClient() {
+  const calls: unknown[][] = [];
+  const client: AnalyticsClient = {
+    capture: (event, props) => {
+      calls.push(['capture', event, props]);
+    },
+    screen: async (name) => {
+      calls.push(['screen', name]);
+    },
+    optIn: async () => {
+      calls.push(['optIn']);
+    },
+    optOut: async () => {
+      calls.push(['optOut']);
+    },
+  };
+  return { client, calls, createClient: jest.fn(() => client) };
+}
+
+const finished = { kind: 'quduri', mode: 'exam', total: 20, percent: 85, review: false } as const;
+
+let stop = () => {};
+beforeEach(() => useSettings.setState({ analytics: true }));
+afterEach(() => stop());
+
+describe('analytics', () => {
+  test('no project key yet: no client, and events go nowhere', () => {
+    const fake = fakeClient();
+    stop = startAnalytics({ createClient: fake.createClient, key: '', enabled: true });
+    track('test_finished', finished);
+    expect(fake.createClient).not.toHaveBeenCalled();
+  });
+
+  test('a development bundle never sends', () => {
+    const fake = fakeClient();
+    stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: false });
+    track('test_finished', finished);
+    expect(fake.createClient).not.toHaveBeenCalled();
+  });
+
+  test('with a key and the switch on, events reach the client exactly as typed', () => {
+    const fake = fakeClient();
+    stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
+    track('test_finished', finished);
+    expect(fake.createClient).toHaveBeenCalledWith('phc_x');
+    expect(fake.calls).toEqual([['capture', 'test_finished', finished]]);
+  });
+
+  test('switched off: opts out and drops later events; on again: opts back in', async () => {
+    const fake = fakeClient();
+    stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
+    await act(async () => useSettings.getState().setAnalytics(false));
+    track('test_finished', finished);
+    trackScreen('/library');
+    expect(fake.calls).toEqual([['optOut']]);
+    await act(async () => useSettings.getState().setAnalytics(true));
+    track('backup_saved', {});
+    expect(fake.calls).toEqual([['optOut'], ['optIn'], ['capture', 'backup_saved', {}]]);
+  });
+
+  test('switched off before start: no client until the user turns it on', async () => {
+    useSettings.setState({ analytics: false });
+    const fake = fakeClient();
+    stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
+    expect(fake.createClient).not.toHaveBeenCalled();
+    await act(async () => useSettings.getState().setAnalytics(true));
+    expect(fake.createClient).toHaveBeenCalledTimes(1);
+  });
+
+  test('screens are sent by their route pattern', () => {
+    const fake = fakeClient();
+    stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
+    trackScreen('/reader/[bookId]/[chapterId]');
+    expect(fake.calls).toEqual([['screen', '/reader/[bookId]/[chapterId]']]);
+  });
+
+  test('PostHog is set up anonymous: EU server, no person profiles, no location, saved in MMKV', () => {
+    expect(posthogOptions()).toMatchObject({
+      host: 'https://eu.i.posthog.com',
+      personProfiles: 'never',
+      disableGeoip: true,
+      enableSessionReplay: false,
+      preloadFeatureFlags: false,
+      persistence: 'file',
+      customStorage: expect.objectContaining({ getItem: expect.any(Function) }),
+    });
+  });
+});

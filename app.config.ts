@@ -73,6 +73,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     },
     extra: {
       appVariant: variant,
+      // PostHog project key (EU), public like Sentry's DSN. Empty: no analytics are sent at all.
+      posthogKey: '',
       eas: { projectId: EAS_PROJECT_ID },
     },
     experiments: {

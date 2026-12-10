@@ -16,6 +16,7 @@ import { renderRoutes } from '@/test-utils/router';
 
 import type { PracticeQuestion, PracticeTopic } from '../practice';
 import { ResultScreen } from '../ResultScreen';
+import * as analytics from '@/lib/analytics/analytics';
 
 const db = fixtureContentDb();
 afterAll(() => db.close());
@@ -189,10 +190,15 @@ describe('Saving and comparing', () => {
     );
 
   test('the attempt is saved once', async () => {
+    const track = jest.spyOn(analytics, 'track');
     const userDb = await memoryUserDb();
     finished(FIVE, [0, 0, 0, 2, null]);
+    // Its own id: analytics count each test once per app run, and the other tests reuse session-1.
+    usePractice.setState({ session: { ...usePractice.getState().session!, id: 'session-once' } });
     await open(userDb);
-    await waitFor(() => expect(usePractice.getState().session?.savedAttemptId).toBe('session-1'));
+    await waitFor(() =>
+      expect(usePractice.getState().session?.savedAttemptId).toBe('session-once'),
+    );
     // A second result screen for the same test (opened twice, or remounted).
     usePractice.setState({
       session: { ...usePractice.getState().session!, savedAttemptId: null },
@@ -202,12 +208,17 @@ describe('Saving and comparing', () => {
     const rows = await listAttempts(userDb, {});
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({
-      id: 'session-1',
+      id: 'session-once',
       correct: 3,
       wrong: 1,
       skipped: 1,
       percent: 60,
     });
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledWith(
+      'test_finished',
+      expect.objectContaining({ kind: 'quduri', total: 5, percent: 60, review: false }),
+    );
   });
 
   test('a test ended without a single answer is not saved, and says nothing about saving', async () => {

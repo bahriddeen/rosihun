@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { type AttemptScope, type NewAttempt, saveAttempt } from '@/db/attempts';
 import { notifyUserDataChanged, useUserDb } from '@/db/userQuery';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 import { type PracticeSession, usePractice } from '@/stores/practice';
 
@@ -12,6 +13,8 @@ export type SaveState = 'saving' | 'saved' | 'failed' | 'skipped';
 
 /** Sessions being saved right now: a second result screen (or a re-render) does not save again. */
 const inFlight = new Set<string>();
+// Tests already counted for analytics: a second result screen for the same test saves nothing new.
+const counted = new Set<string>();
 
 export function attemptScope(session: PracticeSession): AttemptScope {
   return session.kind === 'fiqh' && session.chapter
@@ -61,15 +64,15 @@ export function useSaveAttempt(
     if (skipped || saved || inFlight.has(id) || current?.id !== id || current.finishedAt === null)
       return;
     inFlight.add(id);
-    saveAttempt(
-      db,
-      toAttempt({ ...current, finishedAt: current.finishedAt }),
-      answerRecords(current.questions, current.answers),
-      id,
-    )
+    const attempt = toAttempt({ ...current, finishedAt: current.finishedAt });
+    saveAttempt(db, attempt, answerRecords(current.questions, current.answers), id)
       .then((savedId) => {
         markSaved(savedId);
         notifyUserDataChanged();
+        if (counted.has(id)) return;
+        counted.add(id);
+        const { kind, mode, total, percent } = attempt;
+        track('test_finished', { kind, mode, total, percent, review: !!attempt.review });
       })
       .catch((error: unknown) => {
         reportError(error, 'tests.save');

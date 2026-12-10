@@ -12,6 +12,7 @@ import { renderRoutes } from '@/test-utils/router';
 import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 
 import { FlashcardReviewScreen } from '../FlashcardReviewScreen';
+import * as analytics from '@/lib/analytics/analytics';
 
 const db = fixtureContentDb();
 afterAll(() => db.close());
@@ -47,6 +48,7 @@ describe('FlashcardReviewScreen', () => {
   });
 
   test('Know saves the card for 3 days later; then today’s cards are done', async () => {
+    const track = jest.spyOn(analytics, 'track');
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
     expect(await screen.findByText('Bugungi kartoçkalar tugadi')).toBeTruthy();
@@ -61,6 +63,7 @@ describe('FlashcardReviewScreen', () => {
         lastDay: today,
       },
     ]);
+    expect(track.mock.calls).toEqual([['flashcards_answered', { know: true }]]);
   });
 
   test('Again saves the card for tomorrow', async () => {

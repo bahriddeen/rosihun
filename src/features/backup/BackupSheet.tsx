@@ -8,6 +8,7 @@ import { Tap } from '@/components/Pressable';
 import { Sheet } from '@/components/Sheet';
 import { type Backup, backupSummary, importBackup, parseBackup } from '@/db/backup';
 import { notifyUserDataChanged, useUserDb } from '@/db/userQuery';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 
 import { pickBackup, shareBackup } from './backupFile';
@@ -65,6 +66,7 @@ export function BackupSheet({ visible, onClose }: { visible: boolean; onClose: (
     once(async () => {
       try {
         await shareBackup(db, t('backup.shareTitle'));
+        track('backup_saved', {});
       } catch (error) {
         reportError(error, 'backup.save');
         setStep({ kind: 'problem', problem: 'failed' });
@@ -93,6 +95,7 @@ export function BackupSheet({ visible, onClose }: { visible: boolean; onClose: (
       try {
         await importBackup(db, backup, mode);
         notifyUserDataChanged();
+        track('backup_restored', { mode });
         setStep({ kind: 'done' });
       } catch (error) {
         reportError(error, 'backup.restore');

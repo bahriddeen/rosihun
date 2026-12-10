@@ -102,6 +102,25 @@ describe('ProfileScreen', () => {
     expect(screen.getByRole('button', { name: 'Zaxira nusxa oliş' })).toBeTruthy();
   });
 
+  test('Data → Anonymous statistics: a switch, on by default, that turns them off and on', async () => {
+    useSettings.setState({ analytics: true });
+    await open();
+    const toggle = await screen.findByRole('switch', { name: 'Anonim statistika' });
+    expect(toggle).toBeChecked();
+    await fireEvent(toggle, 'valueChange', false);
+    expect(useSettings.getState().analytics).toBe(false);
+    await fireEvent(toggle, 'valueChange', true);
+    expect(useSettings.getState().analytics).toBe(true);
+  });
+
+  test('Anonymous statistics in Turkish and Arabic', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/profile', language: 'tr' });
+    expect(await screen.findByRole('switch', { name: 'Anonim istatistik' })).toBeTruthy();
+    await screen.unmount();
+    await renderRoutes(routes, { db, initialUrl: '/profile', language: 'ar' });
+    expect(await screen.findByRole('switch', { name: 'إحصاءات مجهولة الهوية' })).toBeTruthy();
+  });
+
   test('Fonts opens the Fonts page', async () => {
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Şriftlar, Usmon Toha' }));

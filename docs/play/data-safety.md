@@ -2,13 +2,16 @@
 
 Play Console → your app → **Policy → App content → Data safety**. Google requires it for closed, open and production tracks (Google Play Console Help, "Provide information for Google Play's Data safety section").
 
-## What the app sends off the phone (end of Phase 4)
+## What the app sends off the phone (end of Phase 7)
 
 | What | Where | Counts for the form? |
 |---|---|---|
 | Reading position, highlights, notes, bookmarks, test results, statistics, settings | Stays on the phone (SQLite and MMKV files) | **No.** Google: data processed only on the device is not "collected" |
 | Crash and error reports | Sentry (`src/lib/sentry.ts`): sent only when an error happens (no launch-time sessions), without taps (an answer button's label is the answer) and without a user; `sendDefaultPii: false`. Sentry's own Android / iOS code may still add a random installation ID to native crashes | **Yes: collected.** Google counts data sent by an SDK as collected, "irrespective of whether data is transmitted to you or a third-party server". Sentry works on our behalf, so it is not "shared" |
 | "Report a problem" e-mail | The user's own mail app, sent only if the user sends it | **No** (our reading). The app hands a draft to another app; the user decides to send it. Google's exemption for "a specific user-initiated action, where the user reasonably expects the data to be shared" fits. The page doesn't mention this case by name |
+| Anonymous usage statistics | PostHog, EU server (`src/lib/analytics/`): typed events (a test finished and its percent, a highlight saved, screen patterns such as `/reader/[bookId]`, app opened / closed) with the app version, phone model, OS version, language and a random ID PostHog's library makes. No person profiles, no location from the IP, no touches, no free text. Sent only by preview and store builds **once a PostHog key is in `app.config.ts`**, and only while Profile → Data → "Anonim statistika" is on (on by default) | **Yes: collected**, once the key is added. PostHog works on our behalf, so not "shared" |
+| Backup file | Written to the phone, then handed to the system share sheet; it goes wherever the user saves or sends it | **No.** A user-initiated action to a place the user picks (same exemption as the e-mail) |
+| Daily reminder | A local notification scheduled on the phone (expo-notifications, no push server) | **No** |
 | Purchases | None yet (Phase 6) | — |
 
 ## The answers
@@ -18,10 +21,14 @@ Play Console → your app → **Policy → App content → Data safety**. Google
 | Question | Answer |
 |---|---|
 | Does your app collect or share any of the required user data types? | **Yes** |
-| Is all of the user data collected by your app encrypted in transit? | **Yes** (Sentry is reached over HTTPS only) |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** (Sentry and PostHog are reached over HTTPS only) |
 | Do you provide a way for users to request that their data is deleted? | **No.** (Sentry deletes reports by itself; see the note below) |
 
 **Data types:** tick only **App info and performance → Crash logs**, **App info and performance → Diagnostics** and **Device or other IDs** (the random installation ID Sentry may add). Leave everything else unticked (location, personal info, financial info, messages, photos, files, contacts, app activity, web browsing).
+
+**Once the PostHog key is added, also tick App activity → App interactions** (the usage events). Device or other IDs is already ticked (PostHog's random ID is one too).
+
+**App interactions (only with the PostHog key):** Collected (not shared); processed ephemerally: **No**; **Optional** (users can turn it off in Profile → Data); purpose: **Analytics**.
 
 **For each of the three (Crash logs, Diagnostics, Device or other IDs):**
 
@@ -43,6 +50,14 @@ Checked by the owner in Sentry on 10 Dec 2026 (organization neco-uz, project ros
 5. **Still to do, with the new preview build:** install it, make one report (Profile → developer tools → "Sentry'ga sinov xatosini yuboriş"; preview builds show them), and check in Sentry that it has no city or country, no taps, and no user apart from the random ID.
 
 **Note on the deletion question:** Google also accepts "Yes" if the app deletes or anonymizes data automatically within 90 days (Sentry deletes reports after 30). "No" is the simpler, always-true answer for now; it can change later.
+
+## Before adding the PostHog key (Phase 7)
+
+1. Create a PostHog Cloud project in the **EU** region (the app sends to `https://eu.i.posthog.com`).
+2. In the project settings turn on **"Discard client IP data"**, so the IP address is not stored (the privacy policy says so). The app already turns off location from the IP (`disableGeoip`).
+3. Publish the updated privacy page (it describes the statistics).
+4. Put the project key (it starts with `phc_`, public like Sentry's DSN) in `app.config.ts` → `extra.posthogKey`, then make a preview build and check in PostHog that events arrive with no IP, no person and no free text.
+5. Update this form: tick **App interactions** as above.
 
 ## Update in Phase 6
 

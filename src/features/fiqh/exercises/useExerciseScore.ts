@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 import type { FiqhChapter } from '@/content/schema/fiqh';
 import { saveExerciseResult } from '@/db/stats';
 import { notifyUserDataChanged, useUserDb } from '@/db/userQuery';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 
 import type { ExerciseKind } from './data';
@@ -25,8 +26,12 @@ export function useExerciseScore(
     const value = score.current;
     if (value === null || value === saved.current) return;
     saved.current = value;
-    saveExerciseResult(db, chapter, kind, value).then(notifyUserDataChanged, (error: unknown) =>
-      reportError(error, 'fiqh.exercise.save'),
+    saveExerciseResult(db, chapter, kind, value).then(
+      () => {
+        notifyUserDataChanged();
+        track('exercise_finished', { chapter, exercise: kind, score: value });
+      },
+      (error: unknown) => reportError(error, 'fiqh.exercise.save'),
     );
   }, [db, chapter, kind]);
 

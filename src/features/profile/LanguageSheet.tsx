@@ -8,6 +8,7 @@ import { ChoiceList } from '@/components/ChoiceSheet';
 import { Sheet } from '@/components/Sheet';
 import { isRTL, LANGUAGES, type Language } from '@/lib/i18n/languages';
 import { switchLanguage } from '@/lib/i18n/switchLanguage';
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 
 /**
@@ -24,6 +25,8 @@ export function LanguageSheet({ visible, onClose }: { visible: boolean; onClose:
   };
   const apply = (next: Language) => {
     close();
+    // Before the switch: a change to or from Arabic restarts the app right after.
+    track('language_changed', { language: next });
     switchLanguage(next).catch((error: unknown) => reportError(error, 'profile.language'));
   };
   return (

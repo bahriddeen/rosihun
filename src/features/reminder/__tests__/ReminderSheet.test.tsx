@@ -12,6 +12,7 @@ import { renderRoutes } from '@/test-utils/router';
 
 import { askPermission, notificationsAllowed, syncReminder } from '../reminder';
 import { useReminderSync } from '../useReminderSync';
+import * as analytics from '@/lib/analytics/analytics';
 
 jest.mock('../reminder', () => ({
   ...jest.requireActual<object>('../reminder'),
@@ -46,11 +47,13 @@ describe('the daily reminder row and sheet', () => {
   });
 
   test('a time with notifications allowed is saved and shown', async () => {
+    const track = jest.spyOn(analytics, 'track');
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Kunlik eslatma, Öçiq' }));
     await fireEvent.press(screen.getByRole('radio', { name: '20:00' }));
     expect(askPermission).toHaveBeenCalledTimes(1);
     expect(useSettings.getState().reminder).toEqual({ hour: 20, minute: 0 });
+    expect(track.mock.calls).toEqual([['reminder_set', { hour: 20 }]]);
     expect(await screen.findByRole('button', { name: 'Kunlik eslatma, 20:00' })).toBeTruthy();
   });
 
@@ -78,8 +81,10 @@ describe('the daily reminder row and sheet', () => {
     useSettings.setState({ reminder: { hour: 7, minute: 0 } });
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Kunlik eslatma, 07:00' }));
+    const track = jest.spyOn(analytics, 'track');
     await fireEvent.press(screen.getByRole('radio', { name: 'Öçiq' }));
     expect(useSettings.getState().reminder).toBeNull();
+    expect(track.mock.calls).toEqual([['reminder_off', {}]]);
   });
 
   test('Turkish and Arabic', async () => {

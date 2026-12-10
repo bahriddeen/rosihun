@@ -7,6 +7,7 @@ import { UserDbContext } from '@/db/UserDbContext';
 import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 
 import { useExerciseScore } from '../useExerciseScore';
+import * as analytics from '@/lib/analytics/analytics';
 
 let db: TestUserDb;
 let appStateListener: ((state: AppStateStatus) => void) | null;
@@ -25,12 +26,19 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 );
 
 test('the score is saved when the app goes to the background (it may be closed there)', async () => {
+  const track = jest.spyOn(analytics, 'track');
   const { result } = await renderHook(() => useExerciseScore('zakat', 'truefalse'), { wrapper });
   await act(() => result.current(7));
   await act(() => appStateListener?.('background'));
   await waitFor(async () =>
     expect((await exerciseResults(db, 'zakat')).get('truefalse')).toEqual({ best: 7, last: 7 }),
   );
+  expect(track).toHaveBeenCalledWith('exercise_finished', {
+    chapter: 'zakat',
+    exercise: 'truefalse',
+    score: 7,
+  });
+  track.mockRestore();
 });
 
 test('playing on after coming back saves the new score when the screen closes', async () => {
