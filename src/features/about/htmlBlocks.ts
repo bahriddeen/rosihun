@@ -8,7 +8,7 @@ export type BlockKind = 'h1' | 'h2' | 'h3' | 'p' | 'li';
 export type Block = { kind: BlockKind; text: string; arabic: boolean };
 
 const BLOCK = /<(h[1-3]|p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi;
-const ARABIC_LETTER = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/g;
+const ARABIC_LETTER = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-\uFEFF]/g;
 const OTHER_LETTER = /[A-Za-zÀ-ɏЀ-ӿ]/g;
 
 function plain(inner: string): string {

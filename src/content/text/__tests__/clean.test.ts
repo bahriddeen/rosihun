@@ -3,15 +3,15 @@ import { normalizeArabic } from '../arabic';
 
 describe('cleanText', () => {
   it('removes invisible marks, turns no-break spaces into spaces and collapses runs', () => {
-    expect(cleanText('‏كِتَابُ  الطَّهَارَةِ ')).toBe('كِتَابُ الطَّهَارَةِ');
+    expect(cleanText('\u200Fكِتَابُ  الطَّهَارَةِ ')).toBe('كِتَابُ الطَّهَارَةِ');
   });
 
   it('removes zero-width spaces, byte-order marks, the Arabic letter mark and soft hyphens', () => {
-    expect(cleanText('﻿a​b؜c­d')).toBe('abcd');
+    expect(cleanText('\uFEFFa\u200Bb\u061Cc\u00ADd')).toBe('abcd');
   });
 
   it('removes bidi embedding and isolate controls', () => {
-    expect(cleanText('‫نص‬ ⁧x⁩')).toBe('نص x');
+    expect(cleanText('\u202Bنص\u202C \u2067x\u2069')).toBe('نص x');
   });
 
   it('turns tabs into spaces and trims', () => {
@@ -23,6 +23,6 @@ describe('cleanText', () => {
   });
 
   it('strips invisible marks before matching', () => {
-    expect(normalizeArabic('‏{فَرْضُ الْوُضُوءِ}')).toBe(normalizeArabic('فرض الوضوء'));
+    expect(normalizeArabic('\u200F{فَرْضُ الْوُضُوءِ}')).toBe(normalizeArabic('فرض الوضوء'));
   });
 });

@@ -36,7 +36,7 @@ function refHtml(app: QuizApp, chapter: FiqhChapter, lang: Lang): string {
 }
 
 /** Leading emoji and spaces, as the rulings table puts icons before each issue. */
-const stripIcon = (text: string) => text.replace(/^[\p{Extended_Pictographic}‍️\s]+/u, '');
+const stripIcon = (text: string) => text.replace(/^[\p{Extended_Pictographic}\u200D\uFE0F\s]+/u, '');
 
 /**
  * Compares the Najasat rulings table from the HTML app with the spreadsheet's rulings sheet, cell by cell,

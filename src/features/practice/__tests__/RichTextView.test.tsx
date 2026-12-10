@@ -13,7 +13,7 @@ describe('RichTextView', () => {
         text={[{ text: 'الفقير', arabic: true }, { text: ' (faqir) kim?' }]}
       />,
     );
-    expect(screen.getByText('‎الفقير (faqir) kim?')).toBeTruthy();
+    expect(screen.getByText('\u200Eالفقير (faqir) kim?')).toBeTruthy();
   });
 
   test('a question starting with a Latin word is left as it is', async () => {

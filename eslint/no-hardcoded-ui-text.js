@@ -17,11 +17,18 @@ const TEXT_PROPS = new Set([
   'hint',
 ]);
 
-/** The words in a string or template literal (template parts only: `${n} / ${m}` has none). */
+/**
+ * The words in a string or template literal (template parts only: `${n} / ${m}` has none), also
+ * inside `a ? 'x' : 'y'`, `a && 'x'` and `a ?? 'x'`.
+ */
 function wordsIn(node) {
   if (!node) return '';
   if (node.type === 'Literal' && typeof node.value === 'string') return node.value;
   if (node.type === 'TemplateLiteral') return node.quasis.map((q) => q.value.cooked ?? '').join('');
+  if (node.type === 'ConditionalExpression') {
+    return `${wordsIn(node.consequent)} ${wordsIn(node.alternate)}`;
+  }
+  if (node.type === 'LogicalExpression') return `${wordsIn(node.left)} ${wordsIn(node.right)}`;
   return '';
 }
 

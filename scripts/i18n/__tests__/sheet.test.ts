@@ -9,7 +9,7 @@ test('one table per group, nested keys flattened, a missing text shown as —', 
     common: { back: 'Geri', close: 'Kapat' },
     practice: { score: { of: '{{n}} / {{m}}' } },
   };
-  const ar = { common: { back: 'رجوع' }, practice: { score: { of: '⁨{{n}} / {{m}}⁩' } } };
+  const ar = { common: { back: 'رجوع' }, practice: { score: { of: '\u2068{{n}} / {{m}}\u2069' } } };
   expect(buildSheet(uz, tr, ar)).toContain(
     [
       '## common',

@@ -82,7 +82,7 @@ export function fontCodepoints(file: string): Set<number> {
   return out;
 }
 
-const EMOJI = /\p{Extended_Pictographic}|[‍︎️⃣]|[\u{1F3FB}-\u{1F3FF}]/u;
+const EMOJI = /\p{Extended_Pictographic}|[\u200D\uFE0E\uFE0F⃣]|[\u{1F3FB}-\u{1F3FF}]/u;
 
 /** Emoji and their joiners and modifiers, drawn by the phone's emoji font. */
 export function isEmoji(char: string): boolean {

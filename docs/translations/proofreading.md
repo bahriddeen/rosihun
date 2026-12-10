@@ -646,6 +646,7 @@ to the developer. Uzbek is the reference. Please check the **Turkish** and **Ara
 | replaceTitle | Hozirgi ma’lumotlar öçirilsinmi? | Mevcut veriler silinsin mi? | حذف البيانات الحالية؟ |
 | replaceBody | Bu telefondagi izohlar, natijalar va kartoçkalar öçiriladi, örniga fayldagilar yoziladi. Buni ortga qaytarib bölmaydi. | Bu telefondaki notlar, sonuçlar ve kartlar silinecek, yerine dosyadakiler yazılacak. Bu işlem geri alınamaz. | ستُحذف الملاحظات والنتائج والبطاقات من هذا الهاتف ويُكتب مكانها ما في الملف. لا يمكن التراجع عن ذلك. |
 | replaceConfirm | Öçirib, almaştiriş | Sil ve değiştir | حذف واستبدال |
+| restoring | Zaxira nusxa tiklanmoqda… | Yedek geri yükleniyor… | جارٍ استعادة النسخة الاحتياطية… |
 | done | Ma’lumotlar tiklandi | Veriler geri yüklendi | تمت استعادة البيانات |
 | notBackup | Bu fayl Rosihun zaxira nusxasi emas | Bu dosya bir Rosihun yedeği değil | هذا الملف ليس نسخة احتياطية من راسخون |
 | notBackupBody | Rosihun’da «Zaxira nusxa oliş» bilan saqlangan faylni tanlang. | Rosihun’da «Yedek al» ile kaydedilmiş dosyayı seç. | اختر ملفًا حُفظ في راسخون عبر «إنشاء نسخة احتياطية». |

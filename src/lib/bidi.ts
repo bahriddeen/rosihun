@@ -5,7 +5,7 @@ import { isLayoutRTL } from './direction';
  * inside Arabic (or Arabic inside Uzbek) keeps its own direction and does not reorder its neighbours.
  */
 export function isolate(text: string): string {
-  return `⁨${text}⁩`;
+  return `\u2068${text}\u2069`;
 }
 
 /** Letters of the right-to-left scripts (Hebrew, Arabic and their presentation forms). */

@@ -11,7 +11,7 @@ import {
 
 describe('isolate', () => {
   test('wraps a run in first-strong isolate marks', () => {
-    expect(isolate('Nahv')).toBe('⁨Nahv⁩');
+    expect(isolate('Nahv')).toBe('\u2068Nahv\u2069');
   });
 });
 

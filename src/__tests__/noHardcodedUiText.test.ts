@@ -25,6 +25,9 @@ tester.run('no-hardcoded-ui-text', rule, {
     `<Button label={t('save')} title={name} />`,
     `<Segmented value="dark" />`,
     `<Icon name="check" />`,
+    `<AppText>{ok ? t('a') : t('b')}</AppText>`,
+    `<AppText>{ok && ' · '}</AppText>`,
+    `<Chip label={ok ? t('a') : name} />`,
   ],
   invalid: [
     { code: `<AppText>Salom</AppText>`, errors: error },
@@ -40,5 +43,12 @@ tester.run('no-hardcoded-ui-text', rule, {
     { code: `<Tap accessibilityHint="Oçadi" />`, errors: error },
     { code: `<Row subtitle="Bugun" />`, errors: error },
     { code: `<StateView message="Xato" />`, errors: error },
+    // Words hidden in a condition.
+    { code: `<AppText>{ok ? 'Ha' : t('no')}</AppText>`, errors: error },
+    { code: `<AppText>{ok ? t('yes') : 'Yöq'}</AppText>`, errors: error },
+    { code: `<AppText>{ok && 'Tayyor'}</AppText>`, errors: error },
+    { code: `<AppText>{name ?? 'Nomsiz'}</AppText>`, errors: error },
+    { code: `<Button label={ok ? t('a') : 'Yöq'} />`, errors: error },
+    { code: `<Row title={a ? (b ? 'Bir' : t('x')) : t('y')} />`, errors: error },
   ],
 });

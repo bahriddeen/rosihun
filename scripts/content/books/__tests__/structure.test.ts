@@ -12,7 +12,7 @@ const kinds = (kitab: Kitab | undefined) => kitab?.blocks.map((b) => b.kind);
 
 describe('detectStructure — quduri', () => {
   const blocks = [
-    p('‏كِتَابُ الطَّهَارَةِ', 'Balk1'),
+    p('\u200Fكِتَابُ الطَّهَارَةِ', 'Balk1'),
     p('{فَرْضُ الْوُضُوءِ}', 'Balk2'),
     p('قَالَ اللَّهُ تَعَالَى'),
     empty,
