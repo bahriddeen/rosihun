@@ -477,7 +477,8 @@ Built in Phase 4 (migration 2, `src/db/attempts.ts`, `src/db/stats.ts`):
 - `activity_days`: the phone's local date with answers, right answers and reading time; the streak and the weekly goal come from it.
 - `exercise_results`: best and last score per fiqh chapter and exercise.
 
-Flashcards arrive in Phase 5.
+Built in Phase 5 (migration 4, `src/db/flashcards.ts`; `user.db` is now at version 4):
+- `flashcard_reviews`: one row per fiqh memory card once it has been studied in today's review: its chapter, step (how many "Know" in a row), the day it is due again, the first and the last day it was studied. "Again" brings it back tomorrow; "Know" moves it 3, then 7, then 21 days ahead (Q10). Up to 10 new cards a day per chapter. The chapter's memory-card exercise is free practice and does not change this schedule.
 
 
 - **SQLite (backed up):**
@@ -715,6 +716,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - "Review N today" counts correctly over several days (unit test with fake dates).
 - Tables and flashcards work in all 3 languages and themes.
 
+**Status: built 10 Dec 2026, waiting for your review (branch `phase-5-resources`).** Task plan: `docs/plans/2026-12-10-phase-5-resources.md`; notes in `docs/PROGRESS.md`. Resources has the "Review N today" card with today's progress, a study screen (turn the card, "Know" / "Again"), deck rows that open their chapter's review, the tables and the card of the day. Home's flashcards shortcut shows how many cards are due. No library added.
+
 ### Phase 6 — Premium
 
 **Your prerequisites:**
@@ -744,7 +747,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - Language switch with the automatic restart.
 - Default fonts, app theme.
 - Intro sound (expo-audio); daily reminder (expo-notifications).
-- **Export / Import:** a JSON file with a version number, validated on import, with a Replace or Merge choice.
+- **Export / Import:** a JSON file with a version number, validated on import, with a Replace or Merge choice. It must include every `user.db` table, the flashcard schedule (`flashcard_reviews`, Phase 5) too.
 - **Analytics:** PostHog, anonymous; all event names in one file; the opt-out switch.
 - **Translations:** full pass in uz / tr / ar, with the client proofreading.
 - **Accessibility:** VoiceOver and TalkBack, large system font sizes, contrast, 44 pt targets.

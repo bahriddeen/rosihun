@@ -54,7 +54,7 @@ app/                      routes only (Expo Router, typed routes): each file ren
   _layout.tsx             startup: Sentry → splash → bootstrap() → fonts + (user.db, then content.db) → theme + AppStack
   (tabs)/                 index (home), library, tests, resources, profile
   book/ reader/ fiqh/ (chapter, exercises, exercise/[kind], tables) practice/ (index, result,
-                          answers) history about notes paywall search settings/fonts welcome dev/states
+                          answers) flashcards history about notes paywall search settings/fonts welcome dev/states
 src/navigation/           AppStack (stack + onboarding guard, STACK_SCREENS, inside the left / right safe area),
                           tabs.ts (the five tabs)
 src/components/           the kit: AppText, ArabicText, Button, Card, Chip (+ SoonTag, PremiumTag), Cover, Icon
@@ -68,8 +68,9 @@ src/features/             one folder per area, screens + their logic + __tests__
                           (practice and exam screens, result, answers review, mistakes, saving attempts), fiqh
                           (chapter pages, tables, the client's engines via questions.ts; exercises/ = workshop,
                           rulings, matching, sorting, true/false, flashcards, class competition), stats (history,
-                          useUserStats), report (Report a problem by e-mail),
-                          resources, profile, settings (fonts), about, premium (access rules, paywall), search
+                          useUserStats), report (Report a problem by e-mail), flashcards (today's review: schedule.ts
+                          = Again / Know days, todayPlan; useFlashcardPlan, useToday, the study screen),
+                          resources (flashcards card, decks, tables, card of the day), profile, settings (fonts), about, premium (access rules, paywall), search
                           (books, lessons, terms), welcome, dev (states preview, development builds only)
 src/lib/                  bootstrap, direction (RTL), bidi (isolate, direction marks), layout (breakpoints),
                           i18n/, reportError, sentry, storage/mmkv
@@ -79,7 +80,7 @@ src/test-utils/           renderWithProviders, renderRoutes (Expo Router), fixtu
                           helpers (sendFromPage, injectedMessages), expectEveryPressableLabelled
 src/types/                ambient declarations
 src/db/                   user.db (expo-sqlite, plain SQL, no ORM): migrations, highlights, bookmarks, reading
-                          progress, attempts (tests, per-question stats, exercise results; mistake reviews are
+                          progress, flashcards (review schedule per card), attempts (tests, per-question stats, exercise results; mistake reviews are
                           marked and left out of best / last / vs previous), stats (solved, %, streak, weekly
                           goal from activity_days), UserDbProvider, useUserQuery (re-reads after
                           notifyUserDataChanged)
@@ -225,6 +226,17 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
 - `renderRoutes` shows one screen at a time (a `Slot`): opening another screen removes the one below. To test focus (`useIsFocused`), pass a `_layout` with a `<Stack />`.
 - Some fiqh topics run out of new questions (Najasat's "Other" makes 14): the chapter test and the class competition build the test on the settings screen with the seed Start uses, so the number shown is the real one.
 - On the emulator a development build takes seconds to react to a tap; `adb shell input tap` taps queue and land late. Take a screenshot after each tap before the next one.
+
+## Gotchas found so far (Phase 5)
+
+- **"Today" changes while the app is open:** a screen that depends on the date reads it through `useToday()` (`src/features/flashcards/useToday.ts`), which turns at local midnight (a timer) and when the app comes back to the front. Dates are the phone's local `YYYY-MM-DD` (`localDay`, `addDays` counts from noon, so daylight-saving days don't skip or repeat a date).
+- **Overlapping `act()` breaks the rest of the file:** `Promise.all([fireEvent.press(a), fireEvent.press(a)])` made every later test in the file time out. To test a double tap, hold the first save open (a user db whose write waits on a promise), press twice one after the other, then release.
+- **Rewriting `ar.json` with a JSON tool loses the `\u2068` escapes** (they come back as invisible raw characters and the escape test fails). Add keys by editing the text.
+- **`renderRoutes` turns on Jest's fake clock** (expo-router's `renderRouter` calls `jest.useFakeTimers()`): `Date.now()` stands still in screen tests, and a `jest.spyOn(Date, 'now')` made before rendering is replaced. Move time with `jest.setSystemTime(Date.now() + ms)`.
+- **Buttons that stay in place when the next item appears** (Know / Again) take the second touch of a double tap as an answer to the next item: ignore answers for a moment after it appears (`ANSWER_GAP_MS` in the study screen).
+- **A pressable row is read by its label, not its text:** put the row's details (counts, status) into the label too.
+- **A pipe hides the exit code:** `npm run typecheck | tail` reports `tail`'s success. Check `$?` of the command itself (or redirect to a file and read it).
+- After an emulator is cold-booted, Android may show "System UI isn't responding" over the dev launcher, and every Maestro flow then fails at its first step. Tap Wait (or wait a minute) before running the flows.
 
 ## Working through a phase
 

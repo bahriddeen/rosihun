@@ -388,3 +388,48 @@ A full review of the code, the saved data and every screen against the design; t
 Results: 1207 tests pass (167 files); typecheck, lint, Prettier and `content:check` are clean. The Maestro smoke, reader and test flows pass on the Android phone emulator. Fixes were also checked by hand on the Android phone and tablet emulators and the iPhone 17 simulator (screenshots in `docs/reviews/2026-12-08-screens/`). `expo-doctor` passes 19 of 20: Expo has published small package updates since Phase 4; updating them needs a new development build and waits for the owner's OK.
 
 **Expo patch updates (9 Dec 2026, owner's OK, branch `expo-updates`):** `expo` 58.1.2, `expo-file-system` 58.0.17, `expo-router` 58.0.35, `expo-status-bar` 58.0.6, `react-native-screens` 4.31.0. `expo-doctor` passes 20 of 20 again; typecheck, lint, Prettier, `content:check`, the 1207 tests and the iOS / Android bundles pass. New development builds (native code changed): [Android](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/03e15ac8-7c9d-463b-b17f-ce2d9e41b8ae), [iPhone simulator](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/e8ff024c-3916-4cfb-9c79-33f1d1da6f9e). Checked on them: the Maestro smoke, reader and test flows on the phone emulator (the reader flow failed once on the build's first start and passed on the re-run); Home, the lessons page and Back on the tablet; Home, the reader, the back swipe, the tabs and a sheet on the iPhone 17 simulator. Your phone needs the new development build (or a new preview build) before it loads this code.
+
+## Phase 5 — Resources (started 10 Dec 2026, branch `phase-5-resources`)
+
+**Built; waiting for the owner's review.** Task plan: `docs/plans/2026-12-10-phase-5-resources.md`.
+
+### What exists now
+
+| Part | Result |
+|---|---|
+| Review schedule | Each fiqh memory card studied in today's review remembers when it is due again (`user.db` version 4, `flashcard_reviews`): "Again" brings it back tomorrow, "Know" moves it 3, then 7, then 21 days ahead (Q10). Up to 10 new cards a day per chapter. Dates are the phone's own days, so the count turns at midnight, also with the app left open |
+| Resources tab | The "Review N today" card with today's progress ("3 / 13") and Start / Continue; when everything is done, "Today's cards are reviewed" (it stops being a button). Each deck row shows its count for today and opens that chapter's review; a locked chapter opens the Premium page and its cards are not counted |
+| Study screen | Turn the card, then "Know" or "Again"; "Again" takes the card out of today's pile (it comes back tomorrow). Each answer is saved at once, so leaving half-way loses nothing. At the end: "Practise all cards" opens the chapter's memory-card exercise (free practice, which does not change the schedule) |
+| Home | The flashcards shortcut shows "Review N today" and opens the review |
+| Tables and card of the day | As before; the tables page now shows loading and errors through the shared screen, and its chips grow with large text |
+| Design details | Resources section icons in light chapter-colour squares; the card pile's softer border |
+| Maestro | `npm run e2e:resources`: Resources → today's review → "Know" → the count goes down by one |
+| Libraries | none added |
+
+### Device check — development build, 10 Dec 2026
+
+The development build from 9 Dec works for Phase 5 (nothing native changed).
+
+| Check | Result |
+|---|---|
+| Maestro resources, smoke, reader and test flows | ✅ all four pass on the Android phone emulator and on the tablet held upright |
+| Android tablet, Uzbek, light | ✅ Home's shortcut ("Bugun 10 ta takrorlaş"), Resources with the rail, the study screen |
+| Android phone, Uzbek, light and dark | ✅ Resources, the study screen (both sides of a card), the done state, a deck done with "Practise all cards", the exercise it opens |
+| Android phone, Arabic, light | ✅ Resources mirrors; "8 / 20" keeps its order |
+| iPhone 17 simulator, Arabic | ✅ Resources, the study screen (front and back), "Know" → 1 / 10, the back swipe → Resources shows 9 left and «تابع», the Zakat tables page |
+| Development-only obstacle | After a cold boot, Android showed "System UI isn't responding" over the dev launcher; every flow failed at its first step until "Wait" was tapped |
+
+### Final review, 10 Dec 2026
+
+A fresh reviewer read the whole branch. No critical problems. Two points were fixed, each with a test that failed first:
+
+- **Double tap:** "Know" and "Again" stay in place when the next card appears, so a quick double tap answered the next card too, unseen (it then disappeared for 3 days). Answers in the first 0.4 s after a card appears are now ignored.
+- **Screen readers:** the deck rows (and the table rows) read only "Zakot bobi kartoçkalari, Bepul"; they now also read their counts ("42 ta kartoçka · bugun 10 ta").
+
+Six small points are left for later (listed in the owner summary). The main one is wording: when every card has been learned and nothing is due for some days, Resources still says the next cards come tomorrow.
+
+### Checks at the end of Phase 5
+
+- 1249 tests pass (172 files, two Jest projects); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- Maestro resources, smoke, reader and test flows pass on the phone and tablet emulators (the resources flow again on the tablet after the review fixes).
+- Your phones need a new preview build to try Phase 5 (nothing native changed, so the development build from 9 Dec still loads it from Metro).
