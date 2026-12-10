@@ -574,6 +574,16 @@
     "doneBody": "Yangi va takrorlanadigan kartoçkalar ertaga keladi.",
     "practiseAll": "Barça kartoçkalarni maşq qiliş"
   },
+  "reminder": {
+    "title": "Rosihun",
+    "body": "Bugungi darsingizni unutmang",
+    "channel": "Kunlik eslatma",
+    "off": "Öçiq",
+    "blocked": "Bloklangan",
+    "blockedTitle": "Bildirişnomalar öçirilgan",
+    "blockedBody": "Eslatma kelişi uçun telefon sozlamalarida Rosihun’ga bildirişnomalarga ruxsat bering.",
+    "openSettings": "Sozlamalarni oçiş"
+  },
   "profile": {
     "premiumTitle": "Premium’ga öting",
     "premiumBody": "Barça kitoblar, test jildlari va fiqh boblari",

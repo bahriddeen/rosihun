@@ -574,6 +574,16 @@
     "doneBody": "Yeni kartlar ve tekrar edilecekler yarın gelecek.",
     "practiseAll": "Tüm kartlarla alıştırma yap"
   },
+  "reminder": {
+    "title": "Rosihun",
+    "body": "Bugünkü dersini unutma",
+    "channel": "Günlük hatırlatma",
+    "off": "Kapalı",
+    "blocked": "Engellendi",
+    "blockedTitle": "Bildirimler kapalı",
+    "blockedBody": "Hatırlatmanın gelmesi için telefon ayarlarından Rosihun’un bildirimlerine izin ver.",
+    "openSettings": "Ayarları aç"
+  },
   "profile": {
     "premiumTitle": "Premium’a geçin",
     "premiumBody": "Tüm kitaplar, test ciltleri ve fıkıh bölümleri",

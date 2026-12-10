@@ -11,6 +11,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { ContentProvider } from '@/content/ContentProvider';
 import { UserDbProvider } from '@/db/UserDbProvider';
+import { useReminderSync } from '@/features/reminder/useReminderSync';
 import { bootstrap } from '@/lib/bootstrap';
 import { reportError } from '@/lib/reportError';
 import { AppStack } from '@/navigation/AppStack';
@@ -49,6 +50,9 @@ function RootLayout() {
   // The CSS variables behind every colour class (`bg-surface`, `text-ink`, …) for the active scheme.
   const themeStyle = useMemo(() => vars(themeVariables(scheme)), [scheme]);
   const navigationTheme = useMemo(() => navigationThemeFor(scheme), [scheme]);
+
+  // The daily reminder follows its setting and the language.
+  useReminderSync();
 
   useEffect(() => {
     if (fontError) {

@@ -24,6 +24,8 @@ import {
 } from '@/features/about/useAbout';
 import { WeeklyGoalCard } from '@/features/home/WeeklyGoalCard';
 import { usePremium } from '@/features/premium/usePremium';
+import { formatTime } from '@/features/reminder/reminder';
+import { ReminderSheet, useNotificationsAllowed } from '@/features/reminder/ReminderSheet';
 import { isProductionBuild } from '@/lib/sentry';
 import { useDevPremium } from '@/stores/devPremium';
 import { useSettings } from '@/stores/settings';
@@ -124,7 +126,9 @@ export function ProfileScreen() {
   const arabicFont = useSettings((state) => state.reading.arabicFont);
   const about = useAbout();
   const contacts = about.status === 'ready' ? about.data?.contacts : undefined;
-  const [sheet, setSheet] = useState<'language' | 'theme' | null>(null);
+  const reminder = useSettings((state) => state.reminder);
+  const notificationsAllowed = useNotificationsAllowed(reminder);
+  const [sheet, setSheet] = useState<'language' | 'theme' | 'reminder' | null>(null);
   const soon = <SoonTag />;
 
   return (
@@ -165,7 +169,18 @@ export function ProfileScreen() {
             onPress: () => router.push('/settings/fonts'),
           },
           // The intro sound waits for the client's recording (PLAN.md §8 Q12).
-          { title: t('profile.reminder'), icon: 'bell', iconTone: TONES.gold, trailing: soon },
+          {
+            title: t('profile.reminder'),
+            // A reminder the phone won't show is "blocked", not a time.
+            value: !reminder
+              ? t('reminder.off')
+              : notificationsAllowed === false
+                ? t('reminder.blocked')
+                : formatTime(reminder),
+            icon: 'bell',
+            iconTone: TONES.gold,
+            onPress: () => setSheet('reminder'),
+          },
           {
             title: t('settings.theme'),
             value: t(THEME_LABEL_KEYS[theme]),
@@ -231,6 +246,7 @@ export function ProfileScreen() {
 
       <LanguageSheet visible={sheet === 'language'} onClose={() => setSheet(null)} />
       <ThemeSheet visible={sheet === 'theme'} onClose={() => setSheet(null)} />
+      <ReminderSheet visible={sheet === 'reminder'} onClose={() => setSheet(null)} />
     </Screen>
   );
 }
