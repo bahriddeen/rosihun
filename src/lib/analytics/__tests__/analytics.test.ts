@@ -26,6 +26,9 @@ function fakeClient() {
     optOut: async () => {
       calls.push(['optOut']);
     },
+    setPersistedProperty: (key, value) => {
+      calls.push(['setPersistedProperty', key, value]);
+    },
   };
   return { client, calls, createClient: jest.fn(() => client) };
 }
@@ -56,19 +59,21 @@ describe('analytics', () => {
     stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
     track('test_finished', finished);
     expect(fake.createClient).toHaveBeenCalledWith('phc_x');
-    expect(fake.calls).toEqual([['capture', 'test_finished', finished]]);
+    expect(fake.calls).toEqual([['optIn'], ['capture', 'test_finished', finished]]);
   });
 
-  test('switched off: opts out and drops later events; on again: opts back in', async () => {
+  test('switched off: opts out, empties the queue, drops later events; on again: opts back in', async () => {
     const fake = fakeClient();
     stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
+    fake.calls.length = 0;
     await act(async () => useSettings.getState().setAnalytics(false));
     track('test_finished', finished);
     trackScreen('/library');
-    expect(fake.calls).toEqual([['optOut']]);
+    const off = [['optOut'], ['setPersistedProperty', 'queue', null]];
+    expect(fake.calls).toEqual(off);
     await act(async () => useSettings.getState().setAnalytics(true));
     track('backup_saved', {});
-    expect(fake.calls).toEqual([['optOut'], ['optIn'], ['capture', 'backup_saved', {}]]);
+    expect(fake.calls).toEqual([...off, ['optIn'], ['capture', 'backup_saved', {}]]);
   });
 
   test('switched off before start: no client until the user turns it on', async () => {
@@ -84,7 +89,7 @@ describe('analytics', () => {
     const fake = fakeClient();
     stop = startAnalytics({ createClient: fake.createClient, key: 'phc_x', enabled: true });
     trackScreen('/reader/[bookId]/[chapterId]');
-    expect(fake.calls).toEqual([['screen', '/reader/[bookId]/[chapterId]']]);
+    expect(fake.calls).toEqual([['optIn'], ['screen', '/reader/[bookId]/[chapterId]']]);
   });
 
   test('PostHog is set up anonymous: EU server, no person profiles, no location, saved in MMKV', () => {

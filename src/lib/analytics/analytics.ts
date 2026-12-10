@@ -1,5 +1,5 @@
 import Constants from 'expo-constants';
-import { PostHog, type PostHogOptions } from 'posthog-react-native';
+import { PostHog, type PostHogOptions, PostHogPersistedProperty } from 'posthog-react-native';
 
 import { reportError } from '@/lib/reportError';
 import { appVariant } from '@/lib/sentry';
@@ -14,6 +14,7 @@ export type AnalyticsClient = {
   screen(name: string): Promise<void>;
   optIn(): Promise<void>;
   optOut(): Promise<void>;
+  setPersistedProperty(key: PostHogPersistedProperty, value: null): void;
 };
 
 /**
@@ -29,6 +30,11 @@ export const posthogOptions = (): PostHogOptions => ({
   // App opened / backgrounded / installed / updated: how many people use the app, and how often.
   captureAppLifecycleEvents: true,
   persistence: 'file',
+  // The phone's time zone is a rough location; the privacy text promises none.
+  before_send: (event) => {
+    delete event.properties?.$timezone;
+    return event;
+  },
   // PostHog's anonymous ID and unsent events live in the app's MMKV store, not in AsyncStorage.
   customStorage: {
     getItem: (key) => storage.getString(key) ?? null,
@@ -72,8 +78,15 @@ export function startAnalytics({
   if (!key || !enabled) return () => {};
   const follow = (on: boolean) => {
     try {
-      if (on && !client) client = createClient(key);
-      else if (client) quietly(on ? client.optIn() : client.optOut(), 'analytics.optOut');
+      if (on) {
+        client ??= createClient(key);
+        // A client made after a restart reads the opt-out it saved last time.
+        quietly(client.optIn(), 'analytics.optIn');
+      } else if (client) {
+        quietly(client.optOut(), 'analytics.optOut');
+        // optOut stops new events only; the unsent ones would still go at the next flush.
+        client.setPersistedProperty(PostHogPersistedProperty.Queue, null);
+      }
     } catch (error) {
       reportError(error, 'analytics.init');
     }
