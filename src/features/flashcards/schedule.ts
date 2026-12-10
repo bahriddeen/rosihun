@@ -19,7 +19,7 @@ export function nextReview(
 ): CardReview {
   const step = previous?.step ?? 0;
   const know = answer === 'know';
-  const days = know ? KNOW_DAYS[Math.min(step, KNOW_DAYS.length - 1)] : 1;
+  const days = know ? (KNOW_DAYS[Math.min(step, KNOW_DAYS.length - 1)] ?? 21) : 1;
   return {
     cardId: card.id,
     chapter: card.chapter,
