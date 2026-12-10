@@ -8,6 +8,8 @@
 
 `resources.yaml` (Phase 5) opens Resources on a fresh install, checks "Bugun 10 ta kartoçkani takrorlang" and "0 / 10", opens today's review, flips the first card, answers "Bilaman", sees "1 / 10", goes back and finds 9 left on the card and on the first deck row. Run it with `npm run e2e:resources`.
 
+`settings.yaml` (Phase 7) opens Profile on a fresh install, sets the daily reminder to 20:00 (allowing notifications when Android asks), checks the row says 20:00, then turns "Anonim statistika" off and on (its switch has the test ID `analytics-switch`). Run it with `npm run e2e:settings`.
+
 ## One-time setup (Mac)
 
 1. Maestro: unzip the release from <https://github.com/mobile-dev-inc/maestro/releases> into `~/.maestro` (so the command is `~/.maestro/bin/maestro`).
@@ -23,7 +25,7 @@
 1. Start an emulator with the development build installed (`Medium_Phone_API_37.0` or `Tablet_API_37`).
 2. Start Metro: `npm start` (port 8081).
 3. Let the emulator reach it: `adb reverse tcp:8081 tcp:8081`.
-4. `npm run e2e` (smoke), `npm run e2e:reader` (reader), `npm run e2e:test` (test) and `npm run e2e:resources` (flashcards)
+4. `npm run e2e` (smoke), `npm run e2e:reader` (reader), `npm run e2e:test` (test), `npm run e2e:resources` (flashcards) and `npm run e2e:settings` (reminder and statistics)
 
 The test clears the app's data first (`clearState`), so it always starts at Welcome (and switches off the development "Premium preview").
 

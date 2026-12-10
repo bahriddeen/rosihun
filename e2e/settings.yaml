@@ -1,0 +1,73 @@
+# Settings flow (Phase 7): on a fresh install, Profile → Kunlik eslatma → 20:00 asks for notifications
+# (allowed here) and the row then shows 20:00; the "Anonim statistika" switch turns off and on again.
+# Needs Metro running and reachable at METRO_URL. See e2e/README.md.
+appId: app.rosihun.dev
+env:
+  METRO_URL: ${METRO_URL || 'http://localhost:8081'}
+---
+- launchApp:
+    clearState: true
+    # Everything allowed as in the other flows (no "nearby devices" question from the dev launcher),
+    # except notifications: left unanswered, so the app asks for them.
+    permissions:
+      all: allow
+      notifications: unset
+- extendedWaitUntil:
+    visible: Development Build
+    timeout: 30000
+- openLink: rosihun-dev://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+- extendedWaitUntil:
+    visible: Continue
+    timeout: 120000
+    optional: true
+- tapOn:
+    text: Continue
+    optional: true
+- runFlow:
+    when:
+      visible: Performance monitor
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Boşlaş
+    timeout: 30000
+- tapOn: Özbekça
+- tapOn: Boşlaş
+- assertVisible: Bugun nimani örganamiz\?
+
+# The daily reminder: off at first; 20:00 asks the phone for notifications.
+- tapOn:
+    id: tab-profile
+- scrollUntilVisible:
+    element: Kunlik eslatma, Öçiq
+    direction: DOWN
+- tapOn: Kunlik eslatma, Öçiq
+- scrollUntilVisible:
+    element: '20:00'
+    direction: DOWN
+- tapOn: '20:00'
+- tapOn:
+    text: Allow
+    optional: true
+- extendedWaitUntil:
+    visible: Kunlik eslatma, 20:00
+    timeout: 10000
+
+# Anonymous statistics: on by default, off, and on again.
+- scrollUntilVisible:
+    element:
+      id: analytics-switch
+    direction: DOWN
+- assertVisible:
+    id: analytics-switch
+    checked: true
+- tapOn:
+    id: analytics-switch
+- assertVisible:
+    id: analytics-switch
+    checked: false
+- tapOn:
+    id: analytics-switch
+- assertVisible:
+    id: analytics-switch
+    checked: true

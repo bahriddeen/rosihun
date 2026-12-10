@@ -217,6 +217,7 @@ export function ProfileScreen() {
                 value={analytics}
                 onValueChange={setAnalytics}
                 label={t('profile.analytics')}
+                testID="analytics-switch"
               />
             ),
           },

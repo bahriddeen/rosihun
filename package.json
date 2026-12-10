@@ -17,6 +17,7 @@
     "e2e:reader": "maestro test e2e/reader.yaml",
     "e2e:test": "maestro test e2e/test.yaml",
     "e2e:resources": "maestro test e2e/resources.yaml",
+    "e2e:settings": "maestro test e2e/settings.yaml",
     "content:check": "tsx scripts/content/check/cli.ts",
     "i18n:sheet": "tsx scripts/i18n/cli.ts",
     "content:build": "tsx scripts/content/build.ts",
