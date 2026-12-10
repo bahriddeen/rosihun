@@ -23,6 +23,7 @@ import {
   useAbout,
 } from '@/features/about/useAbout';
 import { WeeklyGoalCard } from '@/features/home/WeeklyGoalCard';
+import { BackupSheet } from '@/features/backup/BackupSheet';
 import { usePremium } from '@/features/premium/usePremium';
 import { formatTime } from '@/features/reminder/reminder';
 import { ReminderSheet, useNotificationsAllowed } from '@/features/reminder/ReminderSheet';
@@ -128,7 +129,7 @@ export function ProfileScreen() {
   const contacts = about.status === 'ready' ? about.data?.contacts : undefined;
   const reminder = useSettings((state) => state.reminder);
   const notificationsAllowed = useNotificationsAllowed(reminder);
-  const [sheet, setSheet] = useState<'language' | 'theme' | 'reminder' | null>(null);
+  const [sheet, setSheet] = useState<'language' | 'theme' | 'reminder' | 'backup' | null>(null);
   const soon = <SoonTag />;
 
   return (
@@ -193,7 +194,12 @@ export function ProfileScreen() {
       <Group
         title={t('profile.data')}
         rows={[
-          { title: t('profile.backup'), icon: 'download', iconTone: TONES.green, trailing: soon },
+          {
+            title: t('profile.backup'),
+            icon: 'download',
+            iconTone: TONES.green,
+            onPress: () => setSheet('backup'),
+          },
           { title: t('profile.restore'), icon: 'refresh', iconTone: TONES.gold, trailing: soon },
         ]}
       />
@@ -247,6 +253,7 @@ export function ProfileScreen() {
       <LanguageSheet visible={sheet === 'language'} onClose={() => setSheet(null)} />
       <ThemeSheet visible={sheet === 'theme'} onClose={() => setSheet(null)} />
       <ReminderSheet visible={sheet === 'reminder'} onClose={() => setSheet(null)} />
+      <BackupSheet visible={sheet === 'backup'} onClose={() => setSheet(null)} />
     </Screen>
   );
 }

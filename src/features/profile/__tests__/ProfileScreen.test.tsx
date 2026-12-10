@@ -96,6 +96,12 @@ describe('ProfileScreen', () => {
     expect(useSettings.getState().theme).toBe('dark');
   });
 
+  test('Backup (file) opens the backup sheet', async () => {
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Zaxira nusxa (fayl)' }));
+    expect(screen.getByRole('button', { name: 'Zaxira nusxa oliş' })).toBeTruthy();
+  });
+
   test('Fonts opens the Fonts page', async () => {
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Şriftlar, Usmon Toha' }));
