@@ -19,6 +19,9 @@ export function useAbout() {
 export const mailtoUrl = (email: string, subject?: string): string =>
   subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
 
+/** The public privacy policy page (Google Sites, made by the owner; text in docs/play/privacy-policy.md). */
+export const PRIVACY_POLICY_URL = 'https://sites.google.com/view/rosihun';
+
 export const instagramUrl = (handle: string): string => `https://instagram.com/${handle}`;
 
 /** Opens the mail app or the browser; a failure (no mail app) is reported, the screen stays. */

@@ -14,6 +14,7 @@ import { RadioDot } from '@/components/RadioDot';
 import { MAX_CONTENT_WIDTH } from '@/components/Screen';
 import { getBook } from '@/content/queries';
 import { useContentQuery } from '@/content/useContentQuery';
+import { openLink, PRIVACY_POLICY_URL } from '@/features/about/useAbout';
 import { COVER_COLORS } from '@/theme/tokens';
 
 import { type AccessItem, parseAccessItem } from './access';
@@ -193,16 +194,22 @@ export function PaywallScreen() {
             {t('paywall.storeNote')}
           </AppText>
           <View className="mt-1.5 flex-row justify-center gap-4">
-            {(['terms', 'privacy'] as const).map((link) => (
-              <AppText
-                key={link}
-                size={12}
-                className="text-neutral-ink"
-                accessibilityLabel={t('paywall.linkSoon', { name: t(`paywall.${link}`) })}
-              >
-                {t(`paywall.${link}`)}
+            <AppText
+              size={12}
+              className="text-neutral-ink"
+              accessibilityLabel={t('paywall.linkSoon', { name: t('paywall.terms') })}
+            >
+              {t('paywall.terms')}
+            </AppText>
+            <Tap
+              label={t('paywall.privacy')}
+              role="link"
+              onPress={() => openLink(PRIVACY_POLICY_URL)}
+            >
+              <AppText size={12} className="text-primary">
+                {t('paywall.privacy')}
               </AppText>
-            ))}
+            </Tap>
           </View>
         </View>
       </SafeAreaView>

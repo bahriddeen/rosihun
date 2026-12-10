@@ -108,6 +108,12 @@ describe('ProfileScreen', () => {
     expect(screen).toHavePathname('/about');
   });
 
+  test('Privacy policy opens the public page in the browser', async () => {
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Maxfiylik siyosati' }));
+    expect(Linking.openURL).toHaveBeenCalledWith('https://sites.google.com/view/rosihun');
+  });
+
   test('the Premium banner opens the paywall', async () => {
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: /^Premium’ga öting/ }));

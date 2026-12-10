@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import * as Linking from 'expo-linking';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
@@ -6,6 +7,11 @@ import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
 
 import { PaywallScreen } from '../PaywallScreen';
+
+jest.mock('expo-linking', () => ({
+  ...jest.requireActual<object>('expo-linking'),
+  openURL: jest.fn(() => Promise.resolve(true)),
+}));
 
 const db = fixtureContentDb();
 afterAll(() => db.close());
@@ -27,6 +33,13 @@ describe('PaywallScreen', () => {
     expect(screen.getByRole('button', { name: 'Umrbod oçiş' })).toBeDisabled();
     expect(screen.getByText('Xaridlar keyingi versiyada yoqiladi')).toBeTruthy();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('Privacy opens the public page; Terms is still to come', async () => {
+    await open('/paywall?item=book:jawhara');
+    await fireEvent.press(await screen.findByRole('link', { name: 'Maxfiylik' }));
+    expect(Linking.openURL).toHaveBeenCalledWith('https://sites.google.com/view/rosihun');
+    expect(screen.getByLabelText('Şartlar, tez orada')).toBeTruthy();
   });
 
   test('a fiqh chapter', async () => {

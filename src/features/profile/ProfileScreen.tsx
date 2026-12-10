@@ -15,7 +15,13 @@ import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { Toggle } from '@/components/Toggle';
-import { instagramUrl, mailtoUrl, openLink, useAbout } from '@/features/about/useAbout';
+import {
+  instagramUrl,
+  mailtoUrl,
+  openLink,
+  PRIVACY_POLICY_URL,
+  useAbout,
+} from '@/features/about/useAbout';
 import { WeeklyGoalCard } from '@/features/home/WeeklyGoalCard';
 import { usePremium } from '@/features/premium/usePremium';
 import { isProductionBuild } from '@/lib/sentry';
@@ -203,6 +209,12 @@ export function ProfileScreen() {
                 onPress: () => openLink(instagramUrl(contacts.instagram ?? '')),
               }
             : null,
+          {
+            title: t('profile.privacyPolicy'),
+            icon: 'lock',
+            iconTone: TONES.grey,
+            onPress: () => openLink(PRIVACY_POLICY_URL),
+          },
         ]}
       />
       {isProductionBuild() ? null : <DevGroup />}
