@@ -462,7 +462,7 @@ I'll confirm each one with you before installing.
 | Library | Why |
 |---|---|
 | expo-notifications | Daily reminder at a chosen time. Local notifications only; no server |
-| expo-audio | Intro sound when the app opens, and the "Listen" button. **Not added yet:** waits for the client's sound file |
+| expo-audio | Intro sound when the app opens, and the "Listen" button. **Added 10 Dec 2026** (owner's OK) for the intro sound; playback only, so no microphone permission and no config plugin |
 | expo-sharing, expo-document-picker | **Added in Phase 7:** the backup file out (share sheet: Files, Drive, Telegram…) and back in |
 | posthog-react-native | **Added in Phase 7:** anonymous usage counts, with the off switch |
 | react-native-svg | The design's icons, score rings and logos are SVG |
@@ -537,7 +537,7 @@ On 26 Nov 2026 you chose **"use your picks"**, so every question is decided as I
 | Q9 | Progress rules | Solved = answered correctly at least once. "Only unsolved" = never answered correctly. Mistakes to review = the last answer was wrong. A streak day = at least 1 question answered or about 2 minutes of reading. Weekly goal = 5 days, not editable in v1 |
 | Q10 | Flashcard schedule | Simple spaced repetition. "Again" brings the card back tomorrow; "Know" moves it to 3, then 7, then 21 days |
 | Q11 | Currency | **Changed on 26 Nov 2026:** the money is named **söm** in Uzbek, **TL** in Turkish and **dirham** in Arabic, in the content and in generated questions; the amounts stay as written |
-| Q12 | Intro sound and reminder | Sound **on by default**. It needs a short sound file from the client. **Changed in Phase 7 (your brief, 10 Dec 2026):** until the file arrives, Profile shows the row as "Soon" instead of hiding it; expo-audio is added only when the file exists. The daily reminder is **off** until the user turns it on; the notification permission is asked at that moment |
+| Q12 | Intro sound and reminder | Sound **on by default**. It needs a short sound file from the client. **Changed in Phase 7 (your brief, 10 Dec 2026):** until the file arrives, Profile shows the row as "Soon" instead of hiding it; expo-audio is added only when the file exists. **Done 10 Dec 2026:** the client's 11-second recording plays once when the app opens; Profile → "Kiriş ovozi" turns it off. It stays quiet when the phone is on silent (or vibrate on Android) and lowers other apps' sound while it plays. The daily reminder is **off** until the user turns it on; the notification permission is asked at that moment |
 | Q14 | Store accounts | **Personal accounts in your own name**, on both Google Play and Apple; not an organization. No D-U-N-S number is needed. Because Google Play is a new personal account, we must run a closed test with at least 12 testers for 14 days in a row before production (Phase 4) |
 | — | Platform order | **Android first** (your decision, 26 Nov 2026). The Apple account and iPhone testing come later. Until then, CI builds the iOS bundle on every push, so iOS-breaking changes still show up early |
 | Q16 | Folder names | **Done:** renamed to `design/` and `resources/`. Only the two folder names changed |

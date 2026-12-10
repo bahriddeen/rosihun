@@ -484,3 +484,8 @@ Eleven small points are left for later (listed in the owner summary). The main o
 - `expo-doctor`: 19 of 20 on the branch (React Native 0.88.1 vs 0.88.2). After the approval the `rn-0.88.2` update was merged into `main` too (owner's OK): 20 of 20, and the 1359 tests, typecheck, lint, Prettier and `content:check` pass on the combined code.
 - Maestro smoke, reader, test, resources and settings flows pass on the phone and tablet emulators.
 - Your phones need **new development or preview builds** for Phase 7 (new native libraries: notifications, sharing, file picker, PostHog).
+
+### After the approval (10 Dec 2026, branch `phase-7-followups`)
+
+- **PostHog key** (EU Cloud, project 392725) is in `app.config.ts`: preview and store builds now send the anonymous statistics while the switch is on. "Discard client IP data" is on. Before a build with the key goes to Google Play: publish the updated privacy page and tick "App interactions" in the Data safety form (`docs/play/data-safety.md`).
+- **Intro sound:** the client's 11-second recording (`assets/sounds/intro.mp3`) plays once when the app opens; Profile → "Kiriş ovozi" turns it off (on by default, Q12). Quiet when the phone is on silent (or vibrate on Android); other apps' sound is lowered while it plays. Library: expo-audio (owner's OK), playback only, so no microphone permission.
