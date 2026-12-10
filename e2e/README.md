@@ -6,6 +6,8 @@
 
 `test.yaml` (Phase 4) builds a 10-question practice test from the first topic of volume 1 ("Tahorat kitobi"), answers every question with its first option, checks the result ("10 ta savoldan …"), closes it and finds the day on Home's streak ("1 kun ketma-ket"). Run it with `npm run e2e:test`.
 
+`resources.yaml` (Phase 5) opens Resources on a fresh install, checks "Bugun 10 ta kartoçkani takrorlang" and "0 / 10", opens today's review, flips the first card, answers "Bilaman", sees "1 / 10", goes back and finds 9 left on the card and on the first deck row. Run it with `npm run e2e:resources`.
+
 ## One-time setup (Mac)
 
 1. Maestro: unzip the release from <https://github.com/mobile-dev-inc/maestro/releases> into `~/.maestro` (so the command is `~/.maestro/bin/maestro`).
@@ -21,7 +23,7 @@
 1. Start an emulator with the development build installed (`Medium_Phone_API_37.0` or `Tablet_API_37`).
 2. Start Metro: `npm start` (port 8081).
 3. Let the emulator reach it: `adb reverse tcp:8081 tcp:8081`.
-4. `npm run e2e` (smoke), `npm run e2e:reader` (reader) and `npm run e2e:test` (test)
+4. `npm run e2e` (smoke), `npm run e2e:reader` (reader), `npm run e2e:test` (test) and `npm run e2e:resources` (flashcards)
 
 The test clears the app's data first (`clearState`), so it always starts at Welcome (and switches off the development "Premium preview").
 

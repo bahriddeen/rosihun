@@ -1,0 +1,60 @@
+# Resources flow (Phase 5): on a fresh install, Resources offers today's 10 Zakat cards; study one
+# ("Bilaman"), come back and find 9 left and 1 of 10 done. Needs Metro running and reachable at
+# METRO_URL. See e2e/README.md.
+appId: app.rosihun.dev
+env:
+  METRO_URL: ${METRO_URL || 'http://localhost:8081'}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Development Build
+    timeout: 30000
+- openLink: rosihun-dev://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+- extendedWaitUntil:
+    visible: Continue
+    timeout: 120000
+    optional: true
+- tapOn:
+    text: Continue
+    optional: true
+- runFlow:
+    when:
+      visible: Performance monitor
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Boşlaş
+    timeout: 30000
+- tapOn: Özbekça
+- tapOn: Boşlaş
+- assertVisible: Bugun nimani örganamiz\?
+
+# Resources: a fresh install has 10 new Zakat cards for today (Fasting and Najasat are Premium).
+- tapOn:
+    id: tab-resources
+- extendedWaitUntil:
+    visible: Bugun 10 ta kartoçkani takrorlang
+    timeout: 20000
+- assertVisible: .*0 / 10.*
+- tapOn:
+    id: resources-flashcards
+
+# The study screen: turn the first card over, mark it known.
+- extendedWaitUntil:
+    visible: Javobni köriş uçun bosing
+    timeout: 20000
+- tapOn: Javobni köriş uçun bosing
+- assertVisible: Savolga qaytiş uçun bosing
+- tapOn: Bilaman
+- extendedWaitUntil:
+    visible: .*1 / 10.* takrorlandi
+    timeout: 10000
+
+# Back on Resources the count follows.
+- tapOn: Orqaga
+- extendedWaitUntil:
+    visible: Bugun 9 ta kartoçkani takrorlang
+    timeout: 20000
+- assertVisible: .*1 / 10.*
+- assertVisible: .*bugun 9 ta

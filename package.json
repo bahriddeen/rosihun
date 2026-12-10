@@ -16,6 +16,7 @@
     "e2e": "maestro test e2e/smoke.yaml",
     "e2e:reader": "maestro test e2e/reader.yaml",
     "e2e:test": "maestro test e2e/test.yaml",
+    "e2e:resources": "maestro test e2e/resources.yaml",
     "content:check": "tsx scripts/content/check/cli.ts",
     "content:build": "tsx scripts/content/build.ts",
     "content:db": "tsx scripts/content/db/buildDb.ts",
