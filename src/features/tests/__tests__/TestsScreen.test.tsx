@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { fireEvent, screen, within, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { StyleSheet } from 'react-native';
 
@@ -50,6 +50,18 @@ describe('Tests: Quduri builder', () => {
     await fireEvent.press(await screen.findByRole('button', { name: /2-jild/ }));
     expect(screen).toHavePathname('/paywall');
     expect(screen).toHaveSearchParams({ item: 'volume:2' });
+  });
+
+  test('volume chips are words only (all four are the same book); the chosen volume has a tick', async () => {
+    await renderRoutes(routes, { db, initialUrl: '/tests' });
+    const chip = await screen.findByRole('checkbox', { name: /^1-jild/ });
+    for (const n of [1, 2, 3, 4]) expect(screen.queryByTestId(`volume-cover-${n}`)).toBeNull();
+    // Volume 1 starts chosen: a tick; tapping it again takes the tick away.
+    expect(within(chip).getByTestId('volume-check')).toBeTruthy();
+    await fireEvent.press(chip);
+    expect(
+      within(screen.getByRole('checkbox', { name: /^1-jild/ })).queryByTestId('volume-check'),
+    ).toBeNull();
   });
 
   test('?topic= preselects the topic', async () => {

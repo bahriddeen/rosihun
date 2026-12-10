@@ -9,7 +9,6 @@ import { Tap } from '@/components/Pressable';
 import type { Topic } from '@/content/schema/tests';
 import { useColors } from '@/theme/useColors';
 
-import { BOOK_STYLES } from '../library/bookStyles';
 import { paywallHref } from '../premium/access';
 import { VOLUMES, volumeLessonRange } from './builder';
 
@@ -21,14 +20,6 @@ export type VolumePickerProps = {
   /** Phone: chips in a row; tablet: a list. */
   layout: 'row' | 'list';
 };
-
-function MiniCover() {
-  return (
-    <View
-      style={{ width: 20, height: 28, borderRadius: 3, backgroundColor: BOOK_STYLES.quduri.color }}
-    />
-  );
-}
 
 function rangeLabel(t: TFunction, topics: readonly Topic[], volume: number): string | null {
   const range = volumeLessonRange(topics, volume);
@@ -56,13 +47,12 @@ export function VolumePicker({ topics, selected, isOpen, onToggle, layout }: Vol
           style={{
             height: list ? 52 : 40,
             borderRadius: 12,
-            paddingStart: 6,
+            paddingStart: 10,
             paddingEnd: 12,
             gap: 8,
           }}
         >
           <Icon name="lock" size={15} tone="accentInk" />
-          <MiniCover />
           <AppText weight="medium" size={14} className="text-accent-ink" numberOfLines={1}>
             {name}
           </AppText>
@@ -83,12 +73,11 @@ export function VolumePicker({ topics, selected, isOpen, onToggle, layout }: Vol
           borderRadius: 12,
           borderWidth: on ? 1.5 : 1,
           borderColor: on ? colors.primary : colors.line,
-          paddingStart: 6,
+          paddingStart: 12,
           paddingEnd: 12,
           gap: 8,
         }}
       >
-        <MiniCover />
         <View className={list ? 'flex-1' : undefined}>
           <AppText
             weight={on ? 'semibold' : 'medium'}
@@ -104,7 +93,11 @@ export function VolumePicker({ topics, selected, isOpen, onToggle, layout }: Vol
             </AppText>
           ) : null}
         </View>
-        {list && on ? <Icon name="check" size={18} tone="primary" /> : null}
+        {on ? (
+          <View testID="volume-check">
+            <Icon name="check" size={list ? 18 : 16} tone="primary" />
+          </View>
+        ) : null}
       </Tap>
     );
   });
