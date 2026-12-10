@@ -53,6 +53,8 @@ Checked by the owner in Sentry on 10 Dec 2026 (organization neco-uz, project ros
 
 ## Before adding the PostHog key (Phase 7)
 
+**Status, 10 Dec 2026:** steps 1 and 4 are done (EU Cloud, project 392725; the key is in `app.config.ts`, so preview and store builds now send). Still open: step 2 (not confirmed yet), step 3 (the owner put it off for now), step 5 and the check on a preview build. Steps 3 and 5 must be done before a build with the key goes to Google Play.
+
 1. Create a PostHog Cloud project in the **EU** region (the app sends to `https://eu.i.posthog.com`).
 2. In the project settings turn on **"Discard client IP data"**, so the IP address is not stored (the privacy policy says so). The app already turns off location from the IP (`disableGeoip`).
 3. Publish the updated privacy page (it describes the statistics).
