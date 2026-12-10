@@ -261,6 +261,8 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
 - **adb taps bypass TalkBack's gestures** (a tap activates directly), so TalkBack can't be driven from adb. Check labels with `adb shell uiautomator dump` (the `content-desc` values are what TalkBack reads), and walk through on a real phone.
 - To restore a backup on an emulator, `adb push` the file to `/sdcard/Download/` first; the picker opens on "Recent" (menu → Downloads).
 - PostHog: the key goes in `app.config.ts` → `extra.posthogKey`; without it, and in development, `track()` sends nothing. Before adding it, follow `docs/play/data-safety.md` → "Before adding the PostHog key".
+- **expo-audio on iOS refuses `playsInSilentMode: false` together with `interruptionMode: 'duckOthers'`** (`ERR_INVALID_AUDIO_MODE`): a sound that obeys the silent switch can only mix with other audio there. Jest can't catch this (expo-audio is stubbed in `__mocks__/`); check sound on the simulator.
+- Checking sound without speakers: on Android `adb shell dumpsys audio` lists each player with `u/pid:<app uid>/<pid> state:started`; on the iPhone simulator `xcrun simctl spawn <udid> log show --predicate 'process == "RosihunDev"'` shows the audio queue's times. `adb shell cmd audio set-ringer-mode SILENT` takes a moment to show in `settings get global mode_ringer`.
 
 ## Working through a phase
 
