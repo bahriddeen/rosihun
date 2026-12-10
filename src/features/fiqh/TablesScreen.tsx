@@ -8,6 +8,7 @@ import { Tap } from '@/components/Pressable';
 import { MAX_CONTENT_WIDTH } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import { getFiqhTables } from '@/content/queries';
+import { QueryView } from '@/content/QueryView';
 import type { FiqhChapter, FiqhTables } from '@/content/schema/fiqh';
 import { useContentQuery } from '@/content/useContentQuery';
 
@@ -47,7 +48,7 @@ function TablesPage({ data }: { data: FiqhTables }) {
                 checked={on}
                 onPress={() => setSelectedId(table.id)}
                 className={`justify-center rounded-full px-3.5 ${on ? 'border-primary bg-primary-tint' : 'border-line bg-surface'}`}
-                style={{ height: 36, borderWidth: on ? 1.5 : 1 }}
+                style={{ minHeight: 36, borderWidth: on ? 1.5 : 1 }}
               >
                 <AppText
                   weight={on ? 'semibold' : 'medium'}
@@ -91,13 +92,13 @@ function TablesPage({ data }: { data: FiqhTables }) {
 }
 
 function Tables({ chapter }: { chapter: FiqhChapter }) {
-  const { t } = useTranslation();
   const tables = useContentQuery(`fiqh-tables:${chapter}`, (db) => getFiqhTables(db, chapter));
-  if (tables.status === 'loading') return <StateView kind="loading" />;
-  if (tables.status === 'error')
-    return <StateView kind="error" action={{ label: t('common.retry'), onPress: tables.retry }} />;
-  if (tables.data === null) return <StateView kind="empty" />;
-  return <TablesPage data={tables.data} />;
+  return (
+    <QueryView
+      state={tables}
+      render={(data) => (data === null ? <StateView kind="empty" /> : <TablesPage data={data} />)}
+    />
+  );
 }
 
 /** A fiqh chapter's reference tables (Q-Jadval.dc.html): one chip per table, intro, the table. */

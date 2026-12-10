@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { fireEvent, screen } from '@testing-library/react-native';
 
+import * as queries from '@/content/queries';
 import type { ContentDb } from '@/content/queries';
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { useDevPremium } from '@/stores/devPremium';
@@ -21,7 +22,7 @@ const routes = {
   'fiqh/[chapter]/index': () => null,
   'fiqh/[chapter]/tables': TablesScreen,
 };
-const open = (url: string, options: { db?: ContentDb; language?: 'uz' | 'ar' } = {}) =>
+const open = (url: string, options: { db?: ContentDb; language?: 'uz' | 'tr' | 'ar' } = {}) =>
   renderRoutes(routes, { db: options.db ?? fixture, language: options.language, initialUrl: url });
 
 beforeEach(() => {
@@ -42,6 +43,29 @@ describe('TablesScreen', () => {
     await open('/fiqh/zakat/tables', { language: 'ar' });
     expect(await screen.findByText('العدد')).toBeTruthy();
     expect(screen.getByText('شاة')).toBeTruthy();
+  });
+
+  test('…and in Turkish', async () => {
+    await open('/fiqh/zakat/tables', { language: 'tr' });
+    expect(await screen.findByText('Adet')).toBeTruthy();
+    expect(screen.getByText('1 koyun')).toBeTruthy();
+  });
+
+  test('a chapter without tables shows the empty state', async () => {
+    jest.spyOn(queries, 'getFiqhTables').mockResolvedValue(null);
+    await open('/fiqh/zakat/tables');
+    expect(await screen.findByText('Hozirça bu yerda heç narsa yöq')).toBeTruthy();
+  });
+
+  test('tables that fail to load offer Retry, which loads them', async () => {
+    const real = queries.getFiqhTables;
+    jest
+      .spyOn(queries, 'getFiqhTables')
+      .mockRejectedValueOnce(new Error('broken'))
+      .mockImplementation(real);
+    await open('/fiqh/zakat/tables');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Qayta urinib köriş' }));
+    expect(await screen.findByText('Soni')).toBeTruthy();
   });
 
   test('Najasat without Premium: locked', async () => {

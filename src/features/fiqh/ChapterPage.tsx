@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import { getAccess } from '@/content/queries';
+import { QueryView } from '@/content/QueryView';
 import { type FiqhChapter, FiqhChapterSchema } from '@/content/schema/fiqh';
 import { useContentQuery } from '@/content/useContentQuery';
 
@@ -25,20 +26,24 @@ export function ChapterAccess({
   const { t } = useTranslation();
   const premium = usePremium();
   const access = useContentQuery('access', getAccess);
-  if (access.status === 'loading') return <StateView kind="loading" />;
-  if (access.status === 'error')
-    return <StateView kind="error" action={{ label: t('common.retry'), onPress: access.retry }} />;
-  if (!canAccess(access.data, { kind: 'fiqh', chapter }, premium))
-    return (
-      <StateView
-        kind="locked"
-        action={{
-          label: t('book.seePremium'),
-          onPress: () => router.push(paywallHref({ kind: 'fiqh', chapter })),
-        }}
-      />
-    );
-  return children(chapter);
+  return (
+    <QueryView
+      state={access}
+      render={(data) =>
+        canAccess(data, { kind: 'fiqh', chapter }, premium) ? (
+          children(chapter)
+        ) : (
+          <StateView
+            kind="locked"
+            action={{
+              label: t('book.seePremium'),
+              onPress: () => router.push(paywallHref({ kind: 'fiqh', chapter })),
+            }}
+          />
+        )
+      }
+    />
+  );
 }
 
 /**
