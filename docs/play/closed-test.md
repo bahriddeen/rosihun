@@ -29,11 +29,11 @@ Google wants a normal, public web page (not a PDF), open everywhere without a lo
 - **Google Sites** (sites.google.com): new site → paste the text → Publish. The easiest.
 - A page on the madrasa's website, if there is one.
 
-Copy the text from `privacy-policy.md`, fill in your name, e-mail and the date. Send me the address: Google also wants the link inside the app, and I'll add it (Profile → About) in the next update.
+**Done (10 Dec 2026):** <https://sites.google.com/view/rosihun>. The app links to it from Profile → About us → Privacy policy and from the Premium page. Paste the same address into Play Console (App content → Privacy policy). If the policy changes, update the page and `privacy-policy.md` together.
 
 ## 3. Sentry settings (5 minutes)
 
-Do the two steps in `data-safety.md` → "Before you submit" (stop storing IP addresses; check how long reports are kept). The privacy policy depends on them.
+**Done (10 Dec 2026)**, apart from one last check with the new preview build: see `data-safety.md` → "Before you submit".
 
 ## 4. Store listing
 
@@ -90,8 +90,9 @@ New versions reach testers as updates. Small changes (screens, texts) can also a
 ## Checklist
 
 - [ ] Developer account ready
-- [ ] Privacy policy page online; address sent to me
-- [ ] Sentry: IP addresses off, retention checked
+- [x] Privacy policy page online; address sent to me
+- [x] Sentry: IP addresses off, city/country removed, retention checked (30 days)
+- [ ] Preview build: one test report checked in Sentry
 - [ ] App created (`app.rosihun`)
 - [ ] Store listing texts in uz, tr, ar (client proofread tr and ar)
 - [ ] Icon and feature graphic

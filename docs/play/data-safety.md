@@ -34,11 +34,15 @@ Play Console → your app → **Policy → App content → Data safety**. Google
 
 ## Before you submit
 
-1. **Sentry: stop storing IP addresses.** In Sentry: Settings → Projects → rosihun → **Security & Privacy** → turn on **Prevent Storing of IP Addresses**. The privacy policy says the IP address is not stored, so this must be on.
-2. **Look at one real report.** Open any Android event from the preview build in Sentry: under **Breadcrumbs** there should be no taps ("touch"), and under **User** at most a random ID. If you see anything else, tell me before submitting the form.
-3. **Sentry: data retention.** The privacy policy says reports are deleted within 90 days. Sentry's plan settings show how long it keeps events; check that it is 90 days or less.
+Checked by the owner in Sentry on 10 Dec 2026 (organization neco-uz, project rosihun, Developer plan):
 
-**Note on the deletion question:** Google also accepts "Yes" if the app deletes or anonymizes data automatically within 90 days. "No" is the simpler, always-true answer for now; it can change later.
+1. **Done. Sentry does not store IP addresses.** "Prevent Storing of IP Addresses" is on for the whole organization (Settings → Security & Privacy), so it covers rosihun.
+2. **Done. No city or country.** Sentry works out a city and country from the IP address when a report arrives, even with step 1 on. A scrubbing rule removes it: Project Settings → Security & Privacy → Advanced Data Scrubbing → **[Remove] [Anything] from [$user.geo.\*\*]**. Reports from before the rule still show a city.
+3. **Done. Reports are kept for 30 days** (Developer plan). The privacy policy says 30 days. If the plan changes, check the policy still matches.
+4. **Taps:** the four newest reports had no IP, name or e-mail; the user was at most a random installation ID. Android reports had no taps. One iPhone report (an "App Hang") had one tap record with no label, from Sentry's native iPhone part, which skips the app's own filter. Since 10 Dec the app turns that part's taps off too (`enableAutoBreadcrumbTracking: false` in `src/lib/sentry.ts`).
+5. **Still to do, with the new preview build:** install it, make one report (Profile → developer tools → "Sentry'ga sinov xatosini yuboriş"; preview builds show them), and check in Sentry that it has no city or country, no taps, and no user apart from the random ID.
+
+**Note on the deletion question:** Google also accepts "Yes" if the app deletes or anonymizes data automatically within 90 days (Sentry deletes reports after 30). "No" is the simpler, always-true answer for now; it can change later.
 
 ## Update in Phase 6
 
