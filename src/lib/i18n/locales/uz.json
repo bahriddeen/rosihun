@@ -584,6 +584,11 @@
     "blockedBody": "Eslatma kelişi uçun telefon sozlamalarida Rosihun’ga bildirişnomalarga ruxsat bering.",
     "openSettings": "Sozlamalarni oçiş"
   },
+  "languageRestart": {
+    "title": "Ilova qayta işga tuşadi",
+    "body": "Matn yönalişi özgaradi, şuning uçun ilova bir marta yopilib qayta oçiladi.",
+    "continue": "Davom etiş"
+  },
   "profile": {
     "premiumTitle": "Premium’ga öting",
     "premiumBody": "Barça kitoblar, test jildlari va fiqh boblari",

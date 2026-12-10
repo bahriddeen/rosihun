@@ -584,6 +584,11 @@
     "blockedBody": "Hatırlatmanın gelmesi için telefon ayarlarından Rosihun’un bildirimlerine izin ver.",
     "openSettings": "Ayarları aç"
   },
+  "languageRestart": {
+    "title": "Uygulama yeniden başlayacak",
+    "body": "Yazı yönü değişeceği için uygulama bir kez kapanıp yeniden açılacak.",
+    "continue": "Devam et"
+  },
   "profile": {
     "premiumTitle": "Premium’a geçin",
     "premiumBody": "Tüm kitaplar, test ciltleri ve fıkıh bölümleri",
