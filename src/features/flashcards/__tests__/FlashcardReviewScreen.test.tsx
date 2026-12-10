@@ -32,6 +32,8 @@ const routes = {
 const open = (url = '/flashcards', language: 'uz' | 'tr' | 'ar' = 'uz', user = userDb) =>
   renderRoutes(routes, { db, userDb: user, initialUrl: url, language });
 const progress = (done: number, total: number) => `${isolate(`${done} / ${total}`)} takrorlandi`;
+// renderRoutes (expo-router's renderRouter) turns on Jest's fake clock: time moves only when told.
+const later = (ms: number) => jest.setSystemTime(Date.now() + ms);
 
 describe('FlashcardReviewScreen', () => {
   test('today’s first card face up; a tap shows its answer', async () => {
@@ -91,11 +93,27 @@ describe('FlashcardReviewScreen', () => {
     expect(await listCardReviews(userDb)).toHaveLength(1);
   });
 
+  test('a double tap whose second touch comes after the save does not answer the next card', async () => {
+    useDevPremium.setState({ enabled: true });
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
+    expect(await screen.findByText('fasting: old')).toBeTruthy();
+    later(150); // the second touch of a double tap
+    await fireEvent.press(screen.getByRole('button', { name: 'Bilaman' }));
+    expect(screen.getByText('fasting: old')).toBeTruthy();
+    expect(await listCardReviews(userDb)).toHaveLength(1);
+    later(500); // a deliberate answer
+    await fireEvent.press(screen.getByRole('button', { name: 'Bilaman' }));
+    expect(await screen.findByText(progress(2, 3))).toBeTruthy();
+    expect(await listCardReviews(userDb)).toHaveLength(2);
+  });
+
   test('answers are announced once, when the screen closes', async () => {
     const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
     useDevPremium.setState({ enabled: true });
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
+    later(1000);
     await fireEvent.press(await screen.findByRole('button', { name: 'Takrorlaş' }));
     expect(notify).not.toHaveBeenCalled();
     await screen.unmount();

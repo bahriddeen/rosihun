@@ -23,6 +23,12 @@ import { reportError } from '@/lib/reportError';
 import { type Answer, nextReview } from './schedule';
 import { type FlashcardPlan, useFlashcardPlan } from './useFlashcardPlan';
 
+/**
+ * Know and Again stay in place when the next card appears, so the second touch of a double tap would
+ * answer a card nobody has seen: answers this soon after a card appears are ignored.
+ */
+const ANSWER_GAP_MS = 400;
+
 function leave() {
   if (router.canGoBack()) router.back();
   else router.dismissTo('/resources');
@@ -63,13 +69,14 @@ function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter 
   const [flipped, setFlipped] = useState(false);
   const [failed, setFailed] = useState(false);
   const busy = useRef(false);
+  const shownAt = useRef(0);
   const entry = pile.queue[index];
 
   const answer = async (choice: Answer) => {
-    if (!entry || busy.current) return;
+    const now = Date.now();
+    if (!entry || busy.current || now - shownAt.current < ANSWER_GAP_MS) return;
     busy.current = true;
     const { card, chapter: cardChapter } = entry;
-    const now = Date.now();
     const review = nextReview(
       reviews.get(card.id) ?? null,
       { id: card.id, chapter: cardChapter },
@@ -81,6 +88,7 @@ function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter 
       markChanged();
       setFailed(false);
       setFlipped(false);
+      shownAt.current = Date.now();
       setIndex((i) => i + 1);
     } catch (error) {
       reportError(error, 'flashcards.save');
