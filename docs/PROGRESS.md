@@ -485,7 +485,7 @@ Eleven small points are left for later (listed in the owner summary). The main o
 - Maestro smoke, reader, test, resources and settings flows pass on the phone and tablet emulators.
 - Your phones need **new development or preview builds** for Phase 7 (new native libraries: notifications, sharing, file picker, PostHog).
 
-### After the approval (10 Dec 2026, branch `phase-7-followups`)
+### After the approval (10 Dec 2026, branch `phase-7-followups`, approved and merged into `main` the same day)
 
 - **PostHog key** (EU Cloud, project 392725) is in `app.config.ts`: preview and store builds now send the anonymous statistics while the switch is on. "Discard client IP data" is on. The updated privacy page is live (all four languages) and the Data safety form has "App interactions" (owner, 10 Dec 2026).
 - **Intro sound:** the client's 11-second recording (`assets/sounds/intro.mp3`) plays once when the app opens; Profile → "Kiriş ovozi" turns it off (on by default, Q12). Quiet when the phone is on silent (or vibrate on Android); on Android other apps' sound is lowered while it plays (iOS refuses that together with the silent switch, which the iPhone check showed, so there it plays alongside). Library: expo-audio (owner's OK), playback only, so no microphone permission (the Android build asks only for MODIFY_AUDIO_SETTINGS). Checked on new development builds: on the iPhone 17 simulator the 11 s sound plays in full when the app opens and not at all with the switch off; on the Android phone emulator it plays when the app opens and not when the phone is on silent.
