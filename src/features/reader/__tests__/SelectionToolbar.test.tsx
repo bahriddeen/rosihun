@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
-import { expectEveryPressableLabelled } from '@/test-utils/a11y';
+import { expectEveryPressableLabelled, expectTouchTargetsAtLeast44 } from '@/test-utils/a11y';
 import { renderWithProviders } from '@/test-utils/render';
 
 import { SelectionToolbar } from '../SelectionToolbar';
@@ -47,5 +47,18 @@ describe('SelectionToolbar', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Öçiriş' }));
     expect(onDelete).toHaveBeenCalled();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('every button reaches 44 × 44 pt with its touch margin', async () => {
+    await renderWithProviders(
+      <SelectionToolbar
+        onColour={jest.fn()}
+        onNote={jest.fn()}
+        onCopy={jest.fn()}
+        onDelete={jest.fn()}
+        current="yellow"
+      />,
+    );
+    expectTouchTargetsAtLeast44(screen);
   });
 });

@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
-import { SoonTag } from '@/components/Chip';
 import { Icon } from '@/components/Icon';
 import { ListRow, type ListRowProps } from '@/components/ListRow';
 import { MadrasaMark } from '@/components/MadrasaMark';
@@ -132,7 +131,6 @@ export function ProfileScreen() {
   const setAnalytics = useSettings((state) => state.setAnalytics);
   const notificationsAllowed = useNotificationsAllowed(reminder);
   const [sheet, setSheet] = useState<'language' | 'theme' | 'reminder' | 'backup' | null>(null);
-  const soon = <SoonTag />;
 
   return (
     <Screen>
@@ -171,7 +169,14 @@ export function ProfileScreen() {
             iconTone: TONES.green,
             onPress: () => router.push('/settings/fonts'),
           },
-          // The intro sound waits for the client's recording (PLAN.md §8 Q12).
+          // The intro sound waits for the client's recording (PLAN.md §8 Q12): shown as soon.
+          {
+            title: t('profile.introSound'),
+            subtitle: t('profile.introSoundHint'),
+            icon: 'volume',
+            iconTone: TONES.gold,
+            soon: true,
+          },
           {
             title: t('profile.reminder'),
             // A reminder the phone won't show is "blocked", not a time.
@@ -202,7 +207,7 @@ export function ProfileScreen() {
             iconTone: TONES.green,
             onPress: () => setSheet('backup'),
           },
-          { title: t('profile.restore'), icon: 'refresh', iconTone: TONES.gold, trailing: soon },
+          { title: t('profile.restore'), icon: 'refresh', iconTone: TONES.gold, soon: true },
           {
             title: t('profile.analytics'),
             icon: 'eye',

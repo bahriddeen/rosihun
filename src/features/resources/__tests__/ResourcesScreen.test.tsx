@@ -38,6 +38,12 @@ describe('ResourcesScreen', () => {
     expectEveryPressableLabelled(screen);
   });
 
+  test('the card pile’s word keeps its size with large text (it sits in a fixed box)', async () => {
+    await open();
+    expect((await screen.findByText('عِلْمٌ', { includeHiddenElements: true })).props
+        .maxFontSizeMultiplier).toBe(1);
+  });
+
   test('the card of the day comes from a free deck', async () => {
     await open();
     expect(await screen.findByText('Kun kartoçkasi')).toBeTruthy();

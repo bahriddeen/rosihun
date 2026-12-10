@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { useTranslation } from 'react-i18next';
+
 import type { ColorToken } from '@/theme/tokens';
 
 import { AppText } from './AppText';
+import { SoonTag } from './Chip';
 import { Icon } from './Icon';
 import type { IconName } from './icons';
 import { Tap } from './Pressable';
@@ -19,6 +22,8 @@ export type ListRowProps = {
   /** Something else at the end (a switch, a tag). */
   trailing?: ReactNode;
   onPress?: () => void;
+  /** A feature from a later step: a "soon" tag, and the row is read as one item ending in "soon". */
+  soon?: boolean;
   /** A line under the row (between rows of a group). */
   separator?: boolean;
   disabled?: boolean;
@@ -34,10 +39,12 @@ export function ListRow({
   iconTone = { bg: 'bg-primary-tint', fg: 'primary' },
   trailing,
   onPress,
+  soon = false,
   separator = false,
   disabled,
   testID,
 }: ListRowProps) {
+  const { t } = useTranslation();
   const body = (
     <>
       {icon ? (
@@ -65,6 +72,11 @@ export function ListRow({
       ) : null}
       {/* A tag aligns itself to the start; its own box lets the row centre it. */}
       {trailing ? <View>{trailing}</View> : null}
+      {soon ? (
+        <View>
+          <SoonTag />
+        </View>
+      ) : null}
       {onPress ? <Icon name="chevron-end" size={18} tone="lineStrong" /> : null}
     </>
   );
@@ -85,7 +97,15 @@ export function ListRow({
     );
   }
   return (
-    <View className={className} style={style} testID={testID}>
+    <View
+      className={className}
+      style={style}
+      testID={testID}
+      accessible={soon || undefined}
+      accessibilityLabel={
+        soon ? [title, subtitle, t('tags.soon')].filter(Boolean).join(', ') : undefined
+      }
+    >
       {body}
     </View>
   );

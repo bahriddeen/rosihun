@@ -121,6 +121,15 @@ describe('ProfileScreen', () => {
     expect(await screen.findByRole('switch', { name: 'إحصاءات مجهولة الهوية' })).toBeTruthy();
   });
 
+  test('the intro sound waits for its recording: shown as soon, not pressable', async () => {
+    await open();
+    expect(
+      await screen.findByLabelText('Kiriş ovozi, Ilova oçilganda ohang, Tez orada'),
+    ).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Kiriş ovozi/ })).toBeNull();
+    expect(screen.queryByRole('switch', { name: /Kiriş ovozi/ })).toBeNull();
+  });
+
   test('Fonts opens the Fonts page', async () => {
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Şriftlar, Usmon Toha' }));

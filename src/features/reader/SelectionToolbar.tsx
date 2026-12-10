@@ -25,6 +25,8 @@ export type SelectionToolbarProps = {
 };
 
 const BUTTON = { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' } as const;
+/** The touch margin around each 34 pt button: 34 + 2 × 5 = 44 pt, the smallest comfortable target. */
+const HIT = 5;
 
 /**
  * The dark bar over selected text (Reader.dc.html): four highlight colours, a divider, "Note" and
@@ -68,7 +70,7 @@ export function SelectionToolbar({
                 label={t('reader.toolbar.highlight', { colour: t(`notes.${colour}`) })}
                 selected={current ? selected : undefined}
                 onPress={() => onColour(colour)}
-                hitSlop={4}
+                hitSlop={HIT}
                 style={BUTTON}
               >
                 <View
@@ -110,7 +112,7 @@ export function SelectionToolbar({
           testID="toolbar-note"
           label={t('reader.toolbar.note')}
           onPress={onNote}
-          hitSlop={4}
+          hitSlop={HIT}
           style={{
             height: 34,
             flexDirection: 'row',
@@ -125,11 +127,11 @@ export function SelectionToolbar({
           </AppText>
         </Tap>
       ) : null}
-      <Tap label={t('reader.toolbar.copy')} onPress={onCopy} hitSlop={4} style={BUTTON}>
+      <Tap label={t('reader.toolbar.copy')} onPress={onCopy} hitSlop={HIT} style={BUTTON}>
         <Icon name="copy" size={17} color={READER_TOOLBAR.ink} />
       </Tap>
       {onDelete ? (
-        <Tap label={t('reader.toolbar.delete')} onPress={onDelete} hitSlop={4} style={BUTTON}>
+        <Tap label={t('reader.toolbar.delete')} onPress={onDelete} hitSlop={HIT} style={BUTTON}>
           <Icon name="trash" size={17} color={READER_TOOLBAR.ink} />
         </Tap>
       ) : null}

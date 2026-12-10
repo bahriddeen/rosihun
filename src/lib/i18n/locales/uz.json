@@ -623,6 +623,8 @@
     "premiumBody": "Barça kitoblar, test jildlari va fiqh boblari",
     "app": "Ilova",
     "fonts": "Şriftlar",
+    "introSound": "Kiriş ovozi",
+    "introSoundHint": "Ilova oçilganda ohang",
     "reminder": "Kunlik eslatma",
     "data": "Ma’lumotlar",
     "backup": "Zaxira nusxa (fayl)",

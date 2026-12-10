@@ -623,6 +623,8 @@
     "premiumBody": "Tüm kitaplar, test ciltleri ve fıkıh bölümleri",
     "app": "Uygulama",
     "fonts": "Yazı tipleri",
+    "introSound": "Açılış sesi",
+    "introSoundHint": "Uygulama açılırken çalan ses",
     "reminder": "Günlük hatırlatma",
     "data": "Veriler",
     "backup": "Yedek (dosya)",
