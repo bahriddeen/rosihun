@@ -56,6 +56,7 @@ describe('Tests: Quduri builder', () => {
     await renderRoutes(routes, { db, initialUrl: '/tests' });
     const chip = await screen.findByRole('checkbox', { name: /^1-jild/ });
     for (const n of [1, 2, 3, 4]) expect(screen.queryByTestId(`volume-cover-${n}`)).toBeNull();
+    expect(screen.queryByTestId('topics-cover-1')).toBeNull(); // nor the topic list's header
     // Volume 1 starts chosen: a tick; tapping it again takes the tick away.
     expect(within(chip).getByTestId('volume-check')).toBeTruthy();
     await fireEvent.press(chip);

@@ -8,8 +8,6 @@ import { ProgressBar } from '@/components/ProgressBar';
 import type { Topic } from '@/content/schema/tests';
 import { useColors } from '@/theme/useColors';
 
-import { BOOK_STYLES } from '../library/bookStyles';
-
 export type TopicPickerProps = {
   topics: readonly Topic[];
   volumes: readonly number[];
@@ -62,14 +60,6 @@ export function TopicPicker({
             >
               {/* Shrinks (the count wraps) so "Select all" stays whole in a narrow column. */}
               <View className="flex-row items-center" style={{ gap: 10, flexShrink: 1 }}>
-                <View
-                  style={{
-                    width: 22,
-                    height: 30,
-                    borderRadius: 3,
-                    backgroundColor: BOOK_STYLES.quduri.color,
-                  }}
-                />
                 <View style={{ flexShrink: 1 }}>
                   <AppText weight="semibold" size={15} className="text-ink">
                     {t('tests.volume', { n: volume })}
