@@ -138,6 +138,20 @@ const SAMPLE_ROWS: Record<
       },
     },
   ],
+  4: [
+    {
+      table: 'flashcard_reviews',
+      row: {
+        card_id: 'zakat-flashcard-001',
+        chapter: 'zakat',
+        step: 2,
+        due_day: '2026-12-17',
+        first_day: '2026-12-07',
+        last_day: '2026-12-10',
+        updated_at: 1765000800000,
+      },
+    },
+  ],
 };
 
 let db: TestUserDb;
@@ -160,6 +174,7 @@ describe('migrate', () => {
       'bookmarks',
       'chapter_progress',
       'exercise_results',
+      'flashcard_reviews',
       'highlights',
       'question_stats',
     ]);
@@ -241,6 +256,15 @@ describe('migrate', () => {
       'exercise TEXT NOT NULL PK',
       'best INTEGER NOT NULL',
       'last INTEGER NOT NULL',
+      'updated_at INTEGER NOT NULL',
+    ]);
+    expect(await columns(db, 'flashcard_reviews')).toEqual([
+      'card_id TEXT PK',
+      'chapter TEXT NOT NULL',
+      'step INTEGER NOT NULL',
+      'due_day TEXT NOT NULL',
+      'first_day TEXT NOT NULL',
+      'last_day TEXT NOT NULL',
       'updated_at INTEGER NOT NULL',
     ]);
     expect(await indexes(db, 'attempts')).toEqual(['attempts_by_scope']);

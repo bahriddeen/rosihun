@@ -103,6 +103,18 @@ export const MIGRATIONS: readonly string[] = [
   `
   ALTER TABLE attempts ADD COLUMN review INTEGER NOT NULL DEFAULT 0;
   `,
+  // Version 4 (Phase 5): each studied flashcard's place in the review schedule (1 / 3 / 7 / 21 days).
+  `
+  CREATE TABLE flashcard_reviews (
+    card_id TEXT PRIMARY KEY,                       -- the content's permanent card ID
+    chapter TEXT NOT NULL,                          -- zakat / najasat / fasting
+    step INTEGER NOT NULL,                          -- "Know" answers in a row (0 after "Again")
+    due_day TEXT NOT NULL,                          -- local date it is next due, YYYY-MM-DD
+    first_day TEXT NOT NULL,                        -- local date first studied (new cards per day)
+    last_day TEXT NOT NULL,                         -- local date last studied ("studied today")
+    updated_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 /** The database was written by a newer version of the app (e.g. restored from a newer backup). */
