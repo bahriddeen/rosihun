@@ -433,3 +433,35 @@ Six small points are left for later (listed in the owner summary). The main one 
 - 1249 tests pass (172 files, two Jest projects); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
 - Maestro resources, smoke, reader and test flows pass on the phone and tablet emulators (the resources flow again on the tablet after the review fixes).
 - Your phones need a new preview build to try Phase 5 (nothing native changed, so the development build from 9 Dec still loads it from Metro).
+
+## Phase 7 — Settings, translations, export / import, analytics, accessibility (started 10 Dec 2026, branch `phase-7-settings`)
+
+**Built, waiting for the owner's review (not merged, not pushed).** Task plan: `docs/plans/2026-12-10-phase-7-settings.md`.
+
+### What exists now
+
+| Part | Result |
+|---|---|
+| Daily reminder | Profile → "Kunlik eslatma": Off, or a time from 05:00 to 23:00. The phone asks for notification permission only when a time is picked. If notifications are blocked, the sheet says so and offers the phone's settings; the row then reads "Bloklangan" instead of a time. The notification text follows the app language and is re-scheduled when the language changes. Android shows it up to an hour late (see "Decisions") |
+| Language | Picking a language asks first ("The app restarts"), then restarts; nothing changes on Cancel |
+| Backup file | Profile → "Zaxira nusxa (fayl)": Save opens the share sheet with `rosihun-backup-YYYY-MM-DD.json` (Files, Drive, Telegram…). Restore picks a file, checks it fully before touching anything, shows what it holds (notes, marks, bookmarks, tests, cards), then **Merge** (keeps what's on this phone, adds the file's) or **Replace** (asks again, then wipes and writes the file's). Every `user.db` table is in the file, the flashcard schedule too. A damaged or foreign file, or one from a newer app, is refused with a message and changes nothing; the restore runs in one transaction |
+| Anonymous statistics | PostHog, EU server: one event per finished action (a test, an exercise, a backup, a reminder, a language change) and screen names as patterns (`/reader/[bookId]`). No text the user wrote, no IDs of their notes, no location. Profile → "Anonim statistika" turns it off at once (nothing is sent afterwards, queued events included). Sends nothing yet: there is no PostHog key, and development builds never send |
+| Intro sound | Shown as "Tez orada" (no recording from the client yet) |
+| Lint rule | `rosihun/no-hardcoded-ui-text` fails the lint when a screen has text written straight into it instead of a translation |
+| Accessibility | Every pressable labelled (tests); "soon" rows read as one item ("title, subtitle, Tez orada"); the reader's selection buttons reach 44 pt; all 14 text / background colour pairs pass 4.5:1 in light and dark; at very large text a row's value (the e-mail, the Instagram handle) moves under the title |
+| Proofreading | `npm run i18n:sheet` writes `docs/translations/proofreading.md`: every app text in Uzbek, Turkish and Arabic side by side, for the client |
+| Maestro | `npm run e2e:settings`: reminder at 20:00 (allows notifications), then the statistics switch off and on |
+| Libraries | expo-notifications, expo-sharing, expo-document-picker, posthog-react-native (owner's OK, 10 Dec 2026) |
+
+### Device check — new development builds, 10 Dec 2026
+
+| Check | Result |
+|---|---|
+| Maestro smoke, reader, test, resources and settings flows | ✅ all five pass on the Android phone and tablet emulators |
+| Android phone: reminder | ✅ permission asked, the alarm is set for 20:00 (Android's inexact daily alarm, window +1 h) |
+| Android phone at the largest text size (200%) | ✅ Home, Profile, backup sheet; the e-mail and Instagram rows were squeezed — fixed (value under the title) |
+| Backup across devices | ✅ saved on the iPhone simulator, restored on the Android tablet with Replace (asks first; History then shows the iPhone's two tests and Home its reading progress) |
+| Android tablet, Arabic, dark | ✅ Home and Profile mirror; the reminder, intro sound "قريبًا" and the statistics switch read correctly |
+| iPhone 17 simulator | ✅ reminder with permission refused (blocked message, row stays Off), backup share sheet and Save to Files, restore with Merge, Arabic restart (asks first), dark mode |
+| TalkBack (emulator) | ✅ rows focus as one item, every Profile item has a full spoken label. adb cannot drive TalkBack's gestures, so a full walk-through is on your phone checklist |
+| Not seen | iOS large text (the simulator ignored the text-size setting); VoiceOver walk-through |

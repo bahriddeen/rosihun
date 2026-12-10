@@ -462,7 +462,9 @@ I'll confirm each one with you before installing.
 | Library | Why |
 |---|---|
 | expo-notifications | Daily reminder at a chosen time. Local notifications only; no server |
-| expo-audio | Intro sound when the app opens, and the "Listen" button |
+| expo-audio | Intro sound when the app opens, and the "Listen" button. **Not added yet:** waits for the client's sound file |
+| expo-sharing, expo-document-picker | **Added in Phase 7:** the backup file out (share sheet: Files, Drive, Telegram…) and back in |
+| posthog-react-native | **Added in Phase 7:** anonymous usage counts, with the off switch |
 | react-native-svg | The design's icons, score rings and logos are SVG |
 | expo-updates | For EAS Update, and to restart the app after switching to or from Arabic |
 | Build-time only (never in the app) | mammoth, exceljs, markdown-it (+ footnote), tsx. Node's built-in SQLite builds `content.db`. (markdown-it-attrs was tried in Phase 1 and removed: it lost paragraph IDs.) |
@@ -535,7 +537,7 @@ On 26 Nov 2026 you chose **"use your picks"**, so every question is decided as I
 | Q9 | Progress rules | Solved = answered correctly at least once. "Only unsolved" = never answered correctly. Mistakes to review = the last answer was wrong. A streak day = at least 1 question answered or about 2 minutes of reading. Weekly goal = 5 days, not editable in v1 |
 | Q10 | Flashcard schedule | Simple spaced repetition. "Again" brings the card back tomorrow; "Know" moves it to 3, then 7, then 21 days |
 | Q11 | Currency | **Changed on 26 Nov 2026:** the money is named **söm** in Uzbek, **TL** in Turkish and **dirham** in Arabic, in the content and in generated questions; the amounts stay as written |
-| Q12 | Intro sound and reminder | Sound **on by default**. It needs a short sound file from the client; until the file arrives, the switch stays hidden (my call). The daily reminder is **off** until the user turns it on; the notification permission is asked at that moment |
+| Q12 | Intro sound and reminder | Sound **on by default**. It needs a short sound file from the client. **Changed in Phase 7 (your brief, 10 Dec 2026):** until the file arrives, Profile shows the row as "Soon" instead of hiding it; expo-audio is added only when the file exists. The daily reminder is **off** until the user turns it on; the notification permission is asked at that moment |
 | Q14 | Store accounts | **Personal accounts in your own name**, on both Google Play and Apple; not an organization. No D-U-N-S number is needed. Because Google Play is a new personal account, we must run a closed test with at least 12 testers for 14 days in a row before production (Phase 4) |
 | — | Platform order | **Android first** (your decision, 26 Nov 2026). The Apple account and iPhone testing come later. Until then, CI builds the iOS bundle on every push, so iOS-breaking changes still show up early |
 | Q16 | Folder names | **Done:** renamed to `design/` and `resources/`. Only the two folder names changed |
@@ -751,6 +753,8 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - **Analytics:** PostHog, anonymous; all event names in one file; the opt-out switch.
 - **Translations:** full pass in uz / tr / ar, with the client proofreading.
 - **Accessibility:** VoiceOver and TalkBack, large system font sizes, contrast, 44 pt targets.
+
+**Status: built 10 Dec 2026 on branch `phase-7-settings`, waiting for your review (not merged).** Task plan: `docs/plans/2026-12-10-phase-7-settings.md`; notes in `docs/PROGRESS.md`. Daily reminder, the language switch asks before the restart, backup file (save / restore, Merge or Replace), anonymous statistics with the off switch (sends nothing until you add the PostHog key), the lint rule against hard-coded text, the accessibility pass, and the proofreading sheet for the client. The intro sound is shown as "Soon" (no recording yet).
 
 **Done when:**
 - Exporting on one phone and importing on the other restores highlights, notes, bookmarks, progress and test history.
