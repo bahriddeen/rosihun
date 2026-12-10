@@ -573,6 +573,7 @@
     "saveError": "Saqlab bölmadi. Qayta urinib köring.",
     "doneTitle": "Bugungi kartoçkalar tugadi",
     "doneBody": "Yangi va takrorlanadigan kartoçkalar ertaga keladi.",
+    "nextInDays": "Keyingi kartoçkalar {{count}} kundan keyin keladi.",
     "practiseAll": "Barça kartoçkalarni maşq qiliş"
   },
   "reminder": {

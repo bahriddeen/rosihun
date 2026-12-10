@@ -573,6 +573,7 @@
     "saveError": "Kaydedilemedi. Tekrar dene.",
     "doneTitle": "Bugünün kartları bitti",
     "doneBody": "Yeni kartlar ve tekrar edilecekler yarın gelecek.",
+    "nextInDays": "Sıradaki kartlar {{count}} gün sonra gelecek.",
     "practiseAll": "Tüm kartlarla alıştırma yap"
   },
   "reminder": {

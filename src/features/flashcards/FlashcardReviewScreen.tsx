@@ -21,7 +21,7 @@ import { isolate } from '@/lib/bidi';
 import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 
-import { type Answer, nextReview } from './schedule';
+import { type Answer, nextCardsIn, nextReview, type TodayPlan, todayPlan } from './schedule';
 import { type FlashcardPlan, useFlashcardPlan } from './useFlashcardPlan';
 
 /**
@@ -73,20 +73,31 @@ function useSitting(): (choice: Answer) => void {
   );
 }
 
-/** Today's pile, taken when the screen opens; each answer is saved with the card's next due day. */
+/**
+ * Today's pile, taken when the screen opens and again when the day turns while it stays open; each
+ * answer is saved with the card's next due day.
+ */
 function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter }) {
   const { t } = useTranslation();
   const language = useUiLanguage();
   const db = useUserDb();
   const saved = useSitting();
-  const [pile] = useState(() => data.plan);
+  const [pile, setPile] = useState<{ day: string; plan: TodayPlan }>(() => ({
+    day: data.today,
+    plan: data.plan,
+  }));
+  // Holds this sitting's answers too: user data is re-read only when the screen closes.
   const [reviews] = useState(() => new Map(data.reviews.map((r) => [r.cardId, r])));
   const [index, setIndex] = useState(0);
+  if (pile.day !== data.today) {
+    setPile({ day: data.today, plan: todayPlan(data.decks, [...reviews.values()], data.today) });
+    setIndex(0);
+  }
   const [flipped, setFlipped] = useState(false);
   const [failed, setFailed] = useState(false);
   const busy = useRef(false);
   const shownAt = useRef(0);
-  const entry = pile.queue[index];
+  const entry = pile.plan.queue[index];
 
   const answer = async (choice: Answer) => {
     const now = Date.now();
@@ -101,6 +112,7 @@ function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter 
     );
     try {
       await saveCardReview(db, review, now);
+      reviews.set(card.id, review);
       saved(choice);
       setFailed(false);
       setFlipped(false);
@@ -115,6 +127,7 @@ function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter 
   };
 
   if (!entry) {
+    const nextIn = nextCardsIn(data.decks, [...reviews.values()], data.today) ?? 1;
     return (
       <View className="mt-4 items-center rounded-2xl border border-correct-line bg-correct-bg px-4 py-6">
         <AppText
@@ -126,7 +139,7 @@ function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter 
           {t('flashcards.doneTitle')}
         </AppText>
         <AppText size={14} className="mt-1 text-center text-correct-ink">
-          {t('flashcards.doneBody')}
+          {nextIn > 1 ? t('flashcards.nextInDays', { count: nextIn }) : t('flashcards.doneBody')}
         </AppText>
         <View className="mt-4 self-stretch" style={{ gap: 10 }}>
           {chapter ? (
@@ -148,20 +161,20 @@ function Review({ data, chapter }: { data: FlashcardPlan; chapter?: FiqhChapter 
     );
   }
 
-  const done = pile.done + index;
+  const done = pile.plan.done + index;
   const [card] = flashcardDeck([entry.card], language);
   return (
     <View className="mt-3">
       <View className="flex-row items-center" style={{ gap: 10 }}>
         <View className="flex-1">
           <ProgressBar
-            value={pile.total > 0 ? done / pile.total : 0}
+            value={pile.plan.total > 0 ? done / pile.plan.total : 0}
             label={t('flashcards.title')}
             height={6}
           />
         </View>
         <AppText size={12} className="text-ink2">
-          {t('flashcards.progress', { fraction: isolate(`${done} / ${pile.total}`) })}
+          {t('flashcards.progress', { fraction: isolate(`${done} / ${pile.plan.total}`) })}
         </AppText>
       </View>
       {card ? (

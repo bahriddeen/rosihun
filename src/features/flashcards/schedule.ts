@@ -70,3 +70,34 @@ export function todayPlan(
   const queue = [...due.map((d) => d.entry), ...fresh];
   return { queue, done, total: done + queue.length };
 }
+
+/** Whole days from one local date to a later one (noon to noon, so summer time can't skew it). */
+function daysBetween(from: string, to: string): number {
+  const noon = (day: string) => {
+    const [year = 0, month = 1, date = 1] = day.split('-').map(Number);
+    return new Date(year, month - 1, date, 12).getTime();
+  };
+  return Math.round((noon(to) - noon(from)) / 86_400_000);
+}
+
+/**
+ * Days until the open decks have a card again, once today's pile is done: 1 when new cards are left,
+ * else until the earliest due card. null when the open decks hold no cards.
+ */
+export function nextCardsIn(
+  decks: readonly Deck[],
+  reviews: readonly CardReview[],
+  today: string,
+): number | null {
+  const byId = new Map(reviews.map((review) => [review.cardId, review]));
+  const tomorrow = addDays(today, 1);
+  let next: string | null = null;
+  for (const deck of decks) {
+    if (deck.locked) continue;
+    for (const card of deck.cards) {
+      const day = byId.get(card.id)?.dueDay ?? tomorrow;
+      if (day > today && (next === null || day < next)) next = day;
+    }
+  }
+  return next === null ? null : daysBetween(today, next);
+}

@@ -24,7 +24,7 @@ import type { ColorToken } from '@/theme/tokens';
 
 import { markArabic } from '../fiqh/richText';
 import { RichTextView } from '../practice/RichTextView';
-import type { TodayPlan } from '../flashcards/schedule';
+import { nextCardsIn, type TodayPlan } from '../flashcards/schedule';
 import { type FlashcardPlan, useFlashcardPlan } from '../flashcards/useFlashcardPlan';
 import { canAccess, paywallHref } from '../premium/access';
 import { usePremium } from '../premium/usePremium';
@@ -154,7 +154,7 @@ function Row({
 }
 
 /** The flashcards card (Resources.dc.html): today's count and progress, and Start / Continue. */
-function TodayCard({ plan, decks }: { plan: TodayPlan; decks: Deck[] }) {
+function TodayCard({ plan, decks, nextIn }: { plan: TodayPlan; decks: Deck[]; nextIn: number }) {
   const { t } = useTranslation();
   const open = decks.filter((deck) => !deck.locked);
   const left = plan.queue.length;
@@ -200,7 +200,7 @@ function TodayCard({ plan, decks }: { plan: TodayPlan; decks: Deck[] }) {
           </View>
         ) : open.length > 0 ? (
           <AppText size={12} leading={1.4} className="mt-1.5 text-ink2">
-            {t('resources.reviewDoneBody')}
+            {nextIn > 1 ? t('flashcards.nextInDays', { count: nextIn }) : t('resources.reviewDoneBody')}
           </AppText>
         ) : null}
       </View>
@@ -245,7 +245,13 @@ function Resources({ flashcards, tables }: { flashcards: FlashcardPlan; tables: 
   if (decks.length === 0 && tables.tables.length === 0) return <StateView kind="empty" compact />;
   return (
     <>
-      {decks.length > 0 ? <TodayCard plan={plan} decks={decks} /> : null}
+      {decks.length > 0 ? (
+        <TodayCard
+          plan={plan}
+          decks={decks}
+          nextIn={nextCardsIn(decks, flashcards.reviews, flashcards.today) ?? 1}
+        />
+      ) : null}
 
       {today ? (
         <View className="mt-3 rounded-2xl bg-surface2 px-4 py-3.5">

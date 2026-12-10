@@ -52,6 +52,7 @@ describe('FlashcardReviewScreen', () => {
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
     expect(await screen.findByText('Bugungi kartoçkalar tugadi')).toBeTruthy();
+    expect(screen.getByText('Keyingi kartoçkalar 3 kundan keyin keladi.')).toBeTruthy();
     const today = localDay(Date.now());
     expect(await listCardReviews(userDb)).toEqual([
       {
@@ -75,6 +76,7 @@ describe('FlashcardReviewScreen', () => {
     expect(await screen.findByText('Bugungi kartoçkalar tugadi')).toBeTruthy();
     const [review] = await listCardReviews(userDb);
     expect([review?.step, review?.dueDay]).toEqual([0, addDays(localDay(Date.now()), 1)]);
+    expect(screen.getByText('Yangi va takrorlanadigan kartoçkalar ertaga keladi.')).toBeTruthy();
   });
 
   test('a double tap on Know answers one card, not two', async () => {
@@ -159,6 +161,17 @@ describe('FlashcardReviewScreen', () => {
     await screen.unmount();
     expect(notify).not.toHaveBeenCalled();
     expect(track).not.toHaveBeenCalled();
+  });
+
+  test('left open past midnight: today’s pile, without the card known yesterday', async () => {
+    useDevPremium.setState({ enabled: true });
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
+    expect(await screen.findByText(progress(1, 3))).toBeTruthy();
+    // A day later (the midnight timer fires on the way): yesterday's known card is due in 2 days.
+    await act(() => jest.advanceTimersByTime(24 * 60 * 60 * 1000));
+    expect(await screen.findByText(progress(0, 2))).toBeTruthy();
+    expect(screen.getByText('fasting: old')).toBeTruthy();
   });
 
   test('a failed save says so and keeps the card', async () => {

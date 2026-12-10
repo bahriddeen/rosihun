@@ -602,6 +602,7 @@ to the developer. Uzbek is the reference. Please check the **Turkish** and **Ara
 | saveError | Saqlab bölmadi. Qayta urinib köring. | Kaydedilemedi. Tekrar dene. | تعذّر الحفظ. حاول مرة أخرى. |
 | doneTitle | Bugungi kartoçkalar tugadi | Bugünün kartları bitti | انتهت بطاقات اليوم |
 | doneBody | Yangi va takrorlanadigan kartoçkalar ertaga keladi. | Yeni kartlar ve tekrar edilecekler yarın gelecek. | تأتي البطاقات الجديدة وبطاقات المراجعة غدًا. |
+| nextInDays | Keyingi kartoçkalar {{count}} kundan keyin keladi. | Sıradaki kartlar {{count}} gün sonra gelecek. | الأيام المتبقية حتى البطاقات التالية: {{count}} |
 | practiseAll | Barça kartoçkalarni maşq qiliş | Tüm kartlarla alıştırma yap | تدرّب على كل البطاقات |
 
 ## reminder

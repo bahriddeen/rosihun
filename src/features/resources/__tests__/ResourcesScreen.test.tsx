@@ -91,6 +91,9 @@ describe('ResourcesScreen', () => {
     await open(userDb);
     expect(await screen.findByText('Bugungi kartoçkalar takrorlandi')).toBeTruthy();
     expect(screen.getByText(isolate('1 / 1'))).toBeTruthy();
+    // The only free card is next due in 3 days, not tomorrow.
+    expect(screen.getByText('Keyingi kartoçkalar 3 kundan keyin keladi.')).toBeTruthy();
+    expect(screen.queryByText('Keyingilari ertaga keladi.')).toBeNull();
     expect(screen.queryByText('Boşlaş')).toBeNull();
     expect(screen.queryByText('Davom etiş')).toBeNull();
     userDb.close();

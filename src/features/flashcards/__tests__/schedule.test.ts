@@ -3,7 +3,7 @@ import type { CardReview } from '@/db/flashcards';
 import { addDays } from '@/db/localDay';
 import type { Deck } from '@/features/resources/cardOfTheDay';
 
-import { type Answer, nextReview, todayPlan } from '../schedule';
+import { type Answer, nextCardsIn, nextReview, todayPlan } from '../schedule';
 
 const loc = (text: string) => ({ uz: text, tr: text, ar: text });
 const card = (id: string): FiqhFlashcard => ({
@@ -190,5 +190,36 @@ describe('todayPlan', () => {
     expect(both.queue).toHaveLength(22);
     // Due cards from every deck come before the new ones.
     expect(ids(both).slice(0, 2)).toEqual(['zakat-01', 'najasat-01']);
+  });
+});
+
+describe('nextCardsIn', () => {
+  const small = deck('zakat', 2);
+  const known = (id: string, dueDay: string): CardReview => ({
+    cardId: id,
+    chapter: 'zakat',
+    step: 1,
+    dueDay,
+    firstDay: DAY1,
+    lastDay: DAY1,
+  });
+
+  test('new cards left (today’s 10 are taken): tomorrow', () => {
+    expect(nextCardsIn([zakat], study([], {}, DAY1), DAY1)).toBe(1);
+  });
+
+  test('every card learned: the days until the first one is due', () => {
+    const reviews = [known('zakat-01', addDays(DAY1, 7)), known('zakat-02', addDays(DAY1, 3))];
+    expect(nextCardsIn([small], reviews, DAY1)).toBe(3);
+  });
+
+  test('across a daylight-saving change and a month end', () => {
+    const reviews = [known('zakat-01', '2026-03-31'), known('zakat-02', '2026-04-20')];
+    expect(nextCardsIn([small], reviews, '2026-03-28')).toBe(3);
+  });
+
+  test('a locked deck is left out; no open cards at all: null', () => {
+    expect(nextCardsIn([deck('najasat', 5, true)], [], DAY1)).toBeNull();
+    expect(nextCardsIn([], [], DAY1)).toBeNull();
   });
 });
