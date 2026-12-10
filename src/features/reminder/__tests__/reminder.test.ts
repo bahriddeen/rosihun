@@ -1,6 +1,7 @@
 import {
   askPermission,
   formatTime,
+  notificationsAllowed,
   REMINDER_CHANNEL,
   REMINDER_TIMES,
   type ReminderDeps,
@@ -10,7 +11,11 @@ import {
 const text = { title: 'Rosihun', body: 'Bugungi darsingizni unutmang', channel: 'Kunlik eslatma' };
 
 /** The phone's notification calls, recorded; `scheduled` is what the phone would show. */
-function fakePhone(permission = { granted: false, canAskAgain: true }, answer = true) {
+function fakePhone(
+  permission = { granted: false, canAskAgain: true },
+  answer = true,
+  muted = false,
+) {
   const calls: string[] = [];
   const scheduled: { hour: number; minute: number; title: string; body: string }[] = [];
   const deps: ReminderDeps = {
@@ -33,6 +38,7 @@ function fakePhone(permission = { granted: false, canAskAgain: true }, answer = 
       calls.push('requestPermission');
       return { granted: answer };
     },
+    channelMuted: async () => muted,
   };
   return { deps, calls, scheduled };
 }
@@ -78,6 +84,46 @@ describe('syncReminder', () => {
     expect(phone.scheduled).toEqual([
       { hour: 7, minute: 0, title: 'Rosihun', body: 'Bugünkü dersini unutma' },
     ]);
+  });
+
+  test('two syncs started together (start-up and a language change) leave exactly one', async () => {
+    const phone = fakePhone();
+    const schedule = phone.deps.schedule;
+    phone.deps.schedule = async (time, content) => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      await schedule(time, content);
+    };
+    await Promise.all([
+      syncReminder({ hour: 20, minute: 0 }, text, phone.deps),
+      syncReminder({ hour: 7, minute: 0 }, text, phone.deps),
+    ]);
+    expect(phone.scheduled.map((s) => s.hour)).toEqual([7]);
+  });
+
+  test('a failed sync doesn’t stop the next one', async () => {
+    const phone = fakePhone();
+    const failing = { ...phone.deps, cancelAll: () => Promise.reject(new Error('busy')) };
+    await expect(syncReminder({ hour: 20, minute: 0 }, text, failing)).rejects.toThrow('busy');
+    await syncReminder({ hour: 7, minute: 0 }, text, phone.deps);
+    expect(phone.scheduled.map((s) => s.hour)).toEqual([7]);
+  });
+});
+
+describe('notificationsAllowed', () => {
+  test('allowed, blocked, and allowed with only the reminder’s channel muted (Android)', async () => {
+    expect(await notificationsAllowed(fakePhone({ granted: true, canAskAgain: true }).deps)).toBe(
+      true,
+    );
+    expect(await notificationsAllowed(fakePhone({ granted: false, canAskAgain: false }).deps)).toBe(
+      false,
+    );
+    const muted = fakePhone({ granted: true, canAskAgain: true }, true, true);
+    expect(await notificationsAllowed(muted.deps)).toBe(false);
+  });
+
+  test('a muted channel also makes picking a time say "blocked"', async () => {
+    const muted = fakePhone({ granted: true, canAskAgain: true }, true, true);
+    expect(await askPermission(muted.deps)).toBe('denied');
   });
 });
 

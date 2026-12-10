@@ -90,10 +90,11 @@ describe('app config shared settings', () => {
     expect(configFor('production').plugins).toContain('expo-asset');
   });
 
-  test('sets up local notifications for the daily reminder in the brand colour', () => {
+  test('sets up local notifications for the daily reminder in the brand colour, without push', () => {
+    // No push server: iOS gets no push entitlement (aps-environment).
     expect(configFor('production').plugins).toContainEqual([
       'expo-notifications',
-      { color: '#0E5A47' },
+      { color: '#0E5A47', enableRemoteNotifications: false },
     ]);
   });
 
