@@ -489,3 +489,33 @@ Eleven small points are left for later (listed in the owner summary). The main o
 
 - **PostHog key** (EU Cloud, project 392725) is in `app.config.ts`: preview and store builds now send the anonymous statistics while the switch is on. "Discard client IP data" is on. The updated privacy page is live (all four languages) and the Data safety form has "App interactions" (owner, 10 Dec 2026).
 - **Intro sound:** the client's 11-second recording (`assets/sounds/intro.mp3`) plays once when the app opens; Profile → "Kiriş ovozi" turns it off (on by default, Q12). Quiet when the phone is on silent (or vibrate on Android); on Android other apps' sound is lowered while it plays (iOS refuses that together with the silent switch, which the iPhone check showed, so there it plays alongside). Library: expo-audio (owner's OK), playback only, so no microphone permission (the Android build asks only for MODIFY_AUDIO_SETTINGS). Checked on new development builds: on the iPhone 17 simulator the 11 s sound plays in full when the app opens and not at all with the switch off; on the Android phone emulator it plays when the app opens and not when the phone is on silent.
+
+## Leftovers 1 — small fixes from the Phase 5 and Phase 7 reviews (10 Dec 2026, branch `leftovers-1`)
+
+Task plan: `docs/plans/2026-12-10-leftovers-1.md`. Each fix has a test that failed first. No new libraries; nothing native changed for Android (the iOS push entitlement goes away at the next iOS build).
+
+| # | Fix |
+|---|---|
+| 1 | Restoring a backup shows "Zaxira nusxa tiklanmoqda…" with a spinner and no buttons; the sheet can't be closed until it ends (closing it then showed "restored" the next time) |
+| 2 | A photo, video or sound, a file over 20 MB, or one that isn't text is "not a backup" (without reading it, and without an error report) |
+| 3 | A restore that worked always says so: the announcement and the count come after it, and `track()` can no longer throw |
+| 4 | Flashcards send one event per review sitting with the counts (`flashcards_reviewed { know, again }`), not one per card |
+| 5 | The reminder's code note says Android may show it up to about an hour late |
+| 6 | Android: muting only the "Kunlik eslatma" channel reads as blocked (Profile row, and picking a time shows the blocked message) |
+| 7 | iOS no longer gets the push entitlement (local notifications only) |
+| 8 | The hard-coded-text lint rule also reads `a ? 'x' : 'y'`, `a && 'x'` and `a ?? 'x'`; it found the reader's "أ / Aa" display icon, marked as a letter sample |
+| 9 | Invisible characters in code are written as escapes (13 files, not only `sheet.ts`); a test keeps raw ones out |
+| 10 | Two reminder updates at once (start-up and a language change) run one after the other: always exactly one notification |
+| 11 | `backup_saved` is now `backup_shared`: the phone's share sheet doesn't tell the app whether the file was saved, so only "opened" can be counted |
+| 12 | Back while the first flashcard answer is still saving: the answer is still announced, so Resources shows the new count |
+| 13 | "Today" keeps turning at midnight even if its timer fired early (the clock was set back) |
+| 14 | Jest runs in a time zone with summer time (Europe/Berlin), so the daylight-saving test really crosses a change on every machine |
+| 15 | When nothing is due tomorrow, Resources and the study screen say "Keyingi kartoçkalar 3 kundan keyin keladi." instead of "tomorrow" |
+| 16 | The study screen left open past midnight switches to the new day's pile (without the cards answered before midnight) |
+
+### Checks at the end of Leftovers 1
+
+- 1394 tests pass (187 files, two Jest projects); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- Maestro smoke, reader, test, resources and settings flows pass on the Android phone and tablet emulators (development build from 10 Dec 20:30, the one with the intro sound; Metro from this branch).
+- Development-only obstacles: the phone emulator, running with a window on a busy Mac, took over 2 minutes to load the bundle and the flows failed before the app opened; restarted without a window, everything passed. The tablet still had an older development build without the intro-sound library ("Cannot find native module 'ExpoAudio'"); with the current build installed, everything passed.
+- Not checked on a device: the iOS push entitlement change (needs the next iOS build), a muted Android notification channel (covered by tests), the midnight turn of the study screen (covered by tests).
