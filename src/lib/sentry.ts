@@ -24,6 +24,7 @@ type SentryOptions = Pick<
   | 'enableAutoSessionTracking'
   | 'beforeBreadcrumb'
   | 'beforeSend'
+  | 'enableAutoBreadcrumbTracking'
 >;
 
 /**
@@ -42,6 +43,9 @@ export function buildSentryOptions(dsn: string | undefined, environment: string)
     enableAutoSessionTracking: false,
     // Taps carry the button's label, and an answer button's label is the answer's text.
     beforeBreadcrumb: (breadcrumb) => (breadcrumb.category === 'touch' ? null : breadcrumb),
+    // iOS's native part records taps too, and its own reports (app hangs, native crashes) never pass
+    // through beforeBreadcrumb / beforeSend: this turns its taps and system events off.
+    enableAutoBreadcrumbTracking: false,
     // No user on a report (Sentry may fill one in with an installation ID).
     beforeSend: (event) => {
       const { user: _user, ...rest } = event;

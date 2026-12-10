@@ -32,6 +32,10 @@ describe('what crash reports leave out (docs/play/privacy-policy.md)', () => {
     expect(options.beforeBreadcrumb?.(navigation)).toBe(navigation);
   });
 
+  test("iOS's native part records no taps either: its reports (app hangs) skip beforeBreadcrumb", () => {
+    expect(options.enableAutoBreadcrumbTracking).toBe(false);
+  });
+
   test('no user is attached to a report', async () => {
     const event = { type: undefined, user: { id: 'abc', ip_address: '1.2.3.4' }, message: 'x' };
     const sent = await options.beforeSend?.(event, {});
