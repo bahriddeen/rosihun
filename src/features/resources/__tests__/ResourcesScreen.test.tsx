@@ -94,6 +94,11 @@ describe('ResourcesScreen', () => {
     await open();
     const zakat = await screen.findByRole('button', { name: /^Zakot bobi kartoçkalari/ });
     expect(screen.getByText('1 ta kartoçka · bugun 1 ta')).toBeTruthy();
+    // A screen reader reads the label instead of the row's text, so the label carries the counts.
+    expect(
+      screen.getByRole('button', { name: 'Zakot bobi kartoçkalari, Bepul, 1 ta kartoçka · bugun 1 ta' }),
+    ).toBe(zakat);
+    expect(screen.getByRole('button', { name: /^Zakot bobi jadvallari, Bepul, \d+ ta jadval$/ })).toBeTruthy();
     await fireEvent.press(zakat);
     expect(screen).toHavePathname('/flashcards');
     expect(screen).toHaveSearchParams({ chapter: 'zakat' });

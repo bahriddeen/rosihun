@@ -555,7 +555,7 @@
     "deckCount": "{{count}} kart",
     "tables": "Tablolar",
     "tablesCount": "{{count}} tablo",
-    "tableLabel": "{{chapter}} tabloları, {{status}}",
+    "tableLabel": "{{chapter}} tabloları, {{status}}, {{details}}",
     "reviewToday": "Bugün {{count}} kartı tekrar et",
     "reviewDone": "Bugünün kartları tekrar edildi",
     "reviewDoneBody": "Sıradakiler yarın gelecek.",
@@ -563,7 +563,7 @@
     "continue": "Devam et",
     "deckToday": "bugün {{count}}",
     "deckDone": "bugünkü bitti",
-    "deckLabel": "{{chapter}} kartları, {{status}}"
+    "deckLabel": "{{chapter}} kartları, {{status}}, {{details}}"
   },
   "flashcards": {
     "title": "Kartlar",

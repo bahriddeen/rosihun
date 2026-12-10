@@ -284,6 +284,7 @@ function Resources({ flashcards, tables }: { flashcards: FlashcardPlan; tables: 
                 label={t('resources.deckLabel', {
                   chapter: chapterName(deck.chapter),
                   status: status(deck.locked),
+                  details: deckLine(deck),
                 })}
                 onPress={() =>
                   deck.locked
@@ -314,6 +315,7 @@ function Resources({ flashcards, tables }: { flashcards: FlashcardPlan; tables: 
                   label={t('resources.tableLabel', {
                     chapter: chapterName(chapter),
                     status: status(closed),
+                    details: t('resources.tablesCount', { count }),
                   })}
                   onPress={() =>
                     closed

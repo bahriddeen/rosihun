@@ -555,7 +555,7 @@
     "deckCount": "عدد البطاقات: {{count}}",
     "tables": "الجداول",
     "tablesCount": "عدد الجداول: {{count}}",
-    "tableLabel": "جداول {{chapter}}، {{status}}",
+    "tableLabel": "جداول {{chapter}}، {{status}}، {{details}}",
     "reviewToday": "بطاقات للمراجعة اليوم: {{count}}",
     "reviewDone": "تمت مراجعة بطاقات اليوم",
     "reviewDoneBody": "تأتي البطاقات التالية غدًا.",
@@ -563,7 +563,7 @@
     "continue": "تابع",
     "deckToday": "اليوم: {{count}}",
     "deckDone": "انتهت مراجعة اليوم",
-    "deckLabel": "بطاقات {{chapter}}، {{status}}"
+    "deckLabel": "بطاقات {{chapter}}، {{status}}، {{details}}"
   },
   "flashcards": {
     "title": "البطاقات",

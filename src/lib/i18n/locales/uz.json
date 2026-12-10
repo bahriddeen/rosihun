@@ -555,7 +555,7 @@
     "deckCount": "{{count}} ta kartoçka",
     "tables": "Jadvallar",
     "tablesCount": "{{count}} ta jadval",
-    "tableLabel": "{{chapter}} jadvallari, {{status}}",
+    "tableLabel": "{{chapter}} jadvallari, {{status}}, {{details}}",
     "reviewToday": "Bugun {{count}} ta kartoçkani takrorlang",
     "reviewDone": "Bugungi kartoçkalar takrorlandi",
     "reviewDoneBody": "Keyingilari ertaga keladi.",
@@ -563,7 +563,7 @@
     "continue": "Davom etiş",
     "deckToday": "bugun {{count}} ta",
     "deckDone": "bugungisi tayyor",
-    "deckLabel": "{{chapter}} kartoçkalari, {{status}}"
+    "deckLabel": "{{chapter}} kartoçkalari, {{status}}, {{details}}"
   },
   "flashcards": {
     "title": "Kartoçkalar",
