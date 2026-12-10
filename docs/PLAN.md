@@ -716,7 +716,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 - "Review N today" counts correctly over several days (unit test with fake dates).
 - Tables and flashcards work in all 3 languages and themes.
 
-**Status: built 10 Dec 2026, waiting for your review (branch `phase-5-resources`).** Task plan: `docs/plans/2026-12-10-phase-5-resources.md`; notes in `docs/PROGRESS.md`. Resources has the "Review N today" card with today's progress, a study screen (turn the card, "Know" / "Again"), deck rows that open their chapter's review, the tables and the card of the day. Home's flashcards shortcut shows how many cards are due. No library added.
+**Status: ✅ done, approved 10 Dec 2026 (branch `phase-5-resources`, merged into `main`).** Task plan: `docs/plans/2026-12-10-phase-5-resources.md`; notes in `docs/PROGRESS.md`. Resources has the "Review N today" card with today's progress, a study screen (turn the card, "Know" / "Again"), deck rows that open their chapter's review, the tables and the card of the day. Home's flashcards shortcut shows how many cards are due. No library added.
 
 ### Phase 6 — Premium
 

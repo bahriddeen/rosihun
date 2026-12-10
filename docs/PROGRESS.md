@@ -389,9 +389,9 @@ Results: 1207 tests pass (167 files); typecheck, lint, Prettier and `content:che
 
 **Expo patch updates (9 Dec 2026, owner's OK, branch `expo-updates`):** `expo` 58.1.2, `expo-file-system` 58.0.17, `expo-router` 58.0.35, `expo-status-bar` 58.0.6, `react-native-screens` 4.31.0. `expo-doctor` passes 20 of 20 again; typecheck, lint, Prettier, `content:check`, the 1207 tests and the iOS / Android bundles pass. New development builds (native code changed): [Android](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/03e15ac8-7c9d-463b-b17f-ce2d9e41b8ae), [iPhone simulator](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/e8ff024c-3916-4cfb-9c79-33f1d1da6f9e). Checked on them: the Maestro smoke, reader and test flows on the phone emulator (the reader flow failed once on the build's first start and passed on the re-run); Home, the lessons page and Back on the tablet; Home, the reader, the back swipe, the tabs and a sheet on the iPhone 17 simulator. Your phone needs the new development build (or a new preview build) before it loads this code.
 
-## Phase 5 — Resources (started 10 Dec 2026, branch `phase-5-resources`)
+## Phase 5 — Resources (started 10 Dec 2026, approved 10 Dec 2026, branch `phase-5-resources` merged into `main`)
 
-**Built; waiting for the owner's review.** Task plan: `docs/plans/2026-12-10-phase-5-resources.md`.
+**✅ Approved by the owner on 10 Dec 2026.** Task plan: `docs/plans/2026-12-10-phase-5-resources.md`.
 
 ### What exists now
 
