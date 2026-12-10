@@ -88,6 +88,10 @@ describe('nextReview', () => {
   });
 
   test('due days are right across a month end and a daylight-saving change', () => {
+    // Jest runs in Europe/Berlin (jest.config.js): summer time starts on 29 Mar and ends on 25 Oct 2026.
+    expect(new Date(2026, 2, 28, 12).getTimezoneOffset()).not.toBe(
+      new Date(2026, 2, 30, 12).getTimezoneOffset(),
+    );
     const card1 = { id: 'zakat-01', chapter: 'zakat' as const };
     expect(nextReview(null, card1, 'know', '2026-03-28').dueDay).toBe('2026-03-31');
     expect(nextReview(null, card1, 'again', '2026-10-24').dueDay).toBe('2026-10-25');
