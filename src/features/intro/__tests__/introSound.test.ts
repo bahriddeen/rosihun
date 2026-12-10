@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import { reportError } from '@/lib/reportError';
 
 import { INTRO_SOUND, playIntroSound } from '../introSound';
@@ -23,8 +25,20 @@ function fakePlayer() {
 }
 
 beforeEach(() => jest.mocked(reportError).mockClear());
+afterEach(() => jest.restoreAllMocks());
 
-test('plays the bundled intro sound, quiet on silent and lowering other sounds', async () => {
+test("iOS: quiet on silent and mixed with other sounds (iOS can't lower them in that mode)", async () => {
+  jest.replaceProperty(Platform, 'OS', 'ios');
+  const setMode = jest.fn(async () => {});
+  await playIntroSound({ create: fakePlayer().create, setMode });
+  expect(setMode).toHaveBeenCalledWith({
+    playsInSilentMode: false,
+    interruptionMode: 'mixWithOthers',
+  });
+});
+
+test('Android: plays the bundled intro sound, quiet on silent, lowering other sounds', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
   const fake = fakePlayer();
   const setMode = jest.fn(async () => {});
   await playIntroSound({ create: fake.create, setMode });
