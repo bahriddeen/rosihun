@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { Icon } from '@/components/Icon';
 import type { IconName } from '@/components/icons';
+import { useFlashcardPlan } from '@/features/flashcards/useFlashcardPlan';
 import type { ColorToken } from '@/theme/tokens';
 
 import { useMistakes } from './useMistakes';
@@ -51,12 +52,15 @@ function ActionBody({
   );
 }
 
-/** Tablet: topic test, mistakes, flashcards (Tab-Home.dc.html). */
+/** Tablet: topic test, mistakes, flashcards with today's count (Tab-Home.dc.html). */
 export function QuickActions() {
   const { t } = useTranslation();
   const mistakes = useMistakes();
   const mistakesSub =
     mistakes.count > 0 ? t('home.mistakesReview', { count: mistakes.count }) : t('home.noMistakes');
+  const flashcards = useFlashcardPlan();
+  const due = flashcards.status === 'ready' ? flashcards.data.plan.queue.length : 0;
+  const flashcardsSub = due > 0 ? t('home.flashcardsDue', { count: due }) : t('home.flashcardsSub');
   const cardStyle = { flex: 1, paddingVertical: 22, paddingHorizontal: 20 };
   return (
     <View className="flex-row" style={{ gap: 20 }}>
@@ -88,8 +92,8 @@ export function QuickActions() {
         />
       </Card>
       <Card
-        onPress={() => router.push('/resources')}
-        label={`${t('home.flashcards')}, ${t('home.flashcardsSub')}`}
+        onPress={() => router.push(due > 0 ? '/flashcards' : '/resources')}
+        label={`${t('home.flashcards')}, ${flashcardsSub}`}
         style={cardStyle}
       >
         <ActionBody
@@ -97,7 +101,7 @@ export function QuickActions() {
           box="bg-surface2"
           fg="accentInk"
           title={t('home.flashcards')}
-          sub={t('home.flashcardsSub')}
+          sub={flashcardsSub}
         />
       </Card>
     </View>

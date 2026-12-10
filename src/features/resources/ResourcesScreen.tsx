@@ -4,53 +4,59 @@ import { View } from 'react-native';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
 import { ArabicText } from '@/components/ArabicText';
-import { PremiumTag, SoonTag } from '@/components/Chip';
+import { PremiumTag } from '@/components/Chip';
 import { Icon } from '@/components/Icon';
 import { IconButton } from '@/components/IconButton';
 import type { IconName } from '@/components/icons';
+import { ProgressBar } from '@/components/ProgressBar';
 import { Tap } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StateView } from '@/components/StateView';
-import { type ContentDb, getAccess, getResourcesTab, listFiqhItems } from '@/content/queries';
+import { type ContentDb, getAccess, getResourcesTab } from '@/content/queries';
 import { QueryView } from '@/content/QueryView';
 import type { Access } from '@/content/schema/access';
-import type { FiqhChapter, FiqhFlashcard } from '@/content/schema/fiqh';
-import { useContentQuery } from '@/content/useContentQuery';
-import { COVER_COLORS, FIQH_COLORS } from '@/theme/tokens';
+import type { FiqhChapter } from '@/content/schema/fiqh';
+import { type QueryState, useContentQuery } from '@/content/useContentQuery';
+import { isolate } from '@/lib/bidi';
+import type { ColorToken } from '@/theme/tokens';
 
 import { markArabic } from '../fiqh/richText';
 import { RichTextView } from '../practice/RichTextView';
+import type { TodayPlan } from '../flashcards/schedule';
+import { type FlashcardPlan, useFlashcardPlan } from '../flashcards/useFlashcardPlan';
 import { canAccess, paywallHref } from '../premium/access';
 import { usePremium } from '../premium/usePremium';
 import { FIQH_ORDER } from '../tests/FiqhChapterList';
 import { cardOfTheDay, type Deck } from './cardOfTheDay';
 
-type ResourcesData = {
-  access: Access;
-  decks: { chapter: FiqhChapter; cards: FiqhFlashcard[] }[];
-  tables: { chapter: FiqhChapter; count: number }[];
-};
+type TablesData = { access: Access; tables: { chapter: FiqhChapter; count: number }[] };
 
-/** Everything the tab shows, in the design's chapter order (content/resources-tab.json). */
-async function loadResources(db: ContentDb): Promise<ResourcesData> {
+/** Each chapter's number of tables, in the design's chapter order (content/resources-tab.json). */
+async function loadTables(db: ContentDb): Promise<TablesData> {
   const [tab, access] = await Promise.all([getResourcesTab(db), getAccess(db)]);
-  const deckChapters = FIQH_ORDER.filter((chapter) =>
-    tab.flashcardDecks.some((deck) => deck.chapter === chapter),
-  );
-  const decks = await Promise.all(
-    deckChapters.map(async (chapter) => ({
-      chapter,
-      cards: await listFiqhItems(db, chapter, 'flashcard'),
-    })),
-  );
   const tables = FIQH_ORDER.map((chapter) => ({
     chapter,
     count: tab.tables.filter((table) => table.chapter === chapter).length,
   })).filter((entry) => entry.count > 0);
-  return { access, decks, tables };
+  return { access, tables };
 }
+
+/** Both reads together: loading until both are there, the first error otherwise. */
+function both<A, B>(a: QueryState<A>, b: QueryState<B>): QueryState<[A, B]> {
+  if (a.status === 'error') return a;
+  if (b.status === 'error') return b;
+  if (a.status === 'loading' || b.status === 'loading') return { status: 'loading' };
+  return { status: 'ready', data: [a.data, b.data] };
+}
+
+/** The chapters' light icon squares (Resources.dc.html). */
+const CHAPTER_TINT: Record<FiqhChapter, { box: string; tone: ColorToken }> = {
+  zakat: { box: 'bg-primary-tint', tone: 'primary' },
+  fasting: { box: 'bg-blue-tint', tone: 'blueInk' },
+  najasat: { box: 'bg-red-tint', tone: 'redInk' },
+};
 
 /** The pile of cards on the flashcards card (Resources.dc.html); only a picture. */
 function CardStack() {
@@ -69,7 +75,7 @@ function CardStack() {
         style={{ start: 6, top: 4, width: 80, height: 100, borderRadius: 12, transform: [{ rotate: '-4deg' }] }}
       />
       <View
-        className="absolute items-center justify-center border border-line-strong bg-surface"
+        className="absolute items-center justify-center border border-line bg-surface"
         style={{ start: 8, top: 6, width: 80, height: 100, borderRadius: 12, gap: 2 }}
       >
         {/* «ʿilm», knowledge: the same decorative word in every language, as in the design. */}
@@ -84,7 +90,7 @@ function CardStack() {
 
 function Row({
   icon,
-  color,
+  tint,
   title,
   subtitle,
   locked,
@@ -94,7 +100,7 @@ function Row({
   testID,
 }: {
   icon: IconName;
-  color: string;
+  tint: { box: string; tone: ColorToken };
   title: string;
   subtitle: string;
   locked: boolean;
@@ -106,10 +112,10 @@ function Row({
   const body = (
     <>
       <View
-        className="items-center justify-center"
-        style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: color }}
+        className={`items-center justify-center ${tint.box}`}
+        style={{ width: 40, height: 40, borderRadius: 12 }}
       >
-        <Icon name={icon} size={20} color={COVER_COLORS.title} />
+        <Icon name={icon} size={20} tone={tint.tone} />
       </View>
       <View className="flex-1 py-2">
         <AppText weight="medium" size={15} className="text-ink">
@@ -140,40 +146,99 @@ function Row({
   );
 }
 
-function Resources({ data }: { data: ResourcesData }) {
+/** The flashcards card (Resources.dc.html): today's count and progress, and Start / Continue. */
+function TodayCard({ plan, decks }: { plan: TodayPlan; decks: Deck[] }) {
+  const { t } = useTranslation();
+  const open = decks.filter((deck) => !deck.locked);
+  const left = plan.queue.length;
+  const totalCards = decks.reduce((sum, deck) => sum + deck.cards.length, 0);
+  const title =
+    left > 0
+      ? t('resources.reviewToday', { count: left })
+      : open.length > 0
+        ? t('resources.reviewDone')
+        : t('resources.flashcardsTitle', { count: totalCards, decks: decks.length });
+  const action = left > 0 ? (plan.done > 0 ? t('resources.continue') : t('resources.start')) : null;
+  const body = (
+    <>
+      <CardStack />
+      <View className="flex-1">
+        <AppText weight="medium" size={13} className="text-primary">
+          {t('resources.flashcards')}
+        </AppText>
+        <AppText weight="semibold" size={18} leading={1.3} className="mt-0.5 text-ink">
+          {title}
+        </AppText>
+        {plan.total > 0 ? (
+          <View className="mt-2.5 flex-row items-center" style={{ gap: 8 }}>
+            <View className="flex-1">
+              <ProgressBar value={plan.done / plan.total} label={title} />
+            </View>
+            <AppText size={12} className="text-ink2">
+              {isolate(`${plan.done} / ${plan.total}`)}
+            </AppText>
+          </View>
+        ) : null}
+        {action ? (
+          <View className="mt-3 flex-row">
+            <View
+              className="flex-row items-center rounded-full bg-primary px-4"
+              style={{ minHeight: 36, gap: 6 }}
+            >
+              <AppText weight="semibold" size={14} className="text-on-primary">
+                {action}
+              </AppText>
+              <Icon name="arrow-end" size={16} tone="onPrimary" />
+            </View>
+          </View>
+        ) : open.length > 0 ? (
+          <AppText size={12} leading={1.4} className="mt-1.5 text-ink2">
+            {t('resources.reviewDoneBody')}
+          </AppText>
+        ) : null}
+      </View>
+    </>
+  );
+  const className =
+    'mt-4 flex-row items-center gap-4 rounded-[20px] border border-line bg-surface px-4 py-4';
+  return action ? (
+    <Tap
+      testID="resources-flashcards"
+      label={`${title}, ${action}`}
+      onPress={() => router.push('/flashcards')}
+      className={className}
+    >
+      {body}
+    </Tap>
+  ) : (
+    <View testID="resources-flashcards" className={className}>
+      {body}
+    </View>
+  );
+}
+
+function Resources({ flashcards, tables }: { flashcards: FlashcardPlan; tables: TablesData }) {
   const { t } = useTranslation();
   const language = useUiLanguage();
   const premium = usePremium();
+  const { decks, plan } = flashcards;
   const locked = (chapter: FiqhChapter) =>
-    !canAccess(data.access, { kind: 'fiqh', chapter }, premium);
-  const decks: Deck[] = data.decks.map((deck) => ({ ...deck, locked: locked(deck.chapter) }));
+    !canAccess(tables.access, { kind: 'fiqh', chapter }, premium);
   const today = cardOfTheDay(decks, new Date());
-  const totalCards = decks.reduce((sum, deck) => sum + deck.cards.length, 0);
   const chapterName = (chapter: FiqhChapter) => t(`fiqh.chapters.${chapter}.name`);
   const arabic = language === 'ar';
+  const status = (closed: boolean) => (closed ? t('tags.premium') : t('tags.free'));
+  const deckLine = (deck: Deck) => {
+    const count = t('resources.deckCount', { count: deck.cards.length });
+    if (deck.locked) return count;
+    const left = plan.queue.filter((entry) => entry.chapter === deck.chapter).length;
+    return `${count} · ${left > 0 ? t('resources.deckToday', { count: left }) : t('resources.deckDone')}`;
+  };
 
-  if (decks.length === 0 && data.tables.length === 0) return <StateView kind="empty" compact />;
+  if (decks.length === 0 && tables.tables.length === 0) return <StateView kind="empty" compact />;
   return (
     <>
-      {decks.length > 0 ? (
-        <View className="mt-4 flex-row items-center gap-4 rounded-[20px] border border-line bg-surface px-4 py-4">
-          <CardStack />
-          <View className="flex-1">
-            <AppText weight="medium" size={13} className="text-primary">
-              {t('resources.flashcards')}
-            </AppText>
-            <AppText weight="semibold" size={18} leading={1.3} className="mt-0.5 text-ink">
-              {t('resources.flashcardsTitle', { count: totalCards, decks: decks.length })}
-            </AppText>
-            <View className="mt-3 flex-row">
-              <SoonTag />
-            </View>
-            <AppText size={12} leading={1.4} className="mt-1.5 text-ink2">
-              {t('resources.studySoon')}
-            </AppText>
-          </View>
-        </View>
-      ) : null}
+      {decks.length > 0 ? <TodayCard plan={plan} decks={decks} /> : null}
 
       {today ? (
         <View className="mt-3 rounded-2xl bg-surface2 px-4 py-3.5">
@@ -210,37 +275,45 @@ function Resources({ data }: { data: ResourcesData }) {
             {decks.map((deck, i) => (
               <Row
                 key={deck.chapter}
-                testID="resources-deck"
                 icon="cards"
-                color={FIQH_COLORS[deck.chapter]}
+                tint={CHAPTER_TINT[deck.chapter]}
                 title={chapterName(deck.chapter)}
-                subtitle={t('resources.deckCount', { count: deck.cards.length })}
+                subtitle={deckLine(deck)}
                 locked={deck.locked}
                 last={i === decks.length - 1}
+                label={t('resources.deckLabel', {
+                  chapter: chapterName(deck.chapter),
+                  status: status(deck.locked),
+                })}
+                onPress={() =>
+                  deck.locked
+                    ? router.push(paywallHref({ kind: 'fiqh', chapter: deck.chapter }))
+                    : router.push({ pathname: '/flashcards', params: { chapter: deck.chapter } })
+                }
               />
             ))}
           </View>
         </>
       ) : null}
 
-      {data.tables.length > 0 ? (
+      {tables.tables.length > 0 ? (
         <>
           <SectionHeader title={t('resources.tables')} />
           <View className="rounded-2xl border border-line bg-surface px-3.5">
-            {data.tables.map(({ chapter, count }, i) => {
+            {tables.tables.map(({ chapter, count }, i) => {
               const closed = locked(chapter);
               return (
                 <Row
                   key={chapter}
                   icon="table"
-                  color={FIQH_COLORS[chapter]}
+                  tint={CHAPTER_TINT[chapter]}
                   title={chapterName(chapter)}
                   subtitle={t('resources.tablesCount', { count })}
                   locked={closed}
-                  last={i === data.tables.length - 1}
+                  last={i === tables.tables.length - 1}
                   label={t('resources.tableLabel', {
                     chapter: chapterName(chapter),
-                    status: closed ? t('tags.premium') : t('tags.free'),
+                    status: status(closed),
                   })}
                   onPress={() =>
                     closed
@@ -258,13 +331,14 @@ function Resources({ data }: { data: ResourcesData }) {
 }
 
 /**
- * The Resources tab (Resources.dc.html): the flashcards (studying them comes in Phase 5), the card of
- * the day from the open decks, the decks, and each fiqh chapter's tables. The design's Dictionary and
- * Summaries stay hidden until there is content for them (PLAN.md §8 Q4).
+ * The Resources tab (Resources.dc.html): today's flashcards ("Review N today", PLAN.md §8 Q10), the
+ * card of the day from the open decks, the decks, and each fiqh chapter's tables. The design's
+ * Dictionary and Summaries stay hidden until there is content for them (PLAN.md §8 Q4).
  */
 export function ResourcesScreen() {
   const { t } = useTranslation();
-  const state = useContentQuery('resources', loadResources);
+  const tables = useContentQuery('resources-tables', loadTables);
+  const flashcards = useFlashcardPlan();
   return (
     <Screen>
       <ScreenHeader
@@ -282,7 +356,11 @@ export function ResourcesScreen() {
       <AppText size={14} className="mt-0.5 text-ink2">
         {t('resources.intro')}
       </AppText>
-      <QueryView state={state} compact render={(data) => <Resources data={data} />} />
+      <QueryView
+        state={both(flashcards, tables)}
+        compact
+        render={([plan, tableData]) => <Resources flashcards={plan} tables={tableData} />}
+      />
       <View style={{ height: 24 }} />
     </Screen>
   );

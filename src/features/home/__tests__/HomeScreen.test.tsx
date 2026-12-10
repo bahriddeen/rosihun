@@ -2,6 +2,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { type AnswerRecord, saveAttempt } from '@/db/attempts';
+import { saveCardReview } from '@/db/flashcards';
 import { addDays, localDay } from '@/db/localDay';
 import { usePractice } from '@/stores/practice';
 import { savePosition } from '@/db/progress';
@@ -26,6 +27,7 @@ const routes = {
   'reader/[chapterId]': () => null,
   practice: () => null,
   resources: () => null,
+  flashcards: () => null,
 };
 
 /** A finished Quduri test with the fixture's one question answered this way. */
@@ -193,6 +195,36 @@ describe('HomeScreen (tablet)', () => {
       await screen.findByRole('button', { name: /Xatolar ustida işlaş, 1 ta xato savolni/ }),
     );
     expect(screen).toHavePathname('/practice');
+  });
+
+  test('the flashcards quick action says how many cards are due and opens their review', async () => {
+    await renderRoutes(routes, { db, layout: { width: 1194, height: 834 } });
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Kartoçkalar, Bugun 1 ta takrorlaş' }),
+    );
+    expect(screen).toHavePathname('/flashcards');
+  });
+
+  test('with nothing due the flashcards quick action opens Resources', async () => {
+    const userDb = await memoryUserDb();
+    const today = localDay(Date.now());
+    await saveCardReview(
+      userDb,
+      {
+        cardId: 'zakat-flashcard-001',
+        chapter: 'zakat',
+        step: 1,
+        dueDay: addDays(today, 3),
+        firstDay: today,
+        lastDay: today,
+      },
+      Date.now(),
+    );
+    await renderRoutes(routes, { db, userDb, layout: { width: 1194, height: 834 } });
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Kartoçkalar, Manbalar böliminda' }),
+    );
+    expect(screen).toHavePathname('/resources');
   });
 
   test('a free book opens in the library split view', async () => {
