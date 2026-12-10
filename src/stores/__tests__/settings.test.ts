@@ -67,6 +67,47 @@ describe('sanitizeSettings', () => {
   });
 });
 
+describe('reminder and analytics', () => {
+  test('default: no reminder, analytics on', () => {
+    expect(DEFAULT_SETTINGS.reminder).toBeNull();
+    expect(DEFAULT_SETTINGS.analytics).toBe(true);
+    expect(sanitizeSettings({})).toMatchObject({ reminder: null, analytics: true });
+  });
+
+  test('keeps a valid reminder time and a switched-off analytics', () => {
+    expect(sanitizeSettings({ reminder: { hour: 20, minute: 0 }, analytics: false })).toMatchObject(
+      { reminder: { hour: 20, minute: 0 }, analytics: false },
+    );
+  });
+
+  test.each([
+    [{ hour: 24, minute: 0 }],
+    [{ hour: 7.5, minute: 0 }],
+    [{ hour: 7, minute: 60 }],
+    [{ hour: -1, minute: 0 }],
+    ['20:00'],
+    [{ hour: '20', minute: 0 }],
+  ])('a damaged reminder %j falls back to none', (reminder) => {
+    expect(sanitizeSettings({ reminder }).reminder).toBeNull();
+  });
+
+  test('a damaged analytics value falls back to on', () => {
+    expect(sanitizeSettings({ analytics: 'no' }).analytics).toBe(true);
+  });
+
+  test('the setters are saved on the device', () => {
+    useSettings.getState().setReminder({ hour: 7, minute: 30 });
+    useSettings.getState().setAnalytics(false);
+    const saved = JSON.parse(storage.getString('settings') ?? '{}') as {
+      state?: Record<string, unknown>;
+    };
+    expect(saved.state).toMatchObject({ reminder: { hour: 7, minute: 30 }, analytics: false });
+    useSettings.getState().setReminder(null);
+    useSettings.getState().setAnalytics(true);
+    expect(useSettings.getState()).toMatchObject({ reminder: null, analytics: true });
+  });
+});
+
 describe('migrateSettings', () => {
   test('a version 1 install that chose a language skips Welcome', () => {
     expect(migrateSettings({ language: 'ar', theme: 'dark' }, 1)).toMatchObject({

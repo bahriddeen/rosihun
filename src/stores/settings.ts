@@ -23,6 +23,9 @@ export type ReadingDefaults = {
   harakat: boolean;
 };
 
+/** The daily reminder's time on the phone's clock. */
+export type ReminderTime = { hour: number; minute: number };
+
 export type SettingsValues = {
   /** null until the user picks a language on the Welcome screen. */
   language: Language | null;
@@ -31,6 +34,10 @@ export type SettingsValues = {
   onboarded: boolean;
   reading: ReadingDefaults;
   bookReading: Partial<Record<BookId, Partial<ReadingDefaults>>>;
+  /** null = no daily reminder (the default until the user picks a time). */
+  reminder: ReminderTime | null;
+  /** Anonymous usage counts; on by default, the user can switch them off (PLAN.md §6). */
+  analytics: boolean;
 };
 
 export type SettingsState = SettingsValues & {
@@ -44,6 +51,8 @@ export type SettingsState = SettingsValues & {
     value: ReadingDefaults[K],
   ) => void;
   resetBookReading: (bookId: BookId) => void;
+  setReminder: (time: ReminderTime | null) => void;
+  setAnalytics: (on: boolean) => void;
 };
 
 export const DEFAULT_READING: ReadingDefaults = {
@@ -61,6 +70,8 @@ export const DEFAULT_SETTINGS: SettingsValues = {
   onboarded: false,
   reading: DEFAULT_READING,
   bookReading: {},
+  reminder: null,
+  analytics: true,
 };
 
 const THEME_PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
@@ -89,6 +100,9 @@ const READING_CHECKS: {
 };
 const READING_KEYS = Object.keys(READING_CHECKS) as (keyof ReadingDefaults)[];
 
+const isWhole = (value: unknown, max: number): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max;
+
 const asRecord = (value: unknown): Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
     ? (value as Record<string, unknown>)
@@ -102,6 +116,11 @@ function sanitizeReadingOverrides(raw: unknown): Partial<ReadingDefaults> {
     if (key in record && READING_CHECKS[key](record[key])) result[key] = record[key];
   }
   return result as Partial<ReadingDefaults>;
+}
+
+function sanitizeReminder(raw: unknown): ReminderTime | null {
+  const { hour, minute } = asRecord(raw);
+  return isWhole(hour, 23) && isWhole(minute, 59) ? { hour, minute } : null;
 }
 
 /**
@@ -123,6 +142,9 @@ export function sanitizeSettings(raw: unknown): SettingsValues {
     onboarded: record.onboarded === true,
     reading: { ...DEFAULT_READING, ...sanitizeReadingOverrides(record.reading) },
     bookReading,
+    reminder: sanitizeReminder(record.reminder),
+    analytics:
+      typeof record.analytics === 'boolean' ? record.analytics : DEFAULT_SETTINGS.analytics,
   };
 }
 
@@ -162,17 +184,29 @@ export const useSettings = create<SettingsState>()(
           const { [bookId]: _removed, ...rest } = state.bookReading;
           return { bookReading: rest };
         }),
+      setReminder: (reminder) => set({ reminder }),
+      setAnalytics: (analytics) => set({ analytics }),
     }),
     {
       name: 'settings',
       version: 2,
       storage: createJSONStorage(() => zustandStorage),
-      partialize: ({ language, theme, onboarded, reading, bookReading }): SettingsValues => ({
+      partialize: ({
         language,
         theme,
         onboarded,
         reading,
         bookReading,
+        reminder,
+        analytics,
+      }): SettingsValues => ({
+        language,
+        theme,
+        onboarded,
+        reading,
+        bookReading,
+        reminder,
+        analytics,
       }),
       migrate: (persisted, version) => migrateSettings(persisted, version),
       merge: (persisted, current) => ({ ...current, ...sanitizeSettings(persisted) }),
