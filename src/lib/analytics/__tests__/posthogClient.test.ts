@@ -85,17 +85,17 @@ test('after a restart with statistics off, turning them on sends again', async (
   stop = startAnalytics({ createClient, key: 'phc_x', enabled: true });
   await act(async () => useSettings.getState().setAnalytics(true));
   const client = await latestClient();
-  track('backup_saved', {});
+  track('backup_shared', {});
   await client.flush();
-  expect(names()).toContain('backup_saved');
+  expect(names()).toContain('backup_shared');
 });
 
 test("events carry no time zone (a rough location the privacy text doesn't allow)", async () => {
   stop = startAnalytics({ createClient, key: 'phc_x', enabled: true });
   const client = await latestClient();
-  track('backup_saved', {});
+  track('backup_shared', {});
   await client.flush();
-  const event = sent.find((e) => e.event === 'backup_saved');
+  const event = sent.find((e) => e.event === 'backup_shared');
   expect(event?.properties).toBeDefined();
   expect(event?.properties).not.toHaveProperty('$timezone');
 });

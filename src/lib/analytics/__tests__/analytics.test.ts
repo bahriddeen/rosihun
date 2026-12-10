@@ -86,8 +86,8 @@ describe('analytics', () => {
     const off = [['optOut'], ['setPersistedProperty', 'queue', null]];
     expect(fake.calls).toEqual(off);
     await act(async () => useSettings.getState().setAnalytics(true));
-    track('backup_saved', {});
-    expect(fake.calls).toEqual([...off, ['optIn'], ['capture', 'backup_saved', {}]]);
+    track('backup_shared', {});
+    expect(fake.calls).toEqual([...off, ['optIn'], ['capture', 'backup_shared', {}]]);
   });
 
   test('switched off before start: no client until the user turns it on', async () => {

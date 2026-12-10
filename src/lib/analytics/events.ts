@@ -19,7 +19,8 @@ export type AnalyticsEvents = {
   exercise_finished: { chapter: FiqhChapter; exercise: ExerciseKind; score: number };
   flashcards_answered: { know: boolean };
   highlight_saved: { note: boolean };
-  backup_saved: Record<string, never>;
+  /** The share sheet opened with the file: the phone doesn't tell whether it was then saved. */
+  backup_shared: Record<string, never>;
   backup_restored: { mode: 'merge' | 'replace' };
   reminder_set: { hour: number };
   reminder_off: Record<string, never>;

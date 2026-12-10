@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Tap } from '@/components/Pressable';
 import { Sheet } from '@/components/Sheet';
+import { StateView } from '@/components/StateView';
 import { type Backup, backupSummary, importBackup, parseBackup } from '@/db/backup';
 import { notifyUserDataChanged, useUserDb } from '@/db/userQuery';
 import { track } from '@/lib/analytics/analytics';
@@ -18,6 +19,7 @@ type Step =
   | { kind: 'menu' }
   | { kind: 'summary'; backup: Backup }
   | { kind: 'confirmReplace'; backup: Backup }
+  | { kind: 'restoring' }
   | { kind: 'done' }
   | { kind: 'problem'; problem: Problem };
 
@@ -58,6 +60,8 @@ export function BackupSheet({ visible, onClose }: { visible: boolean; onClose: (
     });
   };
   const close = () => {
+    // A restore takes about a second; closing then would hide whether it worked.
+    if (step.kind === 'restoring') return;
     setStep({ kind: 'menu' });
     onClose();
   };
@@ -66,7 +70,7 @@ export function BackupSheet({ visible, onClose }: { visible: boolean; onClose: (
     once(async () => {
       try {
         await shareBackup(db, t('backup.shareTitle'));
-        track('backup_saved', {});
+        track('backup_shared', {});
       } catch (error) {
         reportError(error, 'backup.save');
         setStep({ kind: 'problem', problem: 'failed' });
@@ -76,9 +80,13 @@ export function BackupSheet({ visible, onClose }: { visible: boolean; onClose: (
   const pick = () =>
     once(async () => {
       try {
-        const text = await pickBackup();
-        if (text === null) return;
-        const parsed = parseBackup(text);
+        const picked = await pickBackup();
+        if (picked.kind === 'cancelled') return;
+        if (picked.kind === 'notBackup') {
+          setStep({ kind: 'problem', problem: 'notBackup' });
+          return;
+        }
+        const parsed = parseBackup(picked.text);
         setStep(
           parsed.ok
             ? { kind: 'summary', backup: parsed.backup }
@@ -92,21 +100,29 @@ export function BackupSheet({ visible, onClose }: { visible: boolean; onClose: (
 
   const restore = (backup: Backup, mode: 'merge' | 'replace') =>
     once(async () => {
+      setStep({ kind: 'restoring' });
       try {
         await importBackup(db, backup, mode);
-        notifyUserDataChanged();
-        track('backup_restored', { mode });
-        setStep({ kind: 'done' });
       } catch (error) {
         reportError(error, 'backup.restore');
         setStep({ kind: 'problem', problem: 'failed' });
+        return;
       }
+      setStep({ kind: 'done' });
+      // The restore worked: a failing announcement must not tell the user otherwise.
+      try {
+        notifyUserDataChanged();
+      } catch (error) {
+        reportError(error, 'backup.announce');
+      }
+      track('backup_restored', { mode });
     });
 
   const title = {
     menu: t('profile.backup'),
     summary: t('backup.restore'),
     confirmReplace: t('backup.replaceTitle'),
+    restoring: t('backup.restore'),
     done: t('backup.done'),
     problem: step.kind === 'problem' ? t(`backup.${step.problem}`) : '',
   }[step.kind];
@@ -168,6 +184,10 @@ export function BackupSheet({ visible, onClose }: { visible: boolean; onClose: (
             />
             <Button label={t('common.cancel')} variant="secondary" onPress={close} block />
           </>
+        ) : null}
+
+        {step.kind === 'restoring' ? (
+          <StateView kind="loading" title={t('backup.restoring')} compact />
         ) : null}
 
         {step.kind === 'problem' ? (
