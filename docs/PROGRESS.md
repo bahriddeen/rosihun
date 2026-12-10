@@ -465,3 +465,20 @@ Six small points are left for later (listed in the owner summary). The main one 
 | iPhone 17 simulator | ✅ reminder with permission refused (blocked message, row stays Off), backup share sheet and Save to Files, restore with Merge, Arabic restart (asks first), dark mode |
 | TalkBack (emulator) | ✅ rows focus as one item, every Profile item has a full spoken label. adb cannot drive TalkBack's gestures, so a full walk-through is on your phone checklist |
 | Not seen | iOS large text (the simulator ignored the text-size setting); VoiceOver walk-through |
+
+### Final review, 10 Dec 2026
+
+A fresh reviewer read the whole branch. No critical problems; the backup, reminder, language and accessibility work was found correct. Three points were fixed, each with a test on the real PostHog library that failed first:
+
+- **Turning statistics off** stopped new events, but events already waiting in PostHog's queue (up to 1000 after a long time offline) would still have been sent. Turning off now empties that queue.
+- **Turning statistics on again after a restart** never sent anything (the new connection read the old "off" saved on the phone). It now switches back on.
+- **Time zone:** PostHog adds the phone's time zone to each event, a rough location the privacy text rules out. It is now removed before sending. The privacy page (all four languages) and the Data safety notes now list what is really sent: no phone model, but the screen size and the phone's language setting (such as `uz-UZ`).
+
+Eleven small points are left for later (listed in the owner summary). The main ones: a restore shows no progress while it runs; a photo picked as a backup on iOS gets the general error message; on Android, muting only the reminder's notification channel still shows the time on the row.
+
+### Checks at the end of Phase 7
+
+- 1359 tests pass (185 files, two Jest projects); typecheck, lint and Prettier are clean; `content:check` passes.
+- `expo-doctor`: 19 of 20. The one failure is React Native 0.88.1 vs 0.88.2, fixed on the separate `rn-0.88.2` branch (waiting for your OK to merge).
+- Maestro smoke, reader, test, resources and settings flows pass on the phone and tablet emulators.
+- Your phones need **new development or preview builds** for Phase 7 (new native libraries: notifications, sharing, file picker, PostHog).
