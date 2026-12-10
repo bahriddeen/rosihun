@@ -38,6 +38,8 @@ export type SettingsValues = {
   reminder: ReminderTime | null;
   /** Anonymous usage counts; on by default, the user can switch them off (PLAN.md §6). */
   analytics: boolean;
+  /** The short sound when the app opens; on by default (PLAN.md §8 Q12). */
+  introSound: boolean;
 };
 
 export type SettingsState = SettingsValues & {
@@ -53,6 +55,7 @@ export type SettingsState = SettingsValues & {
   resetBookReading: (bookId: BookId) => void;
   setReminder: (time: ReminderTime | null) => void;
   setAnalytics: (on: boolean) => void;
+  setIntroSound: (on: boolean) => void;
 };
 
 export const DEFAULT_READING: ReadingDefaults = {
@@ -72,6 +75,7 @@ export const DEFAULT_SETTINGS: SettingsValues = {
   bookReading: {},
   reminder: null,
   analytics: true,
+  introSound: true,
 };
 
 const THEME_PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
@@ -145,6 +149,8 @@ export function sanitizeSettings(raw: unknown): SettingsValues {
     reminder: sanitizeReminder(record.reminder),
     analytics:
       typeof record.analytics === 'boolean' ? record.analytics : DEFAULT_SETTINGS.analytics,
+    introSound:
+      typeof record.introSound === 'boolean' ? record.introSound : DEFAULT_SETTINGS.introSound,
   };
 }
 
@@ -186,6 +192,7 @@ export const useSettings = create<SettingsState>()(
         }),
       setReminder: (reminder) => set({ reminder }),
       setAnalytics: (analytics) => set({ analytics }),
+      setIntroSound: (introSound) => set({ introSound }),
     }),
     {
       name: 'settings',
@@ -199,6 +206,7 @@ export const useSettings = create<SettingsState>()(
         bookReading,
         reminder,
         analytics,
+        introSound,
       }): SettingsValues => ({
         language,
         theme,
@@ -207,6 +215,7 @@ export const useSettings = create<SettingsState>()(
         bookReading,
         reminder,
         analytics,
+        introSound,
       }),
       migrate: (persisted, version) => migrateSettings(persisted, version),
       merge: (persisted, current) => ({ ...current, ...sanitizeSettings(persisted) }),

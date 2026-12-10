@@ -15,7 +15,7 @@ const app = {
   moduleNameMapper: {
     ...alias,
     // Bundled binary assets: an asset ID, as Metro gives.
-    '\\.db$': '<rootDir>/__mocks__/fileAsset.js',
+    '\\.(db|mp3)$': '<rootDir>/__mocks__/fileAsset.js',
   },
   testPathIgnorePatterns: [
     '/node_modules/',

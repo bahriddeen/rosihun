@@ -67,6 +67,18 @@ describe('sanitizeSettings', () => {
   });
 });
 
+describe('intro sound', () => {
+  test('on by default (PLAN.md §8 Q12)', () => {
+    expect(DEFAULT_SETTINGS.introSound).toBe(true);
+    expect(sanitizeSettings({}).introSound).toBe(true);
+  });
+
+  test('keeps a switched-off intro sound; a damaged value falls back to on', () => {
+    expect(sanitizeSettings({ introSound: false }).introSound).toBe(false);
+    expect(sanitizeSettings({ introSound: 'off' }).introSound).toBe(true);
+  });
+});
+
 describe('reminder and analytics', () => {
   test('default: no reminder, analytics on', () => {
     expect(DEFAULT_SETTINGS.reminder).toBeNull();

@@ -129,6 +129,8 @@ export function ProfileScreen() {
   const reminder = useSettings((state) => state.reminder);
   const analytics = useSettings((state) => state.analytics);
   const setAnalytics = useSettings((state) => state.setAnalytics);
+  const introSound = useSettings((state) => state.introSound);
+  const setIntroSound = useSettings((state) => state.setIntroSound);
   const notificationsAllowed = useNotificationsAllowed(reminder);
   const [sheet, setSheet] = useState<'language' | 'theme' | 'reminder' | 'backup' | null>(null);
 
@@ -169,13 +171,19 @@ export function ProfileScreen() {
             iconTone: TONES.green,
             onPress: () => router.push('/settings/fonts'),
           },
-          // The intro sound waits for the client's recording (PLAN.md §8 Q12): shown as soon.
           {
             title: t('profile.introSound'),
             subtitle: t('profile.introSoundHint'),
             icon: 'volume',
             iconTone: TONES.gold,
-            soon: true,
+            trailing: (
+              <Toggle
+                value={introSound}
+                onValueChange={setIntroSound}
+                label={t('profile.introSound')}
+                testID="intro-sound-switch"
+              />
+            ),
           },
           {
             title: t('profile.reminder'),

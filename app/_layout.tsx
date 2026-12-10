@@ -11,6 +11,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { ContentProvider } from '@/content/ContentProvider';
 import { UserDbProvider } from '@/db/UserDbProvider';
+import { playIntroSound } from '@/features/intro/introSound';
 import { useReminderSync } from '@/features/reminder/useReminderSync';
 import { startAnalytics } from '@/lib/analytics/analytics';
 import { useScreenTracking } from '@/lib/analytics/useScreenTracking';
@@ -18,6 +19,7 @@ import { bootstrap } from '@/lib/bootstrap';
 import { reportError } from '@/lib/reportError';
 import { AppStack } from '@/navigation/AppStack';
 import { initSentry } from '@/lib/sentry';
+import { useSettings } from '@/stores/settings';
 import { fontAssets } from '@/theme/fonts';
 import { navigationThemeFor } from '@/theme/navigationTheme';
 import { themeVariables } from '@/theme/tokens';
@@ -70,6 +72,8 @@ function RootLayout() {
   useEffect(() => {
     if (fontsSettled && databasesSettled) {
       SplashScreen.hide();
+      // Once per app start, while Profile → "Kiriş ovozi" is on.
+      if (useSettings.getState().introSound) void playIntroSound();
     }
   }, [fontsSettled, databasesSettled]);
 

@@ -121,13 +121,15 @@ describe('ProfileScreen', () => {
     expect(await screen.findByRole('switch', { name: 'إحصاءات مجهولة الهوية' })).toBeTruthy();
   });
 
-  test('the intro sound waits for its recording: shown as soon, not pressable', async () => {
+  test('the intro sound switch is on by default and turns the sound off and on', async () => {
     await open();
-    expect(
-      await screen.findByLabelText('Kiriş ovozi, Ilova oçilganda ohang, Tez orada'),
-    ).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /Kiriş ovozi/ })).toBeNull();
-    expect(screen.queryByRole('switch', { name: /Kiriş ovozi/ })).toBeNull();
+    const toggle = await screen.findByRole('switch', { name: 'Kiriş ovozi' });
+    expect(toggle).toBeChecked();
+    expect(screen.queryByLabelText(/Kiriş ovozi.*Tez orada/)).toBeNull();
+    await fireEvent(toggle, 'valueChange', false);
+    expect(useSettings.getState().introSound).toBe(false);
+    await fireEvent(toggle, 'valueChange', true);
+    expect(useSettings.getState().introSound).toBe(true);
   });
 
   test('Fonts opens the Fonts page', async () => {
