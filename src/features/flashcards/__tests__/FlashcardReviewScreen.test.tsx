@@ -63,7 +63,10 @@ describe('FlashcardReviewScreen', () => {
         lastDay: today,
       },
     ]);
-    expect(track.mock.calls).toEqual([['flashcards_answered', { know: true }]]);
+    // One event per sitting, sent when the screen closes.
+    expect(track).not.toHaveBeenCalled();
+    await screen.unmount();
+    expect(track.mock.calls).toEqual([['flashcards_reviewed', { know: 1, again: 0 }]]);
   });
 
   test('Again saves the card for tomorrow', async () => {
@@ -111,8 +114,9 @@ describe('FlashcardReviewScreen', () => {
     expect(await listCardReviews(userDb)).toHaveLength(2);
   });
 
-  test('answers are announced once, when the screen closes', async () => {
+  test('answers are announced and counted once, when the screen closes', async () => {
     const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
+    const track = jest.spyOn(analytics, 'track');
     useDevPremium.setState({ enabled: true });
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
@@ -121,7 +125,40 @@ describe('FlashcardReviewScreen', () => {
     expect(notify).not.toHaveBeenCalled();
     await screen.unmount();
     expect(notify).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls).toEqual([['flashcards_reviewed', { know: 1, again: 1 }]]);
     expect(await listCardReviews(userDb)).toHaveLength(2);
+  });
+
+  test('leaving while the first save still runs: announced and counted once it is saved', async () => {
+    const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
+    const track = jest.spyOn(analytics, 'track');
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const slow: TestUserDb = {
+      ...userDb,
+      run: async (sql, params) => {
+        await gate;
+        await userDb.run(sql, params);
+      },
+    };
+    await open('/flashcards', 'uz', slow);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
+    await screen.unmount();
+    expect(notify).not.toHaveBeenCalled();
+    await act(async () => release());
+    expect(notify).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls).toEqual([['flashcards_reviewed', { know: 1, again: 0 }]]);
+    expect(await listCardReviews(userDb)).toHaveLength(1);
+  });
+
+  test('nothing answered: no announcement and no event', async () => {
+    const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
+    const track = jest.spyOn(analytics, 'track');
+    await open();
+    await screen.findByText('zakat: old');
+    await screen.unmount();
+    expect(notify).not.toHaveBeenCalled();
+    expect(track).not.toHaveBeenCalled();
   });
 
   test('a failed save says so and keeps the card', async () => {
