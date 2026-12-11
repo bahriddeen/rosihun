@@ -521,3 +521,40 @@ Task plan: `docs/plans/2026-12-10-leftovers-1.md`. Each fix has a test that fail
 - Maestro smoke, reader, test, resources and settings flows pass on the Android phone and tablet emulators (development build from 10 Dec 20:30, the one with the intro sound; Metro from this branch).
 - Development-only obstacles: the phone emulator, running with a window on a busy Mac, took over 2 minutes to load the bundle and the flows failed before the app opened; restarted without a window, everything passed. The tablet still had an older development build without the intro-sound library ("Cannot find native module 'ExpoAudio'"); with the current build installed, everything passed.
 - Not checked on a device: the iOS push entitlement change (needs the next iOS build), a muted Android notification channel (covered by tests), the midnight turn of the study screen (covered by tests).
+
+## Phase 6 — Premium (started 11 Dec 2026, branch `phase-6-premium`)
+
+Task plan: `docs/plans/2026-12-11-phase-6-premium.md`. New library: react-native-purchases 12.1.0 (RevenueCat; your OK on 11 Dec 2026; `expo-doctor` 20 of 20). It has native code, so **phones need a new development build** before purchases can be tried (the current builds still run: without a key the app never calls RevenueCat).
+
+Your prerequisites (Play payments profile, the `premium_lifetime` product, the RevenueCat project, the internal testing build, you as a license tester) were still in progress, so everything was built and tested with a RevenueCat stand-in. The keys in `app.config.ts` → `extra.revenueCat` are empty: until they are filled in, the paywall says "Xaridlar keyingi versiyada yoqiladi" and Buy stays off.
+
+### What exists now
+
+| Part | What it does |
+|---|---|
+| Premium state | The store's answer (RevenueCat's `premium` entitlement) is kept on the phone, so Premium stays open offline and after a restart; only a fresh answer changes it (a refund locks again). Test builds still have the Premium preview switch |
+| Start-up | RevenueCat starts when the build has a key and follows every answer: at start, and whenever it changes (a pending payment that completes, a refund) |
+| Keys per build | The development app uses RevenueCat's Test Store key when there is one (test purchases with no Play account); preview and store builds use only the Google Play key, never the test key (RevenueCat stops a release build that has one) |
+| Paywall | The store's price in the phone's currency ("…" while it loads; "—" with the reason and "Qayta urinib köriş" when offline); Buy; a message for a pending payment, no internet, purchases not allowed on the phone, or a failure; nothing for a cancel; "Premium oçildi" with "Davom etiş" once Premium is open (bought, restored, already owned, or a pending payment completing while the page is open) |
+| Restore | In the paywall's header and in Profile → "Xaridni tiklaş" (was "soon"): asks the store and says what it found |
+| Test-build menu | Profile's test group also shows the content version and "Ma’lumotlarimni öçiriş" (asks first; empties notes, marks, results and cards; settings and Premium stay) |
+| Statistics | `premium_purchase { result }` (bought / pending / failed) and `premium_restore { found }`; no price, no IDs |
+| Store texts | Privacy policy (all four languages), Data safety, content rating ("digital purchases: yes") and store listing updated in `docs/play/` |
+| Maestro | `npm run e2e:paywall` (a locked book opens the paywall naming it) and `npm run e2e:restore` (Profile → "Xaridni tiklaş" answers) |
+
+### Review, 11 Dec 2026
+
+A fresh whole-branch review (Opus) found nothing critical and one important problem, fixed test-first: the Test Store key was chosen by the build's name alone, so an update published without that name could have handed it to the store app, which RevenueCat would then crash at start. It now also needs a real development build. Minor findings fixed: a slow first answer from RevenueCat could undo a purchase made before it arrived; "already bought" now says "no internet" when offline and counts one event; the "delete my data" warning names reading places and statistics; the store texts mention the purchase statistics. Left as is: the Restore sheet in Profile closes without the slide-down animation (it opens fresh, and asks the store again, each time).
+
+### Checks at the end of Phase 6
+
+- 1450 tests pass (191 files); typecheck, lint and Prettier are clean; `content:check` passes; `expo-doctor` 20 of 20.
+- Maestro: the new `paywall` and `restore` flows pass on the Android tablet emulator (development build from 10 Dec, without a RevenueCat key; Metro from this branch).
+
+### Not checked yet (waits for your prerequisites)
+
+- A real purchase on your Android phone, and Premium opening everywhere right after it (the tests check this with the stand-in, including a locked fiqh chapter opening without a restart).
+- The price from Google Play in your currency.
+- Restore after reinstalling the app, and Premium staying open in airplane mode on a Play build (the tests check the remembered state offline).
+- RevenueCat's Test Store dialog in the development build (needs the Test Store key and a new development build).
+- Your contact details for EU users ("trader" status, PLAN.md §9 point 12): decide before the first purchase goes live.
