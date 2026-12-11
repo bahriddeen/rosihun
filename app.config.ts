@@ -109,9 +109,10 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ['expo-sqlite', { enableFTS: true }],
       // The reader page (a web view) loads font files that ship with the app.
       'expo-asset',
-      // The daily reminder: local notifications only, no push server. The status-bar icon comes with
-      // the real app icon (Phase 8). expo-sharing needs no plugin: the app only shares files out.
-      ['expo-notifications', { color: '#0E5A47' }],
+      // The daily reminder: local notifications only, no push server (so iOS gets no push entitlement).
+      // The status-bar icon comes with the real app icon (Phase 8). expo-sharing needs no plugin: the
+      // app only shares files out.
+      ['expo-notifications', { color: '#0E5A47', enableRemoteNotifications: false }],
     ],
   };
 };

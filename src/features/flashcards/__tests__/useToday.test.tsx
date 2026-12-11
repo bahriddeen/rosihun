@@ -34,3 +34,14 @@ test('left open past midnight, it turns to the next day', async () => {
   await act(() => jest.advanceTimersByTime(2 * 60 * 1000));
   expect(result.current).toBe('2026-12-11');
 });
+
+test('a midnight timer that fires early (the clock was set back) waits again, then turns', async () => {
+  jest.useFakeTimers({ now: new Date(2026, 11, 10, 23, 0) });
+  const { result } = await renderHook(() => useToday());
+  // The timer is set for midnight; the phone's clock is then put back an hour.
+  jest.setSystemTime(new Date(2026, 11, 10, 22, 0));
+  await act(() => jest.advanceTimersByTime(60 * 60 * 1000 + 1000)); // fires at 23:00 by the clock
+  expect(result.current).toBe('2026-12-10');
+  await act(() => jest.advanceTimersByTime(60 * 60 * 1000));
+  expect(result.current).toBe('2026-12-11');
+});

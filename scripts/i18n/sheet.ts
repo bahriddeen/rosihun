@@ -27,8 +27,8 @@ const cell = (text: string | undefined) =>
   text === undefined
     ? '—'
     : text
-        .replaceAll('⁨', '⟦')
-        .replaceAll('⁩', '⟧')
+        .replaceAll('\u2068', '⟦')
+        .replaceAll('\u2069', '⟧')
         .replaceAll('|', '\\|')
         .replaceAll('\n', '<br>');
 

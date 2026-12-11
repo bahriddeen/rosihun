@@ -133,7 +133,7 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
   - The owner's client proofreads the Turkish and Arabic (`npm run i18n:sheet` makes the sheet).
   - The lint rule `rosihun/no-hardcoded-ui-text` rejects text written straight into a screen. A decorative word that is the same in every language gets an `eslint-disable-next-line` comment saying why.
 - **Errors:** `reportError(error, 'context')`. Never `catch {}`.
-- **Analytics:** call `track('event', fields)` from `src/lib/analytics`; add the event and its fields to `events.ts` first. Never send text the user wrote, names, IDs of their notes, or anything that identifies them. One event per finished action (a test, a restore), never per tap.
+- **Analytics:** call `track('event', fields)` from `src/lib/analytics`; add the event and its fields to `events.ts` first. `track()` never throws (a failing send is reported), so call it after the action has worked, outside its `try`. Never send text the user wrote, names, IDs of their notes, or anything that identifies them. One event per finished action (a test, a restore), never per tap.
 - **Content** (`docs/PLAN.md` §5):
   - `content/` is generated: change `resources/` or `scripts/content/` and run `npm run content:build`, never edit `content/` by hand. CI rebuilds it and fails if it differs from git.
   - IDs are permanent: `content/ids.lock.json` is append-only (entries are only ever marked `removed`). An unclear match stops the build; decide it by editing the lock.
@@ -155,6 +155,7 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
   - `renderWithProviders(ui, { language, layout })` for components; `renderRoutes(routes, { db, language, layout, initialUrl })` for screens with navigation (`await fireEvent.press(…)`, then `toHavePathname`); `fixtureContentDb()` is a small content.db built from fixtures. Tests on the real `content/content.db` use `describeReal` (skipped when it is missing).
   - Native-only packages are stubbed in `__mocks__/`. Jest compiles the ESM packages listed in `jest.config.js`.
   - Jest has no layout engine and does not turn NativeWind classes into style values: check layout on the emulator, and set a colour a test must see through `style` (`useColors()`).
+  - Jest runs in the `Europe/Berlin` time zone (`jest.config.js` sets `TZ`), so date code meets a summer-time change (29 Mar / 25 Oct 2026) on every machine; CI's UTC has none.
 
 ## Gotchas found so far (Phase 0)
 
@@ -244,6 +245,7 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
 
 - **"Today" changes while the app is open:** a screen that depends on the date reads it through `useToday()` (`src/features/flashcards/useToday.ts`), which turns at local midnight (a timer) and when the app comes back to the front. Dates are the phone's local `YYYY-MM-DD` (`localDay`, `addDays` counts from noon, so daylight-saving days don't skip or repeat a date).
 - **Overlapping `act()` breaks the rest of the file:** `Promise.all([fireEvent.press(a), fireEvent.press(a)])` made every later test in the file time out. To test a double tap, hold the first save open (a user db whose write waits on a promise), press twice one after the other, then release.
+- **Invisible characters** (direction marks, U+2066–U+2069 isolates, zero-width spaces, soft hyphens) are written as `\u` escapes in code, never raw: a test (`src/__tests__/sourceText.test.ts`) fails on a raw one.
 - **Rewriting `ar.json` with a JSON tool loses the `\u2068` escapes** (they come back as invisible raw characters and the escape test fails). Add keys by editing the text.
 - **`renderRoutes` turns on Jest's fake clock** (expo-router's `renderRouter` calls `jest.useFakeTimers()`): `Date.now()` stands still in screen tests, and a `jest.spyOn(Date, 'now')` made before rendering is replaced. Move time with `jest.setSystemTime(Date.now() + ms)`.
 - **Buttons that stay in place when the next item appears** (Know / Again) take the second touch of a double tap as an answer to the next item: ignore answers for a moment after it appears (`ANSWER_GAP_MS` in the study screen).
@@ -260,6 +262,8 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
 - `xcrun simctl ui <udid> content_size …` did not change the text size of the app (nor of the home screen): check iOS large text on a real iPhone. Android: `adb shell settings put system font_scale 2.0`. In tests: `renderWithProviders(ui, { fontScale: 2 })`.
 - **adb taps bypass TalkBack's gestures** (a tap activates directly), so TalkBack can't be driven from adb. Check labels with `adb shell uiautomator dump` (the `content-desc` values are what TalkBack reads), and walk through on a real phone.
 - To restore a backup on an emulator, `adb push` the file to `/sdcard/Download/` first; the picker opens on "Recent" (menu → Downloads).
+- **Every emulator needs the current development build** after a native library is added: an older build on the other emulator fails with "Cannot find native module 'ExpoAudio'", then "Cannot read property 'ErrorBoundary' of undefined" (a route failed to load). Check `adb shell dumpsys package app.rosihun.dev | grep lastUpdateTime`.
+- **A windowed emulator on a busy Mac** can take minutes to load the bundle, and Maestro fails before the app opens: start it with `-no-window -no-snapshot-load`.
 - PostHog: the key goes in `app.config.ts` → `extra.posthogKey`; without it, and in development, `track()` sends nothing. Before adding it, follow `docs/play/data-safety.md` → "Before adding the PostHog key".
 - **expo-audio on iOS refuses `playsInSilentMode: false` together with `interruptionMode: 'duckOthers'`** (`ERR_INVALID_AUDIO_MODE`): a sound that obeys the silent switch can only mix with other audio there. Jest can't catch this (expo-audio is stubbed in `__mocks__/`); check sound on the simulator.
 - Checking sound without speakers: on Android `adb shell dumpsys audio` lists each player with `u/pid:<app uid>/<pid> state:started`; on the iPhone simulator `xcrun simctl spawn <udid> log show --predicate 'process == "RosihunDev"'` shows the audio queue's times. `adb shell cmd audio set-ringer-mode SILENT` takes a moment to show in `settings get global mode_ringer`.

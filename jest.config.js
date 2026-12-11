@@ -1,3 +1,7 @@
+// Every test runs in a time zone with summer time (29 Mar / 25 Oct 2026), so date code meets a
+// daylight-saving change wherever the tests run. Set before Jest starts its workers.
+process.env.TZ = 'Europe/Berlin';
+
 // Same alias as tsconfig.json: `@/lib/x` → `src/lib/x`
 const alias = { '^@/(.*)$': '<rootDir>/src/$1' };
 

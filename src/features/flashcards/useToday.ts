@@ -16,7 +16,16 @@ function untilMidnight(now: number): number {
 export function useToday(): string {
   const [today, setToday] = useState(() => localDay(Date.now()));
   useEffect(() => {
-    const timer = setTimeout(() => setToday(localDay(Date.now())), untilMidnight(Date.now()));
+    let timer: ReturnType<typeof setTimeout>;
+    const arm = () => {
+      timer = setTimeout(() => {
+        const day = localDay(Date.now());
+        // Early (the clock was set back): still the same day, so wait for the new midnight.
+        if (day === today) arm();
+        else setToday(day);
+      }, untilMidnight(Date.now()));
+    };
+    arm();
     return () => clearTimeout(timer);
   }, [today]);
   useEffect(() => {

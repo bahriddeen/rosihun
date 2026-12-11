@@ -573,6 +573,7 @@
     "saveError": "Saqlab bölmadi. Qayta urinib köring.",
     "doneTitle": "Bugungi kartoçkalar tugadi",
     "doneBody": "Yangi va takrorlanadigan kartoçkalar ertaga keladi.",
+    "nextInDays": "Keyingi kartoçkalar {{count}} kundan keyin keladi.",
     "practiseAll": "Barça kartoçkalarni maşq qiliş"
   },
   "reminder": {
@@ -608,6 +609,7 @@
     "replaceTitle": "Hozirgi ma’lumotlar öçirilsinmi?",
     "replaceBody": "Bu telefondagi izohlar, natijalar va kartoçkalar öçiriladi, örniga fayldagilar yoziladi. Buni ortga qaytarib bölmaydi.",
     "replaceConfirm": "Öçirib, almaştiriş",
+    "restoring": "Zaxira nusxa tiklanmoqda…",
     "done": "Ma’lumotlar tiklandi",
     "notBackup": "Bu fayl Rosihun zaxira nusxasi emas",
     "notBackupBody": "Rosihun’da «Zaxira nusxa oliş» bilan saqlangan faylni tanlang.",

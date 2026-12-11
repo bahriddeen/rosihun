@@ -103,12 +103,19 @@ export function startAnalytics({
 
 const sending = () => (client && useSettings.getState().analytics ? client : null);
 
-/** Sends one usage event (nothing when analytics is off, has no key, or runs in development). */
+/**
+ * Sends one usage event (nothing when analytics is off, has no key, or runs in development). Never
+ * throws: it runs after the user's action has worked, which a failed count must not undo.
+ */
 export function track<E extends keyof AnalyticsEvents>(
   event: E,
   properties: AnalyticsEvents[E],
 ): void {
-  sending()?.capture(event, properties);
+  try {
+    sending()?.capture(event, properties);
+  } catch (error) {
+    reportError(error, 'analytics.capture');
+  }
 }
 
 /** Sends a screen view by its route pattern (`/reader/[bookId]/[chapterId]`), never with IDs. */

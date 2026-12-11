@@ -10,6 +10,7 @@ import { memoryUserDb, type TestUserDb } from '@/test-utils/userDb';
 import { BackupSheet } from '../BackupSheet';
 import { pickBackup, shareBackup } from '../backupFile';
 import * as analytics from '@/lib/analytics/analytics';
+import * as backupDb from '@/db/backup';
 
 jest.mock('../backupFile', () => ({ pickBackup: jest.fn(), shareBackup: jest.fn() }));
 jest.mock('@/lib/reportError', () => ({ reportError: jest.fn() }));
@@ -31,6 +32,8 @@ async function otherPhoneFile(): Promise<string> {
   other.close();
   return text;
 }
+
+const fileFromOtherPhone = async () => ({ kind: 'file' as const, text: await otherPhoneFile() });
 
 const bookmarkIds = (db: TestUserDb) =>
   db.all<{ id: string }>('SELECT id FROM bookmarks ORDER BY id', []);
@@ -63,7 +66,7 @@ describe('BackupSheet', () => {
     const track = jest.spyOn(analytics, 'track');
     await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxa oliş' }));
     expect(shareBackup).toHaveBeenCalledWith(db, 'Zaxira nusxani saqlaş');
-    expect(track.mock.calls).toEqual([['backup_saved', {}]]);
+    expect(track.mock.calls).toEqual([['backup_shared', {}]]);
   });
 
   test('a failed save says so and is reported', async () => {
@@ -75,7 +78,7 @@ describe('BackupSheet', () => {
   });
 
   test('cancelling the file picker changes nothing', async () => {
-    jest.mocked(pickBackup).mockResolvedValue(null);
+    jest.mocked(pickBackup).mockResolvedValue({ kind: 'cancelled' });
     await open();
     await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxadan tiklaş' }));
     expect(screen.getByRole('button', { name: 'Zaxira nusxa oliş' })).toBeTruthy();
@@ -83,7 +86,7 @@ describe('BackupSheet', () => {
   });
 
   test('a backup file: what it holds, then Merge keeps both', async () => {
-    jest.mocked(pickBackup).mockResolvedValue(await otherPhoneFile());
+    jest.mocked(pickBackup).mockResolvedValue(await fileFromOtherPhone());
     await open();
     await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxadan tiklaş' }));
     expect(await screen.findByText('Izohlar · 1')).toBeTruthy();
@@ -101,7 +104,7 @@ describe('BackupSheet', () => {
   });
 
   test('Replace asks again, then the phone holds only the file’s data', async () => {
-    jest.mocked(pickBackup).mockResolvedValue(await otherPhoneFile());
+    jest.mocked(pickBackup).mockResolvedValue(await fileFromOtherPhone());
     await open();
     await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxadan tiklaş' }));
     await fireEvent.press(await screen.findByRole('button', { name: /^Almaştiriş/ }));
@@ -113,12 +116,63 @@ describe('BackupSheet', () => {
     expect(notifyUserDataChanged).toHaveBeenCalledTimes(1);
   });
 
+  test('a restore in progress shows that it runs, offers no buttons and keeps the sheet open', async () => {
+    jest.mocked(pickBackup).mockResolvedValue(await fileFromOtherPhone());
+    let release = () => {};
+    const real = jest.requireActual<typeof backupDb>('@/db/backup').importBackup;
+    const held = jest.spyOn(backupDb, 'importBackup').mockImplementation(async (...args) => {
+      await new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      return real(...args);
+    });
+    try {
+      await open();
+      await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxadan tiklaş' }));
+      await fireEvent.press(await screen.findByRole('button', { name: /^Birlaştiriş/ }));
+      expect(screen.getByLabelText('Zaxira nusxa tiklanmoqda…')).toBeTruthy();
+      expect(screen.queryByRole('button', { name: /^Birlaştiriş/ })).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Bekor qiliş' })).toBeNull();
+      // The dimmed area and the close button.
+      for (const close of screen.getAllByRole('button', { name: 'Yopiş' })) {
+        await fireEvent.press(close);
+      }
+      expect(onClose).not.toHaveBeenCalled();
+      release();
+      expect(await screen.findByText('Ma’lumotlar tiklandi')).toBeTruthy();
+      expect(await bookmarkIds(db)).toEqual([{ id: 'b1' }, { id: 'b9' }]);
+    } finally {
+      held.mockRestore();
+    }
+  });
+
+  test('a restore that worked says so even if the announcement after it fails', async () => {
+    jest.mocked(pickBackup).mockResolvedValue(await fileFromOtherPhone());
+    jest.mocked(notifyUserDataChanged).mockImplementationOnce(() => {
+      throw new Error('listener broke');
+    });
+    await open();
+    await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxadan tiklaş' }));
+    await fireEvent.press(await screen.findByRole('button', { name: /^Birlaştiriş/ }));
+    expect(await screen.findByText('Ma’lumotlar tiklandi')).toBeTruthy();
+    expect(reportError).toHaveBeenCalledWith(expect.any(Error), 'backup.announce');
+    expect(reportError).not.toHaveBeenCalledWith(expect.anything(), 'backup.restore');
+  });
+
+  test('a photo or a huge file is "not a backup", without an error report', async () => {
+    jest.mocked(pickBackup).mockResolvedValue({ kind: 'notBackup' });
+    await open();
+    await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxadan tiklaş' }));
+    expect(await screen.findByText('Bu fayl Rosihun zaxira nusxasi emas')).toBeTruthy();
+    expect(reportError).not.toHaveBeenCalled();
+  });
+
   test.each([
     ['{"a":1}', 'Bu fayl Rosihun zaxira nusxasi emas'],
     ['{"app":"rosihun","format":2}', 'Ilovani yangilang'],
     ['{"app":"rosihun"', 'Fayl buzilgan'],
   ])('a wrong file (%s) is refused: %s', async (text, message) => {
-    jest.mocked(pickBackup).mockResolvedValue(text);
+    jest.mocked(pickBackup).mockResolvedValue({ kind: 'file', text });
     await open();
     await fireEvent.press(screen.getByRole('button', { name: 'Zaxira nusxadan tiklaş' }));
     expect(await screen.findByText(message)).toBeTruthy();

@@ -64,6 +64,7 @@ export function ReaderHeader({
       style={{ width: 40, height: 44 }}
     >
       <AppText weight="semibold" size={17} className="text-ink">
+        {/* eslint-disable-next-line rosihun/no-hardcoded-ui-text -- the text-display icon (a letter sample); the button's label says what it does */}
         {language === 'ar' ? 'أ' : 'Aa'}
       </AppText>
     </Tap>

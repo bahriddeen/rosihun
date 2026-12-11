@@ -1,6 +1,7 @@
 import {
   AndroidImportance,
   cancelAllScheduledNotificationsAsync,
+  getNotificationChannelAsync,
   getPermissionsAsync,
   requestPermissionsAsync,
   SchedulableTriggerInputTypes,
@@ -9,6 +10,7 @@ import {
 } from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { oneAtATime } from '@/db/userDb';
 import type { ReminderTime } from '@/stores/settings';
 
 /** Android groups notifications in channels the user can mute one by one; the reminder has its own. */
@@ -33,6 +35,8 @@ export type ReminderDeps = {
   schedule: (time: ReminderTime, text: ReminderText) => Promise<unknown>;
   getPermission: () => Promise<{ granted: boolean; canAskAgain: boolean }>;
   requestPermission: () => Promise<{ granted: boolean }>;
+  /** Android lets the user silence one channel while the app's notifications stay allowed. */
+  channelMuted: () => Promise<boolean>;
 };
 
 export const phoneNotifications: ReminderDeps = {
@@ -44,8 +48,8 @@ export const phoneNotifications: ReminderDeps = {
           importance: AndroidImportance.DEFAULT,
         })
       : Promise.resolve(null),
-  // 'bestEffort' (the default): within a few minutes of the time, without the exact-alarm permission
-  // Google Play restricts.
+  // Android: an inexact daily alarm, so it can come up to about an hour late; exact alarms need a
+  // permission Google Play allows only for alarm and calendar apps. iOS shows it on time.
   schedule: ({ hour, minute }, { title, body }) =>
     scheduleNotificationAsync({
       content: { title, body },
@@ -58,21 +62,29 @@ export const phoneNotifications: ReminderDeps = {
     }),
   getPermission: () => getPermissionsAsync(),
   requestPermission: () => requestPermissionsAsync(),
+  channelMuted: async () =>
+    Platform.OS === 'android' &&
+    (await getNotificationChannelAsync(REMINDER_CHANNEL))?.importance === AndroidImportance.NONE,
 };
+
+// Start-up and a language change can sync at once: interleaved, both would schedule a notification.
+const inTurn = oneAtATime((task) => task());
 
 /**
  * Makes the phone's scheduled notifications match the setting: nothing, or one a day at `time`.
  * The app schedules nothing else, so everything is cancelled first.
  */
-export async function syncReminder(
+export function syncReminder(
   time: ReminderTime | null,
   text: ReminderText,
   deps: ReminderDeps = phoneNotifications,
 ): Promise<void> {
-  await deps.cancelAll();
-  if (!time) return;
-  await deps.setChannel(REMINDER_CHANNEL, text.channel);
-  await deps.schedule(time, text);
+  return inTurn(async () => {
+    await deps.cancelAll();
+    if (!time) return;
+    await deps.setChannel(REMINDER_CHANNEL, text.channel);
+    await deps.schedule(time, text);
+  });
 }
 
 /** Asks for notifications only if the phone still lets the app ask. */
@@ -80,14 +92,17 @@ export async function askPermission(
   deps: ReminderDeps = phoneNotifications,
 ): Promise<'granted' | 'denied'> {
   const current = await deps.getPermission();
-  if (current.granted) return 'granted';
+  if (current.granted) return (await deps.channelMuted()) ? 'denied' : 'granted';
   if (!current.canAskAgain) return 'denied';
   return (await deps.requestPermission()).granted ? 'granted' : 'denied';
 }
 
-/** Whether the phone will show the app's notifications now (the user can block them at any time). */
+/**
+ * Whether the phone will show the reminder now: the user can block the app's notifications, or (on
+ * Android) mute just the reminder's channel, at any time.
+ */
 export async function notificationsAllowed(
   deps: ReminderDeps = phoneNotifications,
 ): Promise<boolean> {
-  return (await deps.getPermission()).granted;
+  return (await deps.getPermission()).granted && !(await deps.channelMuted());
 }

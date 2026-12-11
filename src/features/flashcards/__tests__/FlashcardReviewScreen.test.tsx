@@ -52,6 +52,7 @@ describe('FlashcardReviewScreen', () => {
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
     expect(await screen.findByText('Bugungi kartoçkalar tugadi')).toBeTruthy();
+    expect(screen.getByText('Keyingi kartoçkalar 3 kundan keyin keladi.')).toBeTruthy();
     const today = localDay(Date.now());
     expect(await listCardReviews(userDb)).toEqual([
       {
@@ -63,7 +64,10 @@ describe('FlashcardReviewScreen', () => {
         lastDay: today,
       },
     ]);
-    expect(track.mock.calls).toEqual([['flashcards_answered', { know: true }]]);
+    // One event per sitting, sent when the screen closes.
+    expect(track).not.toHaveBeenCalled();
+    await screen.unmount();
+    expect(track.mock.calls).toEqual([['flashcards_reviewed', { know: 1, again: 0 }]]);
   });
 
   test('Again saves the card for tomorrow', async () => {
@@ -72,6 +76,7 @@ describe('FlashcardReviewScreen', () => {
     expect(await screen.findByText('Bugungi kartoçkalar tugadi')).toBeTruthy();
     const [review] = await listCardReviews(userDb);
     expect([review?.step, review?.dueDay]).toEqual([0, addDays(localDay(Date.now()), 1)]);
+    expect(screen.getByText('Yangi va takrorlanadigan kartoçkalar ertaga keladi.')).toBeTruthy();
   });
 
   test('a double tap on Know answers one card, not two', async () => {
@@ -111,8 +116,9 @@ describe('FlashcardReviewScreen', () => {
     expect(await listCardReviews(userDb)).toHaveLength(2);
   });
 
-  test('answers are announced once, when the screen closes', async () => {
+  test('answers are announced and counted once, when the screen closes', async () => {
     const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
+    const track = jest.spyOn(analytics, 'track');
     useDevPremium.setState({ enabled: true });
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
@@ -121,7 +127,51 @@ describe('FlashcardReviewScreen', () => {
     expect(notify).not.toHaveBeenCalled();
     await screen.unmount();
     expect(notify).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls).toEqual([['flashcards_reviewed', { know: 1, again: 1 }]]);
     expect(await listCardReviews(userDb)).toHaveLength(2);
+  });
+
+  test('leaving while the first save still runs: announced and counted once it is saved', async () => {
+    const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
+    const track = jest.spyOn(analytics, 'track');
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const slow: TestUserDb = {
+      ...userDb,
+      run: async (sql, params) => {
+        await gate;
+        await userDb.run(sql, params);
+      },
+    };
+    await open('/flashcards', 'uz', slow);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
+    await screen.unmount();
+    expect(notify).not.toHaveBeenCalled();
+    await act(async () => release());
+    expect(notify).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls).toEqual([['flashcards_reviewed', { know: 1, again: 0 }]]);
+    expect(await listCardReviews(userDb)).toHaveLength(1);
+  });
+
+  test('nothing answered: no announcement and no event', async () => {
+    const notify = jest.spyOn(userQuery, 'notifyUserDataChanged');
+    const track = jest.spyOn(analytics, 'track');
+    await open();
+    await screen.findByText('zakat: old');
+    await screen.unmount();
+    expect(notify).not.toHaveBeenCalled();
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  test('left open past midnight: today’s pile, without the card known yesterday', async () => {
+    useDevPremium.setState({ enabled: true });
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Bilaman' }));
+    expect(await screen.findByText(progress(1, 3))).toBeTruthy();
+    // A day later (the midnight timer fires on the way): yesterday's known card is due in 2 days.
+    await act(() => jest.advanceTimersByTime(24 * 60 * 60 * 1000));
+    expect(await screen.findByText(progress(0, 2))).toBeTruthy();
+    expect(screen.getByText('fasting: old')).toBeTruthy();
   });
 
   test('a failed save says so and keeps the card', async () => {

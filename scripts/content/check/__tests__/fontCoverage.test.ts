@@ -23,7 +23,7 @@ describe('fontCodepoints', () => {
 });
 
 describe('isEmoji', () => {
-  it.each(['🐪', '🫏', '✅', '️', '‍'])('treats %s as emoji (system font)', (c) => {
+  it.each(['🐪', '🫏', '✅', '\uFE0F', '\u200D'])('treats %s as emoji (system font)', (c) => {
     expect(isEmoji(c)).toBe(true);
   });
 

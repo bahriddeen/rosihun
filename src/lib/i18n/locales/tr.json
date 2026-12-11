@@ -573,6 +573,7 @@
     "saveError": "Kaydedilemedi. Tekrar dene.",
     "doneTitle": "Bugünün kartları bitti",
     "doneBody": "Yeni kartlar ve tekrar edilecekler yarın gelecek.",
+    "nextInDays": "Sıradaki kartlar {{count}} gün sonra gelecek.",
     "practiseAll": "Tüm kartlarla alıştırma yap"
   },
   "reminder": {
@@ -608,6 +609,7 @@
     "replaceTitle": "Mevcut veriler silinsin mi?",
     "replaceBody": "Bu telefondaki notlar, sonuçlar ve kartlar silinecek, yerine dosyadakiler yazılacak. Bu işlem geri alınamaz.",
     "replaceConfirm": "Sil ve değiştir",
+    "restoring": "Yedek geri yükleniyor…",
     "done": "Veriler geri yüklendi",
     "notBackup": "Bu dosya bir Rosihun yedeği değil",
     "notBackupBody": "Rosihun’da «Yedek al» ile kaydedilmiş dosyayı seç.",

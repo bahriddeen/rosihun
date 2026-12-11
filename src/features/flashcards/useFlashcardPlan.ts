@@ -10,7 +10,13 @@ import { loadDecks } from './decks';
 import { type TodayPlan, todayPlan } from './schedule';
 import { useToday } from './useToday';
 
-export type FlashcardPlan = { decks: Deck[]; reviews: CardReview[]; plan: TodayPlan };
+export type FlashcardPlan = {
+  decks: Deck[];
+  reviews: CardReview[];
+  plan: TodayPlan;
+  /** The day `plan` is for. */
+  today: string;
+};
 
 /**
  * The flashcard decks (every one, with `locked` set; one chapter when given), the saved reviews and
@@ -32,6 +38,6 @@ export function useFlashcardPlan(chapter?: FiqhChapter): QueryState<FlashcardPla
     }));
   return {
     status: 'ready',
-    data: { decks, reviews: reviews.data, plan: todayPlan(decks, reviews.data, today) },
+    data: { decks, reviews: reviews.data, plan: todayPlan(decks, reviews.data, today), today },
   };
 }

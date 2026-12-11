@@ -17,9 +17,11 @@ export type AnalyticsEvents = {
   };
   /** `score`: the exercise's own score (a percent, or a count of rounds for matching). */
   exercise_finished: { chapter: FiqhChapter; exercise: ExerciseKind; score: number };
-  flashcards_answered: { know: boolean };
+  /** One flashcard review sitting: how many cards were answered Know and Again. */
+  flashcards_reviewed: { know: number; again: number };
   highlight_saved: { note: boolean };
-  backup_saved: Record<string, never>;
+  /** The share sheet opened with the file: the phone doesn't tell whether it was then saved. */
+  backup_shared: Record<string, never>;
   backup_restored: { mode: 'merge' | 'replace' };
   reminder_set: { hour: number };
   reminder_off: Record<string, never>;
