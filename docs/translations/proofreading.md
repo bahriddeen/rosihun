@@ -50,6 +50,12 @@ to the developer. Uzbek is the reference. Please check the **Turkish** and **Ara
 | sentryTest | Sentry'ga sinov xatosini yuboriş | Sentry'ye test hatası gönder | إرسال خطأ تجريبي إلى Sentry |
 | sentrySent | Sinov xatosi yuborildi | Test hatası gönderildi | تم إرسال الخطأ التجريبي |
 | premiumPreview | Premium’ni sinab köriş (faqat sinov ilovasida) | Premium’u dene (yalnızca test uygulamasında) | تجربة بريميوم (في نسخة الاختبار فقط) |
+| contentVersion | Kontent versiyasi | İçerik sürümü | إصدار المحتوى |
+| resetData | Ma’lumotlarimni öçiriş | Verilerimi sil | حذف بياناتي |
+| resetTitle | Barça ma’lumotlar öçirilsinmi? | Tüm veriler silinsin mi? | هل تريد حذف جميع البيانات؟ |
+| resetBody | Izohlar, belgilar, öqiş joylari, natijalar, statistika va kartoçkalar bu qurilmadan öçiriladi. Sozlamalar va Premium qoladi. | Notlar, işaretler, okuma yerleri, sonuçlar, istatistikler ve kartlar bu cihazdan silinir. Ayarlar ve Premium kalır. | ستُحذف الملاحظات والعلامات ومواضع القراءة والنتائج والإحصاءات والبطاقات من هذا الجهاز. تبقى الإعدادات وبريميوم. |
+| resetConfirm | Öçiriş | Sil | حذف |
+| resetDone | Ma’lumotlar öçirildi | Veriler silindi | تم حذف البيانات |
 
 ## content
 
@@ -731,6 +737,19 @@ to the developer. Uzbek is the reference. Please check the **Turkish** and **Ara
 | terms | Şartlar | Şartlar | الشروط |
 | privacy | Maxfiylik | Gizlilik | الخصوصية |
 | linkSoon | {{name}}, tez orada | {{name}}, yakında | {{name}}، قريبًا |
+| offlinePrice | Narxni köriş uçun internetga ulaning | Fiyatı görmek için internete bağlanın | اتصل بالإنترنت لعرض السعر |
+| priceFailed | Narxni hozir olib bölmadi | Fiyat şu anda alınamadı | تعذّر جلب السعر الآن |
+| working | Bir lahza… | Bir saniye… | لحظة… |
+| pending | Tölov kutilmoqda. U amalga oşgaç, Premium özi oçiladi. | Ödeme bekleniyor. Tamamlandığında Premium kendiliğinden açılır. | الدفع قيد الانتظار. يُفتح بريميوم تلقائيًا عند إتمامه. |
+| offline | Internet aloqasi yöq. Ulanib, qayta urinib köring. | İnternet bağlantısı yok. Bağlanıp tekrar deneyin. | لا يوجد اتصال بالإنترنت. اتصل ثم حاول مرة أخرى. |
+| notAllowed | Bu qurilmada xaridlarga ruxsat yöq (masalan, ota-ona sozlamalari). | Bu cihazda satın almaya izin verilmiyor (örneğin ebeveyn ayarları). | الشراء غير مسموح على هذا الجهاز (مثل إعدادات الرقابة الأبوية). |
+| failed | Xarid amalga oşmadi. Qayta urinib köring. | Satın alma gerçekleşmedi. Tekrar deneyin. | لم تتم عملية الشراء. حاول مرة أخرى. |
+| restoreNothing | Premium xaridi topilmadi. Telefonda u sotib olingan hisob oçiq ekanini tekşiring. | Premium satın alımı bulunamadı. Telefonda satın alımın yapıldığı hesabın açık olduğunu kontrol edin. | لم يُعثر على شراء بريميوم. تأكد من تسجيل الدخول على الهاتف بالحساب الذي اشتريت به. |
+| restoreFailed | Xaridni tiklab bölmadi. Qayta urinib köring. | Satın alma geri yüklenemedi. Tekrar deneyin. | تعذّرت استعادة الشراء. حاول مرة أخرى. |
+| doneTitle | Premium oçildi | Premium açıldı | تم فتح بريميوم |
+| doneBody | Barça kitoblar, testlar va fiqh boblari endi oçiq. Rahmat! | Tüm kitaplar, testler ve fıkıh bölümleri artık açık. Teşekkürler! | جميع الكتب والاختبارات وأبواب الفقه مفتوحة الآن. شكرًا لك! |
+| continue | Davom etiş | Devam et | متابعة |
+| restoring | Xarid tiklanmoqda… | Satın alma geri yükleniyor… | جارٍ استعادة الشراء… |
 
 ## dev
 

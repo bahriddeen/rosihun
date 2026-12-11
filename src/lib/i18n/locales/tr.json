@@ -30,7 +30,7 @@
     "contentVersion": "İçerik sürümü",
     "resetData": "Verilerimi sil",
     "resetTitle": "Tüm veriler silinsin mi?",
-    "resetBody": "Notlar, işaretler, sonuçlar ve kartlar bu cihazdan silinir. Ayarlar ve Premium kalır.",
+    "resetBody": "Notlar, işaretler, okuma yerleri, sonuçlar, istatistikler ve kartlar bu cihazdan silinir. Ayarlar ve Premium kalır.",
     "resetConfirm": "Sil",
     "resetDone": "Veriler silindi"
   },

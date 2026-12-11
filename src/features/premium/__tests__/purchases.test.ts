@@ -1,3 +1,5 @@
+import type { CustomerInfo } from 'react-native-purchases';
+
 import { reportError } from '@/lib/reportError';
 import { usePremiumStore } from '@/stores/premium';
 import { customerInfo, fakeStore, storeError } from '@/test-utils/purchases';
@@ -16,21 +18,86 @@ afterEach(() => stop());
 
 describe('purchasesKey', () => {
   test('the development app uses the Test Store key when there is one', () => {
-    expect(purchasesKey({ platform: 'android', variant: 'development', keys })).toBe('test_t');
-    expect(purchasesKey({ platform: 'ios', variant: 'development', keys })).toBe('test_t');
     expect(
-      purchasesKey({ platform: 'android', variant: 'development', keys: { ...keys, test: '' } }),
+      purchasesKey({ platform: 'android', variant: 'development', dev: true, channel: null, keys }),
+    ).toBe('test_t');
+    expect(
+      purchasesKey({
+        platform: 'ios',
+        variant: 'development',
+        dev: false,
+        channel: 'development',
+        keys,
+      }),
+    ).toBe('test_t');
+    expect(
+      purchasesKey({
+        platform: 'android',
+        variant: 'development',
+        dev: true,
+        channel: null,
+        keys: { ...keys, test: '' },
+      }),
     ).toBe('goog_a');
   });
 
   test('preview and store builds never get the test key (RevenueCat would crash them)', () => {
-    expect(purchasesKey({ platform: 'android', variant: 'preview', keys })).toBe('goog_a');
-    expect(purchasesKey({ platform: 'android', variant: 'production', keys })).toBe('goog_a');
-    expect(purchasesKey({ platform: 'ios', variant: 'production', keys })).toBe('appl_i');
+    expect(
+      purchasesKey({
+        platform: 'android',
+        variant: 'preview',
+        dev: false,
+        channel: 'preview',
+        keys,
+      }),
+    ).toBe('goog_a');
+    expect(
+      purchasesKey({
+        platform: 'android',
+        variant: 'production',
+        dev: false,
+        channel: 'production',
+        keys,
+      }),
+    ).toBe('goog_a');
+    expect(
+      purchasesKey({
+        platform: 'ios',
+        variant: 'production',
+        dev: false,
+        channel: 'production',
+        keys,
+      }),
+    ).toBe('appl_i');
     const onlyTest = { android: '', ios: '', test: 'test_t' };
-    expect(purchasesKey({ platform: 'android', variant: 'preview', keys: onlyTest })).toBe('');
-    expect(purchasesKey({ platform: 'web', variant: 'production', keys })).toBe('');
+    expect(
+      purchasesKey({
+        platform: 'android',
+        variant: 'preview',
+        dev: false,
+        channel: 'preview',
+        keys: onlyTest,
+      }),
+    ).toBe('');
+    expect(
+      purchasesKey({ platform: 'web', variant: 'production', dev: false, channel: null, keys }),
+    ).toBe('');
   });
+});
+
+test('an update published without APP_VARIANT ("development") to a store app: never the test key', () => {
+  expect(
+    purchasesKey({
+      platform: 'android',
+      variant: 'development',
+      dev: false,
+      channel: 'production',
+      keys,
+    }),
+  ).toBe('goog_a');
+  expect(
+    purchasesKey({ platform: 'android', variant: 'development', dev: false, channel: null, keys }),
+  ).toBe('goog_a');
 });
 
 describe('startPurchases', () => {
@@ -69,6 +136,16 @@ describe('startPurchases', () => {
     await new Promise(process.nextTick);
     expect(usePremiumStore.getState().unlocked).toBe(true);
     expect(reportError).toHaveBeenCalledWith(broken, 'premium.start');
+  });
+
+  test('a late start-up answer from before a purchase does not lock it again', async () => {
+    let answer = (_: CustomerInfo) => {};
+    const store = fakeStore(new Promise((resolve) => (answer = resolve)));
+    stop = startPurchases({ client: store.client, key: 'goog_a' });
+    store.push(customerInfo(true));
+    answer(customerInfo(false));
+    await new Promise(process.nextTick);
+    expect(usePremiumStore.getState().unlocked).toBe(true);
   });
 
   test('stopping removes the listener', () => {

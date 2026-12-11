@@ -108,6 +108,30 @@ describe('buyPremium', () => {
     expect(usePremiumStore.getState().unlocked).toBe(true);
   });
 
+  test('already bought, one event only (the purchase, not also a restore)', async () => {
+    const store = fakeStore();
+    store.client.purchasePackage.mockRejectedValue(storeError('6'));
+    store.client.restorePurchases.mockResolvedValue(customerInfo(true));
+    await buyPremium(pkg, store.client);
+    expect(track.mock.calls).toEqual([['premium_purchase', { result: 'bought' }]]);
+  });
+
+  test('already bought but offline for the restore: offline', async () => {
+    const store = fakeStore();
+    store.client.purchasePackage.mockRejectedValue(storeError('6'));
+    store.client.restorePurchases.mockRejectedValue(storeError('10'));
+    expect(await buyPremium(pkg, store.client)).toBe('offline');
+    expect(reportError).not.toHaveBeenCalled();
+  });
+
+  test('already bought but the restore finds nothing: failed and reported', async () => {
+    const store = fakeStore();
+    store.client.purchasePackage.mockRejectedValue(storeError('6'));
+    store.client.restorePurchases.mockResolvedValue(customerInfo(false));
+    expect(await buyPremium(pkg, store.client)).toBe('failed');
+    expect(reportError).toHaveBeenCalledWith(expect.any(Error), 'premium.buy');
+  });
+
   test('anything else: failed and reported', async () => {
     const store = fakeStore();
     const broken = storeError('2');

@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import * as Updates from 'expo-updates';
 import { Platform } from 'react-native';
 import Purchases, {
   type CustomerInfo,
@@ -32,18 +33,25 @@ export type PurchasesKeys = { android?: string; ios?: string; test?: string };
 /**
  * The RevenueCat key for this build. The development app uses the Test Store key when there is one
  * (purchases simulated by RevenueCat, no store account needed); every other build uses its store's
- * key, never the test one: RevenueCat stops a release build on purpose if it gets a test key.
+ * key, never the test one: RevenueCat stops a release build on purpose if it gets a test key. The
+ * variant alone is not enough (an update published without APP_VARIANT says "development"), so the
+ * build itself must be one: a Metro bundle (`dev`) or an installed app on the development channel.
  */
 export function purchasesKey({
   platform,
   variant,
+  dev,
+  channel,
   keys,
 }: {
   platform: string;
   variant: string;
+  dev: boolean;
+  channel: string | null;
   keys: PurchasesKeys;
 }): string {
-  if (variant === 'development' && keys.test) return keys.test;
+  const developmentBuild = variant === 'development' && (dev || channel === 'development');
+  if (developmentBuild && keys.test) return keys.test;
   if (platform === 'android') return keys.android ?? '';
   if (platform === 'ios') return keys.ios ?? '';
   return '';
@@ -60,7 +68,13 @@ function configuredKeys(): PurchasesKeys {
 }
 
 const defaultKey = () =>
-  purchasesKey({ platform: Platform.OS, variant: appVariant(), keys: configuredKeys() });
+  purchasesKey({
+    platform: Platform.OS,
+    variant: appVariant(),
+    dev: __DEV__,
+    channel: Updates.channel,
+    keys: configuredKeys(),
+  });
 
 /** RevenueCat's error code (PURCHASES_ERROR_CODE), or null for any other error. */
 export function storeErrorCode(error: unknown): string | null {
@@ -77,8 +91,12 @@ export const isOffline = (error: unknown): boolean => {
   );
 };
 
+// Counts the store's answers, so a slow start-up read can't overwrite a newer one (a purchase).
+let answers = 0;
+
 /** Remembers what the store says: Premium open or not (a refund closes it). */
 export function applyCustomerInfo(info: CustomerInfo): boolean {
+  answers += 1;
   const unlocked = ENTITLEMENT in info.entitlements.active;
   usePremiumStore.getState().setUnlocked(unlocked);
   return unlocked;
@@ -111,9 +129,12 @@ export function startPurchases({
     applyCustomerInfo(info);
   };
   store.addCustomerInfoUpdateListener(listener);
+  const before = answers;
   store
     .getCustomerInfo()
-    .then(applyCustomerInfo)
+    .then((info) => {
+      if (answers === before) applyCustomerInfo(info);
+    })
     .catch((error: unknown) => {
       if (!isOffline(error)) reportError(error, 'premium.start');
     });
@@ -123,7 +144,10 @@ export function startPurchases({
   };
 }
 
-/** A store action runs once at a time: a second tap while it runs gets the same answer. */
+/**
+ * A store action runs once at a time: a second tap while it runs gets the same answer, whatever its
+ * arguments (fine with one Premium product; revisit if a second product is ever sold).
+ */
 function oneAtATime<A extends unknown[], T>(
   run: (...args: A) => Promise<T>,
 ): (...args: A) => Promise<T> {
@@ -167,11 +191,11 @@ export type PurchaseOutcome =
   'bought' | 'cancelled' | 'pending' | 'offline' | 'notAllowed' | 'failed';
 export type RestoreOutcome = 'restored' | 'nothing' | 'offline' | 'failed' | 'notSetUp';
 
-async function restore(store: PurchasesClient | null): Promise<RestoreOutcome> {
+async function restore(store: PurchasesClient | null, counted = true): Promise<RestoreOutcome> {
   if (!store) return 'notSetUp';
   try {
     const found = applyCustomerInfo(await store.restorePurchases());
-    track('premium_restore', { found });
+    if (counted) track('premium_restore', { found });
     return found ? 'restored' : 'nothing';
   } catch (error) {
     if (isOffline(error)) return 'offline';
@@ -213,12 +237,23 @@ async function purchase(
       case PURCHASES_ERROR_CODE.PURCHASE_NOT_ALLOWED_ERROR:
         return 'notAllowed';
       case PURCHASES_ERROR_CODE.PRODUCT_ALREADY_PURCHASED_ERROR:
-        return (await restore(store)) === 'restored' ? 'bought' : 'failed';
+        return alreadyOwned(store);
     }
     if (isOffline(error)) return 'offline';
     reportError(error, 'premium.buy');
     return 'failed';
   }
+}
+
+/** The store says Premium is already bought on this account: restore it (counted as the purchase). */
+async function alreadyOwned(store: PurchasesClient): Promise<PurchaseOutcome> {
+  const restored = await restore(store, false);
+  if (restored === 'restored') return 'bought';
+  if (restored === 'offline') return 'offline';
+  if (restored === 'nothing') {
+    reportError(new Error('Store says Premium is owned, but restore found nothing'), 'premium.buy');
+  }
+  return 'failed';
 }
 
 /** Buys Premium through the store's own payment sheet. */
