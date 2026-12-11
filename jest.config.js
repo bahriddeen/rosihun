@@ -10,9 +10,10 @@ const app = {
   displayName: 'app',
   preset: 'jest-expo',
   // jest-expo's default list (https://docs.expo.dev/develop/unit-testing/) plus packages that ship
-  // ES modules Jest must compile: all of @sentry/*, and nitro-core (a dependency of react-native-mmkv).
+  // ES modules Jest must compile: all of @sentry/*, nitro-core (a dependency of react-native-mmkv) and
+  // RevenueCat (react-native-purchases and its @revenuecat/* helpers).
   transformIgnorePatterns: [
-    '/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry|native-base|standard-navigation|nitro-core))',
+    '/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry|native-base|standard-navigation|nitro-core|react-native-purchases|@revenuecat))',
     '/node_modules/react-native-reanimated/plugin/',
     '/node_modules/@react-native/babel-preset/',
   ],

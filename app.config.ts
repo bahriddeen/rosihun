@@ -75,6 +75,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       appVariant: variant,
       // PostHog project key (EU Cloud, project 392725), public like Sentry's DSN. Empty: nothing is sent.
       posthogKey: 'phc_kF7AZK5Y6mzMYtc9pUfeDMd6mtnh8uHYyoEgBFXshAn7',
+      // RevenueCat public SDK keys (fine in code, like the PostHog key). android: goog_…, ios: appl_…
+      // (Phase 9), test: the Test Store key, used only by the development app. Empty: no purchases yet.
+      revenueCat: { android: '', ios: '', test: '' },
       eas: { projectId: EAS_PROJECT_ID },
     },
     experiments: {

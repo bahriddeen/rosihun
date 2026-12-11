@@ -13,6 +13,7 @@ import { ContentProvider } from '@/content/ContentProvider';
 import { UserDbProvider } from '@/db/UserDbProvider';
 import { playIntroSound } from '@/features/intro/introSound';
 import { useReminderSync } from '@/features/reminder/useReminderSync';
+import { startPurchases } from '@/features/premium/purchases';
 import { startAnalytics } from '@/lib/analytics/analytics';
 import { useScreenTracking } from '@/lib/analytics/useScreenTracking';
 import { bootstrap } from '@/lib/bootstrap';
@@ -60,6 +61,9 @@ function RootLayout() {
 
   // Anonymous usage counts (release builds with a PostHog key, while the Profile switch is on).
   useEffect(() => startAnalytics(), []);
+
+  // Premium purchases (RevenueCat), when this build has a key; the bought state is remembered offline.
+  useEffect(() => startPurchases(), []);
   useScreenTracking();
 
   useEffect(() => {

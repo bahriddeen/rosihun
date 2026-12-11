@@ -86,6 +86,12 @@ describe('app config shared settings', () => {
     expect(config.experiments?.typedRoutes).toBe(true);
   });
 
+  test('has a slot for each RevenueCat key (public SDK keys; empty until the owner creates them)', () => {
+    const revenueCat = configFor('production').extra?.revenueCat as Record<string, unknown>;
+    expect(Object.keys(revenueCat).sort()).toEqual(['android', 'ios', 'test']);
+    for (const key of Object.values(revenueCat)) expect(typeof key).toBe('string');
+  });
+
   test('registers expo-asset (the reader page copies bundled font files)', () => {
     expect(configFor('production').plugins).toContain('expo-asset');
   });
