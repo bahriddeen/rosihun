@@ -680,7 +680,19 @@
     "storeNote": "Tölov App Store / Google Play orqali bir marta qilinadi. Obuna yöq.",
     "terms": "Şartlar",
     "privacy": "Maxfiylik",
-    "linkSoon": "{{name}}, tez orada"
+    "linkSoon": "{{name}}, tez orada",
+    "offlinePrice": "Narxni köriş uçun internetga ulaning",
+    "priceFailed": "Narxni hozir olib bölmadi",
+    "working": "Bir lahza…",
+    "pending": "Tölov kutilmoqda. U amalga oşgaç, Premium özi oçiladi.",
+    "offline": "Internet aloqasi yöq. Ulanib, qayta urinib köring.",
+    "notAllowed": "Bu qurilmada xaridlarga ruxsat yöq (masalan, ota-ona sozlamalari).",
+    "failed": "Xarid amalga oşmadi. Qayta urinib köring.",
+    "restoreNothing": "Premium xaridi topilmadi. Telefonda u sotib olingan hisob oçiq ekanini tekşiring.",
+    "restoreFailed": "Xaridni tiklab bölmadi. Qayta urinib köring.",
+    "doneTitle": "Premium oçildi",
+    "doneBody": "Barça kitoblar, testlar va fiqh boblari endi oçiq. Rahmat!",
+    "continue": "Davom etiş"
   },
   "dev": {
     "intro": "Har bir holat joriy til va mavzuda — skrinşotlar uçun.",

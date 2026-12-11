@@ -680,7 +680,19 @@
     "storeNote": "Ödeme App Store / Google Play üzerinden bir kez yapılır. Abonelik yoktur.",
     "terms": "Şartlar",
     "privacy": "Gizlilik",
-    "linkSoon": "{{name}}, yakında"
+    "linkSoon": "{{name}}, yakında",
+    "offlinePrice": "Fiyatı görmek için internete bağlanın",
+    "priceFailed": "Fiyat şu anda alınamadı",
+    "working": "Bir saniye…",
+    "pending": "Ödeme bekleniyor. Tamamlandığında Premium kendiliğinden açılır.",
+    "offline": "İnternet bağlantısı yok. Bağlanıp tekrar deneyin.",
+    "notAllowed": "Bu cihazda satın almaya izin verilmiyor (örneğin ebeveyn ayarları).",
+    "failed": "Satın alma gerçekleşmedi. Tekrar deneyin.",
+    "restoreNothing": "Premium satın alımı bulunamadı. Telefonda satın alımın yapıldığı hesabın açık olduğunu kontrol edin.",
+    "restoreFailed": "Satın alma geri yüklenemedi. Tekrar deneyin.",
+    "doneTitle": "Premium açıldı",
+    "doneBody": "Tüm kitaplar, testler ve fıkıh bölümleri artık açık. Teşekkürler!",
+    "continue": "Devam et"
   },
   "dev": {
     "intro": "Her durum geçerli dil ve temada — ekran görüntüleri için.",
