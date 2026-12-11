@@ -26,7 +26,13 @@
   "debug": {
     "sentryTest": "Sentry'ye test hatası gönder",
     "sentrySent": "Test hatası gönderildi",
-    "premiumPreview": "Premium’u dene (yalnızca test uygulamasında)"
+    "premiumPreview": "Premium’u dene (yalnızca test uygulamasında)",
+    "contentVersion": "İçerik sürümü",
+    "resetData": "Verilerimi sil",
+    "resetTitle": "Tüm veriler silinsin mi?",
+    "resetBody": "Notlar, işaretler, sonuçlar ve kartlar bu cihazdan silinir. Ayarlar ve Premium kalır.",
+    "resetConfirm": "Sil",
+    "resetDone": "Veriler silindi"
   },
   "content": {
     "errorTitle": "Kitaplar açılamadı",
@@ -692,7 +698,8 @@
     "restoreFailed": "Satın alma geri yüklenemedi. Tekrar deneyin.",
     "doneTitle": "Premium açıldı",
     "doneBody": "Tüm kitaplar, testler ve fıkıh bölümleri artık açık. Teşekkürler!",
-    "continue": "Devam et"
+    "continue": "Devam et",
+    "restoring": "Satın alma geri yükleniyor…"
   },
   "dev": {
     "intro": "Her durum geçerli dil ve temada — ekran görüntüleri için.",

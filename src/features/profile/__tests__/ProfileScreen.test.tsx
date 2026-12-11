@@ -1,16 +1,20 @@
-import { fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen } from '@testing-library/react-native';
 import * as Linking from 'expo-linking';
+import { Alert, type AlertButton } from 'react-native';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { clearContentQueryCache } from '@/content/useContentQuery';
 import { switchLanguage } from '@/lib/i18n/switchLanguage';
 import { isProductionBuild } from '@/lib/sentry';
+import { startPurchases } from '@/features/premium/purchases';
 import { useDevPremium } from '@/stores/devPremium';
+import { usePremiumStore } from '@/stores/premium';
 import { DEFAULT_READING, useSettings } from '@/stores/settings';
 import { expectEveryPressableLabelled } from '@/test-utils/a11y';
 import { fixtureContentDb } from '@/test-utils/fixtureDb';
 import { renderRoutes } from '@/test-utils/router';
+import { customerInfo, fakeStore } from '@/test-utils/purchases';
 import { memoryUserDb } from '@/test-utils/userDb';
 import { localDay } from '@/db/localDay';
 import { savePosition } from '@/db/progress';
@@ -42,6 +46,13 @@ const routes = {
   history: () => null,
 };
 const open = (contentDb = db) => renderRoutes(routes, { db: contentDb, initialUrl: '/profile' });
+
+let stopPurchases = () => {};
+afterEach(() => {
+  stopPurchases();
+  stopPurchases = () => {};
+  usePremiumStore.setState({ unlocked: false });
+});
 
 beforeEach(() => {
   clearContentQueryCache();
@@ -169,6 +180,57 @@ describe('ProfileScreen', () => {
     expect(screen.queryByText('E-poçta')).toBeNull();
   });
 
+  test('Restore purchase in a build without purchases: says they come in the next version', async () => {
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Xaridni tiklaş' }));
+    expect(await screen.findByText('Xaridlar keyingi versiyada yoqiladi')).toBeTruthy();
+    expectEveryPressableLabelled(screen);
+  });
+
+  test('Restore purchase: nothing found says so; found opens Premium', async () => {
+    const store = fakeStore();
+    stopPurchases = startPurchases({ client: store.client, key: 'test_key' });
+    store.client.restorePurchases.mockResolvedValueOnce(customerInfo(false));
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Xaridni tiklaş' }));
+    expect(await screen.findByText(/^Premium xaridi topilmadi/)).toBeTruthy();
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Yopiş' })[0]!);
+
+    store.client.restorePurchases.mockResolvedValueOnce(customerInfo(true));
+    await fireEvent.press(screen.getByRole('button', { name: 'Xaridni tiklaş' }));
+    expect(await screen.findByText('Premium oçildi')).toBeTruthy();
+    expect(usePremiumStore.getState().unlocked).toBe(true);
+  });
+
+  test('test builds: the content version, and Delete my data asks, then empties user.db', async () => {
+    const userDb = await memoryUserDb();
+    await userDb.run('INSERT INTO activity_days (day, reading_ms) VALUES (?, 1000)', [
+      '2026-12-01',
+    ]);
+    await userDb.run(
+      "INSERT INTO exercise_results (chapter, exercise, best, last, updated_at) VALUES ('zakat', 'rulings', 5, 5, 1)",
+      [],
+    );
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    await renderRoutes(routes, { db, userDb, initialUrl: '/profile' });
+    expect(await screen.findByText('Kontent versiyasi')).toBeTruthy();
+    expect(screen.getByText(/^[0-9a-f]{16}$/)).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Ma’lumotlarimni öçiriş' }));
+    expect(alert).toHaveBeenCalledWith(
+      'Barça ma’lumotlar öçirilsinmi?',
+      expect.stringMatching(/^Izohlar, belgilar/),
+      expect.any(Array),
+    );
+    const buttons = alert.mock.calls[0]?.[2] as AlertButton[];
+    expect(await userDb.first('SELECT COUNT(*) AS n FROM activity_days', [])).toEqual({ n: 1 });
+    await act(async () => buttons.find((b) => b.style === 'destructive')?.onPress?.());
+    expect(await userDb.first('SELECT COUNT(*) AS n FROM activity_days', [])).toEqual({ n: 0 });
+    expect(await userDb.first('SELECT COUNT(*) AS n FROM exercise_results', [])).toEqual({ n: 0 });
+    expect(await screen.findByText('Ma’lumotlar öçirildi')).toBeTruthy();
+    alert.mockRestore();
+  });
+
   test('test builds show the Premium preview switch and the States preview', async () => {
     await open();
     expect(await screen.findByRole('switch', { name: /Premium’ni sinab köriş/ })).toBeTruthy();
@@ -183,6 +245,8 @@ describe('ProfileScreen', () => {
     expect(screen.queryByRole('switch', { name: /Premium’ni sinab köriş/ })).toBeNull();
     expect(screen.queryByText('Holatlar körinişi')).toBeNull();
     expect(screen.queryByText('Matn belgilaş sinovi')).toBeNull();
+    expect(screen.queryByText('Kontent versiyasi')).toBeNull();
+    expect(screen.queryByText('Ma’lumotlarimni öçiriş')).toBeNull();
   });
 });
 

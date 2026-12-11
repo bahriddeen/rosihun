@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { AppText, useUiLanguage } from '@/components/AppText';
 import { Icon } from '@/components/Icon';
@@ -22,7 +22,12 @@ import {
   useAbout,
 } from '@/features/about/useAbout';
 import { WeeklyGoalCard } from '@/features/home/WeeklyGoalCard';
+import { CONTENT_DB_VERSION } from '@/content/ContentProvider';
+import { clearUserData } from '@/db/backup';
+import { notifyUserDataChanged, useUserDb } from '@/db/userQuery';
 import { BackupSheet } from '@/features/backup/BackupSheet';
+import { RestoreSheet } from '@/features/premium/RestoreSheet';
+import { reportError } from '@/lib/reportError';
 import { usePremium } from '@/features/premium/usePremium';
 import { formatTime } from '@/features/reminder/reminder';
 import { ReminderSheet, useNotificationsAllowed } from '@/features/reminder/ReminderSheet';
@@ -86,6 +91,23 @@ function DevGroup() {
   const devPremium = useDevPremium((state) => state.enabled);
   const setDevPremium = useDevPremium((state) => state.setEnabled);
   const [sentrySent, setSentrySent] = useState(false);
+  const db = useUserDb();
+  const [cleared, setCleared] = useState(false);
+  const clearData = () =>
+    Alert.alert(t('debug.resetTitle'), t('debug.resetBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('debug.resetConfirm'),
+        style: 'destructive',
+        onPress: () =>
+          void clearUserData(db)
+            .then(() => {
+              setCleared(true);
+              notifyUserDataChanged();
+            })
+            .catch((error: unknown) => reportError(error, 'debug.clearUserData')),
+      },
+    ]);
   const toggle: ReactNode = (
     <Toggle value={devPremium} onValueChange={setDevPremium} label={t('debug.premiumPreview')} />
   );
@@ -99,6 +121,18 @@ function DevGroup() {
           icon: 'sliders',
           iconTone: TONES.grey,
           onPress: () => router.push('/dev/states'),
+        },
+        {
+          title: t('debug.contentVersion'),
+          value: CONTENT_DB_VERSION,
+          icon: 'layers',
+          iconTone: TONES.grey,
+        },
+        {
+          title: cleared ? t('debug.resetDone') : t('debug.resetData'),
+          icon: 'trash',
+          iconTone: TONES.red,
+          onPress: clearData,
         },
         {
           title: sentrySent ? t('debug.sentrySent') : t('debug.sentryTest'),
@@ -132,7 +166,9 @@ export function ProfileScreen() {
   const introSound = useSettings((state) => state.introSound);
   const setIntroSound = useSettings((state) => state.setIntroSound);
   const notificationsAllowed = useNotificationsAllowed(reminder);
-  const [sheet, setSheet] = useState<'language' | 'theme' | 'reminder' | 'backup' | null>(null);
+  const [sheet, setSheet] = useState<
+    'language' | 'theme' | 'reminder' | 'backup' | 'restore' | null
+  >(null);
 
   return (
     <Screen>
@@ -215,7 +251,12 @@ export function ProfileScreen() {
             iconTone: TONES.green,
             onPress: () => setSheet('backup'),
           },
-          { title: t('profile.restore'), icon: 'refresh', iconTone: TONES.gold, soon: true },
+          {
+            title: t('profile.restore'),
+            icon: 'refresh',
+            iconTone: TONES.gold,
+            onPress: () => setSheet('restore'),
+          },
           {
             title: t('profile.analytics'),
             icon: 'eye',
@@ -282,6 +323,7 @@ export function ProfileScreen() {
       <ThemeSheet visible={sheet === 'theme'} onClose={() => setSheet(null)} />
       <ReminderSheet visible={sheet === 'reminder'} onClose={() => setSheet(null)} />
       <BackupSheet visible={sheet === 'backup'} onClose={() => setSheet(null)} />
+      {sheet === 'restore' ? <RestoreSheet onClose={() => setSheet(null)} /> : null}
     </Screen>
   );
 }

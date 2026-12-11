@@ -26,7 +26,13 @@
   "debug": {
     "sentryTest": "Sentry'ga sinov xatosini yuboriş",
     "sentrySent": "Sinov xatosi yuborildi",
-    "premiumPreview": "Premium’ni sinab köriş (faqat sinov ilovasida)"
+    "premiumPreview": "Premium’ni sinab köriş (faqat sinov ilovasida)",
+    "contentVersion": "Kontent versiyasi",
+    "resetData": "Ma’lumotlarimni öçiriş",
+    "resetTitle": "Barça ma’lumotlar öçirilsinmi?",
+    "resetBody": "Izohlar, belgilar, natijalar va kartoçkalar bu qurilmadan öçiriladi. Sozlamalar va Premium qoladi.",
+    "resetConfirm": "Öçiriş",
+    "resetDone": "Ma’lumotlar öçirildi"
   },
   "content": {
     "errorTitle": "Kitoblarni oçib bölmadi",
@@ -692,7 +698,8 @@
     "restoreFailed": "Xaridni tiklab bölmadi. Qayta urinib köring.",
     "doneTitle": "Premium oçildi",
     "doneBody": "Barça kitoblar, testlar va fiqh boblari endi oçiq. Rahmat!",
-    "continue": "Davom etiş"
+    "continue": "Davom etiş",
+    "restoring": "Xarid tiklanmoqda…"
   },
   "dev": {
     "intro": "Har bir holat joriy til va mavzuda — skrinşotlar uçun.",

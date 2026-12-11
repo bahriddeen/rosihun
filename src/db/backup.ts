@@ -249,6 +249,13 @@ export function backupSummary({ tables }: Backup) {
   };
 }
 
+/** Empties every table of user.db in one transaction (test builds' "Delete my data"). */
+export async function clearUserData(db: UserDb): Promise<void> {
+  await db.transaction(async () => {
+    for (const table of TABLES) await db.run(`DELETE FROM ${table}`, []);
+  });
+}
+
 /**
  * Restores a backup in one transaction (all or nothing). Replace empties every table first; Merge
  * keeps the phone's rows and combines the same item by the rules above.

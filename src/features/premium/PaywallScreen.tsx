@@ -88,7 +88,7 @@ const PURCHASE_NOTES: Record<PurchaseOutcome, ParseKeys | null> = {
   notAllowed: 'paywall.notAllowed',
   failed: 'paywall.failed',
 };
-const RESTORE_NOTES: Record<RestoreOutcome, ParseKeys | null> = {
+export const RESTORE_NOTES: Record<RestoreOutcome, ParseKeys | null> = {
   restored: null,
   nothing: 'paywall.restoreNothing',
   offline: 'paywall.offline',

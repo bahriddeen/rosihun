@@ -25,6 +25,8 @@ import type { ContentDb } from './queries';
 // The read-only content database that ships with the app, and its version (`npm run content:db`).
 const CONTENT_DB_ASSET = require('../../content/content.db') as number;
 const { version } = require('../../content/content.db.version.json') as { version: string };
+/** The fingerprint of the content database in this build (shown in test builds' Profile). */
+export const CONTENT_DB_VERSION = version;
 const DATABASE_NAME = contentDbFileName(version);
 
 const contentFile = (name: string) => new File(contentDbDirectory(), name);
