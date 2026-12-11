@@ -1,7 +1,12 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
-import Purchases, { type CustomerInfo, PURCHASES_ERROR_CODE } from 'react-native-purchases';
+import Purchases, {
+  type CustomerInfo,
+  PURCHASES_ERROR_CODE,
+  type PurchasesPackage,
+} from 'react-native-purchases';
 
+import { track } from '@/lib/analytics/analytics';
 import { reportError } from '@/lib/reportError';
 import { appVariant } from '@/lib/sentry';
 import { usePremiumStore } from '@/stores/premium';
@@ -117,3 +122,107 @@ export function startPurchases({
     client = null;
   };
 }
+
+/** A store action runs once at a time: a second tap while it runs gets the same answer. */
+function oneAtATime<A extends unknown[], T>(
+  run: (...args: A) => Promise<T>,
+): (...args: A) => Promise<T> {
+  let running: Promise<T> | null = null;
+  return (...args) => {
+    running ??= run(...args).finally(() => {
+      running = null;
+    });
+    return running;
+  };
+}
+
+/** What the paywall can offer: the price from the store, or why there is none. */
+export type Offer =
+  | { kind: 'ready'; price: string; pkg: PurchasesPackage }
+  | { kind: 'notSetUp' }
+  | { kind: 'unavailable'; offline: boolean };
+
+/** The lifetime package of the current offering (or the one selling premium_lifetime), with its price. */
+export async function loadOffer(store: PurchasesClient | null = client): Promise<Offer> {
+  if (!store) return { kind: 'notSetUp' };
+  try {
+    const current = (await store.getOfferings()).current;
+    const pkg =
+      current?.lifetime ??
+      current?.availablePackages.find((p) => p.product.identifier === PRODUCT_ID);
+    if (pkg) return { kind: 'ready', price: pkg.product.priceString, pkg };
+    reportError(
+      new Error('No Premium package in the current RevenueCat offering'),
+      'premium.offer',
+    );
+    return { kind: 'unavailable', offline: false };
+  } catch (error) {
+    const offline = isOffline(error);
+    if (!offline) reportError(error, 'premium.offer');
+    return { kind: 'unavailable', offline };
+  }
+}
+
+export type PurchaseOutcome =
+  'bought' | 'cancelled' | 'pending' | 'offline' | 'notAllowed' | 'failed';
+export type RestoreOutcome = 'restored' | 'nothing' | 'offline' | 'failed' | 'notSetUp';
+
+async function restore(store: PurchasesClient | null): Promise<RestoreOutcome> {
+  if (!store) return 'notSetUp';
+  try {
+    const found = applyCustomerInfo(await store.restorePurchases());
+    track('premium_restore', { found });
+    return found ? 'restored' : 'nothing';
+  } catch (error) {
+    if (isOffline(error)) return 'offline';
+    reportError(error, 'premium.restore');
+    return 'failed';
+  }
+}
+
+/** Finds Premium bought earlier on this store account (a new phone, a reinstall). */
+export const restorePremium = oneAtATime(
+  (store: PurchasesClient | null = client): Promise<RestoreOutcome> => restore(store),
+);
+
+async function buy(pkg: PurchasesPackage, store: PurchasesClient | null): Promise<PurchaseOutcome> {
+  const outcome = await purchase(pkg, store);
+  if (outcome === 'bought' || outcome === 'pending' || outcome === 'failed') {
+    track('premium_purchase', { result: outcome });
+  }
+  return outcome;
+}
+
+async function purchase(
+  pkg: PurchasesPackage,
+  store: PurchasesClient | null,
+): Promise<PurchaseOutcome> {
+  if (!store) return 'failed';
+  try {
+    const { customerInfo } = await store.purchasePackage(pkg);
+    if (applyCustomerInfo(customerInfo)) return 'bought';
+    reportError(new Error('Paid, but RevenueCat gave no premium entitlement'), 'premium.buy');
+    return 'failed';
+  } catch (error) {
+    switch (storeErrorCode(error)) {
+      case PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR:
+        return 'cancelled';
+      // Paid in a shop, waiting for a parent…: the entitlement arrives later through the listener.
+      case PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR:
+        return 'pending';
+      case PURCHASES_ERROR_CODE.PURCHASE_NOT_ALLOWED_ERROR:
+        return 'notAllowed';
+      case PURCHASES_ERROR_CODE.PRODUCT_ALREADY_PURCHASED_ERROR:
+        return (await restore(store)) === 'restored' ? 'bought' : 'failed';
+    }
+    if (isOffline(error)) return 'offline';
+    reportError(error, 'premium.buy');
+    return 'failed';
+  }
+}
+
+/** Buys Premium through the store's own payment sheet. */
+export const buyPremium = oneAtATime(
+  (pkg: PurchasesPackage, store: PurchasesClient | null = client): Promise<PurchaseOutcome> =>
+    buy(pkg, store),
+);

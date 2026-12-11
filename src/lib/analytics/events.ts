@@ -23,6 +23,9 @@ export type AnalyticsEvents = {
   /** The share sheet opened with the file: the phone doesn't tell whether it was then saved. */
   backup_shared: Record<string, never>;
   backup_restored: { mode: 'merge' | 'replace' };
+  /** A finished Premium purchase (a cancel is not one). */
+  premium_purchase: { result: 'bought' | 'pending' | 'failed' };
+  premium_restore: { found: boolean };
   reminder_set: { hour: number };
   reminder_off: Record<string, never>;
   language_changed: { language: Language };

@@ -1,4 +1,4 @@
-import type { CustomerInfo } from 'react-native-purchases';
+import type { CustomerInfo, PurchasesOfferings, PurchasesPackage } from 'react-native-purchases';
 
 import type { PurchasesClient } from '@/features/premium/purchases';
 
@@ -28,3 +28,17 @@ export function fakeStore(first: Promise<CustomerInfo> = Promise.resolve(custome
   const push = (info: CustomerInfo) => listeners.forEach((listener) => listener(info));
   return { client: client as unknown as PurchasesClient & typeof client, push };
 }
+
+/** The lifetime package of an offering, with the store's price text. */
+export const lifetimePackage = (price = '49 000 so‘m', productId = 'premium_lifetime') =>
+  ({
+    identifier: '$rc_lifetime',
+    product: { identifier: productId, priceString: price },
+  }) as unknown as PurchasesPackage;
+
+/** RevenueCat's offerings with one current offering holding these packages. */
+export const offerings = (packages: PurchasesPackage[], lifetime: PurchasesPackage | null = null) =>
+  ({
+    all: {},
+    current: { identifier: 'default', availablePackages: packages, lifetime },
+  }) as unknown as PurchasesOfferings;
