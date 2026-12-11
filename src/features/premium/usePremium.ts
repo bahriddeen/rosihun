@@ -1,12 +1,14 @@
 import { isProductionBuild } from '@/lib/sentry';
 import { useDevPremium } from '@/stores/devPremium';
+import { usePremiumStore } from '@/stores/premium';
 
 /**
- * Whether Premium is unlocked. Until the purchase arrives (Phase 6) this is always false in the
- * production app; development and preview builds can flip a switch to test both sides
- * (`isProductionBuild` fails closed, so an unknown build never shows the switch).
+ * Whether Premium is unlocked: bought (the store's answer, remembered offline). Development and
+ * preview builds can also flip the Premium preview switch to test both sides (`isProductionBuild`
+ * fails closed, so an unknown build never honours it).
  */
 export function usePremium(): boolean {
+  const bought = usePremiumStore((state) => state.unlocked);
   const devEnabled = useDevPremium((state) => state.enabled);
-  return isProductionBuild() ? false : devEnabled;
+  return bought || (!isProductionBuild() && devEnabled);
 }
