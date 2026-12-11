@@ -37,6 +37,12 @@ describe('AboutScreen', () => {
     expectEveryPressableLabelled(screen);
   });
 
+  test("the logo card's text doesn't grow with the phone's text size (it must fit a phone's width)", async () => {
+    await renderRoutes({ about: AboutScreen }, { db, initialUrl: '/about' });
+    const madrasa = await screen.findByText('IRŞOD MADRASASI', { includeHiddenElements: true });
+    expect(madrasa.props.maxFontSizeMultiplier).toBe(1);
+  });
+
   test('body paragraphs are set in the reading font (Noto Serif by default), as in the design', async () => {
     await renderRoutes({ about: AboutScreen }, { db, initialUrl: '/about' });
     expect(await screen.findByText('Matn.')).toHaveStyle({

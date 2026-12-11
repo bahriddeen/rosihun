@@ -213,23 +213,25 @@ function About({ parts }: { parts: AboutParts }) {
         accessibilityRole="image"
         accessibilityLabel={t('about.logos')}
         className="mt-5 flex-row items-center justify-center rounded-[20px] border border-line bg-surface p-4"
-        style={{ gap: 18 }}
+        style={{ gap: 12 }}
       >
-        <View className="flex-row items-center gap-2.5">
-          <LogoMark size={40} />
-          <View className="items-center gap-1">
-            <Wordmark script="arabic" height={12} />
-            <Wordmark script="latin" height={15} />
+        {/* Sized to fit a 360 pt phone; the text keeps its size whatever the phone's text setting. */}
+        <View className="flex-row items-center gap-2">
+          <LogoMark size={30} />
+          <View className="items-center gap-0.5">
+            <Wordmark script="arabic" height={9} />
+            <Wordmark script="latin" height={11} />
           </View>
         </View>
-        <View className="bg-line" style={{ width: 1, height: 40 }} />
-        <View className="flex-row items-center gap-2">
-          <MadrasaMark size={34} />
+        <View className="bg-line" style={{ width: 1, height: 30 }} />
+        <View className="flex-row items-center gap-1.5">
+          <MadrasaMark size={26} />
           <AppText
             weight="bold"
-            size={11}
+            size={9}
+            maxFontSizeMultiplier={1}
             className="text-ink"
-            style={{ letterSpacing: 1.6, writingDirection: 'ltr' }}
+            style={{ letterSpacing: 1, writingDirection: 'ltr' }}
           >
             {t('welcome.madrasa')}
           </AppText>
