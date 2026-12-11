@@ -2,7 +2,7 @@
 
 Play Console → your app → **Policy → App content → Data safety**. Google requires it for closed, open and production tracks (Google Play Console Help, "Provide information for Google Play's Data safety section").
 
-## What the app sends off the phone (end of Phase 7)
+## What the app sends off the phone (end of Phase 6)
 
 | What | Where | Counts for the form? |
 |---|---|---|
@@ -12,7 +12,7 @@ Play Console → your app → **Policy → App content → Data safety**. Google
 | Anonymous usage statistics | PostHog, EU server (`src/lib/analytics/`): typed events (a test finished and its percent, a highlight saved, screen patterns such as `/reader/[bookId]`, app opened / closed) with the app version, OS and its version, screen size, the phone's language setting (such as `uz-UZ`) and a random ID PostHog's library makes. No person profiles, no time zone (removed before sending), no location from the IP, no touches, no free text. Sent only by preview and store builds **once a PostHog key is in `app.config.ts`**, and only while Profile → Data → "Anonim statistika" is on (on by default) | **Yes: collected**, once the key is added. PostHog works on our behalf, so not "shared" |
 | Backup file | Written to the phone, then handed to the system share sheet; it goes wherever the user saves or sends it | **No.** A user-initiated action to a place the user picks (same exemption as the e-mail) |
 | Daily reminder | A local notification scheduled on the phone (expo-notifications, no push server) | **No** |
-| Purchases | None yet (Phase 6) | — |
+| Premium purchase | Google Play takes the payment (its own data, under Google's policy). RevenueCat (`src/features/premium/purchases.ts`) receives the purchase receipt (product, time, order number, price, currency), a random app user ID made by its library, the app and OS versions, the phone's language and country, and each request's IP address. Sent only **once a RevenueCat key is in `app.config.ts`**: at start (to check Premium), and on Buy and Restore. No name, e-mail or card details | **Yes: collected.** RevenueCat works on our behalf, so not "shared" |
 
 ## The answers
 
@@ -21,12 +21,14 @@ Play Console → your app → **Policy → App content → Data safety**. Google
 | Question | Answer |
 |---|---|
 | Does your app collect or share any of the required user data types? | **Yes** |
-| Is all of the user data collected by your app encrypted in transit? | **Yes** (Sentry and PostHog are reached over HTTPS only) |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** (Sentry, PostHog and RevenueCat are reached over HTTPS only) |
 | Do you provide a way for users to request that their data is deleted? | **No.** (Sentry deletes reports by itself; see the note below) |
 
 **Data types:** tick only **App info and performance → Crash logs**, **App info and performance → Diagnostics** and **Device or other IDs** (the random installation ID Sentry may add). Leave everything else unticked (location, personal info, financial info, messages, photos, files, contacts, app activity, web browsing).
 
 **Once the PostHog key is added, also tick App activity → App interactions** (the usage events). Device or other IDs is already ticked (PostHog's random ID is one too).
+
+**Once a RevenueCat key is added (Phase 6), also tick Financial info → Purchase history:** Collected (not shared); processed ephemerally: **No**; **Required** (Premium can't be checked without it; the free part of the app sends nothing for it, but Google asks per data type); purposes: **App functionality** (unlocking and restoring Premium). Device or other IDs is already ticked; add the purpose **App functionality** to it (RevenueCat's random app user ID).
 
 **App interactions (only with the PostHog key):** Collected (not shared); processed ephemerally: **No**; **Optional** (users can turn it off in Profile → Data); purpose: **Analytics**.
 
@@ -61,6 +63,9 @@ Checked by the owner in Sentry on 10 Dec 2026 (organization neco-uz, project ros
 4. Put the project key (it starts with `phc_`, public like Sentry's DSN) in `app.config.ts` → `extra.posthogKey`, then make a preview build and check in PostHog that events arrive with no IP, no person and no free text.
 5. Update this form: tick **App interactions** as above.
 
-## Update in Phase 6
+## Before adding the RevenueCat key (Phase 6)
 
-Google Play purchases (Premium) and RevenueCat bring new data (purchase history, an app user ID). The form and the privacy policy change then.
+1. Publish the privacy page with the new Purchases paragraph (`privacy-policy.md`).
+2. Read RevenueCat's own guide to Google Play's Data safety form (RevenueCat docs, "Google Play data safety") and compare it with the row above; if it lists more, add it here and to the policy.
+3. Update this form as above (Purchase history; App functionality for Device or other IDs).
+4. Put the keys in `app.config.ts` → `extra.revenueCat`: `android` (starts with `goog_`) for preview and store builds; `test` (RevenueCat's Test Store key) only if you want test purchases in the development build. All are public SDK keys, like Sentry's DSN.

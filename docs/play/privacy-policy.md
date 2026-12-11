@@ -4,7 +4,9 @@ Google asks for the privacy policy as an **active, public web page** (not a PDF)
 
 Before publishing, fill in the three things in square brackets: your full name, the contact e-mail, and the date. The page has four parts: English (for Google's review), Uzbek, Turkish and Arabic. The client proofreads the Turkish and Arabic.
 
-The text matches the app at the end of Phase 7. **Update it in Phase 6** (Google Play purchases) and whenever the app starts sending anything new off the phone.
+The text matches the app at the end of Phase 6 (Premium through Google Play and RevenueCat). Update it whenever the app starts sending anything new off the phone.
+
+**Purchases (Phase 6):** publish this version of the page **before** a build with a RevenueCat key in `app.config.ts` goes to testers or the store. The list of what RevenueCat receives follows RevenueCat's own documentation; check it against RevenueCat's privacy page and its Google Play data-safety guide when you set up the account.
 
 **Anonymous statistics (Phase 7):** publish this version of the page **before** a build with the PostHog key in `app.config.ts` is released. Until the key is added the app sends no statistics, but the text may already say it does (the switch is in the app). "Kept for at most one year" is PostHog's free plan; check it if the plan changes.
 
@@ -26,13 +28,13 @@ Rosihun ("the app") is an app for studying *Mukhtasar al-Quduri*, published on G
 
 **Reporting a problem in a question.** "Report a problem" opens your own e-mail app with a message already written: the question, the right answer and your answer. Nothing is sent unless you send it yourself from your e-mail app. We use the message only to correct the question, and delete it when it is no longer needed.
 
-**Purchases.** The app sells nothing at the moment. When Premium is added, payment will be handled by Google Play (or the App Store); we will never see your card details, and this policy will be updated before then.
+**Purchases (Premium).** Premium is a one-time purchase through Google Play (or the App Store). The store takes the payment; we never see your name, card details or e-mail address. To check whether Premium was bought, the app uses RevenueCat, a purchase-management service (RevenueCat, Inc., USA), which processes this for us. RevenueCat receives the store's purchase receipt (which product, when, the order number, the price and currency), a random number made by the app (not linked to your name), the app version, the Android or iOS version, the phone's language and country setting, and the IP address of each request. RevenueCat keeps this so that Premium can be restored on a new phone or after reinstalling the app. Requests travel encrypted (HTTPS). RevenueCat's privacy policy: <https://www.revenuecat.com/privacy>.
 
 **No advertising, no tracking.** The app shows no ads, uses no advertising tools, does not follow you across other apps or websites, does not use your location and does not sell or share your data.
 
 **Children.** The app is meant for students of Islamic jurisprudence and is not directed at children under 13.
 
-**Your choices.** You can turn off the anonymous statistics in Profile → Data. You can delete everything the app keeps on your phone by deleting the app. To ask about crash reports or have them deleted sooner, write to us.
+**Your choices.** You can turn off the anonymous statistics in Profile → Data. You can delete everything the app keeps on your phone by deleting the app. To ask about crash reports or have them deleted sooner, or to have your purchase records at RevenueCat deleted, write to us.
 
 **Contact:** [e-mail]
 
@@ -54,13 +56,13 @@ Rosihun («ilova») — «Muxtasar al-Quduriy»ni örganiş uçun ilova. Uni Goo
 
 **Savoldagi xato haqida xabar beriş.** «Xato haqida xabar beriş» tugmasi telefoningizdagi e-poçta ilovasini tayyor xat bilan oçadi: savol, töğri javob va sizning javobingiz. Xatni özingiz yubormaguningizça heç narsa yuborilmaydi. Xatni faqat savolni tuzatiş uçun işlatamiz va keragi qolmagaç öçiramiz.
 
-**Xaridlar.** Hozir ilovada heç narsa sotilmaydi. Premium qöşilganda tölovni Google Play (yoki App Store) amalga oşiradi; biz karta maʼlumotlaringizni heç qaçon körmaymiz, bu siyosat esa undan oldin yangilanadi.
+**Xaridlar (Premium).** Premium Google Play (yoki App Store) orqali bir marta sotib olinadi. Tölovni dökon qabul qiladi; biz ismingiz, karta maʼlumotlaringiz yoki e-poçta manzilingizni heç qaçon körmaymiz. Premium sotib olinganini tekşiriş uçun ilova RevenueCat xarid boşqaruvi xizmatidan (RevenueCat, Inc., AQŞ) foydalanadi, u buni biz uçun qayta işlaydi. RevenueCat'ga dökonning xarid kvitansiyasi (qaysi mahsulot, qaçon, buyurtma raqami, narxi va valyutasi), ilova yaratgan tasodifiy raqam (ismingizga bağlanmagan), ilova versiyasi, Android yoki iOS versiyasi, telefonning til va mamlakat sozlamasi hamda har bir sörovning IP manzili boradi. RevenueCat bularni Premium'ni yangi telefonda yoki ilova qayta örnatilgandan keyin tiklaş uçun saqlaydi. Sörovlar şifrlangan holda (HTTPS) yuboriladi. RevenueCat maxfiylik siyosati: <https://www.revenuecat.com/privacy>.
 
 **Reklama va kuzatuv yöq.** Ilovada reklama yoki reklama vositalari yöq; sizni boşqa ilova va saytlarda kuzatmaydi; joylaşuvingiz işlatilmaydi; maʼlumotlaringiz sotilmaydi va heç kimga berilmaydi.
 
 **Bolalar.** Ilova fiqh talabalari uçun möljallangan, 13 yoşdan kiçik bolalarga qaratilmagan.
 
-**Sizning tanlovingiz.** Anonim statistikani «Profil → Maʼlumotlar»da öçirib qöyişingiz mumkin. Ilovani öçirib, u telefoningizda saqlagan hamma narsani öçirişingiz mumkin. Nosozlik hisobotlari haqida soramoqçi yoki ularni ertaroq öçirtirmoqçi bölsangiz, bizga yozing.
+**Sizning tanlovingiz.** Anonim statistikani «Profil → Maʼlumotlar»da öçirib qöyişingiz mumkin. Ilovani öçirib, u telefoningizda saqlagan hamma narsani öçirişingiz mumkin. Nosozlik hisobotlari haqida soramoqçi yoki ularni ertaroq öçirtirmoqçi bölsangiz, yoki RevenueCat'dagi xarid yozuvlaringizni öçirtirmoqçi bölsangiz, bizga yozing.
 
 **Aloqa:** [e-poçta]
 
@@ -82,13 +84,13 @@ Rosihun («uygulama»), Muhtasaru'l-Kudûrî'yi öğrenmek için bir uygulamadı
 
 **Bir sorudaki hatayı bildirme.** «Hata bildir» düğmesi, telefonunuzdaki e-posta uygulamasını hazır bir mesajla açar: soru, doğru cevap ve sizin cevabınız. Siz göndermedikçe hiçbir şey gönderilmez. Mesajı yalnızca soruyu düzeltmek için kullanır, gerek kalmayınca sileriz.
 
-**Satın almalar.** Uygulama şu anda hiçbir şey satmaz. Premium eklendiğinde ödemeyi Google Play (veya App Store) yapar; kart bilgilerinizi hiçbir zaman görmeyiz ve bu politika ondan önce güncellenir.
+**Satın almalar (Premium).** Premium, Google Play (veya App Store) üzerinden bir kez satın alınır. Ödemeyi mağaza alır; adınızı, kart bilgilerinizi veya e-posta adresinizi hiçbir zaman görmeyiz. Premium'un satın alınıp alınmadığını kontrol etmek için uygulama, bunu bizim adımıza işleyen bir satın alma yönetimi hizmeti olan RevenueCat'i (RevenueCat, Inc., ABD) kullanır. RevenueCat'e mağazanın satın alma makbuzu (hangi ürün, ne zaman, sipariş numarası, fiyat ve para birimi), uygulamanın oluşturduğu rastgele bir numara (adınıza bağlı değildir), uygulama sürümü, Android veya iOS sürümü, telefonun dil ve ülke ayarı ve her isteğin IP adresi gider. RevenueCat bunları, Premium'un yeni bir telefonda veya uygulama yeniden yüklendikten sonra geri yüklenebilmesi için saklar. İstekler şifreli (HTTPS) gönderilir. RevenueCat'in gizlilik politikası: <https://www.revenuecat.com/privacy>.
 
 **Reklam ve takip yok.** Uygulamada reklam veya reklam araçları yoktur; sizi başka uygulama ve sitelerde takip etmez; konumunuz kullanılmaz; verileriniz satılmaz ve kimseyle paylaşılmaz.
 
 **Çocuklar.** Uygulama fıkıh öğrencileri içindir ve 13 yaşından küçük çocuklara yönelik değildir.
 
-**Seçenekleriniz.** Anonim istatistikleri Profil → Veriler bölümünden kapatabilirsiniz. Uygulamayı silerek telefonunuzda sakladığı her şeyi silebilirsiniz. Hata raporları hakkında soru sormak veya daha erken silinmelerini istemek için bize yazın.
+**Seçenekleriniz.** Anonim istatistikleri Profil → Veriler bölümünden kapatabilirsiniz. Uygulamayı silerek telefonunuzda sakladığı her şeyi silebilirsiniz. Hata raporları hakkında soru sormak veya daha erken silinmelerini istemek ya da RevenueCat'teki satın alma kayıtlarınızı sildirmek için bize yazın.
 
 **İletişim:** [e-posta]
 
@@ -110,12 +112,12 @@ Rosihun («uygulama»), Muhtasaru'l-Kudûrî'yi öğrenmek için bir uygulamadı
 
 **الإبلاغ عن خطأ في سؤال.** يفتح زر «الإبلاغ عن خطأ» تطبيق البريد في هاتفك برسالة جاهزة: السؤال، والإجابة الصحيحة، وإجابتك. لا يُرسل شيء ما لم ترسله أنت. نستخدم الرسالة لتصحيح السؤال فقط، ونحذفها عند انتهاء الحاجة إليها.
 
-**المشتريات.** لا يبيع التطبيق شيئًا حاليًا. وعند إضافة بريميوم ستتولى Google Play (أو App Store) الدفع، ولن نرى بيانات بطاقتك أبدًا، وسنحدّث هذه السياسة قبل ذلك.
+**المشتريات (بريميوم).** يُشترى بريميوم مرة واحدة عبر Google Play (أو App Store). يتولى المتجر الدفع، ولا نرى أبدًا اسمك ولا بيانات بطاقتك ولا بريدك الإلكتروني. وللتحقق من شراء بريميوم يستخدم التطبيق خدمة إدارة المشتريات RevenueCat (شركة RevenueCat, Inc.، الولايات المتحدة) التي تعالج ذلك نيابةً عنا. تتلقى RevenueCat إيصال الشراء من المتجر (المنتج، ووقت الشراء، ورقم الطلب، والسعر والعملة)، ورقمًا عشوائيًا ينشئه التطبيق (لا يرتبط باسمك)، وإصدار التطبيق، وإصدار أندرويد أو iOS، وإعداد اللغة والبلد في الهاتف، وعنوان IP لكل طلب. وتحتفظ RevenueCat بذلك لتتمكن من استعادة بريميوم على هاتف جديد أو بعد إعادة تثبيت التطبيق. تُرسل الطلبات مشفّرة (HTTPS). سياسة خصوصية RevenueCat: <https://www.revenuecat.com/privacy>.
 
 **لا إعلانات ولا تتبّع.** لا يعرض التطبيق إعلانات، ولا يستخدم أدوات إعلان، ولا يتتبّعك عبر التطبيقات أو المواقع الأخرى، ولا يستخدم موقعك، ولا يبيع بياناتك ولا يشاركها مع أحد.
 
 **الأطفال.** التطبيق موجّه لطلاب الفقه، وليس موجّهًا للأطفال دون 13 عامًا.
 
-**خياراتك.** يمكنك إيقاف الإحصاءات مجهولة الهوية من «الإعدادات ← البيانات». ويمكنك حذف كل ما يحفظه التطبيق على هاتفك بحذف التطبيق. وللسؤال عن تقارير الأعطال أو طلب حذفها مبكرًا، راسلنا.
+**خياراتك.** يمكنك إيقاف الإحصاءات مجهولة الهوية من «الإعدادات ← البيانات». ويمكنك حذف كل ما يحفظه التطبيق على هاتفك بحذف التطبيق. وللسؤال عن تقارير الأعطال أو طلب حذفها مبكرًا، أو لطلب حذف سجلات مشترياتك لدى RevenueCat، راسلنا.
 
 **التواصل:** [البريد الإلكتروني]

@@ -35,9 +35,9 @@ The questionnaire is run by IARC; the rating it gives is used in every country.
 | Swearing, crude language | No |
 | Users can interact or exchange content with each other | **No** (no chat, no comments, no accounts). The class competition is played on one phone |
 | Shares the user's location | No |
-| Digital purchases | **No** for now (Premium comes in Phase 6; then this answer changes to yes and the rating must be done again) |
+| Digital purchases | **Yes** (Phase 6): Premium, a one-time in-app purchase through Google Play. If the rating was already done with "No", do it again with "Yes" before the first build with the RevenueCat key |
 | Unrestricted internet access, web browser | No |
 
 4. **Save**, check the summary, **Submit**. The rating appears at once.
 
-**Do it again** when the app changes in a way that changes an answer: Phase 6 (purchases).
+**Do it again** when the app changes in a way that changes an answer (for example, if the app ever adds chat or ads).

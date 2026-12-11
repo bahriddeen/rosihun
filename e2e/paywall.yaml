@@ -1,0 +1,61 @@
+# Paywall flow (Phase 6): a locked book in the Library opens the paywall naming that book, with the
+# one lifetime plan and the Buy button; Close goes back to the Library. Works with or without a
+# RevenueCat key (without one the paywall says purchases come in the next version).
+# Needs Metro running and reachable at METRO_URL. See e2e/README.md.
+appId: app.rosihun.dev
+env:
+  # A value given with `-e METRO_URL=…` wins; otherwise the default Metro port.
+  METRO_URL: ${METRO_URL || 'http://localhost:8081'}
+---
+- launchApp:
+    clearState: true
+# The launcher drops a link that arrives while it is still starting: wait for it first.
+- extendedWaitUntil:
+    visible: Development Build
+    timeout: 30000
+# Open the bundle straight from Metro instead of tapping through the development launcher.
+- openLink: rosihun-dev://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+# After a fresh start the development menu explains itself once the bundle has loaded; close it.
+- extendedWaitUntil:
+    visible: Continue
+    timeout: 120000
+    optional: true
+- tapOn:
+    text: Continue
+    optional: true
+# Continue leaves the whole development menu open: Back closes it.
+- runFlow:
+    when:
+      visible: Performance monitor
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Boşlaş
+    timeout: 30000
+
+# Welcome: choose Uzbek and start.
+- tapOn: Özbekça
+- tapOn: Boşlaş
+
+# Home
+- assertVisible: Bugun nimani örganamiz\?
+
+# Library: al-Jawhara is Premium.
+- tapOn:
+    id: tab-library
+- scrollUntilVisible:
+    element: .*al-Javhara an-Nayyira.*
+    direction: DOWN
+- tapOn: .*al-Javhara an-Nayyira.*
+- extendedWaitUntil:
+    visible: «al-Javhara an-Nayyira» kitobi va uning testlari Premium tarkibida
+    timeout: 10000
+- assertVisible: Barça kitob va testlarni oçing
+- assertVisible: Umrbod oçiş
+- assertVisible: Xaridni tiklaş
+
+# Close: back to the Library.
+- tapOn: Yopiş
+- extendedWaitUntil:
+    visible: .*al-Javhara an-Nayyira.*
+    timeout: 10000

@@ -1,0 +1,58 @@
+# Restore flow (Phase 6): Profile → "Xaridni tiklaş" asks the store and says what it found. Without a
+# RevenueCat key: "purchases come in the next version"; with one: nothing found / Premium open /
+# offline. The sheet then closes.
+# Needs Metro running and reachable at METRO_URL. See e2e/README.md.
+appId: app.rosihun.dev
+env:
+  # A value given with `-e METRO_URL=…` wins; otherwise the default Metro port.
+  METRO_URL: ${METRO_URL || 'http://localhost:8081'}
+---
+- launchApp:
+    clearState: true
+# The launcher drops a link that arrives while it is still starting: wait for it first.
+- extendedWaitUntil:
+    visible: Development Build
+    timeout: 30000
+# Open the bundle straight from Metro instead of tapping through the development launcher.
+- openLink: rosihun-dev://expo-development-client/?url=${encodeURIComponent(METRO_URL)}
+# After a fresh start the development menu explains itself once the bundle has loaded; close it.
+- extendedWaitUntil:
+    visible: Continue
+    timeout: 120000
+    optional: true
+- tapOn:
+    text: Continue
+    optional: true
+# Continue leaves the whole development menu open: Back closes it.
+- runFlow:
+    when:
+      visible: Performance monitor
+    commands:
+      - back
+- extendedWaitUntil:
+    visible: Boşlaş
+    timeout: 30000
+
+# Welcome: choose Uzbek and start.
+- tapOn: Özbekça
+- tapOn: Boşlaş
+
+# Home
+- assertVisible: Bugun nimani örganamiz\?
+
+- tapOn:
+    id: tab-profile
+- scrollUntilVisible:
+    element: Xaridni tiklaş
+    direction: DOWN
+- tapOn: Xaridni tiklaş
+- extendedWaitUntil:
+    visible: (Xaridlar keyingi versiyada yoqiladi|Premium xaridi topilmadi.*|Barça kitoblar, testlar va fiqh boblari endi oçiq.*|Internet aloqasi yöq.*|Xaridni tiklab bölmadi.*)
+    timeout: 30000
+- tapOn:
+    text: Yopiş
+    index: 0
+- extendedWaitUntil:
+    notVisible: (Xaridlar keyingi versiyada yoqiladi|Premium xaridi topilmadi.*)
+    timeout: 10000
+- assertVisible: Xaridni tiklaş

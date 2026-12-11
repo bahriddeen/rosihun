@@ -10,6 +10,10 @@
 
 `settings.yaml` (Phase 7) opens Profile on a fresh install, sets the daily reminder to 20:00 (allowing notifications when Android asks), checks the row says 20:00, then turns "Anonim statistika" off and on (its switch has the test ID `analytics-switch`). Run it with `npm run e2e:settings`.
 
+`paywall.yaml` (Phase 6) taps the Premium book al-Jawhara in the Library, checks the paywall names it ("«al-Javhara an-Nayyira» kitobi va uning testlari Premium tarkibida") with the lifetime plan, "Umrbod oçiş" and "Xaridni tiklaş", then closes it. Run it with `npm run e2e:paywall`.
+
+`restore.yaml` (Phase 6) taps Profile → "Xaridni tiklaş" and waits for the answer (without a RevenueCat key: "Xaridlar keyingi versiyada yoqiladi"; with one: nothing found, Premium open, or offline), then closes the sheet. Run it with `npm run e2e:restore`. Buying itself is not automated: the store's own payment sheet (or RevenueCat's Test Store dialog) is outside the app.
+
 ## One-time setup (Mac)
 
 1. Maestro: unzip the release from <https://github.com/mobile-dev-inc/maestro/releases> into `~/.maestro` (so the command is `~/.maestro/bin/maestro`).
@@ -25,7 +29,7 @@
 1. Start an emulator with the development build installed (`Medium_Phone_API_37.0` or `Tablet_API_37`).
 2. Start Metro: `npm start` (port 8081).
 3. Let the emulator reach it: `adb reverse tcp:8081 tcp:8081`.
-4. `npm run e2e` (smoke), `npm run e2e:reader` (reader), `npm run e2e:test` (test), `npm run e2e:resources` (flashcards) and `npm run e2e:settings` (reminder and statistics)
+4. `npm run e2e` (smoke), `npm run e2e:reader` (reader), `npm run e2e:test` (test), `npm run e2e:resources` (flashcards) and `npm run e2e:settings` (reminder and statistics), `npm run e2e:paywall` and `npm run e2e:restore` (Premium)
 
 The test clears the app's data first (`clearState`), so it always starts at Welcome (and switches off the development "Premium preview").
 

@@ -39,7 +39,7 @@ FIQH BOBLARI: ZAKOT, RÖZA, NAJOSATLAR
 
 Hammasi telefonning özida: hisob oçiş, internet va reklama yöq. Interfeys özbek, turk va arab tillarida.
 
-Baʼzi kitoblar va boblar keyinroq Premium bilan oçiladi.
+Baʼzi kitoblar va boblar Premium bilan oçiladi: bir marta tölov, obunasiz.
 ```
 
 ## Turkish (tr)
@@ -72,7 +72,7 @@ FIKIH BÖLÜMLERİ: ZEKÂT, ORUÇ, NECASETLER
 
 Her şey telefonunuzda: hesap açma, internet ve reklam yok. Arayüz Özbekçe, Türkçe ve Arapça.
 
-Bazı kitaplar ve bölümler daha sonra Premium ile açılacak.
+Bazı kitaplar ve bölümler Premium ile açılır: tek seferlik ödeme, abonelik yok.
 ```
 
 ## Arabic (ar)
@@ -105,7 +105,7 @@ Bazı kitaplar ve bölümler daha sonra Premium ile açılacak.
 
 كل شيء على هاتفك: بلا حساب ولا إنترنت ولا إعلانات. الواجهة بالأوزبكية والتركية والعربية.
 
-بعض الكتب والأبواب ستُفتح لاحقًا مع بريميوم.
+بعض الكتب والأبواب تُفتح مع بريميوم: دفعة واحدة، بلا اشتراك.
 ```
 
 ## Graphics
