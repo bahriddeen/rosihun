@@ -522,7 +522,7 @@ Task plan: `docs/plans/2026-12-10-leftovers-1.md`. Each fix has a test that fail
 - Development-only obstacles: the phone emulator, running with a window on a busy Mac, took over 2 minutes to load the bundle and the flows failed before the app opened; restarted without a window, everything passed. The tablet still had an older development build without the intro-sound library ("Cannot find native module 'ExpoAudio'"); with the current build installed, everything passed.
 - Not checked on a device: the iOS push entitlement change (needs the next iOS build), a muted Android notification channel (covered by tests), the midnight turn of the study screen (covered by tests).
 
-## Phase 6 — Premium (started 11 Dec 2026, branch `phase-6-premium`)
+## Phase 6 — Premium (started 11 Dec 2026, app part approved 11 Dec 2026, branch `phase-6-premium`; not finished: the real purchase waits for your prerequisites)
 
 Task plan: `docs/plans/2026-12-11-phase-6-premium.md`. New library: react-native-purchases 12.1.0 (RevenueCat; your OK on 11 Dec 2026; `expo-doctor` 20 of 20). It has native code, so **phones need a new development build** before purchases can be tried (the current builds still run: without a key the app never calls RevenueCat).
 
