@@ -559,10 +559,10 @@ A fresh whole-branch review (Opus) found nothing critical and one important prob
 - RevenueCat's Test Store dialog in the development build (needs the Test Store key and a new development build).
 - Your contact details for EU users ("trader" status, PLAN.md §9 point 12): decide before the first purchase goes live.
 
-### Expo updates and the RevenueCat version (12 Dec 2026, branch `expo-updates-2`, waiting for your approval)
+### Expo updates and the RevenueCat version (12 Dec 2026, branch `expo-updates-2`, approved and merged into `main` the same day)
 
 - **Updates** (your OK): `expo` 58.1.3, `expo-router` 58.1.0, `expo-dev-client` 58.0.23, `expo-file-system` 58.0.18, `expo-sqlite` 58.0.19. `expo-doctor` passes 20 of 20 again (CI on `main` was red only for this).
-- **RevenueCat is now 11.1.1, not 12.1.0.** The first iOS build since Phase 6 failed: version 12 needs Swift Package Manager on iOS, which Expo supports only as a preview; RevenueCat says to stay on 11.x until then. Same library, no change in our code. Until this branch is merged, iOS builds from `main` fail.
+- **RevenueCat is now 11.1.1, not 12.1.0.** The first iOS build since Phase 6 failed: version 12 needs Swift Package Manager on iOS, which Expo supports only as a preview; RevenueCat says to stay on 11.x until then. Same library, no change in our code. iOS builds from `main` between the Phase 6 merge and this one fail.
 - **Found, not fixed:** Android's `launchMode` is `singleTask`; RevenueCat warns that a purchase can be cancelled when the buyer switches to a banking app to confirm it. To do before the first real purchase (see AGENTS.md, Phase 6 gotchas).
 - **Checks:** 1450 tests, typecheck, lint, Prettier, `content:check` and both bundles pass. New development builds: [Android](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/33a1238f-0986-4df2-a565-ab93c1c939a0), [iPhone simulator](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/994d57b1-3ee3-4c02-88da-2301a6f6f1d6).
 - **On the devices:** all seven Maestro flows pass on the tablet emulator held upright (`restore.yaml` tapped a spot the window covers there: fixed in the script). On the iPhone 17e simulator, by hand: Welcome → Home, the Premium page, the reader, the back swipe, Profile. Not checked: the phone emulator and real phones.
