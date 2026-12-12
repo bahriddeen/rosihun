@@ -722,7 +722,7 @@ At the end of every phase I run the typecheck, lint and tests, give you a short 
 
 ### Phase 6 — Premium
 
-**Status: app part done and approved 11 Dec 2026 (branch `phase-6-premium`, merged into `main` 12 Dec 2026); not finished: the real purchase waits for your prerequisites.** Task plan: `docs/plans/2026-12-11-phase-6-premium.md`; notes in `docs/PROGRESS.md`. RevenueCat (react-native-purchases 12.1.0, your OK) with `usePremium()` remembered offline, the paywall with the store's price and every purchase outcome, Restore in the paywall and Profile, and the test-build menu (Premium preview, content version, delete data). Built and tested against a RevenueCat stand-in: **the real purchase, restore after reinstalling and airplane mode on a Play build wait for your prerequisites below** (the keys in `app.config.ts` are empty). `docs/play/` is updated for purchases.
+**Status: app part done and approved 11 Dec 2026 (branch `phase-6-premium`, merged into `main` 12 Dec 2026); not finished: the real purchase waits for your prerequisites.** Task plan: `docs/plans/2026-12-11-phase-6-premium.md`; notes in `docs/PROGRESS.md`. RevenueCat (react-native-purchases, your OK; 11.1.1 since 12 Dec 2026, because 12.x can't be built for iOS with Expo yet) with `usePremium()` remembered offline, the paywall with the store's price and every purchase outcome, Restore in the paywall and Profile, and the test-build menu (Premium preview, content version, delete data). Built and tested against a RevenueCat stand-in: **the real purchase, restore after reinstalling and airplane mode on a Play build wait for your prerequisites below** (the keys in `app.config.ts` are empty). `docs/play/` is updated for purchases.
 
 **Your prerequisites:**
 - Google Play payments profile.

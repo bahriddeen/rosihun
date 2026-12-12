@@ -35,7 +35,7 @@ The test clears the app's data first (`clearState`), so it always starts at Welc
 
 - **Two emulators running:** name one, e.g. `npm run e2e -- --device emulator-5554`.
 - **Metro on another port:** `npm run e2e -- -e METRO_URL=http://localhost:8082` (and `adb reverse` that port).
-- Passed on 2 Dec 2026 (smoke) and 7 Dec 2026 (smoke, reader and test) on `Medium_Phone_API_37.0` and on `Tablet_API_37` held upright (`adb shell settings put system user_rotation 1`).
+- Passed on 2 Dec 2026 (smoke) and 7 Dec 2026 (smoke, reader and test) on `Medium_Phone_API_37.0` and on `Tablet_API_37` held upright (`adb shell settings put system accelerometer_rotation 0`, then `user_rotation 1`). Sideways, `settings.yaml` fails: its swipe lands beside the side sheet and closes it.
 - **The emulator needs the Phase 3 development build** (with the WebView and clipboard): an older build stops at "Cannot find native module 'ExpoClipboard'".
 - **A slow Mac:** a busy emulator shows "System UI isn't responding" and the flow fails at its first step. Start the emulator without a window (`-no-window -no-snapshot-load`) and wait until it settles before running.
 

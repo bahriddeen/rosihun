@@ -277,6 +277,8 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
 ## Gotchas found so far (Phase 6)
 
 - **RevenueCat's Test Store key crashes a release build on purpose.** `purchasesKey()` gives it only to a real development build (a Metro bundle, or an installed app on the development channel), never by `APP_VARIANT` alone: an update published without it says "development".
+- **Stay on react-native-purchases 11.x.** Version 12 dropped CocoaPods, which Expo still uses for our iOS builds: Android builds, the iOS bundle and every test pass, but the iOS build fails at "Install pods" (`PurchasesHybridCommon` not found). Move to 12 only when every native library here builds with Swift Package Manager. **After adding or updating a native library, make an iOS build too**: CI only bundles the JavaScript.
+- **Open before real purchases:** Android's `launchMode` is Expo's default `singleTask`, and RevenueCat warns that a purchase is cancelled when the buyer switches to a banking app to confirm it. It should be `singleTop` (then check deep links: Expo's scheme plugin looks for `singleTask`).
 - **Without a key the app never calls RevenueCat's native code**, so builds made before react-native-purchases still run (importing it is safe; only `configure` needs the native module).
 - Jest compiles RevenueCat's ES modules: `react-native-purchases` and `@revenuecat` are in `transformIgnorePatterns` (`jest.config.js`).
 - **Premium state:** only an answer from RevenueCat changes it (true or false); offline or a failed read keeps the last one. A slow start-up read is ignored once a newer answer (a purchase) has arrived.

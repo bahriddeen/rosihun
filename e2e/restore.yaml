@@ -49,9 +49,10 @@ env:
 - extendedWaitUntil:
     visible: (Xaridlar keyingi versiyada yoqiladi|Premium xaridi topilmadi.*|Barça kitoblar, testlar va fiqh boblari endi oçiq.*|Internet aloqasi yöq.*|Xaridni tiklab bölmadi.*)
     timeout: 30000
+# 0 is the dimmed background, whose middle the side sheet covers on an upright tablet; 1 is the ✕.
 - tapOn:
     text: Yopiş
-    index: 0
+    index: 1
 - extendedWaitUntil:
     notVisible: (Xaridlar keyingi versiyada yoqiladi|Premium xaridi topilmadi.*)
     timeout: 10000
