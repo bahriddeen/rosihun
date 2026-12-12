@@ -490,7 +490,7 @@ Eleven small points are left for later (listed in the owner summary). The main o
 - **PostHog key** (EU Cloud, project 392725) is in `app.config.ts`: preview and store builds now send the anonymous statistics while the switch is on. "Discard client IP data" is on. The updated privacy page is live (all four languages) and the Data safety form has "App interactions" (owner, 10 Dec 2026).
 - **Intro sound:** the client's 11-second recording (`assets/sounds/intro.mp3`) plays once when the app opens; Profile → "Kiriş ovozi" turns it off (on by default, Q12). Quiet when the phone is on silent (or vibrate on Android); on Android other apps' sound is lowered while it plays (iOS refuses that together with the silent switch, which the iPhone check showed, so there it plays alongside). Library: expo-audio (owner's OK), playback only, so no microphone permission (the Android build asks only for MODIFY_AUDIO_SETTINGS). Checked on new development builds: on the iPhone 17 simulator the 11 s sound plays in full when the app opens and not at all with the switch off; on the Android phone emulator it plays when the app opens and not when the phone is on silent.
 
-## Leftovers 1 — small fixes from the Phase 5 and Phase 7 reviews (10 Dec 2026, approved 11 Dec 2026, branch `leftovers-1`)
+## Leftovers 1 — small fixes from the Phase 5 and Phase 7 reviews (10 Dec 2026, approved 11 Dec 2026, branch `leftovers-1` merged into `main`)
 
 **✅ Approved by the owner on 11 Dec 2026.**
 
@@ -522,7 +522,7 @@ Task plan: `docs/plans/2026-12-10-leftovers-1.md`. Each fix has a test that fail
 - Development-only obstacles: the phone emulator, running with a window on a busy Mac, took over 2 minutes to load the bundle and the flows failed before the app opened; restarted without a window, everything passed. The tablet still had an older development build without the intro-sound library ("Cannot find native module 'ExpoAudio'"); with the current build installed, everything passed.
 - Not checked on a device: the iOS push entitlement change (needs the next iOS build), a muted Android notification channel (covered by tests), the midnight turn of the study screen (covered by tests).
 
-## Phase 6 — Premium (started 11 Dec 2026, app part approved 11 Dec 2026, branch `phase-6-premium`; not finished: the real purchase waits for your prerequisites)
+## Phase 6 — Premium (started 11 Dec 2026, app part approved 11 Dec 2026, branch `phase-6-premium` merged into `main` 12 Dec 2026; not finished: the real purchase waits for your prerequisites)
 
 Task plan: `docs/plans/2026-12-11-phase-6-premium.md`. New library: react-native-purchases 12.1.0 (RevenueCat; your OK on 11 Dec 2026; `expo-doctor` 20 of 20). It has native code, so **phones need a new development build** before purchases can be tried (the current builds still run: without a key the app never calls RevenueCat).
 
