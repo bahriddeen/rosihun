@@ -544,11 +544,11 @@
     "vsPrevious": "عن السابق {{diff}}",
     "timedOut": "انتهى الوقت",
     "notSaved": "لم تُحفظ النتيجة",
-    "wrongAnswers": "الإجابات الخاطئة · {{count}}",
+    "wrongAnswers": "الخاطئة والمتروكة · {{count}}",
     "yourAnswerLabel": "إجابتك:",
     "rightAnswerLabel": "الإجابة الصحيحة:",
     "notAnswered": "لم تُجب",
-    "showMore": "إظهار {{count}} أخطاء أخرى",
+    "showMore": "إظهار {{count}} أخرى",
     "allAnswers": "عرض جميع الإجابات",
     "newQuestions": "بأسئلة جديدة"
   },

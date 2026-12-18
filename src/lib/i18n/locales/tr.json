@@ -544,11 +544,11 @@
     "vsPrevious": "Öncekinden {{diff}}",
     "timedOut": "Süre doldu",
     "notSaved": "Sonuç kaydedilemedi",
-    "wrongAnswers": "Yanlış cevaplar · {{count}}",
+    "wrongAnswers": "Yanlış ve boşlar · {{count}}",
     "yourAnswerLabel": "Sizin cevabınız:",
     "rightAnswerLabel": "Doğru cevap:",
     "notAnswered": "Cevaplanmadı",
-    "showMore": "{{count}} yanlışı daha göster",
+    "showMore": "{{count}} tane daha göster",
     "allAnswers": "Bütün cevapları gör",
     "newQuestions": "Yeni sorularla"
   },

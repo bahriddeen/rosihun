@@ -544,11 +544,11 @@
     "vsPrevious": "Oldingisidan {{diff}}",
     "timedOut": "Vaqt tugadi",
     "notSaved": "Natija saqlanmadi",
-    "wrongAnswers": "Xato javoblar · {{count}}",
+    "wrongAnswers": "Xato va ötkazilganlar · {{count}}",
     "yourAnswerLabel": "Sizning javobingiz:",
     "rightAnswerLabel": "Töğri javob:",
     "notAnswered": "Javob berilmagan",
-    "showMore": "Yana {{count}} ta xatoni körsatiş",
+    "showMore": "Yana {{count}} tasini körsatiş",
     "allAnswers": "Barça javoblarni köriş",
     "newQuestions": "Yangi savollar bilan"
   },

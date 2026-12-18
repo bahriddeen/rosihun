@@ -311,16 +311,23 @@ describe('Wrong answers and the exam review', () => {
     }));
     finished(questions, [1, 1, 1, 1, 0], 'zakat');
     await open();
-    expect(await screen.findByText('Xato javoblar · 4')).toBeTruthy();
+    expect(await screen.findByText('Xato va ötkazilganlar · 4')).toBeTruthy();
     expect(screen.getByText('Savol w1')).toBeTruthy();
     expect(screen.getByText('wrong w1')).toBeTruthy();
     expect(screen.getByText('right w1')).toBeTruthy();
     expect(screen.getByText('Izoh w1')).toBeTruthy();
     expect(screen.queryByText('Savol w3')).toBeNull();
-    await fireEvent.press(screen.getByRole('button', { name: 'Yana 2 ta xatoni körsatiş' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Yana 2 tasini körsatiş' }));
     expect(screen.getByText('Savol w4')).toBeTruthy();
     expect(screen.queryByText('Savol ok')).toBeNull();
     expectEveryPressableLabelled(screen);
+  });
+
+  test('skipped questions alone are not called wrong answers (R8)', async () => {
+    finished([explained('s1', TAHORAT), explained('ok', TAHORAT)], [null, 0], 'zakat');
+    await open();
+    expect(await screen.findByText('Xato va ötkazilganlar · 1')).toBeTruthy();
+    expect(screen.getByText('Javob berilmagan')).toBeTruthy();
   });
 
   test('an exam result names the mode, says the time ran out, and offers all answers', async () => {

@@ -567,11 +567,11 @@ to the developer. Uzbek is the reference. Please check the **Turkish** and **Ara
 | vsPrevious | Oldingisidan {{diff}} | Öncekinden {{diff}} | عن السابق {{diff}} |
 | timedOut | Vaqt tugadi | Süre doldu | انتهى الوقت |
 | notSaved | Natija saqlanmadi | Sonuç kaydedilemedi | لم تُحفظ النتيجة |
-| wrongAnswers | Xato javoblar · {{count}} | Yanlış cevaplar · {{count}} | الإجابات الخاطئة · {{count}} |
+| wrongAnswers | Xato va ötkazilganlar · {{count}} | Yanlış ve boşlar · {{count}} | الخاطئة والمتروكة · {{count}} |
 | yourAnswerLabel | Sizning javobingiz: | Sizin cevabınız: | إجابتك: |
 | rightAnswerLabel | Töğri javob: | Doğru cevap: | الإجابة الصحيحة: |
 | notAnswered | Javob berilmagan | Cevaplanmadı | لم تُجب |
-| showMore | Yana {{count}} ta xatoni körsatiş | {{count}} yanlışı daha göster | إظهار {{count}} أخطاء أخرى |
+| showMore | Yana {{count}} tasini körsatiş | {{count}} tane daha göster | إظهار {{count}} أخرى |
 | allAnswers | Barça javoblarni köriş | Bütün cevapları gör | عرض جميع الإجابات |
 | newQuestions | Yangi savollar bilan | Yeni sorularla | بأسئلة جديدة |
 
