@@ -529,6 +529,19 @@ describe('Reader (fixture content)', () => {
     expect(prepared).toHaveBeenCalledTimes(2);
   });
 
+  test('a page that no longer loads (the system cleared the cache) is prepared again (R3)', async () => {
+    await openReader('/reader/quduri-k01-1');
+    expect(prepared).toHaveBeenCalledTimes(1);
+    await act(async () =>
+      screen
+        .getByTestId(PAGE_ID)
+        .props.onError({ nativeEvent: { description: 'ERR_FILE_NOT_FOUND' } }),
+    );
+    await fireEvent.press(await screen.findByRole('button', { name: 'Qayta urinib köriş' }));
+    expect(await screen.findByTestId(PAGE_ID)).toBeTruthy();
+    expect(prepared).toHaveBeenCalledTimes(2);
+  });
+
   test('"Test on this lesson" opens the test builder on the topic', async () => {
     await openReader('/reader/quduri-k01-1');
     await fireEvent.press(screen.getByRole('link', { name: 'Şu dars böyiça test' }));

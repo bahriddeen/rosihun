@@ -205,6 +205,12 @@ export function ReaderWebView({
       onShouldStartLoadWithRequest={(request) => isThePage(request.url, page)}
       webviewDebuggingEnabled={__DEV__}
       onMessage={onPageMessage}
+      onError={(event) => {
+        // The page's files are gone (the system cleared the cache): Retry prepares them again (R3).
+        reportError(new Error(event.nativeEvent.description), 'reader.pageLoad');
+        ready.current = false;
+        setState({ status: 'error' });
+      }}
       onContentProcessDidTerminate={restart}
       onRenderProcessGone={restart}
       style={{ flex: 1, backgroundColor: look.colors.bg }}

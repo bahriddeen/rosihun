@@ -89,13 +89,15 @@ export function appPageFiles(): PageFiles {
   };
 }
 
-let prepared: Promise<PreparedPage> | null = null;
+let preparing: Promise<PreparedPage> | null = null;
 
-/** The page for this app session: prepared once, tried again after a failure. */
+/**
+ * The page, checked again at every call (the system may clear the cache while the app runs) and made
+ * again when its files are gone; calls made while it is being prepared share that one preparation.
+ */
 export function preparedPage(): Promise<PreparedPage> {
-  prepared ??= preparePage(appPageFiles()).catch((error: unknown) => {
-    prepared = null;
-    throw error;
+  preparing ??= preparePage(appPageFiles()).finally(() => {
+    preparing = null;
   });
-  return prepared;
+  return preparing;
 }
