@@ -292,6 +292,11 @@ User data is plain SQL on expo-sqlite; Drizzle was not added (owner's decision, 
 - `android.blockedPermissions` removes the Expo template's `SYSTEM_ALERT_WINDOW` and old storage permissions; check the result with `APP_VARIANT=production npx expo config --type introspect --json`.
 - `ExpoConfig.plugins` takes only names, not plugin functions: apply a local plugin by wrapping the config it returns.
 - Sentry sends nothing from a development bundle unless `EXPO_PUBLIC_SENTRY_DSN` is set; Profile's "Sentry test error" works in a preview build.
+- **The reader page has a Content Security Policy** (`reader-web/index.html`): inline script and styles, fonts from `file:`, nothing else (no fetch, no images). Content with images would need `img-src`. `allowFileAccessFromFileURLs` stays on Android for the `@font-face` files; check on a device after changing either (`document.fonts` through `chrome://inspect`, the dev build has WebView debugging on).
+- `preparedPage()` checks the page's files at every reader opening (the system may clear the cache while the app runs); a page that fails to load shows the error state, whose Retry makes it again.
+- The "ImageBackground is deprecated" warning in development comes from NativeWind 4.2.7 (`react-native-css-interop` registers the component at start). The app never uses `ImageBackground`; it goes away with NativeWind 5.
+- Backup files stay in the cache until the next backup or app start (`removeOldBackups`): deleting right after the share sheet closes could break an upload (Google Drive) still reading it.
+- Home's figures are keyed by `useToday()`, so they are read again when the day turns.
 
 ## Working through a phase
 

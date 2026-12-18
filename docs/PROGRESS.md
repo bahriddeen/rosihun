@@ -577,3 +577,19 @@ The check (14–18 Dec, on `6fbf82b`) listed its findings by ID; these four are 
 - **S9:** development bundles send no Sentry reports by default.
 - **Checks:** 1454 tests, typecheck, lint and Prettier pass; the store manifest checked with `expo config --type introspect`. `expo-doctor` fails on six newer Expo patch versions (same on `main` before this).
 - **Not checked:** R1 on an Android 7 device (you skipped the emulator); R2 needs a new development build (deep links) and a real purchase with a banking-app switch.
+
+### Smaller fixes from the external check (18 Dec 2026, branch `report-fixes-2`, not merged yet)
+
+- **R3:** the reader checks its page at every opening and makes it again if the system cleared the cache; a page that fails to load shows Retry.
+- **R4:** an exercise score whose save failed is saved again on the next chance.
+- **R5:** Home's figures are read again when the day turns while the app stays open.
+- **R6:** backup files leave the cache at the next backup or app start; the picked file's copy right after reading.
+- **R7:** a locked Premium book shows only the words found in search, not 120 letters of its text.
+- **R8:** the result list is headed "Xato va ötkazilganlar" (wrong and skipped).
+- **R9:** "kun ketma‑ket" on Home no longer wraps at its hyphen.
+- **R10:** not fixable in our code: the warning comes from NativeWind 4.2.7 (see AGENTS.md).
+- **S5:** CI is read-only and its actions are pinned to commits (same versions as before).
+- **S7:** the reader page has a security policy: its own fonts only, no requests or file reads.
+- **L5:** a Licences page (Profile → Litsenziyalar) with the five open fonts and the SIL Open Font License. Usmon Toha is not listed (L1 is open).
+- **Checks:** 1463 tests, typecheck, lint, Prettier and `content:check` pass. On the Android phone emulator (dev build, API 37): the reader opens with its Uthman Taha font loaded and a script's file read blocked; Home's label; the Licences page. Not checked: iPhone, Android 7.
+- **Not done:** S6 (tool updates, need your OK per library), M2 (needs a Terms page), R11 (memory on a release build).
