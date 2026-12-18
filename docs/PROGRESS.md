@@ -566,3 +566,14 @@ A fresh whole-branch review (Opus) found nothing critical and one important prob
 - **Found, not fixed:** Android's `launchMode` is `singleTask`; RevenueCat warns that a purchase can be cancelled when the buyer switches to a banking app to confirm it. To do before the first real purchase (see AGENTS.md, Phase 6 gotchas).
 - **Checks:** 1450 tests, typecheck, lint, Prettier, `content:check` and both bundles pass. New development builds: [Android](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/33a1238f-0986-4df2-a565-ab93c1c939a0), [iPhone simulator](https://expo.dev/accounts/bahriddenn/projects/rosihun/builds/994d57b1-3ee3-4c02-88da-2301a6f6f1d6).
 - **On the devices:** all seven Maestro flows pass on the tablet emulator held upright (`restore.yaml` tapped a spot the window covers there: fixed in the script). On the iPhone 17e simulator, by hand: Welcome → Home, the Premium page, the reader, the back swipe, Profile. Not checked: the phone emulator and real phones.
+
+### Fixes from the external check (18 Dec 2026, branch `report-fixes`, merged into `main` with your OK the same day)
+
+The check (14–18 Dec, on `6fbf82b`) listed its findings by ID; these four are fixed:
+
+- **R1:** books didn't open on Android 7.0–7.1. Below Android 8, expo-file-system renames a folder by copying it empty, so the reader page was missing. The reader now writes its folder in place, with the page last.
+- **R2:** Android's `launchMode` is now `singleTop`, so a purchase survives a switch to a banking app. The generated manifest keeps both deep-link schemes.
+- **S3:** the template permissions "draw over other apps" and the old storage ones are removed.
+- **S9:** development bundles send no Sentry reports by default.
+- **Checks:** 1454 tests, typecheck, lint and Prettier pass; the store manifest checked with `expo config --type introspect`. `expo-doctor` fails on six newer Expo patch versions (same on `main` before this).
+- **Not checked:** R1 on an Android 7 device (you skipped the emulator); R2 needs a new development build (deep links) and a real purchase with a banking-app switch.
