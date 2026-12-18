@@ -44,7 +44,8 @@ export function StatsRow() {
             </AppText>
           </View>
           <AppText size={11} className="mt-0.5 text-ink2" numberOfLines={2}>
-            {item.label}
+            {/* Non-breaking hyphens: a narrow phone wrapped "ketma-" / "ket" (R9); the spoken label keeps "-". */}
+            {item.label.replaceAll('-', '\u2011')}
           </AppText>
         </View>
       ))}

@@ -91,6 +91,8 @@ describe('HomeScreen (phone)', () => {
   test('no results yet: 0, 0 and a dash', async () => {
     await renderRoutes(routes, { db });
     expect(await screen.findByLabelText('0 kun ketma-ket')).toBeTruthy();
+    // A non-breaking hyphen: a narrow phone wrapped "ketma-" / "ket" (R9).
+    expect(screen.getByText('kun ketma\u2011ket')).toBeTruthy();
     expect(screen.getByLabelText('0 savol yeçildi')).toBeTruthy();
     expect(screen.getByLabelText('— töğri javob')).toBeTruthy();
   });
