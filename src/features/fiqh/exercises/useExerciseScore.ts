@@ -31,7 +31,11 @@ export function useExerciseScore(
         notifyUserDataChanged();
         track('exercise_finished', { chapter, exercise: kind, score: value });
       },
-      (error: unknown) => reportError(error, 'fiqh.exercise.save'),
+      (error: unknown) => {
+        // Not saved after all: the next save (screen closed, app in the background) tries again.
+        if (saved.current === value) saved.current = null;
+        reportError(error, 'fiqh.exercise.save');
+      },
     );
   }, [db, chapter, kind]);
 
