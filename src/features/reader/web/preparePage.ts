@@ -19,8 +19,8 @@ export type PageFiles = {
   create(folder: string): void;
   /** Copies one bundled font into `folder/fonts/file`. */
   copyFont(asset: number, folder: string, file: string): Promise<void>;
+  /** Writes `folder/index.html` whole or not at all: the folder counts as complete once it is there. */
   writePage(folder: string, html: string): void;
-  rename(from: string, to: string): void;
   remove(name: string): void;
   /** The folder's address, ending in `/`. */
   uri(folder: string): string;
@@ -29,25 +29,23 @@ export type PageFiles = {
 export type PreparedPage = { uri: string; folder: string };
 
 /**
- * Makes sure this version of the page and its fonts are in the cache, and returns where. The files are
- * written into a temporary folder that is renamed only when complete, so a copy cut short (app closed,
- * storage full) is never used. A complete folder is reused; other page versions are removed.
+ * Makes sure this version of the page and its fonts are in the cache, and returns where. The fonts go
+ * straight into the final folder and `index.html` comes last, so a copy cut short (app closed, storage
+ * full) has no page and is made again next time. A complete folder is reused; other names are removed.
+ * The folder is never renamed: below Android 8, expo-file-system renames a folder by copying it empty.
  */
 export async function preparePage(files: PageFiles): Promise<PreparedPage> {
   const name = READER_PAGE_VERSION;
   if (!files.has(name, 'index.html')) {
-    const temporary = `${name}.tmp`;
-    files.create(temporary);
+    files.create(name);
     await Promise.all(
       READER_FONT_FACES.map((face) => {
         const asset = READER_FONT_FILES[face.file];
         if (asset === undefined) throw new Error(`No bundled font for ${face.file}`);
-        return files.copyFont(asset, temporary, face.file);
+        return files.copyFont(asset, name, face.file);
       }),
     );
-    files.writePage(temporary, READER_PAGE_HTML);
-    if (files.list().includes(name)) files.remove(name);
-    files.rename(temporary, name);
+    files.writePage(name, READER_PAGE_HTML);
   }
   for (const other of files.list()) if (other !== name) files.remove(other);
   const folder = files.uri(name);
@@ -73,8 +71,12 @@ export function appPageFiles(): PageFiles {
       if (!font.localUri) throw new Error(`Font ${file} has no local file`);
       await new File(font.localUri).copy(new File(folder(name), 'fonts', file));
     },
-    writePage: (name, html) => new File(folder(name), 'index.html').writeSync(html),
-    rename: (from, to) => folder(from).rename(to),
+    writePage: (name, html) => {
+      // A file (unlike a folder) renames correctly on every Android version.
+      const partial = new File(folder(name), 'index.html.partial');
+      partial.writeSync(html);
+      partial.rename('index.html');
+    },
     remove: (name) => {
       const entry = folder(name);
       if (entry.exists) entry.delete();
