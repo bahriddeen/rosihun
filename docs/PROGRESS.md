@@ -578,7 +578,7 @@ The check (14–18 Dec, on `6fbf82b`) listed its findings by ID; these four are 
 - **Checks:** 1454 tests, typecheck, lint and Prettier pass; the store manifest checked with `expo config --type introspect`. `expo-doctor` fails on six newer Expo patch versions (same on `main` before this).
 - **Not checked:** R1 on an Android 7 device (you skipped the emulator); R2 needs a new development build (deep links) and a real purchase with a banking-app switch.
 
-### Smaller fixes from the external check (18 Dec 2026, branch `report-fixes-2`, not merged yet)
+### Smaller fixes from the external check (18 Dec 2026, branch `report-fixes-2`, merged into `main` with your OK the same day)
 
 - **R3:** the reader checks its page at every opening and makes it again if the system cleared the cache; a page that fails to load shows Retry.
 - **R4:** an exercise score whose save failed is saved again on the next chance.
@@ -593,3 +593,9 @@ The check (14–18 Dec, on `6fbf82b`) listed its findings by ID; these four are 
 - **L5:** a Licences page (Profile → Litsenziyalar) with the five open fonts and the SIL Open Font License. Usmon Toha is not listed (L1 is open).
 - **Checks:** 1463 tests, typecheck, lint, Prettier and `content:check` pass. On the Android phone emulator (dev build, API 37): the reader opens with its Uthman Taha font loaded and a script's file read blocked; Home's label; the Licences page. Not checked: iPhone, Android 7.
 - **Not done:** S6 (tool updates, need your OK per library), M2 (needs a Terms page), R11 (memory on a release build).
+
+### Expo patch updates (18 Dec 2026, branch `expo-updates-3`, merged into `main` with your OK the same day)
+
+- `expo` 58.1.4, `expo-notifications` 58.1.12, `expo-router` 58.1.1, `expo-updates` 58.0.24, `react-native-worklets` 0.13.3, `jest-expo` 58.0.17. `expo-doctor` passes 20 of 20 again.
+- **Checks** (together with the fixes above): 1463 tests, typecheck, lint, Prettier, `content:check` and both release bundles pass.
+- **Not checked:** a new development build. Three of these packages have native parts, and R2 (singleTop) and S3 (permissions) only take effect in a new build.
