@@ -57,6 +57,10 @@ describe('SearchScreen', () => {
     expect(screen.queryByTestId('search-book-jawhara')).toBeNull();
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Barça kitoblar' }));
     expect(await screen.findByTestId('search-book-jawhara')).toBeTruthy();
+    // A locked book shows only the words found, not its text around them (R7).
+    expect(screen.getByTestId('search-hit-jawhara-k01-p0001').props.accessibilityLabel).toMatch(
+      /^1-dars: …\S+…$/,
+    );
     await fireEvent.press(screen.getByTestId('search-hit-jawhara-k01-p0001'));
     expect(screen).toHavePathname('/paywall');
   });

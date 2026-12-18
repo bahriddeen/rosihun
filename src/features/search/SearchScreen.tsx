@@ -288,7 +288,9 @@ function TextHit({ hit, book, query }: { hit: BookSearchHit; book: LibraryBook; 
   const scheme = useResolvedColorScheme();
   const lesson = book.lessons.find((l) => l.chapterIds.includes(hit.chapterId));
   const where = lesson ? lessonNumberLabel(lesson, t) : '';
-  const { before, match, after } = snippet(hit.text, query, scriptOf(query));
+  const found = snippet(hit.text, query, scriptOf(query));
+  // A locked (Premium) book shows only the words found, not its text around them (R7).
+  const { before, match, after } = book.locked ? { ...found, before: '…', after: '…' } : found;
   const open = () => {
     if (book.locked) router.push(paywallHref({ kind: 'book', id: book.book.id }));
     else
