@@ -9,9 +9,13 @@ import * as Updates from 'expo-updates';
 const ROSIHUN_SENTRY_DSN =
   'https://9345f4767194820ecd5d60701e9e9eac@o4512496489005056.ingest.us.sentry.io/4512496503488512';
 
-/** EXPO_PUBLIC_SENTRY_DSN overrides the default; set it to an empty string to turn Sentry off. */
-export function sentryDsn(fromEnvironment: string | undefined): string {
-  return fromEnvironment ?? ROSIHUN_SENTRY_DSN;
+/**
+ * EXPO_PUBLIC_SENTRY_DSN overrides the default; set it to an empty string to turn Sentry off. A
+ * development bundle (`__DEV__`, served by Metro) has no default, so test runs don't fill the project;
+ * preview and store builds report (Profile's "Sentry test error" works in a preview build).
+ */
+export function sentryDsn(fromEnvironment: string | undefined, dev: boolean): string {
+  return fromEnvironment ?? (dev ? '' : ROSIHUN_SENTRY_DSN);
 }
 
 type SentryOptions = Pick<
@@ -28,7 +32,7 @@ type SentryOptions = Pick<
 >;
 
 /**
- * Crash and error reporting. Off when no DSN is configured (local development, CI).
+ * Crash and error reporting. Off when no DSN is configured (development bundles, CI).
  * Never sends personal data; performance tracing is off to stay within the free plan.
  * What a report leaves out is promised in docs/play/privacy-policy.md: keep the two in step.
  */
@@ -61,7 +65,9 @@ export function appVariant(): string {
 }
 
 export function initSentry(): void {
-  Sentry.init(buildSentryOptions(sentryDsn(process.env.EXPO_PUBLIC_SENTRY_DSN), appVariant()));
+  Sentry.init(
+    buildSentryOptions(sentryDsn(process.env.EXPO_PUBLIC_SENTRY_DSN, __DEV__), appVariant()),
+  );
 }
 
 /** What decides whether developer tools may show (see `isProductionBuild`). */

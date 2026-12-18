@@ -45,13 +45,23 @@ describe('what crash reports leave out (docs/play/privacy-policy.md)', () => {
 
 describe('sentryDsn', () => {
   test("uses the rosihun project's DSN by default", () => {
-    expect(sentryDsn(undefined)).toBe(
+    expect(sentryDsn(undefined, false)).toBe(
       'https://9345f4767194820ecd5d60701e9e9eac@o4512496489005056.ingest.us.sentry.io/4512496503488512',
     );
   });
 
   test('an empty EXPO_PUBLIC_SENTRY_DSN turns Sentry off (local runs, CI)', () => {
-    expect(buildSentryOptions(sentryDsn(''), 'development').enabled).toBe(false);
+    expect(buildSentryOptions(sentryDsn('', false), 'development').enabled).toBe(false);
+  });
+
+  test("a development bundle reports nothing, so test runs don't reach the project (S9)", () => {
+    expect(buildSentryOptions(sentryDsn(undefined, true), 'development').enabled).toBe(false);
+  });
+
+  test('a development bundle still reports when EXPO_PUBLIC_SENTRY_DSN is set on purpose', () => {
+    expect(sentryDsn('https://key@example.ingest.sentry.io/1', true)).toBe(
+      'https://key@example.ingest.sentry.io/1',
+    );
   });
 });
 
