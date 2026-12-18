@@ -155,4 +155,17 @@ describe('app config shared settings', () => {
     expect(config.orientation).toBe('default');
     expect(config.userInterfaceStyle).toBe('automatic');
   });
+
+  test("blocks the Expo template's permissions the app never uses (S3)", () => {
+    expect(configFor('production').android?.blockedPermissions).toEqual([
+      'android.permission.SYSTEM_ALERT_WINDOW',
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+    ]);
+  });
+
+  test('Android keeps one app screen on top (singleTop), so a purchase survives a banking app (R2)', () => {
+    // The manifest change itself is checked with `npx expo config --type introspect`.
+    expect(configFor('production')).toHaveProperty('mods.android.manifest', expect.any(Function));
+  });
 });

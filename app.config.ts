@@ -1,4 +1,5 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
+import { type ConfigPlugin, withAndroidManifest } from 'expo/config-plugins';
 
 /**
  * One app, three installable variants. EAS sets APP_VARIANT per build profile (eas.json),
@@ -35,10 +36,24 @@ function readVariant(): AppVariant {
   return raw;
 }
 
+/**
+ * Expo's default `singleTask` makes Android drop a purchase when the buyer switches to a banking app to
+ * confirm it (RevenueCat's warning). `singleTop` keeps deep links working: check them after SDK upgrades,
+ * because Expo's scheme plugin looks for `singleTask` (the scheme filters are already in place here).
+ */
+const withSingleTopActivity: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (mod) => {
+    for (const activity of mod.modResults.manifest.application?.[0]?.activity ?? []) {
+      if (activity.$['android:name'] === '.MainActivity')
+        activity.$['android:launchMode'] = 'singleTop';
+    }
+    return mod;
+  });
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const variant = readVariant();
 
-  return {
+  return withSingleTopActivity({
     ...config,
     owner: 'bahriddenn',
     name: APP_NAMES[variant],
@@ -58,6 +73,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     android: {
       package: APP_IDS[variant],
       allowBackup: true,
+      // From Expo's template, unused here: drawing over other apps, and old-style storage access (the
+      // backup file goes through the system's share sheet and file picker, which need no permission).
+      blockedPermissions: [
+        'android.permission.SYSTEM_ALERT_WINDOW',
+        'android.permission.READ_EXTERNAL_STORAGE',
+        'android.permission.WRITE_EXTERNAL_STORAGE',
+      ],
       adaptiveIcon: {
         backgroundColor: '#E6F4FE',
         foregroundImage: './assets/android-icon-foreground.png',
@@ -117,5 +139,5 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // app only shares files out.
       ['expo-notifications', { color: '#0E5A47', enableRemoteNotifications: false }],
     ],
-  };
+  });
 };
