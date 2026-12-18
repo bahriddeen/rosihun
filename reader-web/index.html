@@ -2,6 +2,11 @@
 <html dir="rtl" lang="ar">
   <head>
     <meta charset="utf-8" />
+    <!-- Only the inline script and styles and the fonts beside the page: no requests, no file reads (S7). -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src file:; base-uri 'none'; form-action 'none'"
+    />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"

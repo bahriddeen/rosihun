@@ -10,6 +10,8 @@ export function pagePlatformProps(os: 'ios' | 'android', folder: string): WebVie
     ? { allowingReadAccessToURL: folder, dataDetectorTypes: 'none', allowsLinkPreview: false }
     : {
         allowFileAccess: true,
+        // Android loads a page's @font-face files through this; the page's security policy
+        // (reader-web/index.html) keeps its script from reading any file.
         allowFileAccessFromFileURLs: true,
         setSupportMultipleWindows: false,
       };
