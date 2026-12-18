@@ -23,6 +23,7 @@ export const STACK_SCREENS: readonly { name: string; options?: ScreenOptions }[]
   { name: 'flashcards' },
   { name: 'paywall', options: { presentation: 'modal' } },
   { name: 'settings/fonts' },
+  { name: 'licences' },
   { name: 'about' },
   { name: 'search' },
   { name: 'dev/states' },

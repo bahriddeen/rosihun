@@ -641,6 +641,7 @@
     "about": "Hakkımızda",
     "whoWeAre": "Biz kimiz?",
     "privacyPolicy": "Gizlilik politikası",
+    "licences": "Lisanslar",
     "email": "E-posta",
     "instagram": "Instagram",
     "versionLine": "v{{version}} · çevrimdışı",
@@ -661,6 +662,10 @@
     "plexNote": "Modern, harekesiz okuma için",
     "size": "Varsayılan boyut",
     "note": "Bu, tüm kitaplar için varsayılandır. Her kitapta okurken «Aa» düğmesiyle ayrıca değiştirilebilir."
+  },
+  "licences": {
+    "title": "Lisanslar",
+    "intro": "Uygulama aşağıdaki açık yazı tiplerini kullanır. Bunlar SIL Open Font License 1.1 ile dağıtılır; lisans metni aşağıdadır."
   },
   "about": {
     "reportError": "Hata bildir",

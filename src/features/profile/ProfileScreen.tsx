@@ -305,6 +305,12 @@ export function ProfileScreen() {
             iconTone: TONES.grey,
             onPress: () => openLink(PRIVACY_POLICY_URL),
           },
+          {
+            title: t('profile.licences'),
+            icon: 'info',
+            iconTone: TONES.grey,
+            onPress: () => router.push('/licences'),
+          },
         ]}
       />
       {isProductionBuild() ? null : <DevGroup />}

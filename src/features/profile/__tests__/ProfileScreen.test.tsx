@@ -42,6 +42,7 @@ const routes = {
   paywall: () => null,
   about: () => null,
   'settings/fonts': () => null,
+  licences: () => null,
   'dev/states': () => null,
   history: () => null,
 };
@@ -153,6 +154,12 @@ describe('ProfileScreen', () => {
     await open();
     await fireEvent.press(await screen.findByRole('button', { name: 'Biz kimmiz?' }));
     expect(screen).toHavePathname('/about');
+  });
+
+  test('Licences opens the Licences page (L5)', async () => {
+    await open();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Litsenziyalar' }));
+    expect(screen).toHavePathname('/licences');
   });
 
   test('Privacy policy opens the public page in the browser', async () => {

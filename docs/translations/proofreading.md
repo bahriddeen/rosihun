@@ -682,6 +682,7 @@ to the developer. Uzbek is the reference. Please check the **Turkish** and **Ara
 | about | Biz haqimizda | Hakkımızda | عنّا |
 | whoWeAre | Biz kimmiz? | Biz kimiz? | من نحن؟ |
 | privacyPolicy | Maxfiylik siyosati | Gizlilik politikası | سياسة الخصوصية |
+| licences | Litsenziyalar | Lisanslar | التراخيص |
 | email | E-poçta | E-posta | البريد الإلكتروني |
 | instagram | Instagram | Instagram | إنستغرام |
 | versionLine | v{{version}} · internetsiz | v{{version}} · çevrimdışı | الإصدار {{version}} · بلا إنترنت |
@@ -705,6 +706,13 @@ to the developer. Uzbek is the reference. Please check the **Turkish** and **Ara
 | plexNote | Zamonaviy, harakatsiz öqiş uçun | Modern, harekesiz okuma için | حديث، للقراءة بلا تشكيل |
 | size | Standart ölçam | Varsayılan boyut | الحجم الافتراضي |
 | note | Bu barça kitoblar uçun standart. Har bir kitobda öqiş paytida «Aa» tugmasi orqali alohida özgartiriş mumkin. | Bu, tüm kitaplar için varsayılandır. Her kitapta okurken «Aa» düğmesiyle ayrıca değiştirilebilir. | هذا هو الإعداد الافتراضي لكل الكتب، ويمكن تغييره لكل كتاب أثناء القراءة من زر «Aa». |
+
+## licences
+
+| Key | Özbekça | Türkçe | العربية |
+|---|---|---|---|
+| title | Litsenziyalar | Lisanslar | التراخيص |
+| intro | Ilova şu oçiq şriftlardan foydalanadi. Ular SIL Open Font License 1.1 asosida tarqatiladi; litsenziya matni pastda. | Uygulama aşağıdaki açık yazı tiplerini kullanır. Bunlar SIL Open Font License 1.1 ile dağıtılır; lisans metni aşağıdadır. | يستخدم التطبيق الخطوط المفتوحة التالية، وهي موزعة بموجب رخصة SIL Open Font License 1.1، ونص الرخصة أدناه. |
 
 ## about
 

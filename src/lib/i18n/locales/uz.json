@@ -641,6 +641,7 @@
     "about": "Biz haqimizda",
     "whoWeAre": "Biz kimmiz?",
     "privacyPolicy": "Maxfiylik siyosati",
+    "licences": "Litsenziyalar",
     "email": "E-poçta",
     "instagram": "Instagram",
     "versionLine": "v{{version}} · internetsiz",
@@ -661,6 +662,10 @@
     "plexNote": "Zamonaviy, harakatsiz öqiş uçun",
     "size": "Standart ölçam",
     "note": "Bu barça kitoblar uçun standart. Har bir kitobda öqiş paytida «Aa» tugmasi orqali alohida özgartiriş mumkin."
+  },
+  "licences": {
+    "title": "Litsenziyalar",
+    "intro": "Ilova şu oçiq şriftlardan foydalanadi. Ular SIL Open Font License 1.1 asosida tarqatiladi; litsenziya matni pastda."
   },
   "about": {
     "reportError": "Xato haqida xabar beriş",
